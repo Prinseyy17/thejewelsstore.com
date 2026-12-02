@@ -1,0 +1,1 @@
+# thejewelsstore.com
