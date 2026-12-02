@@ -1,0 +1,56 @@
+/* The Jewels Store — unified display typography */
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6,
+html body .site-title,
+html body .entry-title,
+html body .page-title,
+html body .product_title,
+html body .woocommerce-loop-product__title,
+html body .elementor-heading-title,
+html body .main-title,
+html body .product-title,
+html body .category-title,
+html body .rtsb-faq-title,
+html body .contact-info-title,
+html body .info-title,
+html body .widget-title,
+html body .tjs-heading {
+  font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
+}
+
+html body .site-title {
+  font-weight: 700 !important;
+  letter-spacing: 0.035em;
+}
+
+html body h1,
+html body .page-title,
+html body .entry-title,
+html body .main-title {
+  letter-spacing: -0.015em;
+}
+
+html body h4,
+html body h5,
+html body h6,
+html body .widget-title,
+html body footer h3,
+html body footer h4 {
+  letter-spacing: 0.025em;
+}
+
+/* ShopBuilder grids use a stronger component-level declaration. */
+html body .rtsb-elementor-container .rtsb-grid-item h3.product-title,
+html body .rtsb-elementor-container .rtsb-grid-item h3.category-title,
+html body .rtsb-elementor-container h2.rtsb-faq-title,
+html body .rtsb-elementor-container h3.rtsb-faq-title {
+  font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
+}
+html body .elementor .rtsb-categories-container .rtsb-category-grid h3.category-title,
+html body .elementor .rtsb-faq-wrapper .rtsb-faq-list .rtsb-faq-list-item h2.rtsb-faq-title {
+  font-family: "Philosopher", "Cormorant Garamond", Georgia, serif !important;
+}

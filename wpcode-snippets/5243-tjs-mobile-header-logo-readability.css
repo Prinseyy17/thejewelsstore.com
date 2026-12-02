@@ -1,0 +1,211 @@
+@media (max-width: 767px) {
+  html body #masthead .rt-top-left-side,
+  html body #masthead .site-branding,
+  html body #masthead .site-title {
+    height: 40px !important;
+    min-height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body #masthead .site-title > a.has-mobile-logo {
+    display: flex !important;
+    align-items: center !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: 40px !important;
+  }
+  html body #masthead #rt-site-logo {
+    display: block !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+}
+
+/* Compact mobile product trust panel — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.single-product #tjsProductTrust {
+    gap: 10px !important;
+    margin-top: 14px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid > div {
+    min-height: 0 !important;
+    padding: 12px 10px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid b {
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid span {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-product-tools {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-top: 0 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-tool-button {
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border-radius: 999px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* Mobile catalog actions — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.post-type-archive-product .rtsb-product .rtsb-product-img,
+  html body.tax-product_cat .rtsb-product .rtsb-product-img {
+    position: relative !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: absolute !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    z-index: 8 !important;
+    transform: none !important;
+    justify-content: center !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-list,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-list {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-item,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-item {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product a.rtsb-action-btn,
+  html body.tax-product_cat .rtsb-product a.rtsb-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(0, 108, 99, .18) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 253, 248, .96) !important;
+    color: #006c63 !important;
+    box-shadow: 0 6px 18px rgba(0, 67, 62, .18) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product a.rtsb-action-btn .button-text,
+  html body.tax-product_cat .rtsb-product a.rtsb-action-btn .button-text {
+    display: none !important;
+  }
+}
+
+
+/* Keep mobile catalog actions on one row */
+@media (max-width: 767px) {
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-list,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-list {
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+}
+
+/* Mobile product purchase flow — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.single-product .elementor-element-5d184aa {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body.single-product .elementor-element-76c51f8 { order: 1 !important; }
+  html body.single-product .elementor-element-9d0631b { order: 2 !important; }
+  html body.single-product .elementor-element-0a7cab5 { order: 3 !important; }
+  html body.single-product .elementor-element-7663636 { order: 4 !important; }
+  html body.single-product #tjsProductTrust {
+    order: 5 !important;
+    margin: 16px 0 0 !important;
+    padding: 12px !important;
+  }
+  html body.single-product .elementor-element-194572a { order: 6 !important; }
+  html body.single-product .elementor-element-d71378e { order: 7 !important; }
+  html body.single-product .elementor-element-b401d4c { order: 8 !important; }
+  html body.single-product #tjsProductTrust .tjs-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid > div {
+    min-height: 0 !important;
+    padding: 10px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid span {
+    display: none !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-product-tools {
+    display: none !important;
+  }
+}
+
+/* Preserve VIP concierge quote action on mobile */
+@media (max-width: 767px) {
+  html body.single-product.tjs-quote-only #tjsProductTrust {
+    order: 4 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body.single-product.tjs-quote-only .elementor-element-7663636 {
+    order: 5 !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-product-tools {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-product-tools .tjs-tool-button:not(.tjs-whatsapp-button) {
+    display: none !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-trust-grid {
+    order: 2 !important;
+    margin-top: 8px !important;
+  }
+}

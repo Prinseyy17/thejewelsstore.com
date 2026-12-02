@@ -1,0 +1,717 @@
+[
+ {
+  "id": 4828,
+  "title": "Product Schema JSON-LD for WooCommerce Products",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-12 11:57:43",
+  "file": "4828-product-schema-json-ld-for-woocommerce-products.php",
+  "bytes": 3112
+ },
+ {
+  "id": 4891,
+  "title": "TJS Polished Motion & Interactions",
+  "active": true,
+  "type": "js",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-12-01 14:30:10",
+  "file": "4891-tjs-polished-motion-interactions.js",
+  "bytes": 98677
+ },
+ {
+  "id": 4892,
+  "title": "TJS Philosopher Display Typography",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-09-01 08:21:22",
+  "file": "4892-tjs-philosopher-display-typography.css",
+  "bytes": 1661
+ },
+ {
+  "id": 4902,
+  "title": "TJS Storefront Cleanup",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-10-29 15:22:03",
+  "file": "4902-tjs-storefront-cleanup.css",
+  "bytes": 135415
+ },
+ {
+  "id": 4904,
+  "title": "TJS Close Active PHP Sessions",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-13 10:37:12",
+  "file": "4904-tjs-close-active-php-sessions.php",
+  "bytes": 4571
+ },
+ {
+  "id": 5077,
+  "title": "TJS Shop Category Filter Fallback",
+  "active": true,
+  "type": "js",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-09-05 13:58:25",
+  "file": "5077-tjs-shop-category-filter-fallback.js",
+  "bytes": 2672
+ },
+ {
+  "id": 5078,
+  "title": "Dynamic WooCommerce Product Hero",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-09-05 15:58:52",
+  "file": "5078-dynamic-woocommerce-product-hero.php",
+  "bytes": 5760
+ },
+ {
+  "id": 5079,
+  "title": "TJS Homepage Asset Cleanup",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-19 16:16:06",
+  "file": "5079-tjs-homepage-asset-cleanup.php",
+  "bytes": 7733
+ },
+ {
+  "id": 5144,
+  "title": "TJS Remove Duplicate Social Metadata",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-09-25 09:38:18",
+  "file": "5144-tjs-remove-duplicate-social-metadata.php",
+  "bytes": 1691
+ },
+ {
+  "id": 5198,
+  "title": "TJS Responsive Layout Repair",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-09-28 10:13:10",
+  "file": "5198-tjs-responsive-layout-repair.css",
+  "bytes": 5183
+ },
+ {
+  "id": 5231,
+  "title": "TJS Site Consistency & Search Repair",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-01 14:30:17",
+  "file": "5231-tjs-site-consistency-search-repair.php",
+  "bytes": 79768
+ },
+ {
+  "id": 5232,
+  "title": "TJS Responsive Shop Header Polish",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-10-27 08:11:01",
+  "file": "5232-tjs-responsive-shop-header-polish.css",
+  "bytes": 6478
+ },
+ {
+  "id": 5237,
+  "title": "TJS Two-Track Retail Funnel — 2026-11-02",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-26 11:37:24",
+  "file": "5237-tjs-two-track-retail-funnel-2026-11-02.php",
+  "bytes": 53145
+ },
+ {
+  "id": 5243,
+  "title": "TJS Mobile Header Logo Readability",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-11-06 11:18:59",
+  "file": "5243-tjs-mobile-header-logo-readability.css",
+  "bytes": 7389
+ },
+ {
+  "id": 5244,
+  "title": "TJS Product Discovery — Search & Mobile Filters",
+  "active": true,
+  "type": "html",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-11-19 16:15:55",
+  "file": "5244-tjs-product-discovery-search-mobile-filters.html",
+  "bytes": 10777
+ },
+ {
+  "id": 5245,
+  "title": "TJS Mobile Filter Drawer & Header Fit — 2026-11-10",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-11-19 16:15:40",
+  "file": "5245-tjs-mobile-filter-drawer-header-fit-2026-11-10.css",
+  "bytes": 38001
+ },
+ {
+  "id": 5250,
+  "title": "TJS Add-to-Cart Confirmation — 2026-11-10",
+  "active": true,
+  "type": "php",
+  "location": [
+   "frontend_only"
+  ],
+  "priority": "10",
+  "modified": "2026-11-10 16:35:37",
+  "file": "5250-tjs-add-to-cart-confirmation-2026-11-10.php",
+  "bytes": 6166
+ },
+ {
+  "id": 5256,
+  "title": "TJS Retired Product Redirects — 2026-11-11",
+  "active": true,
+  "type": "php",
+  "location": [
+   "frontend_only"
+  ],
+  "priority": "10",
+  "modified": "2026-11-11 14:09:58",
+  "file": "5256-tjs-retired-product-redirects-2026-11-11.php",
+  "bytes": 2692
+ },
+ {
+  "id": 5257,
+  "title": "TJS WebP Backfill — 2026-11-11",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-11 09:54:38",
+  "file": "5257-tjs-webp-backfill-2026-11-11.php",
+  "bytes": 9224
+ },
+ {
+  "id": 5259,
+  "title": "TJS Logo Image Sizes — 2026-11-11",
+  "active": true,
+  "type": "php",
+  "location": [
+   "frontend_only"
+  ],
+  "priority": "10",
+  "modified": "2026-11-11 10:48:41",
+  "file": "5259-tjs-logo-image-sizes-2026-11-11.php",
+  "bytes": 964
+ },
+ {
+  "id": 5285,
+  "title": "TJS Theme Font Alias — 2026-11-11",
+  "active": true,
+  "type": "css",
+  "location": [
+   "site_wide_footer"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 10:07:59",
+  "file": "5285-tjs-theme-font-alias-2026-11-11.css",
+  "bytes": 1434
+ },
+ {
+  "id": 5354,
+  "title": "TJS Certificate Tile — 2026-11-12",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-12 08:23:15",
+  "file": "5354-tjs-certificate-tile-2026-11-12.php",
+  "bytes": 2688
+ },
+ {
+  "id": 5355,
+  "title": "TJS Category Search Titles — 2026-11-12",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-26 11:37:36",
+  "file": "5355-tjs-category-search-titles-2026-11-12.php",
+  "bytes": 4564
+ },
+ {
+  "id": 5356,
+  "title": "TJS Blank Sale Price Fix — 2026-11-12",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-12 13:16:19",
+  "file": "5356-tjs-blank-sale-price-fix-2026-11-12.php",
+  "bytes": 1091
+ },
+ {
+  "id": 5358,
+  "title": "TJS Index Hygiene — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-18 11:32:55",
+  "file": "5358-tjs-index-hygiene-2026-11-13.php",
+  "bytes": 4451
+ },
+ {
+  "id": 5359,
+  "title": "TJS Category Intros — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-13 08:43:36",
+  "file": "5359-tjs-category-intros-2026-11-13.php",
+  "bytes": 1916
+ },
+ {
+  "id": 5360,
+  "title": "TJS Guest Page Cache — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-13 14:57:37",
+  "file": "5360-tjs-guest-page-cache-2026-11-13.php",
+  "bytes": 3493
+ },
+ {
+  "id": 5367,
+  "title": "TJS Currency Session Guard — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-13 13:17:13",
+  "file": "5367-tjs-currency-session-guard-2026-11-13.php",
+  "bytes": 2542
+ },
+ {
+  "id": 5369,
+  "title": "TJS Homepage Accessibility (replaces Ally page cache) — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-13 14:38:51",
+  "file": "5369-tjs-homepage-accessibility-replaces-ally-page-cache-2026-11-13.php",
+  "bytes": 9352
+ },
+ {
+  "id": 5374,
+  "title": "TJS Inline CSS to Cached Files — 2026-11-13",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-17 09:58:08",
+  "file": "5374-tjs-inline-css-to-cached-files-2026-11-13.php",
+  "bytes": 10043
+ },
+ {
+  "id": 5378,
+  "title": "TJS Header Strips, server-rendered — 2026-11-16",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-19 16:16:01",
+  "file": "5378-tjs-header-strips-server-rendered-2026-11-16.php",
+  "bytes": 10125
+ },
+ {
+  "id": 5379,
+  "title": "TJS Homepage Layout, server-rendered — 2026-11-17",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-17 09:48:23",
+  "file": "5379-tjs-homepage-layout-server-rendered-2026-11-17.php",
+  "bytes": 4709
+ },
+ {
+  "id": 5382,
+  "title": "TJS Ring Size — 2026-11-18",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-18 15:33:43",
+  "file": "5382-tjs-ring-size-2026-11-18.php",
+  "bytes": 9054
+ },
+ {
+  "id": 5384,
+  "title": "TJS Gold Quote — 2026-11-18",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-23 10:55:30",
+  "file": "5384-tjs-gold-quote-2026-11-18.php",
+  "bytes": 19442
+ },
+ {
+  "id": 5386,
+  "title": "TJS Silver Section — 2026-11-18",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 14:07:41",
+  "file": "5386-tjs-silver-section-2026-11-18.php",
+  "bytes": 3942
+ },
+ {
+  "id": 5388,
+  "title": "TJS Homepage v2 — 2026-11-19",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-01 15:50:39",
+  "file": "5388-tjs-homepage-v2-2026-11-19.php",
+  "bytes": 29275
+ },
+ {
+  "id": 5391,
+  "title": "TJS Site Look v2 — 2026-11-19",
+  "active": true,
+  "type": "php",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 13:22:22",
+  "file": "5391-tjs-site-look-v2-2026-11-19.php",
+  "bytes": 29873
+ },
+ {
+  "id": 5392,
+  "title": "TJS UK Spelling — 2026-11-19",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-19 15:54:43",
+  "file": "5392-tjs-uk-spelling-2026-11-19.php",
+  "bytes": 4544
+ },
+ {
+  "id": 5415,
+  "title": "TJS Product Specifications — 2026-11-23",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-23 10:39:55",
+  "file": "5415-tjs-product-specifications-2026-11-23.php",
+  "bytes": 7430
+ },
+ {
+  "id": 5437,
+  "title": "TJS Lean Web Fonts — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 10:07:54",
+  "file": "5437-tjs-lean-web-fonts-2026-11-24.php",
+  "bytes": 7042
+ },
+ {
+  "id": 5438,
+  "title": "TJS Shop Filter Tidy — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 14:02:23",
+  "file": "5438-tjs-shop-filter-tidy-2026-11-24.php",
+  "bytes": 2607
+ },
+ {
+  "id": 5445,
+  "title": "TJS Search Suggestions — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 13:49:39",
+  "file": "5445-tjs-search-suggestions-2026-11-24.php",
+  "bytes": 12877
+ },
+ {
+  "id": 5446,
+  "title": "TJS Search Relevance — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 13:49:56",
+  "file": "5446-tjs-search-relevance-2026-11-24.php",
+  "bytes": 7184
+ },
+ {
+  "id": 5456,
+  "title": "TJS Journey Tidy — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 14:53:14",
+  "file": "5456-tjs-journey-tidy-2026-11-24.php",
+  "bytes": 13419
+ },
+ {
+  "id": 5457,
+  "title": "TJS Checkout Tidy — 2026-11-24",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-24 16:21:13",
+  "file": "5457-tjs-checkout-tidy-2026-11-24.php",
+  "bytes": 9202
+ },
+ {
+  "id": 5459,
+  "title": "TJS UAE Emirates — 2026-11-25",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 09:42:56",
+  "file": "5459-tjs-uae-emirates-2026-11-25.php",
+  "bytes": 3002
+ },
+ {
+  "id": 5460,
+  "title": "TJS Gradient Look — 2026-11-25",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 13:40:16",
+  "file": "5460-tjs-gradient-look-2026-11-25.php",
+  "bytes": 14751
+ },
+ {
+  "id": 5461,
+  "title": "TJS Offline Page and Silver — 2026-11-25",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 14:07:14",
+  "file": "5461-tjs-offline-page-and-silver-2026-11-25.php",
+  "bytes": 4004
+ },
+ {
+  "id": 5462,
+  "title": "TJS Shop Card Fixes — 2026-11-25",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 16:13:25",
+  "file": "5462-tjs-shop-card-fixes-2026-11-25.php",
+  "bytes": 4224
+ },
+ {
+  "id": 5474,
+  "title": "TJS Friendly Filters — 2026-11-25",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-25 15:40:42",
+  "file": "5474-tjs-friendly-filters-2026-11-25.php",
+  "bytes": 16249
+ },
+ {
+  "id": 5518,
+  "title": "TJS Mobile Menu Redesign — 2026-11-26",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-26 12:40:55",
+  "file": "5518-tjs-mobile-menu-redesign-2026-11-26.php",
+  "bytes": 19597
+ },
+ {
+  "id": 5519,
+  "title": "TJS Header Layout (phones and tablets) — 2026-11-26",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-26 12:42:44",
+  "file": "5519-tjs-header-layout-phones-and-tablets-2026-11-26.php",
+  "bytes": 7237
+ },
+ {
+  "id": 5520,
+  "title": "TJS Desktop Header — 2026-11-26",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-26 13:36:03",
+  "file": "5520-tjs-desktop-header-2026-11-26.php",
+  "bytes": 8551
+ },
+ {
+  "id": 5534,
+  "title": "TJS Page Polish (About, product tabs, contact, empty cart)",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-11-27 09:39:00",
+  "file": "5534-tjs-page-polish-about-product-tabs-contact-empty-cart.php",
+  "bytes": 10935
+ },
+ {
+  "id": 5537,
+  "title": "TJS Page Polish 2 (FAQ, silver strip, product icons, contact hours, old menu)",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-02 12:14:49",
+  "file": "5537-tjs-page-polish-2-faq-silver-strip-product-icons-contact-hours-old-men.php",
+  "bytes": 26037
+ }
+]

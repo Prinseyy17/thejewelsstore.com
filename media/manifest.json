@@ -1,0 +1,5951 @@
+[
+ {
+  "id": 5531,
+  "file": "2026/11/JOB-4494-alt-angle-warm-white.png",
+  "bytes": 1848085,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5530,
+  "file": "2026/11/JOB-4494-angle-warm-white.png",
+  "bytes": 1800722,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5528,
+  "file": "2026/11/JOB-4494-warm-white.png",
+  "bytes": 1865974,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5524,
+  "file": "2026/11/JOB-4541-warm-white.png",
+  "bytes": 1664760,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5521,
+  "file": "2026/11/JOB-4558-warm-white.png",
+  "bytes": 1773034,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5514,
+  "file": "2026/11/JOB-3644.jpg",
+  "bytes": 222899,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5497,
+  "file": "2026/11/RJSRN00039.jpeg",
+  "bytes": 53452,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5496,
+  "file": "2026/11/RJSRN00038.jpeg",
+  "bytes": 46654,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5495,
+  "file": "2026/11/RJSRN00037.jpeg",
+  "bytes": 48015,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5494,
+  "file": "2026/11/RJSRN00036.jpeg",
+  "bytes": 47072,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5493,
+  "file": "2026/11/RJSRN00035.jpeg",
+  "bytes": 46175,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5492,
+  "file": "2026/11/RJSRN00034.jpeg",
+  "bytes": 54993,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5491,
+  "file": "2026/11/RJSRN00033.jpeg",
+  "bytes": 53640,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5490,
+  "file": "2026/11/RJSRN00032.jpeg",
+  "bytes": 46654,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5489,
+  "file": "2026/11/RJSRN00031.jpeg",
+  "bytes": 52798,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5488,
+  "file": "2026/11/RJSRN00030.jpeg",
+  "bytes": 63921,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5487,
+  "file": "2026/11/RJSRN00029.jpeg",
+  "bytes": 62736,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5486,
+  "file": "2026/11/RJSRN00028.jpeg",
+  "bytes": 62245,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5485,
+  "file": "2026/11/RJSRN00027.jpeg",
+  "bytes": 76798,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5484,
+  "file": "2026/11/RJSER0027.jpeg",
+  "bytes": 192293,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5483,
+  "file": "2026/11/RJSER0026.jpeg",
+  "bytes": 155470,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5436,
+  "file": "2026/11/18k-white-gold-diamond-heart-pendant-styled-detail.jpg",
+  "bytes": 245257,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5435,
+  "file": "2026/11/18k-white-gold-diamond-heart-pendant-worn-view.jpg",
+  "bytes": 207606,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5434,
+  "file": "2026/11/14k-white-gold-pear-cut-diamond-v-solitaire-ring.jpg",
+  "bytes": 69636,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5433,
+  "file": "2026/11/18k-white-gold-oval-diamond-pave-engagement-ring.jpg",
+  "bytes": 125281,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5432,
+  "file": "2026/11/18k-yellow-gold-oval-ruby-and-diamond-halo-ring.jpg",
+  "bytes": 52064,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5431,
+  "file": "2026/11/18k-white-gold-green-heart-and-diamond-halo-ring.jpg",
+  "bytes": 63727,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5430,
+  "file": "2026/11/18k-yellow-gold-berry-cushion-and-diamond-halo-ring.jpg",
+  "bytes": 90506,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5429,
+  "file": "2026/11/18k-white-gold-aqua-emerald-cut-and-diamond-halo-ring-styled-detail.jpg",
+  "bytes": 200057,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5428,
+  "file": "2026/11/18k-white-gold-aqua-emerald-cut-and-diamond-halo-ring.jpg",
+  "bytes": 68431,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5427,
+  "file": "2026/11/18k-white-gold-round-diamond-cluster-stud-earrings.jpg",
+  "bytes": 130703,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5426,
+  "file": "2026/11/18k-rose-gold-sculptural-diamond-cluster-statement-ring.jpg",
+  "bytes": 150300,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5425,
+  "file": "2026/11/18k-white-gold-9-48ct-emerald-cut-diamond-solitaire-ring.jpg",
+  "bytes": 92367,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5424,
+  "file": "2026/11/18k-white-gold-mixed-cut-diamond-cascade-earrings.jpg",
+  "bytes": 161249,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5423,
+  "file": "2026/11/18k-yellow-gold-cushion-diamond-pave-ring.jpg",
+  "bytes": 78751,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5422,
+  "file": "2026/11/18k-white-gold-pear-and-trillion-three-stone-diamond-ring.jpg",
+  "bytes": 80445,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5421,
+  "file": "2026/11/9k-yellow-gold-baguette-diamond-double-row-huggie-earrings.jpg",
+  "bytes": 74431,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5420,
+  "file": "2026/11/18k-white-gold-baguette-and-round-diamond-sculptural-loop-ring.jpg",
+  "bytes": 109060,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5419,
+  "file": "2026/11/18k-white-gold-4-10ct-diamond-solitaire-stud-earrings.jpg",
+  "bytes": 106830,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5418,
+  "file": "2026/11/14k-white-gold-diamond-ribbon-pendant-styled-detail.jpg",
+  "bytes": 240060,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5417,
+  "file": "2026/11/14k-white-gold-diamond-ribbon-pendant-worn-view.jpg",
+  "bytes": 182816,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5353,
+  "file": "2026/11/18k-white-gold-pink-white-diamond-floral-pendant.jpg",
+  "bytes": 109457,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5352,
+  "file": "2026/11/18k-white-gold-oval-tanzanite-diamond-halo-ring.jpg",
+  "bytes": 88398,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5351,
+  "file": "2026/11/job-4426-yellow-gold-marquise-diamond-solitaire-ring-3.jpg",
+  "bytes": 143591,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5350,
+  "file": "2026/11/job-4426-yellow-gold-marquise-diamond-solitaire-ring-2.jpg",
+  "bytes": 50075,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5349,
+  "file": "2026/11/job-4426-yellow-gold-marquise-diamond-solitaire-ring-1.jpg",
+  "bytes": 114079,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5348,
+  "file": "2026/11/job-4391-yellow-gold-emerald-cut-diamond-solitaire-ring-3.jpg",
+  "bytes": 45922,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5347,
+  "file": "2026/11/job-4391-yellow-gold-emerald-cut-diamond-solitaire-ring-2.jpg",
+  "bytes": 82309,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5346,
+  "file": "2026/11/job-4391-yellow-gold-emerald-cut-diamond-solitaire-ring-1.jpg",
+  "bytes": 46284,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5345,
+  "file": "2026/11/job-4387-yellow-gold-double-halo-bridal-ring-set-4.jpg",
+  "bytes": 92658,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5344,
+  "file": "2026/11/job-4387-yellow-gold-double-halo-bridal-ring-set-3.jpg",
+  "bytes": 73466,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5343,
+  "file": "2026/11/job-4387-yellow-gold-double-halo-bridal-ring-set-2.jpg",
+  "bytes": 32520,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5342,
+  "file": "2026/11/job-4387-yellow-gold-double-halo-bridal-ring-set-1.jpg",
+  "bytes": 83366,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5341,
+  "file": "2026/11/job-4090-white-gold-marquise-diamond-solitaire-pendant.jpg",
+  "bytes": 80218,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5340,
+  "file": "2026/11/job-3792-yellow-gold-onyx-africa-diamond-pendant.jpg",
+  "bytes": 146706,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5337,
+  "file": "2026/11/job-4091-white-gold-pear-lab-diamond-flower-ring.jpg",
+  "bytes": 103096,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5336,
+  "file": "2026/11/job-4092-white-gold-pear-lab-diamond-flower-pendant.jpg",
+  "bytes": 139825,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5335,
+  "file": "2026/11/job-4093-white-gold-pear-lab-diamond-flower-stud-earrings.jpg",
+  "bytes": 99088,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5333,
+  "file": "2026/11/job-4042-white-gold-marquise-pear-diamond-three-stone-ring.jpg",
+  "bytes": 146160,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5332,
+  "file": "2026/11/job-4033-white-gold-emerald-cut-pear-diamond-three-stone-ring.jpg",
+  "bytes": 147493,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5331,
+  "file": "2026/11/job-4046-white-gold-oval-pear-diamond-three-stone-ring.jpg",
+  "bytes": 111771,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5330,
+  "file": "2026/11/job-4038-white-gold-radiant-pear-diamond-three-stone-ring.jpg",
+  "bytes": 114367,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5328,
+  "file": "2026/11/job-4387-yellow-gold-double-halo-bridal-ring-set-5.jpg",
+  "bytes": 132068,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5316,
+  "file": "2026/11/14k-rose-gold-round-diamond-oval-drop-earrings.jpg",
+  "bytes": 175437,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5252,
+  "file": "2026/11/accepted-payment-methods-visa-mastercard-tabby-bank.png",
+  "bytes": 16641,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5242,
+  "file": "2026/09/JOB-3885-styled-detail-v1.png",
+  "bytes": 2210614,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5241,
+  "file": "2026/09/JOB-3780-styled-detail-v1.png",
+  "bytes": 2478520,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5240,
+  "file": "2026/09/JOB-3780-worn-view-v1.png",
+  "bytes": 2346004,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5239,
+  "file": "2026/09/JOB-3764-styled-detail-v1.png",
+  "bytes": 2548025,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5238,
+  "file": "2026/09/JOB-3764-worn-view-v1.png",
+  "bytes": 2254543,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5230,
+  "file": "2026/10/WhatsApp-Image-2026-10-20-at-11.57.31-AM.jpeg",
+  "bytes": 175437,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5223,
+  "file": "2026/10/WhatsApp-Image-2026-10-21-at-11.36.37-AM.jpeg",
+  "bytes": 96480,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5220,
+  "file": "2026/10/WhatsApp-Image-2026-10-20-at-6.11.51-PM.jpeg",
+  "bytes": 74465,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5217,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-7.14.47-PM-1.jpeg",
+  "bytes": 106954,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5216,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-7.14.47-PM.jpeg",
+  "bytes": 56701,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5215,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-7.14.46-PM.jpeg",
+  "bytes": 94585,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5213,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.56.54-PM-2.jpeg",
+  "bytes": 65395,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5212,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.56.54-PM-1.jpeg",
+  "bytes": 85094,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5211,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.56.54-PM.jpeg",
+  "bytes": 60334,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5209,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.52.49-PM-2.jpeg",
+  "bytes": 132068,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5208,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.52.49-PM-1.jpeg",
+  "bytes": 103059,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5207,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.52.49-PM.jpeg",
+  "bytes": 74688,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5206,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.52.48-PM.jpeg",
+  "bytes": 45899,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5205,
+  "file": "2026/10/WhatsApp-Image-2026-10-19-at-6.52.48-PM-1.jpeg",
+  "bytes": 92064,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5143,
+  "file": "2026/09/job-3991-mixed-cut-green-stone-ring.jpg",
+  "bytes": 183448,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5134,
+  "file": "2026/09/job-4084-blue-baguette-diamond-cuff-1.jpg",
+  "bytes": 69629,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5133,
+  "file": "2026/09/job-4084-blue-baguette-diamond-cuff.jpg",
+  "bytes": 69629,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5131,
+  "file": "2026/09/job-4075-ruby-diamond-halo-ring.jpg",
+  "bytes": 90977,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5126,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-2.05.47-PM.jpeg",
+  "bytes": 114367,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5124,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-2.06.15-PM.jpeg",
+  "bytes": 111771,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5122,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-2.08.26-PM.jpeg",
+  "bytes": 147493,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5120,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-2.08.42-PM.jpeg",
+  "bytes": 146160,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5118,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-8.03.05-PM.jpeg",
+  "bytes": 81824,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5116,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-9.56.12-PM.jpeg",
+  "bytes": 99088,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5114,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-9.57.32-PM.jpeg",
+  "bytes": 139825,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5112,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-9.59.06-PM.jpeg",
+  "bytes": 103096,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5110,
+  "file": "2026/09/WhatsApp-Image-2026-09-21-at-12.19.47-PM.jpeg",
+  "bytes": 106849,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5108,
+  "file": "2026/09/job-3811-original.jpg",
+  "bytes": 157184,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5064,
+  "file": "2026/09/JOB-No.-3777.jpg",
+  "bytes": 59300,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5063,
+  "file": "2026/09/JOB-No.-3596.jpg",
+  "bytes": 91159,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5062,
+  "file": "2026/09/JOB-No.-3744.jpg",
+  "bytes": 69579,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5058,
+  "file": "2026/09/cropped-the-jewels-store-logo-primary.png",
+  "bytes": 146195,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5056,
+  "file": "2026/09/job-3718-yellow-gold-solitaire-pendant-upload.jpg",
+  "bytes": 80220,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5054,
+  "file": "2026/09/job-3670-white-gold-pear-tennis-bracelet-upload.jpg",
+  "bytes": 93406,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5052,
+  "file": "2026/09/job-3668-yellow-gold-marquise-pave-ring-upload.jpg",
+  "bytes": 102478,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5050,
+  "file": "2026/09/job-3666-rose-gold-marquise-solitaire-upload.jpg",
+  "bytes": 57751,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5048,
+  "file": "2026/09/job-3665-white-gold-marquise-solitaire-upload-1.jpg",
+  "bytes": 75466,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5047,
+  "file": "2026/09/job-3585-emerald-heart-three-stone-ring-upload.jpg",
+  "bytes": 101991,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5045,
+  "file": "2026/09/job-3548-radiant-pear-three-stone-ring-upload.jpg",
+  "bytes": 83912,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5043,
+  "file": "2026/09/job-3665-white-gold-marquise-solitaire-upload.jpg",
+  "bytes": 75466,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5042,
+  "file": "2026/09/job-3665-white-gold-marquise-solitaire.png",
+  "bytes": 1536021,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5040,
+  "file": "2026/09/job-3211-white-gold-solitaire-studs.png",
+  "bytes": 1571559,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5038,
+  "file": "2026/09/job-3654-white-gold-sculptural-loop-ring.png",
+  "bytes": 1573771,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5036,
+  "file": "2026/09/job-3673-yellow-gold-baguette-huggies.png",
+  "bytes": 1454315,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5034,
+  "file": "2026/09/job-3586-pear-three-stone-ring.png",
+  "bytes": 1394237,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5032,
+  "file": "2026/09/job-3634-yellow-gold-pave-ring.png",
+  "bytes": 1358787,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5030,
+  "file": "2026/09/job-3440-diamond-cascade-earrings.png",
+  "bytes": 1875283,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5027,
+  "file": "2026/09/exec-7ac789d6-9ff5-4141-845e-1f91a7622e34-1.png",
+  "bytes": 1499395,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5026,
+  "file": "2026/09/exec-df29a79f-3c68-47ed-b96e-acedd47db979.png",
+  "bytes": 1481981,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5024,
+  "file": "2026/09/exec-7ac789d6-9ff5-4141-845e-1f91a7622e34.png",
+  "bytes": 1499395,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5022,
+  "file": "2026/09/exec-9cc8deda-5830-4f07-b9bd-7cba17f4568e.png",
+  "bytes": 1627896,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5020,
+  "file": "2026/09/exec-3cc862b9-54a3-4b3e-bc44-d10a4ce2a13e.png",
+  "bytes": 1458000,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5018,
+  "file": "2026/09/exec-c92ca6c3-5144-408e-bd85-e26a44803412.png",
+  "bytes": 1507401,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5016,
+  "file": "2026/09/exec-634d5420-3e07-458e-bd3e-2988dcbfb690.png",
+  "bytes": 1468010,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5014,
+  "file": "2026/09/exec-51852fe2-cb51-4077-99b5-9fa8abf0bbbb-1.png",
+  "bytes": 1276185,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5013,
+  "file": "2026/09/exec-4e304b11-b040-44cc-bd5e-bd3b56d8b975-1.png",
+  "bytes": 1665515,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5012,
+  "file": "2026/09/exec-51852fe2-cb51-4077-99b5-9fa8abf0bbbb.png",
+  "bytes": 1276185,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5010,
+  "file": "2026/09/exec-4e304b11-b040-44cc-bd5e-bd3b56d8b975.png",
+  "bytes": 1665515,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5008,
+  "file": "2026/09/exec-41058a27-466b-4db4-912e-17f2b74fe339.png",
+  "bytes": 1429195,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5004,
+  "file": "2026/09/JOB-3764.jpg",
+  "bytes": 81379,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5001,
+  "file": "2026/09/JOB-3780.jpg",
+  "bytes": 50946,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4999,
+  "file": "2026/09/JOB-3843.jpg",
+  "bytes": 223146,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4997,
+  "file": "2026/09/JOB-3796.jpg",
+  "bytes": 68175,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4995,
+  "file": "2026/09/JOB-3937.jpg",
+  "bytes": 72867,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4993,
+  "file": "2026/09/JOB-3747.jpg",
+  "bytes": 75899,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4991,
+  "file": "2026/09/JOB-3791.jpg",
+  "bytes": 170156,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4989,
+  "file": "2026/09/JOB-3865.jpg",
+  "bytes": 160494,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4987,
+  "file": "2026/09/JOB-3866.jpg",
+  "bytes": 85690,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4985,
+  "file": "2026/09/JOB-3783.jpg",
+  "bytes": 288969,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4983,
+  "file": "2026/09/JOB-3777.jpg",
+  "bytes": 1713,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4981,
+  "file": "2026/09/JOB-3744.jpg",
+  "bytes": 1945,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4979,
+  "file": "2026/09/JOB-3596.jpg",
+  "bytes": 2008,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4976,
+  "file": "2026/09/JOB-3882.jpg",
+  "bytes": 197965,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4974,
+  "file": "2026/09/JOB-3751.jpg",
+  "bytes": 121838,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4972,
+  "file": "2026/09/JOB-3823.jpg",
+  "bytes": 134971,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4970,
+  "file": "2026/09/JOB-3538-1.jpg",
+  "bytes": 85691,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4966,
+  "file": "2026/09/JOB-3799.jpg",
+  "bytes": 76359,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4964,
+  "file": "2026/09/JOB-3813.jpg",
+  "bytes": 147491,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4962,
+  "file": "2026/09/JOB-3810.jpg",
+  "bytes": 245703,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4960,
+  "file": "2026/09/JOB-3860.jpg",
+  "bytes": 130854,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4958,
+  "file": "2026/09/JOB-3859.jpg",
+  "bytes": 95879,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4956,
+  "file": "2026/09/JOB-3864.jpg",
+  "bytes": 129987,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4954,
+  "file": "2026/09/JOB-3831.jpg",
+  "bytes": 82770,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4952,
+  "file": "2026/09/JOB-3849.jpg",
+  "bytes": 155568,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4950,
+  "file": "2026/09/JOB-3926.jpg",
+  "bytes": 71858,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4948,
+  "file": "2026/09/JOB-3746.jpg",
+  "bytes": 157560,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4946,
+  "file": "2026/09/JOB-3749.jpg",
+  "bytes": 203860,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4944,
+  "file": "2026/09/JOB-3752.jpg",
+  "bytes": 140975,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4942,
+  "file": "2026/09/JOB-3748.jpg",
+  "bytes": 89907,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4940,
+  "file": "2026/09/JOB-3913.jpg",
+  "bytes": 85701,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4938,
+  "file": "2026/09/JOB-3829.jpg",
+  "bytes": 165476,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4936,
+  "file": "2026/09/JOB-3888.jpg",
+  "bytes": 112798,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4934,
+  "file": "2026/09/JOB-3931.jpg",
+  "bytes": 68858,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4932,
+  "file": "2026/09/JOB-3915.jpg",
+  "bytes": 108286,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4930,
+  "file": "2026/09/JOB-3900.jpg",
+  "bytes": 72321,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4928,
+  "file": "2026/09/JOB-3732.jpg",
+  "bytes": 106868,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4926,
+  "file": "2026/09/JOB-3819.jpg",
+  "bytes": 89766,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4924,
+  "file": "2026/09/JOB-3977.jpg",
+  "bytes": 119672,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4922,
+  "file": "2026/09/JOB-3969.jpg",
+  "bytes": 93788,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4920,
+  "file": "2026/09/JOB-3847-2.jpg",
+  "bytes": 75712,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4919,
+  "file": "2026/09/JOB-3847-1.jpg",
+  "bytes": 75120,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4917,
+  "file": "2026/09/JOB-3902.jpg",
+  "bytes": 87159,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4915,
+  "file": "2026/09/JOB-3824.jpg",
+  "bytes": 98069,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4913,
+  "file": "2026/09/JOB-3927.jpg",
+  "bytes": 78388,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4907,
+  "file": "2026/09/the-jewels-store-logo-footer.png",
+  "bytes": 1147642,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4906,
+  "file": "2026/09/the-jewels-store-logo-primary.png",
+  "bytes": 355290,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4876,
+  "file": "2026/08/JOB-No.-3797.jpg",
+  "bytes": 125542,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4874,
+  "file": "2026/08/JOB-No.-3801.jpg",
+  "bytes": 125542,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4872,
+  "file": "2026/08/JOB-No.-3807-1.jpg",
+  "bytes": 119230,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4870,
+  "file": "2026/08/JOB-No.-3807.jpg",
+  "bytes": 119230,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4868,
+  "file": "2026/08/JOB-No.-3808.jpg",
+  "bytes": 136010,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4865,
+  "file": "2026/08/JOB-No.-3826.jpg",
+  "bytes": 113234,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4863,
+  "file": "2026/08/JOB-No.-3827.jpg",
+  "bytes": 99861,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4861,
+  "file": "2026/08/JOB-No.-3828.jpg",
+  "bytes": 89880,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4859,
+  "file": "2026/08/JOB-No.-3845.jpg",
+  "bytes": 132775,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4857,
+  "file": "2026/08/JOB-No.-3848.jpg",
+  "bytes": 205080,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4855,
+  "file": "2026/08/JOB-No.-3856.jpg",
+  "bytes": 151625,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4853,
+  "file": "2026/08/JOB-No.-3857.jpg",
+  "bytes": 69394,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4851,
+  "file": "2026/08/JOB-No.-3879.jpg",
+  "bytes": 121638,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4849,
+  "file": "2026/08/2026-07-20-01-9k-rose-gold-cushion-earrings.jpg",
+  "bytes": 2631,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4847,
+  "file": "2026/08/JOB-No.-2869.jpg",
+  "bytes": 199625,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4845,
+  "file": "2026/08/JOB-No.-3033.jpg",
+  "bytes": 103488,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4843,
+  "file": "2026/08/JOB-No.-3307.jpg",
+  "bytes": 78353,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4840,
+  "file": "2026/08/JOB-No.-3395.jpg",
+  "bytes": 325701,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4837,
+  "file": "2026/08/JOB-No.-3425.jpg",
+  "bytes": 115266,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4512,
+  "file": "2026/08/the-jewels-store-tagline-transparent.png",
+  "bytes": 4980,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4511,
+  "file": "2026/08/the-jewels-store-icon-transparent.png",
+  "bytes": 6606,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4510,
+  "file": "2026/08/the-jewels-store-logo-transparent.png",
+  "bytes": 5721,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4480,
+  "file": "2026/08/mens-collection-jacob-vega-unsplash.jpg",
+  "bytes": 169193,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4479,
+  "file": "2026/08/mens-collection-category-2.jpg",
+  "bytes": 339026,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4478,
+  "file": "2026/08/mens-collection-category.jpg",
+  "bytes": 147811,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4399,
+  "file": "2026/08/cropped-the-jewels-store-logo.png",
+  "bytes": 188526,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4398,
+  "file": "2026/08/the-jewels-store-logo.png",
+  "bytes": 971686,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4322,
+  "file": "2026/07/gold-necklace-pendant-e1783932736453.webp",
+  "bytes": 7164,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4319,
+  "file": "2026/07/elegant-gold-diamond-halo-ring-e1783932004187.webp",
+  "bytes": 8528,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4247,
+  "file": "2026/07/Goldage_logo_transparent_hq_v2.webp",
+  "bytes": 159216,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4177,
+  "file": "2026/04/goldage-logo-hi-res-website-1.webp",
+  "bytes": 1616,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4176,
+  "file": "2026/04/goldage-logo-hi-res-website.webp",
+  "bytes": 1616,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4173,
+  "file": "2025/01/goldage-logo-hi-res-1.png",
+  "bytes": 1173106,
+  "type": "image/png",
+  "expectedType": "image/webp",
+  "typeOk": false,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4131,
+  "file": "2026/04/Golden-elegance-with-diamond-details-yellow-gold.webp",
+  "bytes": 32042,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4130,
+  "file": "2026/04/Elegant-portrait-with-rose-gold-pendant-rose-gold.webp",
+  "bytes": 29128,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4129,
+  "file": "2026/04/Sparkling-gold-_G_-pendant-necklace-yellow-gold.webp",
+  "bytes": 31860,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4128,
+  "file": "2026/04/Rose-gold-_G_-pendant-with-diamonds-rose-gold.webp",
+  "bytes": 35796,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4127,
+  "file": "2026/04/Elegant-portrait-with-diamond-_G_-pendant.webp",
+  "bytes": 31874,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4123,
+  "file": "2026/04/Elegant-heart-pendant-and-soft-beauty-rose-gold.webp",
+  "bytes": 37938,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4122,
+  "file": "2026/04/Golden-heart-pendant-and-warm-smile-yellow-gold.png",
+  "bytes": 1604604,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4121,
+  "file": "2026/04/Elegant-beauty-with-heart-shaped-pendant-white-gold.png",
+  "bytes": 1529852,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4120,
+  "file": "2026/04/Rose-gold-heart-with-diamond-details-rose-gold.png",
+  "bytes": 378009,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4119,
+  "file": "2026/04/Gold-heart-pendant-with-diamonds_yellow-gold.png",
+  "bytes": 291061,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4115,
+  "file": "2026/04/Elegant-rose-gold-eternity-ring-close-up_rose-gold.png",
+  "bytes": 1290103,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4114,
+  "file": "2026/04/Rose-gold-eternity-ring-with-rubies-and-diamonds_rose-gold.png",
+  "bytes": 379808,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4113,
+  "file": "2026/04/Elegant-ruby-and-diamond-ring_white-gold.png",
+  "bytes": 1265526,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4112,
+  "file": "2026/04/Ruby-and-diamond-eternity-ring_white-gold.png",
+  "bytes": 382640,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4111,
+  "file": "2026/04/Elegant-ruby-and-diamond-ring-close-up_yellow-gold.png",
+  "bytes": 1222626,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4065,
+  "file": "2026/04/Eternal-elegance_-emerald-and-diamond-ring_yello-gold.png",
+  "bytes": 1677170,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4064,
+  "file": "2026/04/Eternity-ring-with-emeralds-and-diamonds-white-gold.png",
+  "bytes": 1661646,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4062,
+  "file": "2026/04/Elegant-eternity-ring-in-rose-gold.png",
+  "bytes": 1689189,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4052,
+  "file": "2026/04/Eternity-ring-with-emeralds-and-diamonds_rose.png",
+  "bytes": 713349,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4001,
+  "file": "2026/04/Eternity-ring-with-emeralds-and-diamonds_white.png",
+  "bytes": 360703,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3995,
+  "file": "2026/04/Elegant-white-gold-heart-pendant.png",
+  "bytes": 286979,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3990,
+  "file": "2026/04/Diamond-encrusted-_G_-necklace-pendant-1.png",
+  "bytes": 266251,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3988,
+  "file": "2026/04/Eternity-band-with-emeralds-and-diamonds.png",
+  "bytes": 363494,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3986,
+  "file": "2026/04/Elegant-eternity-band-with-rubies-and-diamonds.png",
+  "bytes": 410947,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3984,
+  "file": "2026/04/Elegant-ruby-and-diamond-earrings.png",
+  "bytes": 566788,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3982,
+  "file": "2026/04/02021520101.png",
+  "bytes": 602566,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3980,
+  "file": "2026/04/02021510302.png",
+  "bytes": 636767,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3978,
+  "file": "2026/04/02021510301.png",
+  "bytes": 644084,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3976,
+  "file": "2026/04/02021431301.png",
+  "bytes": 456415,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3974,
+  "file": "2026/04/02021420902.png",
+  "bytes": 515282,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3971,
+  "file": "2026/04/02021420901.png",
+  "bytes": 513324,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3969,
+  "file": "2026/04/Colorful-enamel-pendant-with-diamonds.png",
+  "bytes": 524510,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3967,
+  "file": "2026/04/Purple-lace-pendant-with-diamond-accents-1.png",
+  "bytes": 402845,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3965,
+  "file": "2026/04/Turquoise-and-diamond-pendant-close-up-1.png",
+  "bytes": 289918,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3963,
+  "file": "2026/04/Elegant-teardrop-pendant-with-diamonds.png",
+  "bytes": 261088,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3961,
+  "file": "2026/04/Elegant-pendant-with-vibrant-enamel-design.png",
+  "bytes": 527150,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3959,
+  "file": "2026/04/Elegant-diamond-and-enamel-pendant-1.png",
+  "bytes": 507084,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3957,
+  "file": "2026/04/Vibrant-geometric-pendant-with-diamonds-1.png",
+  "bytes": 420093,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3955,
+  "file": "2026/04/Geometric-silver-pendant-with-diamonds.png",
+  "bytes": 359870,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3953,
+  "file": "2026/04/Vibrant-geometric-sterling-silver-pendant.png",
+  "bytes": 545176,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3951,
+  "file": "2026/04/Vibrant-geometric-pendant-necklace-close-up.png",
+  "bytes": 562835,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3949,
+  "file": "2026/04/Paisley-and-floral-silver-pendant-1.png",
+  "bytes": 902303,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3947,
+  "file": "2026/04/Sterling-silver-floral-pendant-close-up-1.png",
+  "bytes": 600844,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3945,
+  "file": "2026/04/Floral-filigree-pendant-with-gemstones.png",
+  "bytes": 821211,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3943,
+  "file": "2026/04/Elegant-diamond-and-enamel-pendant.png",
+  "bytes": 573358,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3941,
+  "file": "2026/04/Vibrant-flower-pendant-with-garnet-centerpiece.png",
+  "bytes": 532750,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3939,
+  "file": "2026/04/Floral-pendant-with-amethyst-center.png",
+  "bytes": 511021,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3937,
+  "file": "2026/04/Tartan-shield-pendant-with-diamond-detail.png",
+  "bytes": 650210,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3935,
+  "file": "2026/04/Plaid-pendant-with-diamond-_X_-design.png",
+  "bytes": 647887,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3933,
+  "file": "2026/04/Elegant-fleur-de-lis-diamond-pendant.png",
+  "bytes": 442928,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3931,
+  "file": "2026/04/Silver-pendant-with-butterfly-details.png",
+  "bytes": 555138,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3929,
+  "file": "2026/04/Floral-morganite-pendant-with-diamonds.png",
+  "bytes": 646305,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3927,
+  "file": "2026/04/Pastel-floral-topaz-pendant-necklace.png",
+  "bytes": 623232,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3925,
+  "file": "2026/04/Colorful-butterfly-pendant-with-diamonds.png",
+  "bytes": 540293,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3923,
+  "file": "2026/04/Elegant-white-enamel-pendant-necklace.png",
+  "bytes": 358738,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3921,
+  "file": "2026/03/Elegant-black-and-silver-pendant-necklace.png",
+  "bytes": 397145,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3919,
+  "file": "2026/03/Elegant-silver-pendant-with-pink-flowers.png",
+  "bytes": 510433,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3917,
+  "file": "2026/03/Elegant-floral-pendant-with-diamonds.png",
+  "bytes": 421359,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3915,
+  "file": "2026/03/Elegant-sterling-silver-diamond-pendant.png",
+  "bytes": 481701,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3913,
+  "file": "2026/03/Elegant-multi-gem-pendant-necklace.png",
+  "bytes": 726825,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3911,
+  "file": "2026/03/Turquoise-and-diamond-pendant-close-up.png",
+  "bytes": 302731,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3909,
+  "file": "2026/03/Intricate-filigree-diamond-cross-pendant.png",
+  "bytes": 565491,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3907,
+  "file": "2026/03/Elegant-amethyst-and-diamond-pendant.png",
+  "bytes": 365515,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3905,
+  "file": "2026/03/Elegant-diamond-encrusted-marquise-ring.png",
+  "bytes": 773486,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3903,
+  "file": "2026/03/Intricate-filigree-diamond-ring-close-up.png",
+  "bytes": 793500,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3901,
+  "file": "2026/03/Rose-gold-elegance-with-diamond-accents.png",
+  "bytes": 440063,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3899,
+  "file": "2026/03/Elegant-silver-and-rubber-diamond-ring.png",
+  "bytes": 348023,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3897,
+  "file": "2026/03/Modern-ring-with-diamond-circles.png",
+  "bytes": 426513,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3895,
+  "file": "2026/03/Elegance-in-silver-and-diamonds.png",
+  "bytes": 438390,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3892,
+  "file": "2026/03/Elegant-garnet-and-diamond-ring.png",
+  "bytes": 779008,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3890,
+  "file": "2026/03/Modern-navy-blue-and-white-gold-ring.png",
+  "bytes": 315862,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3888,
+  "file": "2026/03/Elegant-amethyst-and-diamond-ring-2.png",
+  "bytes": 327965,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3886,
+  "file": "2026/03/Elegant-ring-with-red-garnet-centerpiece.png",
+  "bytes": 367565,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3884,
+  "file": "2026/03/Champagne-diamond-elegance-on-black-rubber.png",
+  "bytes": 308295,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3882,
+  "file": "2026/03/Elegant-white-gold-and-onyx-ring.png",
+  "bytes": 765027,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3879,
+  "file": "2026/03/Diamond-accented-sterling-silver-buckle-ring.png",
+  "bytes": 734905,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3877,
+  "file": "2026/03/Elegant-diamond-encrusted-rubber-ring.png",
+  "bytes": 848664,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3875,
+  "file": "2026/03/Elegant-diamond-cluster-ring-close-up.png",
+  "bytes": 843542,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3873,
+  "file": "2026/03/Elegant-floral-diamond-ring-close-up.png",
+  "bytes": 871228,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3871,
+  "file": "2026/03/Luxurious-sterling-silver-and-diamond-ring.png",
+  "bytes": 857218,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3869,
+  "file": "2026/03/Sparkling-star-accents-on-black-rubber-ring.png",
+  "bytes": 1003486,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3867,
+  "file": "2026/03/Elegant-silver-ring-with-black-accent.png",
+  "bytes": 649178,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3865,
+  "file": "2026/03/Elegant-sterling-silver-double-_G_-ring.png",
+  "bytes": 707113,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3863,
+  "file": "2026/03/Sophisticated-GG-buckle-ring-with-diamonds.png",
+  "bytes": 730296,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3861,
+  "file": "2026/03/Elegant-gray-pearl-cocktail-ring.png",
+  "bytes": 884913,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3859,
+  "file": "2026/03/Elegant-pearl-and-diamond-cocktail-ring.png",
+  "bytes": 965433,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3857,
+  "file": "2026/03/Elegant-pearl-and-silver-ring.png",
+  "bytes": 793226,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3855,
+  "file": "2026/03/Elegant-silver-ring-with-pearls-and-gems.png",
+  "bytes": 474034,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3853,
+  "file": "2026/03/Pink-floral-sterling-silver-ring.png",
+  "bytes": 388988,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3851,
+  "file": "2026/03/Underwater-themed-silver-ring.png",
+  "bytes": 560952,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3849,
+  "file": "2026/03/Vibrant-silver-ring-with-colorful-enamel.png",
+  "bytes": 535784,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3847,
+  "file": "2026/03/Elegant-silver-ring-with-diamond-swirls.png",
+  "bytes": 476493,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3845,
+  "file": "2026/03/Elegant-silver-ring-with-diamonds-1.png",
+  "bytes": 443544,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3843,
+  "file": "2026/03/Floral-sterling-silver-ring-with-enamel.png",
+  "bytes": 496608,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3841,
+  "file": "2026/03/Elegant-sterling-silver-ring-with-enamel.png",
+  "bytes": 471547,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3839,
+  "file": "2026/03/Floral-sterling-silver-ring-design.png",
+  "bytes": 573848,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3837,
+  "file": "2026/03/Elegant-sterling-silver-and-diamond-ring.png",
+  "bytes": 583349,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3835,
+  "file": "2026/03/Elegant-silver-ring-with-diamond-accents.png",
+  "bytes": 622791,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3833,
+  "file": "2026/03/Sterling-silver-flower-ring-with-diamonds.png",
+  "bytes": 504005,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3831,
+  "file": "2026/03/Elegant-sterling-silver-lily-ring.png",
+  "bytes": 543112,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3829,
+  "file": "2026/03/Floral-silver-ring-with-yellow-lilies.png",
+  "bytes": 547251,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3827,
+  "file": "2026/03/Colorful-sterling-silver-ring-design.png",
+  "bytes": 517505,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3825,
+  "file": "2026/03/Elegant-sterling-silver-enamel-ring.png",
+  "bytes": 583695,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3823,
+  "file": "2026/03/Elegant-floral-white-gold-ring.png",
+  "bytes": 501771,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3821,
+  "file": "2026/03/Dome-shaped-ring-with-blue-enamel-details.png",
+  "bytes": 1721299,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3819,
+  "file": "2026/03/Elegant-white-gold-and-enamel-ring.png",
+  "bytes": 1713826,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3817,
+  "file": "2026/03/Elegant-sterling-silver-flame-ring.png",
+  "bytes": 444988,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3815,
+  "file": "2026/03/Sterling-silver-ring-with-colorful-enamel.png",
+  "bytes": 1692759,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3813,
+  "file": "2026/03/Sculptural-silver-ring-with-turquoise-enamel.png",
+  "bytes": 419471,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3811,
+  "file": "2026/03/Elegant-silver-ring-with-diamonds.png",
+  "bytes": 355482,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3809,
+  "file": "2026/03/Vibrant-geometric-enamel-and-diamond-ring.png",
+  "bytes": 521262,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3807,
+  "file": "2026/03/Geometric-sterling-silver-ring-with-diamonds.png",
+  "bytes": 489016,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3805,
+  "file": "2026/03/Colorful-geometric-ring-with-diamonds.png",
+  "bytes": 486390,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3803,
+  "file": "2026/03/Art-Deco-sterling-silver-ring.png",
+  "bytes": 422695,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3801,
+  "file": "2026/03/Southwestern-geometric-silver-ring-with-diamonds.png",
+  "bytes": 494052,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3778,
+  "file": "2026/03/Southwestern-geometric-sterling-silver-ring.png",
+  "bytes": 550950,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3771,
+  "file": "2026/03/Intricate-sterling-silver-and-enamel-ring.png",
+  "bytes": 973266,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3769,
+  "file": "2026/03/Floral-silver-dome-ring-with-diamonds.png",
+  "bytes": 448438,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3767,
+  "file": "2026/03/Floral-sterling-silver-dome-ring.png",
+  "bytes": 565684,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3765,
+  "file": "2026/03/Elegant-white-gold-and-diamond-ring-1.png",
+  "bytes": 756685,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3762,
+  "file": "2026/03/Elegant-white-gold-dome-ring-1.png",
+  "bytes": 680602,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3760,
+  "file": "2026/03/Elegant-floral-ring-with-orange-gemstone.png",
+  "bytes": 452605,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3758,
+  "file": "2026/03/Elegant-mosaic-ring-with-diamond-accents.png",
+  "bytes": 613280,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3756,
+  "file": "2026/03/Elegant-white-gold-dome-ring.png",
+  "bytes": 516267,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3754,
+  "file": "2026/03/Elegant-rose-gold-and-diamond-ring.png",
+  "bytes": 852249,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3752,
+  "file": "2026/03/Elegant-white-gold-and-diamond-ring.png",
+  "bytes": 690278,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3750,
+  "file": "2026/03/Elegant-onyx-and-diamond-cocktail-ring.png",
+  "bytes": 615997,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3748,
+  "file": "2026/03/Elegant-sterling-silver-butterfly-ring.png",
+  "bytes": 777546,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3746,
+  "file": "2026/03/Ornate-silver-ring-with-floral-design.png",
+  "bytes": 692562,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3744,
+  "file": "2026/03/Elegant-floral-silver-ring-with-gemstones.png",
+  "bytes": 790178,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3742,
+  "file": "2026/03/Elegant-white-gold-diamond-ring.png",
+  "bytes": 1028348,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3740,
+  "file": "2026/03/Elegant-silver-ring-with-black-diamonds.png",
+  "bytes": 856604,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3738,
+  "file": "2026/03/Silver-and-black-filigree-ring.png",
+  "bytes": 809302,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3736,
+  "file": "2026/03/Sunflower-ring-with-champagne-diamonds.png",
+  "bytes": 655923,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3734,
+  "file": "2026/03/Vibrant-sterling-silver-ring-with-diamonds.png",
+  "bytes": 714738,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3731,
+  "file": "2026/03/Elegant-multi-stone-sterling-silver-ring.png",
+  "bytes": 586390,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3729,
+  "file": "2026/03/Floral-and-butterfly-sterling-silver-ring.png",
+  "bytes": 498436,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3727,
+  "file": "2026/03/clean_white_ring_2.png",
+  "bytes": 1073537,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3725,
+  "file": "2026/03/clean_white_ring.png",
+  "bytes": 1133097,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3723,
+  "file": "2026/03/Elegant-silver-ring-with-Tahitian-pearls.png",
+  "bytes": 902246,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3719,
+  "file": "2026/03/Elegant-sterling-silver-flower-ring.png",
+  "bytes": 967003,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3717,
+  "file": "2026/03/Elegant-morganite-and-silver-ring.png",
+  "bytes": 1093175,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3715,
+  "file": "2026/03/Elegant-multi-gemstone-ring-with-diamonds.png",
+  "bytes": 798277,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3709,
+  "file": "2026/03/Elegant-morganite-and-diamond-ring.png",
+  "bytes": 1024331,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3707,
+  "file": "2026/03/Elegant-white-gold-and-jade-ring.png",
+  "bytes": 577856,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3705,
+  "file": "2026/03/Elegant-turquoise-and-diamond-ring-1.png",
+  "bytes": 509810,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3703,
+  "file": "2026/03/Elegant-three-stone-gemstone-ring.png",
+  "bytes": 690300,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3701,
+  "file": "2026/03/01011310101.png",
+  "bytes": 531772,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3698,
+  "file": "2026/03/01011220103.png",
+  "bytes": 648679,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3696,
+  "file": "2026/03/01011210101.png",
+  "bytes": 439769,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3694,
+  "file": "2026/03/Elegant-amethyst-and-diamond-ring-1.png",
+  "bytes": 995803,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3692,
+  "file": "2026/03/Elegant-amethyst-and-diamond-ring.png",
+  "bytes": 556770,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3690,
+  "file": "2026/03/Elegant-black-rhodium-floral-ring.png",
+  "bytes": 617963,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3688,
+  "file": "2026/03/Intricate-gold-Islamic-flower-pendant.png",
+  "bytes": 412107,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3686,
+  "file": "2026/03/Elegant-gold-heart-pendant-necklace.png",
+  "bytes": 265247,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3684,
+  "file": "2026/03/1623087.png",
+  "bytes": 346060,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3682,
+  "file": "2026/03/1620785-1.png",
+  "bytes": 408210,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3680,
+  "file": "2026/03/1620437.png",
+  "bytes": 398989,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3677,
+  "file": "2026/03/1620385.png",
+  "bytes": 317555,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3674,
+  "file": "2026/03/1533784.png",
+  "bytes": 622025,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3672,
+  "file": "2026/03/1533730.png",
+  "bytes": 481593,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3669,
+  "file": "2026/03/1533043.png",
+  "bytes": 660665,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3667,
+  "file": "2026/03/1530690.png",
+  "bytes": 596107,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3665,
+  "file": "2026/03/1143022.png",
+  "bytes": 218704,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3663,
+  "file": "2026/03/850540ELYG.png",
+  "bytes": 498826,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3661,
+  "file": "2026/03/850540ELWG.png",
+  "bytes": 520382,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3658,
+  "file": "2026/03/850537R-2YG-1.png",
+  "bytes": 569701,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3655,
+  "file": "2026/03/850537R-1WG-1.png",
+  "bytes": 964471,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3653,
+  "file": "2026/03/850537NYG.png",
+  "bytes": 606348,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3651,
+  "file": "2026/03/850537NWG-1.png",
+  "bytes": 248349,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3649,
+  "file": "2026/03/800663CJE.png",
+  "bytes": 244410,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3647,
+  "file": "2026/03/800462CJR.png",
+  "bytes": 604460,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3645,
+  "file": "2026/03/Gemini_Generated_Image_upfipcupfipcupfi-1.png",
+  "bytes": 450635,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3643,
+  "file": "2026/03/800462CJP.png",
+  "bytes": 423073,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3641,
+  "file": "2026/03/Gemini_Generated_Image_i2225xi2225xi222-1.png",
+  "bytes": 828578,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3638,
+  "file": "2026/03/Gemini_Generated_Image_beruzberuzberuzb-1.png",
+  "bytes": 308510,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3637,
+  "file": "2026/03/Gemini_Generated_Image_lupreglupreglupr-1.png",
+  "bytes": 291865,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3635,
+  "file": "2026/03/GAVERS6234-RU-2.png",
+  "bytes": 1262812,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3634,
+  "file": "2026/03/GAVERS6234-RU.png",
+  "bytes": 1076462,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3632,
+  "file": "2026/03/Gemini_Generated_Image_688jl7688jl7688j.png",
+  "bytes": 1273017,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3631,
+  "file": "2026/03/Gemini_Generated_Image_kv7d7jkv7d7jkv7d.png",
+  "bytes": 1453455,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3629,
+  "file": "2026/03/Gemini_Generated_Image_w0m3ytw0m3ytw0m3.png",
+  "bytes": 1205651,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3628,
+  "file": "2026/03/Gemini_Generated_Image_1sganm1sganm1sga.png",
+  "bytes": 950309,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3626,
+  "file": "2026/03/GAVRIS6323-EM-2.png",
+  "bytes": 958295,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3625,
+  "file": "2026/03/GAVRIS6323-EM.png",
+  "bytes": 1028192,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3623,
+  "file": "2026/03/Gemini_Generated_Image_7pmtov7pmtov7pmt.png",
+  "bytes": 1197428,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3622,
+  "file": "2026/03/Gemini_Generated_Image_y4pqdjy4pqdjy4pq.png",
+  "bytes": 1053738,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3620,
+  "file": "2026/02/800163CJE-3.png",
+  "bytes": 385465,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3619,
+  "file": "2026/02/800163CJE-1.png",
+  "bytes": 396907,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3618,
+  "file": "2026/02/800163CJE-2.png",
+  "bytes": 339114,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3613,
+  "file": "2026/02/800163CJR-2.png",
+  "bytes": 356119,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3612,
+  "file": "2026/02/800163CJR-3.png",
+  "bytes": 405298,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3611,
+  "file": "2026/02/800163CJR-4.png",
+  "bytes": 122021,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3610,
+  "file": "2026/02/800163CJR-1.png",
+  "bytes": 419043,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3608,
+  "file": "2026/02/050162CLE-3.png",
+  "bytes": 439739,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3607,
+  "file": "2026/02/050162CLE-2.png",
+  "bytes": 461971,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3606,
+  "file": "2026/02/050162CLE-1.png",
+  "bytes": 397119,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3604,
+  "file": "2026/02/050162CLP-2.png",
+  "bytes": 361917,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3603,
+  "file": "2026/02/050162CLP-1.png",
+  "bytes": 516518,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3602,
+  "file": "2026/02/050162CLP-3.png",
+  "bytes": 349670,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3600,
+  "file": "2026/02/050162CLR-2.png",
+  "bytes": 468838,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3599,
+  "file": "2026/02/050162CLR-3.png",
+  "bytes": 345750,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3598,
+  "file": "2026/02/050162CLR-1.png",
+  "bytes": 410041,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3595,
+  "file": "2026/02/032466FCLE-2.png",
+  "bytes": 403356,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3594,
+  "file": "2026/02/032466FCLE-1.png",
+  "bytes": 465135,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3593,
+  "file": "2026/02/032466FCLE-3.png",
+  "bytes": 368707,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3589,
+  "file": "2026/02/032466CLR-3.png",
+  "bytes": 321256,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3588,
+  "file": "2026/02/032466CLR-2.png",
+  "bytes": 450124,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3587,
+  "file": "2026/02/032466CLR-1.png",
+  "bytes": 339995,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3584,
+  "file": "2026/02/019662CLP-2.png",
+  "bytes": 446858,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3583,
+  "file": "2026/02/019662CLP-1.png",
+  "bytes": 388796,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3582,
+  "file": "2026/02/019662CLP-3.png",
+  "bytes": 423697,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3580,
+  "file": "2026/02/019662CLE-2.png",
+  "bytes": 404237,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3579,
+  "file": "2026/02/019662CLE-1.png",
+  "bytes": 389436,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3578,
+  "file": "2026/02/019662CLE-3.png",
+  "bytes": 330166,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3576,
+  "file": "2026/02/Gemini_Generated_Image_sjpddusjpddusjpd.png",
+  "bytes": 1212455,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3575,
+  "file": "2026/02/Gemini_Generated_Image_wtlh47wtlh47wtlh.png",
+  "bytes": 953768,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3574,
+  "file": "2026/02/Gemini_Generated_Image_hs2d92hs2d92hs2d.png",
+  "bytes": 836831,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3517,
+  "file": "2026/01/Gemini_Generated_Image_xlmgxnxlmgxnxlmg.png",
+  "bytes": 1610457,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3516,
+  "file": "2026/01/Gemini_Generated_Image_1sla441sla441sla.png",
+  "bytes": 827914,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3494,
+  "file": "2026/01/about-image.png",
+  "bytes": 410545,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3489,
+  "file": "2026/01/home-long-image.png",
+  "bytes": 564236,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3488,
+  "file": "2026/01/frame-ring.png",
+  "bytes": 340896,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3487,
+  "file": "2026/01/Frame-21-1.png",
+  "bytes": 310111,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3485,
+  "file": "2026/01/bullion-category.jpg",
+  "bytes": 218337,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3483,
+  "file": "2026/01/fashion-jewellery-category.png",
+  "bytes": 488892,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3482,
+  "file": "2026/01/ring-category.png",
+  "bytes": 352099,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3481,
+  "file": "2026/01/earrings-category.png",
+  "bytes": 315099,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3480,
+  "file": "2026/01/diamond-category.png",
+  "bytes": 499786,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3479,
+  "file": "2026/01/bracelet-category.png",
+  "bytes": 439024,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3478,
+  "file": "2026/01/necklace-category.png",
+  "bytes": 445677,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3455,
+  "file": "2026/01/dark-logo-goldage-1.png",
+  "bytes": 9712,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 18,
+  "file": "2026/01/log_file_2026-01-05__15-00-18.txt",
+  "bytes": 1122,
+  "type": "text/plain",
+  "expectedType": "text/plain",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 12,
+  "file": "2026/01/mt-sample-background-1.jpg",
+  "bytes": 217593,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 6,
+  "file": "woocommerce-placeholder.webp",
+  "bytes": 9892,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3392,
+  "file": "2025/02/portrait-young-woman-with-earrings-with-gems-isolated-1-1-1.jpg",
+  "bytes": 41686,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3313,
+  "file": "2025/02/plus-circle-1.svg",
+  "bytes": 678,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3312,
+  "file": "2025/02/minus-circle-1.svg",
+  "bytes": 569,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3291,
+  "file": "2025/02/7-3-1.png",
+  "bytes": 6531,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3290,
+  "file": "2025/02/8-2-1.png",
+  "bytes": 8286,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3289,
+  "file": "2025/02/9-1-1.png",
+  "bytes": 8291,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3288,
+  "file": "2025/02/10-1-1.png",
+  "bytes": 5416,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3287,
+  "file": "2025/02/11-2-1.png",
+  "bytes": 6550,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3286,
+  "file": "2025/02/12-1-1.png",
+  "bytes": 5776,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3283,
+  "file": "2025/02/7-2-1.png",
+  "bytes": 7585,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3282,
+  "file": "2025/02/8-1.png",
+  "bytes": 9115,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3280,
+  "file": "2025/02/9-2.png",
+  "bytes": 8965,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3279,
+  "file": "2025/02/10-2.png",
+  "bytes": 5885,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3278,
+  "file": "2025/02/11-1.png",
+  "bytes": 7806,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3277,
+  "file": "2025/02/12-2.png",
+  "bytes": 6584,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3205,
+  "file": "2025/02/GetOurLatest-min-1.jpg",
+  "bytes": 6310,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3191,
+  "file": "2025/02/Text-1.svg",
+  "bytes": 20813,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3113,
+  "file": "2025/02/7-1-scaled-2.webp",
+  "bytes": 207084,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3089,
+  "file": "2025/02/Frame-21-1-min-1.png",
+  "bytes": 91088,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3088,
+  "file": "2025/02/Frame-21-2-min-1.png",
+  "bytes": 81112,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3087,
+  "file": "2025/02/Frame-21-3-min-1.png",
+  "bytes": 81651,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3078,
+  "file": "2025/02/Image-21-min-1.jpg",
+  "bytes": 34887,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3074,
+  "file": "2025/02/Icon-5.svg",
+  "bytes": 3210,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3073,
+  "file": "2025/02/Icon-2-1.svg",
+  "bytes": 989,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3072,
+  "file": "2025/02/Icon-3-1.svg",
+  "bytes": 1010,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3071,
+  "file": "2025/02/Icon-4-1.svg",
+  "bytes": 1033,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3049,
+  "file": "2025/01/blog__1-1.jpg",
+  "bytes": 120143,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3024,
+  "file": "2025/02/ab_imag1-1.png",
+  "bytes": 262075,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2995,
+  "file": "2025/02/banner_3_1-1.jpg",
+  "bytes": 107640,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2994,
+  "file": "2025/02/banner_3_3-1.jpg",
+  "bytes": 70301,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2993,
+  "file": "2025/02/banner_3_2-1.jpg",
+  "bytes": 119626,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2989,
+  "file": "2025/02/shape_two_bg-1.svg",
+  "bytes": 5540,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2973,
+  "file": "2025/02/line_bg-1.png",
+  "bytes": 11763,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2949,
+  "file": "2025/02/right_arrow_new-1.svg",
+  "bytes": 1351,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2880,
+  "file": "2025/02/product_n_16-1.png",
+  "bytes": 70437,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2878,
+  "file": "2025/01/product_n_15-1.png",
+  "bytes": 60760,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2877,
+  "file": "2025/02/product_n_14-1.png",
+  "bytes": 142784,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2876,
+  "file": "2025/02/product_n_13-1.png",
+  "bytes": 327470,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 2872,
+  "file": "2025/02/product_n_11-1.png",
+  "bytes": 66476,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2870,
+  "file": "2025/02/product_n_6-1.png",
+  "bytes": 48156,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2869,
+  "file": "2025/02/product_n_5-1.png",
+  "bytes": 59422,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2868,
+  "file": "2025/02/product_n_4-1.png",
+  "bytes": 43185,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2867,
+  "file": "2025/02/product_n_3-1.png",
+  "bytes": 53075,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2866,
+  "file": "2025/02/product_n_2-1.png",
+  "bytes": 25324,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2865,
+  "file": "2025/02/product_n_1-1.png",
+  "bytes": 34489,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2858,
+  "file": "2025/02/new_hover_9-1.jpg",
+  "bytes": 73997,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2813,
+  "file": "2025/02/new_gallery_img1-1.jpg",
+  "bytes": 51433,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2812,
+  "file": "2025/02/new_gallery_img2-1.jpg",
+  "bytes": 84516,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2677,
+  "file": "2025/02/favicon-1.png",
+  "bytes": 3028,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2643,
+  "file": "2025/02/cat__7-1.png",
+  "bytes": 28009,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2551,
+  "file": "2025/02/dark_logo-1.svg",
+  "bytes": 3460,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2550,
+  "file": "2025/02/white-logo-1.svg",
+  "bytes": 4106,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2529,
+  "file": "2025/02/new_bnner3-1.jpg",
+  "bytes": 88411,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2504,
+  "file": "2025/02/bottom_arrow-1.svg",
+  "bytes": 446,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2485,
+  "file": "2025/02/look_bg-1.jpg",
+  "bytes": 127118,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2452,
+  "file": "2025/02/Frame-17-1.png",
+  "bytes": 72922,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2372,
+  "file": "2025/02/Frame-20-1.png",
+  "bytes": 105447,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2371,
+  "file": "2025/02/Frame-19-1.png",
+  "bytes": 117387,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2370,
+  "file": "2025/02/Frame-18-1.png",
+  "bytes": 302118,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2369,
+  "file": "2025/02/OBJECTS-2.png",
+  "bytes": 2154,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2368,
+  "file": "2025/02/OBJECTS-1-1.png",
+  "bytes": 822,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2363,
+  "file": "2025/02/arror_icon-1.svg",
+  "bytes": 1372,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2355,
+  "file": "2025/02/banner-sec-bg-1.jpg",
+  "bytes": 5420,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2334,
+  "file": "2025/01/nProduct_3-min-1.png",
+  "bytes": 61185,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2331,
+  "file": "2025/01/nProduct_h_9-min-1.jpg",
+  "bytes": 85897,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2330,
+  "file": "2025/01/nProduct_h_8-min-1.jpg",
+  "bytes": 90359,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2329,
+  "file": "2025/01/nProduct_h_7-min-1.jpg",
+  "bytes": 50544,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2326,
+  "file": "2025/01/nProduct_h_4-min-1.jpg",
+  "bytes": 84818,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2325,
+  "file": "2025/01/nProduct_h_3-min-1.jpg",
+  "bytes": 58688,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2324,
+  "file": "2025/01/nProduct_h_2-min-1.jpg",
+  "bytes": 53558,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2323,
+  "file": "2025/01/nProduct_h_1-min-1.jpg",
+  "bytes": 55529,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2322,
+  "file": "2025/01/nProduct_9-min-1.png",
+  "bytes": 67521,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2189,
+  "file": "2025/02/Experience-1.png",
+  "bytes": 4492,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 2008,
+  "file": "2025/02/secure-checkout-1.svg",
+  "bytes": 15413,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1745,
+  "file": "2025/02/video-1-1.png",
+  "bytes": 550435,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1714,
+  "file": "2025/02/service-3-1.png",
+  "bytes": 62447,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1713,
+  "file": "2025/02/service-2-1.png",
+  "bytes": 82804,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1665,
+  "file": "2025/02/colaboration_img2-1.jpg",
+  "bytes": 64579,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1664,
+  "file": "2025/02/colaboration_img1-1.jpg",
+  "bytes": 107776,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1603,
+  "file": "2025/02/Image-14-min-1.jpg",
+  "bytes": 12792,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1598,
+  "file": "2025/02/info_h_4-1.jpg",
+  "bytes": 13185,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1597,
+  "file": "2025/02/info_h_3-1.jpg",
+  "bytes": 18040,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1596,
+  "file": "2025/02/info_h_2-1.jpg",
+  "bytes": 17272,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1595,
+  "file": "2025/02/info_h_1-1.jpg",
+  "bytes": 8024,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1594,
+  "file": "2025/02/info_6-1.jpg",
+  "bytes": 12372,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1593,
+  "file": "2025/02/info_5-1.jpg",
+  "bytes": 18898,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1592,
+  "file": "2025/02/info_4-1.jpg",
+  "bytes": 10582,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1591,
+  "file": "2025/02/info_3-1.jpg",
+  "bytes": 14931,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1590,
+  "file": "2025/02/info_2-1.jpg",
+  "bytes": 15826,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1589,
+  "file": "2025/02/info_1-1.jpg",
+  "bytes": 12223,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1588,
+  "file": "2025/02/info_h_6-1.jpg",
+  "bytes": 14465,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1110,
+  "file": "2025/02/Subscribe-min-1.jpg",
+  "bytes": 14290,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1100,
+  "file": "2025/02/custom-1-1.png",
+  "bytes": 256561,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1099,
+  "file": "2025/02/cat-1-2.webp",
+  "bytes": 79434,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1086,
+  "file": "2025/02/Icon-1-1.svg",
+  "bytes": 2013,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1064,
+  "file": "2025/02/3-1-1.png",
+  "bytes": 97844,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1063,
+  "file": "2025/02/1-1-1.png",
+  "bytes": 103294,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1061,
+  "file": "2025/02/testimonial_bg-1.webp",
+  "bytes": 97716,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1044,
+  "file": "2025/02/BG-1.jpg",
+  "bytes": 21136,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1011,
+  "file": "2025/02/4-1.png",
+  "bytes": 174117,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1010,
+  "file": "2025/02/3-2.png",
+  "bytes": 200795,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1009,
+  "file": "2025/02/2-1.png",
+  "bytes": 87672,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1008,
+  "file": "2025/02/1-2.png",
+  "bytes": 190871,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1007,
+  "file": "2025/02/5-1.png",
+  "bytes": 181235,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 986,
+  "file": "2025/02/Van-1.svg",
+  "bytes": 3299,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 985,
+  "file": "2025/02/Dollar-1.svg",
+  "bytes": 3744,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 984,
+  "file": "2025/02/Supprot-1.svg",
+  "bytes": 4029,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 983,
+  "file": "2025/02/doc-1.svg",
+  "bytes": 1960,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 890,
+  "file": "2025/02/01_Slider-min-1.jpg",
+  "bytes": 70966,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 889,
+  "file": "2025/02/03_Slider-min-1.jpg",
+  "bytes": 104178,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 840,
+  "file": "2025/02/slider_product_5-1.jpg",
+  "bytes": 217837,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 839,
+  "file": "2025/02/slider_product_4-1.jpg",
+  "bytes": 135375,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 838,
+  "file": "2025/02/slider_product_3-1.jpg",
+  "bytes": 88574,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 837,
+  "file": "2025/02/slider_product_2-1.jpg",
+  "bytes": 124523,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 836,
+  "file": "2025/02/slider_product_1-1.jpg",
+  "bytes": 133694,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 758,
+  "file": "2025/02/newsletter_bg-1.jpg",
+  "bytes": 5038,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 661,
+  "file": "2025/01/blog-details-1-2-1.jpg",
+  "bytes": 37879,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 654,
+  "file": "2025/01/blog_8-1.jpg",
+  "bytes": 56936,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 652,
+  "file": "2025/01/blog_6-1.jpg",
+  "bytes": 69125,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 651,
+  "file": "2025/01/blog_5-1.jpg",
+  "bytes": 62220,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 650,
+  "file": "2025/01/blog_4-1.jpg",
+  "bytes": 47743,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 649,
+  "file": "2025/01/blog_3-1.jpg",
+  "bytes": 55867,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 648,
+  "file": "2025/01/blog_2-1.jpg",
+  "bytes": 47930,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 647,
+  "file": "2025/01/blog_1-1.jpg",
+  "bytes": 62413,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 645,
+  "file": "2025/01/blog-details-1-1-1.jpg",
+  "bytes": 37879,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 644,
+  "file": "2025/01/blog-details-2-1.jpg",
+  "bytes": 33740,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 643,
+  "file": "2025/01/blog-details-1-3.jpg",
+  "bytes": 37879,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 618,
+  "file": "2025/01/1-1.png",
+  "bytes": 13344,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 616,
+  "file": "2025/01/3-1.png",
+  "bytes": 8101,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 615,
+  "file": "2025/01/5-1.png",
+  "bytes": 9844,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 614,
+  "file": "2025/01/4-1.png",
+  "bytes": 16148,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 613,
+  "file": "2025/01/6-1.png",
+  "bytes": 7116,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 587,
+  "file": "2025/01/Icon-1.svg",
+  "bytes": 1999,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 526,
+  "file": "2025/01/checkout-min-1.jpg",
+  "bytes": 16906,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 504,
+  "file": "2025/01/cat_5-1.png",
+  "bytes": 35251,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 484,
+  "file": "2025/01/banner_image-min-1.jpg",
+  "bytes": 10939,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 479,
+  "file": "2025/01/product-h-5-1.png",
+  "bytes": 160441,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 477,
+  "file": "2025/01/product_nh3-min-1.png",
+  "bytes": 63900,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 474,
+  "file": "2025/01/product_n5-min-1.png",
+  "bytes": 82794,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 473,
+  "file": "2025/01/product_nh5-min-1.png",
+  "bytes": 83138,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 471,
+  "file": "2025/01/Image2-min-1.png",
+  "bytes": 78721,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 470,
+  "file": "2025/01/Image-min-1.png",
+  "bytes": 57928,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 468,
+  "file": "2025/01/product-9-min-1.png",
+  "bytes": 128866,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 467,
+  "file": "2025/01/product-h-9-min-1.png",
+  "bytes": 200963,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 465,
+  "file": "2025/01/product-h-8-min-1.png",
+  "bytes": 53832,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 464,
+  "file": "2025/01/product-8-min-1.png",
+  "bytes": 53236,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 461,
+  "file": "2025/01/product-h-7-1.png",
+  "bytes": 642781,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 460,
+  "file": "2025/01/product-7-min-1.png",
+  "bytes": 89568,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 457,
+  "file": "2025/01/product_n4-min-1.png",
+  "bytes": 77531,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 456,
+  "file": "2025/01/product_nh4-min-1.png",
+  "bytes": 78647,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 454,
+  "file": "2025/01/product_i-1.png",
+  "bytes": 61344,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 452,
+  "file": "2025/01/product_nh2-min-1.png",
+  "bytes": 93790,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 451,
+  "file": "2025/01/product_n2-min-1.png",
+  "bytes": 115706,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 449,
+  "file": "2025/01/product_h_img-min-1.png",
+  "bytes": 85387,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 448,
+  "file": "2025/01/cat_1-min-1-1.png",
+  "bytes": 71214,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 441,
+  "file": "2025/01/product_n1-1.png",
+  "bytes": 250804,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 440,
+  "file": "2025/01/product_nh_1-1.png",
+  "bytes": 278649,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 439,
+  "file": "2025/01/shuffle-1.svg",
+  "bytes": 636,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 438,
+  "file": "2025/01/heart-1.svg",
+  "bytes": 874,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 437,
+  "file": "2025/01/image-1-1.svg",
+  "bytes": 15383,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 436,
+  "file": "2025/01/add-cart-custom-1.svg",
+  "bytes": 4013,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 435,
+  "file": "2025/01/Vector-1.svg",
+  "bytes": 2674,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 415,
+  "file": "2025/01/cat_3-min-1.png",
+  "bytes": 45349,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 414,
+  "file": "2025/01/cat_2-min-1.png",
+  "bytes": 36786,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 413,
+  "file": "2025/01/cat_1-min-2.png",
+  "bytes": 71214,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 412,
+  "file": "2025/01/cat_4-min-1.png",
+  "bytes": 53415,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 374,
+  "file": "2025/01/4_Banner-min-1.jpg",
+  "bytes": 45023,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 373,
+  "file": "2025/01/3_Banner-min-1.jpg",
+  "bytes": 31382,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 357,
+  "file": "2025/01/2_Banner-min-1.jpg",
+  "bytes": 52552,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 353,
+  "file": "2025/01/1_banner-min-1.jpg",
+  "bytes": 29112,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 289,
+  "file": "2025/01/banneer_image3-1.png",
+  "bytes": 132055,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 288,
+  "file": "2025/01/banner_image2-1.png",
+  "bytes": 156552,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 262,
+  "file": "2025/01/banner_image1-min-1.png",
+  "bytes": 139572,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 19,
+  "file": "2025/01/woocommerce-placeholder-1.png",
+  "bytes": 48149,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5476,
+  "file": "2026/09/JOB-3538-alt-model.png",
+  "bytes": 2075985,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5475,
+  "file": "2026/09/JOB-3538-model.png",
+  "bytes": 2550476,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5339,
+  "file": "2026/11/18k-rose-gold-0-62ct-diamond-drop-earrings.jpg",
+  "bytes": 158351,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5329,
+  "file": "2026/11/18k-white-gold-2-02ct-radiant-pear-diamond-three-stone-ring.jpg",
+  "bytes": 114367,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5318,
+  "file": "2026/11/18k-white-gold-red-oval-stone-ring-earrings-pendant-set.jpg",
+  "bytes": 220431,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5317,
+  "file": "2026/11/18k-white-gold-blue-pear-stone-ring-earrings-pendant-set.jpg",
+  "bytes": 218683,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 5228,
+  "file": "2026/10/WhatsApp-Image-2026-10-20-at-7.27.39-PM-1.jpeg",
+  "bytes": 218683,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5227,
+  "file": "2026/10/WhatsApp-Image-2026-10-20-at-7.27.39-PM.jpeg",
+  "bytes": 218683,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5225,
+  "file": "2026/10/WhatsApp-Image-2026-10-20-at-7.28.51-PM.jpeg",
+  "bytes": 220431,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5129,
+  "file": "2026/09/WhatsApp-Image-2026-09-17-at-2.05.47-PM-1.jpeg",
+  "bytes": 114367,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5106,
+  "file": "2026/09/WhatsApp-Image-2026-09-21-at-1.29.41-PM.jpeg",
+  "bytes": 158351,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 5006,
+  "file": "2026/09/JOB-3788.jpg",
+  "bytes": 72678,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4968,
+  "file": "2026/09/JOB-3538.jpg",
+  "bytes": 85691,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": false
+ },
+ {
+  "id": 4151,
+  "file": "2026/04/Elegant-gold-earring-with-sapphires-yellow-gold.webp",
+  "bytes": 25166,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4150,
+  "file": "2026/04/Elegant-white-gold-earring-close-up-white-gold.webp",
+  "bytes": 26034,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4149,
+  "file": "2026/04/Elegant-rose-gold-earring-details-rose-gold.webp",
+  "bytes": 26294,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4148,
+  "file": "2026/04/Gold-hoop-earrings-with-diamonds-and-sapphires-1.webp",
+  "bytes": 45446,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4147,
+  "file": "2026/04/Elegant-white-gold-diamond-earrings.webp",
+  "bytes": 32914,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4146,
+  "file": "2026/04/Elegant-rose-gold-sapphire-earrings.webp",
+  "bytes": 37172,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4142,
+  "file": "2026/04/Elegant-bridal-details-and-golden-bracelet-rose-gold.webp",
+  "bytes": 35458,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4141,
+  "file": "2026/04/Elegant-bridal-details-and-golden-bracelet-yellow-gold.webp",
+  "bytes": 36086,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4140,
+  "file": "2026/04/Elegant-bridal-details-and-golden-bracelet-white-gold.webp",
+  "bytes": 33956,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4138,
+  "file": "2026/04/Elegant-panther-themed-white-gold-bangle-white-gold.webp",
+  "bytes": 20116,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 4137,
+  "file": "2026/04/Diamond-encrusted-panther-bangle-in-rose-gold-rose-gold.webp",
+  "bytes": 18900,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3997,
+  "file": "2026/04/Gold-hoop-earrings-with-diamonds-and-sapphires.png",
+  "bytes": 872328,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3993,
+  "file": "2026/04/Diamond-studded-panther-bangle-bracelet.png",
+  "bytes": 422751,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 3161,
+  "file": "2025/02/testi_bg-1.jpg",
+  "bytes": 34118,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1468,
+  "file": "2025/02/testimonial_arror-1.svg",
+  "bytes": 2459,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1447,
+  "file": "2025/02/cat-2-1.webp",
+  "bytes": 32714,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1446,
+  "file": "2025/02/cat-1-1-1.webp",
+  "bytes": 79434,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1445,
+  "file": "2025/02/cat-3-1.webp",
+  "bytes": 124792,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1414,
+  "file": "2025/02/gift-1.svg",
+  "bytes": 3270,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1413,
+  "file": "2025/02/Dimond-1.svg",
+  "bytes": 2505,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1412,
+  "file": "2025/02/Demo-1.svg",
+  "bytes": 7898,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1401,
+  "file": "2025/02/banner_36-1.jpg",
+  "bytes": 28194,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1400,
+  "file": "2025/02/banner_35-1.jpg",
+  "bytes": 21160,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1399,
+  "file": "2025/02/banner_34-1.jpg",
+  "bytes": 41704,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1398,
+  "file": "2025/02/banner_33-1.jpg",
+  "bytes": 21684,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1397,
+  "file": "2025/02/banner_32-1.jpg",
+  "bytes": 27224,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1396,
+  "file": "2025/02/banner_31-1.jpg",
+  "bytes": 49017,
+  "type": "image/jpeg",
+  "expectedType": "image/jpeg",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 1361,
+  "file": "2025/02/banner_3_4-1.webp",
+  "bytes": 13252,
+  "type": "image/webp",
+  "expectedType": "image/webp",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 151,
+  "file": "2025/01/payment_image-1.png",
+  "bytes": 9770,
+  "type": "image/png",
+  "expectedType": "image/png",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ },
+ {
+  "id": 109,
+  "file": "2025/01/white_logo-1.svg",
+  "bytes": 3193,
+  "type": "image/svg+xml",
+  "expectedType": "image/svg+xml",
+  "typeOk": true,
+  "sizeMatchesLibrary": true
+ }
+]

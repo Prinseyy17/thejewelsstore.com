@@ -1,0 +1,121 @@
+<style id="tjs-product-discovery-styles">
+#tjs-product-search-overlay{position:fixed;inset:0;z-index:200000;display:none;align-items:flex-start;justify-content:center;padding:clamp(88px,12vh,140px) 18px 24px;background:rgba(6,38,36,.76);backdrop-filter:blur(8px)}
+#tjs-product-search-overlay.is-open{display:flex}
+#tjs-product-search-overlay .tjs-search-card{position:relative;width:min(680px,100%);padding:32px;border-radius:24px;background:#fffdf8;box-shadow:0 28px 80px rgba(0,40,37,.32)}
+#tjs-product-search-overlay .tjs-search-eyebrow{margin:0 0 6px;color:#b47b18;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#tjs-product-search-overlay h2{margin:0 42px 18px 0;color:#063f3b;font-family:Georgia,serif;font-size:clamp(28px,5vw,42px);line-height:1.05}
+#tjs-product-search-overlay form{display:grid;grid-template-columns:1fr auto;gap:10px}
+#tjs-product-search-overlay input[type=search]{width:100%;min-height:54px;margin:0;padding:0 18px;border:1px solid #c8d6d3;border-radius:12px;background:#fff;color:#092e2b;font-size:16px;box-shadow:none}
+#tjs-product-search-overlay input[type=search]:focus{border-color:#08766e;outline:3px solid rgba(8,118,110,.14)}
+#tjs-product-search-overlay .tjs-search-submit{min-width:116px;min-height:54px;padding:0 22px;border:0;border-radius:12px;background:#08766e;color:#fff;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+#tjs-product-search-overlay .tjs-search-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid #d9e2df;border-radius:999px;background:#fff;color:#063f3b;font-size:26px;line-height:1;cursor:pointer}
+body.tjs-search-open,body.tjs-filter-open{overflow:hidden!important}
+.tjs-mobile-search-button{display:none;border:0;background:transparent;color:#073f3a;cursor:pointer}
+.tjs-filter-backdrop{position:fixed;inset:0;z-index:199990;display:none;background:rgba(3,31,29,.58);backdrop-filter:blur(3px)}
+.tjs-filter-backdrop.is-open{display:block}
+.tjs-filter-drawer-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:4;margin:0 -20px 18px;padding:18px 20px;border-bottom:1px solid #e5ece9;background:#fffdf8}
+.tjs-filter-drawer-head strong{color:#063f3b;font-family:Georgia,serif;font-size:24px}
+.tjs-filter-close{width:42px;height:42px;border:1px solid #d6e2df;border-radius:999px;background:#fff;color:#063f3b;font-size:25px;line-height:1;cursor:pointer}
+@media(max-width:1023px){
+  #masthead .rt-shop-icons{display:flex!important;align-items:center!important;gap:8px!important}
+  #masthead .tjs-mobile-search-button{display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border:1px solid rgba(6,108,99,.16);border-radius:999px;background:#fffdf8;color:#076c64;box-shadow:0 5px 16px rgba(0,67,62,.12)}
+  #masthead .tjs-mobile-search-button svg{width:19px;height:19px}
+  #tjs-product-search-overlay{padding-top:96px}
+  #tjs-product-search-overlay .tjs-search-card{padding:26px 20px 22px;border-radius:18px}
+  #tjs-product-search-overlay form{grid-template-columns:1fr}
+  #tjs-product-search-overlay .tjs-search-submit{width:100%}
+  html body .elementor-element-df2ea54{z-index:9990!important}
+  html body.woocommerce.archive.woocommerce-shop .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{display:block!important;position:fixed!important;inset:0 auto 0 0!important;z-index:200000!important;width:min(88vw,360px)!important;max-width:360px!important;height:100vh!important;max-height:100vh!important;margin:0!important;padding:0 20px 28px!important;border:0!important;border-radius:0!important;background:#fffdf8!important;box-shadow:22px 0 60px rgba(0,43,40,.28)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;transform:translateX(-105%)!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:transform .28s ease,opacity .2s ease,visibility .2s ease!important}
+  html body.woocommerce.archive.woocommerce-shop.tjs-filter-open .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{transform:translateX(0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+  html body.woocommerce.archive.woocommerce-shop .rtsb-archive-filters.has-mobile-toggle .rtsb-filter-mobile-toggle{display:block!important}
+  html body.woocommerce.archive.woocommerce-shop .rtsb-archive-filters.has-mobile-toggle .product-filter-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;padding:12px 18px!important;border:1px solid rgba(6,108,99,.16)!important;border-radius:999px!important;background:#fffdf8!important;color:#076c64!important;font-weight:800!important;letter-spacing:.04em!important;box-shadow:0 7px 22px rgba(0,67,62,.1)!important}
+  html body.woocommerce.archive.woocommerce-shop .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper .filter-content{max-width:100%!important}
+}
+@media(max-width:480px){
+  #tjs-product-search-overlay{padding:82px 12px 16px}
+  #tjs-product-search-overlay h2{font-size:30px}
+}
+</style>
+<script id="tjs-product-discovery-runtime">
+(function(){
+  function makeSearch(){
+    var existing=document.getElementById('tjs-product-search-overlay');
+    if(existing)return existing;
+    var overlay=document.createElement('div');
+    overlay.id='tjs-product-search-overlay';
+    overlay.setAttribute('role','dialog');
+    overlay.setAttribute('aria-modal','true');
+    overlay.setAttribute('aria-label','Search jewellery');
+    overlay.innerHTML='<div class="tjs-search-card"><button type="button" class="tjs-search-close" aria-label="Close search">×</button><p class="tjs-search-eyebrow">The Jewels Store</p><h2>Find your jewellery</h2><form method="get" action="/shop/"><label class="screen-reader-text" for="tjs-product-search-input">Search jewellery products</label><input id="tjs-product-search-input" type="search" name="s" placeholder="Search rings, necklaces, earrings…" autocomplete="off" required><input type="hidden" name="post_type" value="product"><button class="tjs-search-submit" type="submit">Search</button></form></div>';
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+  function openSearch(){
+    var overlay=makeSearch();
+    overlay.classList.add('is-open');
+    document.body.classList.add('tjs-search-open');
+    var input=overlay.querySelector('input[type=search]');
+    if(input)setTimeout(function(){input.focus();},30);
+  }
+  function closeSearch(){
+    var overlay=document.getElementById('tjs-product-search-overlay');
+    if(overlay)overlay.classList.remove('is-open');
+    document.body.classList.remove('tjs-search-open');
+  }
+  function makeMobileSearchButton(){
+    var shopIcons=document.querySelector('#masthead .rt-shop-icons');
+    if(!shopIcons||shopIcons.querySelector('.tjs-mobile-search-button'))return;
+    var button=document.createElement('button');
+    button.type='button';
+    button.className='tjs-mobile-search-button';
+    button.setAttribute('aria-label','Search jewellery');
+    button.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"></circle><path d="m16.3 16.3 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';
+    var menu=shopIcons.querySelector('.header-offcanvas-menu');
+    if(menu&&menu.nextSibling)shopIcons.insertBefore(button,menu.nextSibling);else shopIcons.appendChild(button);
+  }
+  function initFilter(){
+    var root=document.querySelector('.rtsb-archive-filters.has-mobile-toggle');
+    if(!root)return;
+    var panel=root.querySelector('.rtsb-archive-filters-wrapper');
+    var trigger=root.querySelector('.product-filter-toggle');
+    if(!panel||!trigger||panel.classList.contains('tjs-mobile-filter-panel'))return;
+    panel.classList.add('tjs-mobile-filter-panel');
+    panel.setAttribute('role','dialog');
+    panel.setAttribute('aria-modal','true');
+    panel.setAttribute('aria-label','Filter jewellery');
+    trigger.setAttribute('aria-expanded','false');
+    var head=document.createElement('div');
+    head.className='tjs-filter-drawer-head';
+    head.innerHTML='<strong>Filter jewellery</strong><button type="button" class="tjs-filter-close" aria-label="Close filters">×</button>';
+    panel.insertBefore(head,panel.firstChild);
+    var backdrop=document.createElement('div');
+    backdrop.className='tjs-filter-backdrop';
+    backdrop.setAttribute('aria-hidden','true');
+    document.body.appendChild(backdrop);
+    function openFilter(){document.body.classList.add('tjs-filter-open');backdrop.classList.add('is-open');trigger.setAttribute('aria-expanded','true');setTimeout(function(){var field=panel.querySelector('input[type=search]');if(field)field.focus();},30);}
+    function closeFilter(){document.body.classList.remove('tjs-filter-open');backdrop.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');trigger.focus();}
+    trigger.addEventListener('click',function(e){if(!window.matchMedia('(max-width:1023px)').matches)return;e.preventDefault();e.stopImmediatePropagation();openFilter();},true);
+    head.querySelector('.tjs-filter-close').addEventListener('click',closeFilter);
+    backdrop.addEventListener('click',closeFilter);
+    window.addEventListener('resize',function(){if(!window.matchMedia('(max-width:1023px)').matches)closeFilter();});
+    document.addEventListener('tjs:close-filter',closeFilter);
+  }
+  function init(){
+    makeSearch();
+    makeMobileSearchButton();
+    initFilter();
+    document.addEventListener('click',function(e){
+      var searchTrigger=e.target.closest('#masthead .rt-search,.tjs-mobile-search-button');
+      if(searchTrigger){e.preventDefault();e.stopImmediatePropagation();openSearch();return;}
+      if(e.target.closest('.tjs-search-close')){e.preventDefault();closeSearch();return;}
+      var overlay=e.target.closest('#tjs-product-search-overlay');
+      if(overlay&&e.target===overlay)closeSearch();
+    },true);
+    document.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key===' ')&&e.target.closest('#masthead .rt-search')){e.preventDefault();openSearch();}
+      if(e.key==='Escape'){closeSearch();if(document.body.classList.contains('tjs-filter-open'))document.dispatchEvent(new Event('tjs:close-filter'));}
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>

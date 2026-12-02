@@ -1,0 +1,437 @@
+/**
+ * TJS Homepage v2 — 2026-11-19 (WPCode PHP snippet, Run Everywhere). Built from the owner-edited mockup
+ * https://claude.ai/artifact/HLQ97d8WWdv4VzxTy1HU8a ("Choose how you shop", the gold heading and "Shop by category" removed).
+ * Shortcode: [tjs_home_v2 hero_id="5214" gold_ids="5210,5229,5222,5053"] — renders, between the site header and footer:
+ * hero (Shop Silver / Request a Gold Quote), "New in silver" (live from Silver, term 73, newest 4; an empty-state note
+ * while there are none), the three gold-quote steps + "Featured gold" (the products in gold_ids, "Price on request",
+ * linking to the product's quote form), the trust band, personal styling (WhatsApp), FAQ, and a phone-only bottom bar
+ * (class tjs-mobile-conversion so the corner buttons stack above it). All CSS is scoped under .tjsh2.
+ * Owner wording (19 Nov): gold quotes answered within 24 to 48 hours; UAE VAT 5%. Undo: deactivate.
+ * v2 (19 Nov, going live): a featured gold piece that has a real price (and is not in quote mode) shows that price and
+ * "View piece"; "#tjsQuote" is only added where the quote form exists; FAQPage data for the visible FAQ is printed when
+ * this is the front page (snippet 5079 skips its old FAQ data then, via tjs_home_v2_is_front()); admins can load any
+ * page as the front page with /?tjs_home_preview=<page id>.
+ * v3 (23 Nov, redesign step 6, owner: "Homepage additions"): "Shop by category" cards (6 categories, each with the newest
+ * product photo in it, cached for an hour), "Our story" and "Designed around you" (custom requests → Contact Us), both
+ * worded from the About page. Shown when TJS_HOME_ADDS_LIVE is true; while false, admins see them with ?tjs_home_adds=1.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! defined( 'TJS_HOME_ADDS_LIVE' ) ) {
+	define( 'TJS_HOME_ADDS_LIVE', true );
+}
+if ( ! defined( 'TJS_HOME_GOLD_LEAD_LIVE' ) ) {
+	define( 'TJS_HOME_GOLD_LEAD_LIVE', true );
+}
+
+if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
+	/* Category cards: [term id, label]. Each card uses the newest product photo in that category not used by an earlier card
+	   or by the hero / featured gold pieces ($exclude). */
+	function tjs_home_v2_categories( $exclude = array() ) {
+		$key    = 'tjs_home_v2_cats_v2_' . md5( implode( ',', $exclude ) );
+		$cached = get_transient( $key );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$list = array( array( 43, 'Rings' ), array( 84, 'Engagement rings' ), array( 35, 'Earrings' ), array( 52, 'Pendants' ), array( 32, 'Bracelets' ), array( 158, 'Lab-grown diamonds' ) );
+		$used = array_map( 'intval', $exclude );
+		$out  = array();
+		foreach ( $list as $c ) {
+			$term = get_term( $c[0], 'product_cat' );
+			$link = get_term_link( $c[0], 'product_cat' );
+			if ( ! $term || is_wp_error( $term ) || is_wp_error( $link ) || $term->count < 1 ) {
+				continue;
+			}
+			$ids = get_posts( array(
+				'post_type'      => 'product',
+				'post_status'    => 'publish',
+				'posts_per_page' => 12,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+				'fields'         => 'ids',
+				'meta_key'       => '_thumbnail_id',
+				'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => array( $c[0] ) ) ),
+			) );
+			$pick = 0;
+			foreach ( $ids as $pid ) {
+				if ( ! in_array( $pid, $used, true ) ) {
+					$pick = $pid;
+					break;
+				}
+			}
+			if ( ! $pick && $ids ) {
+				$pick = $ids[0];
+			}
+			$used[] = $pick;
+			$out[]  = array( 'label' => $c[1], 'url' => $link, 'count' => (int) $term->count, 'img' => $pick ? (int) get_post_thumbnail_id( $pick ) : 0 );
+		}
+		set_transient( $key, $out, HOUR_IN_SECONDS );
+		return $out;
+	}
+}
+
+if ( ! function_exists( 'tjs_home_v2_is_front' ) ) {
+	function tjs_home_v2_is_front() {
+		if ( ! is_front_page() ) {
+			return false;
+		}
+		$p = get_post( (int) get_option( 'page_on_front' ) );
+		return $p && has_shortcode( $p->post_content, 'tjs_home_v2' );
+	}
+}
+
+add_filter( 'pre_option_page_on_front', function ( $v ) {
+	if ( is_admin() || empty( $_GET['tjs_home_preview'] ) || ! did_action( 'init' ) || ! current_user_can( 'manage_options' ) ) {
+		return $v;
+	}
+	$id = absint( $_GET['tjs_home_preview'] );
+	return ( $id && 'page' === get_post_type( $id ) ) ? $id : $v;
+} );
+
+add_shortcode( 'tjs_home_v2', function ( $atts ) {
+	$a = shortcode_atts( array( 'hero_id' => '5214', 'gold_ids' => '5210,5229,5222,5053' ), $atts );
+	if ( ! function_exists( 'wc_get_product' ) ) {
+		return '';
+	}
+	$silver_url = get_term_link( 73, 'product_cat' );
+	$silver_url = is_wp_error( $silver_url ) ? home_url( '/product-category/silver/' ) : $silver_url;
+	$gold_url   = get_term_link( 37, 'product_cat' );
+	$gold_url   = is_wp_error( $gold_url ) ? home_url( '/product-category/gold/' ) : $gold_url;
+	$wa         = 'https://wa.me/971506513677';
+	$img        = function ( $product, $size = 'woocommerce_single' ) {
+		$id = $product ? $product->get_image_id() : 0;
+		return $id ? wp_get_attachment_image_url( $id, $size ) : wc_placeholder_img_src( $size );
+	};
+
+	$adds = TJS_HOME_ADDS_LIVE || ( isset( $_GET['tjs_home_adds'] ) && current_user_can( 'manage_options' ) );
+	$hero = wc_get_product( absint( $a['hero_id'] ) );
+
+	$silver_q = new WP_Query( array(
+		'post_type'      => 'product',
+		'post_status'    => 'publish',
+		'posts_per_page' => 4,
+		'orderby'        => 'date',
+		'order'          => 'DESC',
+		'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => array( 73 ), 'include_children' => true ) ),
+	) );
+	$silver = array_filter( array_map( 'wc_get_product', wp_list_pluck( $silver_q->posts, 'ID' ) ) );
+	$silver_hero = $silver ? reset( $silver ) : null;
+
+	$gold = array();
+	foreach ( array_filter( array_map( 'absint', explode( ',', $a['gold_ids'] ) ) ) as $gid ) {
+		$p = wc_get_product( $gid );
+		if ( $p && 'publish' === $p->get_status() ) {
+			$gold[] = $p;
+		}
+	}
+
+	/* v4 (24 Nov): while Silver has no products, the page leads with gold — the hero's left panel shows the newest gold
+	   piece that is priced online (not one of the featured pieces), the empty silver section and silver buttons are hidden,
+	   and the first FAQ answer drops the silver wording. All of it switches back by itself once Silver has products. */
+	$gold_lead  = TJS_HOME_GOLD_LEAD_LIVE || ( isset( $_GET['tjs_gold_lead'] ) && current_user_can( 'manage_options' ) );
+	$has_silver = ! empty( $silver ) || ! $gold_lead;
+	$exclude    = array_merge( array( absint( $a['hero_id'] ) ), array_map( 'absint', explode( ',', $a['gold_ids'] ) ) );
+	$lead_piece = null;
+	if ( ! $has_silver ) {
+		$lead_ids = get_posts( array(
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			'posts_per_page' => 20,
+			'orderby'        => 'date',
+			'order'          => 'DESC',
+			'fields'         => 'ids',
+			'meta_key'       => '_thumbnail_id',
+			'post__not_in'   => $exclude,
+			'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => array( 37 ) ) ),
+		) );
+		foreach ( $lead_ids as $lid ) {
+			$lp = wc_get_product( $lid );
+			if ( $lp && $lp->is_purchasable() && (float) $lp->get_price() > 0 && ! ( function_exists( 'tjs_quote_applies' ) && tjs_quote_applies( $lid ) ) ) {
+				$lead_piece = $lp;
+				$exclude[]  = $lid;
+				break;
+			}
+		}
+	}
+	$cats = $adds ? tjs_home_v2_categories( $exclude ) : array();
+
+	$steps = array(
+		array( '1', 'Choose your piece and size', 'Pick a design, then tell us your ring size, gold colour and karat.' ),
+		array( '2', 'We reply with today’s price', 'By WhatsApp, email or phone, within 24 to 48 hours. Ask for a live video of the piece.' ),
+		array( '3', 'Pay securely, invoice by email', 'Card, Tabby or bank transfer by secure link. Your PDF invoice follows automatically.' ),
+	);
+	$trust = array(
+		array( 'DEIRA, DUBAI', '210, Al Ahmadiya Building, Al Ras, Deira.' ),
+		array( 'FREE UAE DELIVERY', 'Tracked and carefully packed.' ),
+		array( 'SECURE PAYMENT', 'Card, Tabby instalments or bank transfer.' ),
+	);
+	$faq = array(
+		array( 'What is the difference between Silver Items and Gold Items?', 'Silver pieces have prices and you buy them online. Gold pieces are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' ),
+		array( 'How quickly will I get a gold quote?', 'Within 24 to 48 hours. We reply by WhatsApp, email or phone with today’s price and a secure payment link.' ),
+		array( 'How do I find my ring size?', 'Use the size guide on any ring, or choose “Not sure – help me choose” and we’ll help you find it.' ),
+		array( 'Will I get an invoice?', 'Yes. A PDF invoice is attached to your order email and can be downloaded from your account. UAE VAT is charged at 5%.' ),
+		array( 'Do you deliver across the UAE?', 'Yes, delivery is free across the UAE, tracked and carefully packed.' ),
+	);
+	if ( ! $has_silver ) {
+		$faq[0] = array( 'Can I buy online, or do I need a quote?', 'Pieces that show a price can be bought online. Pieces marked “Price on request” are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' );
+	}
+
+	ob_start();
+	?>
+<style id="tjs-home-v2-css">
+.tjsh2{background:#FBF7EF;color:#173B38;font-family:'DM Sans',system-ui,sans-serif}
+.tjsh2 *{box-sizing:border-box}
+.tjsh2 a{color:#173B38}
+.tjsh2 .w{max-width:1240px;margin:0 auto;padding:0 40px}
+.tjsh2 .serif{font-family:Philosopher,'Cormorant Garamond',Georgia,serif;font-weight:700}
+.tjsh2 .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A5A1C}
+.tjsh2 .hero{padding:64px 0 56px}
+.tjsh2 .hero .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.tjsh2 h1{margin:0 0 18px;font-size:64px;line-height:1.04;color:#173B38}
+.tjsh2 .lead{margin:0 0 28px;font-size:18px;line-height:1.6;color:#45605B;max-width:520px}
+.tjsh2 .btns{display:flex;gap:14px;flex-wrap:wrap}
+.tjsh2 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.tjsh2 .btn-dark{background:#173B38;color:#fff!important}
+.tjsh2 .btn-gold{background:#F2C84B;color:#173B38!important}
+.tjsh2 .btn-wa{background:#1F6F63;color:#fff!important}
+.tjsh2 .small{margin:22px 0 0;font-size:14px;color:#45605B}
+.tjsh2 .media{position:relative;height:520px}
+.tjsh2 .media .sv{position:absolute;left:0;top:40px;width:52%;height:78%;border-radius:22px;background:#EEF1F3;border:1px solid #D9DFE4;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+.tjsh2 .media .sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tjsh2 .tag{position:relative;align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.12em;color:#3E5566;background:#fff;padding:6px 10px;border-radius:999px}
+.tjsh2 .media .gd{position:absolute;right:0;top:0;width:54%;height:100%;border-radius:22px;overflow:hidden;background:#F4EEE2;box-shadow:0 24px 48px rgba(23,59,56,.14)}
+.tjsh2 .media .gd img{width:100%;height:100%;object-fit:cover;display:block}
+.tjsh2 .cap{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,253,248,.94);border-radius:14px;padding:12px 14px}
+.tjsh2 .cap b{display:block;font-size:11px;letter-spacing:.12em;color:#7A5A1C}
+.tjsh2 .cap span{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#173B38}
+.tjsh2 .cap b,.tjsh2 .cap span{line-height:1.35}
+.tjsh2 .sec{padding:64px 0}
+.tjsh2 .silver{background:#F3F5F6}
+.tjsh2 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.tjsh2 h2{margin:0;font-size:40px;line-height:1.15}
+.tjsh2 h3{margin:0}
+.tjsh2 .more{font-weight:700;font-size:14px;letter-spacing:.06em}
+.tjsh2 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tjsh2 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tjsh2 .card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ECE3D2;display:flex;flex-direction:column}
+.tjsh2 .silver .card{border-color:#DDE3E7}
+.tjsh2 .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#F4EEE2}
+.tjsh2 .card .b{padding:16px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.tjsh2 .card .t{font-size:12px;font-weight:700;letter-spacing:.1em;color:#3E5566}
+.tjsh2 .card .n{font-size:15px;font-weight:600;line-height:1.35;text-decoration:none}
+.tjsh2 .card .p{font-size:15px;font-weight:700}
+.tjsh2 .card .q{font-size:14px;font-weight:700;color:#7A5A1C}
+.tjsh2 .card .go{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;min-height:44px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none}
+.tjsh2 .card .go.o{border:1.5px solid #173B38}
+.tjsh2 .card .go.y{background:#F2C84B;color:#173B38}
+.tjsh2 .empty{background:#fff;border:1px dashed #C9D2D8;border-radius:18px;padding:32px;text-align:center;color:#45605B;font-size:16px}
+.tjsh2 .step{background:#fff;border:1px solid #ECE3D2;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.tjsh2 .step .num{width:40px;height:40px;border-radius:50%;background:#173B38;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.tjsh2 .step h3{font-size:22px}
+.tjsh2 .step p{margin:0;color:#45605B;line-height:1.6;font-size:15px}
+.tjsh2 .trust{background:#173B38;color:#FFF9EE;padding:56px 0}
+.tjsh2 .trust .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tjsh2 .trust b{display:block;font-size:13px;letter-spacing:.12em;color:#F2C84B;margin-bottom:8px}
+.tjsh2 .trust span{font-size:15px;line-height:1.6;color:#E4EDEA}
+.tjsh2 .style{background:#fff;border:1px solid #ECE3D2;border-radius:22px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.tjsh2 .style h2{font-size:30px;margin-bottom:8px}
+.tjsh2 .style p.t{margin:0;color:#45605B;font-size:16px;line-height:1.6}
+.tjsh2 .faq{max-width:900px}
+.tjsh2 details{border-bottom:1px solid #E3D9C4;padding:18px 4px}
+.tjsh2 summary{cursor:pointer;font-size:17px;font-weight:700}
+.tjsh2 details p{margin:10px 0 0;color:#45605B;line-height:1.6;font-size:15px}
+.tjsh2 .catg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tjsh2 .cat{position:relative;display:block;border-radius:18px;overflow:hidden;background:#F4EEE2;border:1px solid #ECE3D2;text-decoration:none}
+.tjsh2 .cat img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .5s ease}
+.tjsh2 .cat:hover img,.tjsh2 .cat:focus-visible img{transform:scale(1.04)}
+.tjsh2 .cat .cl{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,253,248,.95);border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tjsh2 .cat .cl b{font-family:Philosopher,'Cormorant Garamond',Georgia,serif;font-size:21px;line-height:1.2;color:#173B38}
+.tjsh2 .cat .cl span{font-size:13px;font-weight:600;color:#45605B;white-space:nowrap}
+.tjsh2 .story{background:#FFFDF8;border-top:1px solid #ECE3D2;border-bottom:1px solid #ECE3D2}
+.tjsh2 .storyg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.tjsh2 .story p.t,.tjsh2 .t2{margin:14px 0 18px;color:#45605B;font-size:17px;line-height:1.7;max-width:560px}
+.tjsh2 .vals{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tjsh2 .vals li{background:#fff;border:1px solid #ECE3D2;border-radius:16px;padding:18px 20px}
+.tjsh2 .vals b{display:block;font-size:16px;margin-bottom:4px;color:#173B38}
+.tjsh2 .vals span{font-size:15px;line-height:1.6;color:#45605B}
+.tjsh2 .bar,.tjsh2 .pad{display:none}
+.tjsh2 .media .gd{display:block}
+@media (max-width:1024px){.tjsh2 .storyg{gap:32px}.tjsh2 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.tjsh2 .trust .w{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){
+.tjsh2 .w{padding:0 18px}
+.tjsh2 .hero{padding:32px 0 40px}
+.tjsh2 .hero .w{grid-template-columns:1fr;gap:28px}
+.tjsh2 h1{font-size:40px}
+.tjsh2 h2{font-size:30px}
+.tjsh2 .media{height:360px}
+.tjsh2 .btn{width:100%}
+.tjsh2 .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tjsh2 .grid3{grid-template-columns:1fr}
+.tjsh2 .catg{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tjsh2 .cat img{aspect-ratio:1/1}
+.tjsh2 .cat{background:#FFFDF8}
+.tjsh2 .cat .cl{position:static;background:#FFFDF8;padding:10px 12px;border-radius:0;flex-direction:column;gap:2px}
+.tjsh2 .cat .cl b{font-size:16px}
+.tjsh2 .cat .cl span{font-size:12px}
+.tjsh2 .storyg{grid-template-columns:1fr;gap:24px}
+.tjsh2 .story p.t,.tjsh2 .t2{font-size:16px}
+.tjsh2 #tjsh2-bespoke .btn{margin-top:4px}
+.tjsh2 .trust .w{grid-template-columns:1fr;gap:18px}
+.tjsh2 .sec{padding:48px 0}
+.tjsh2 .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:10px;background:#FFFDF8;border-top:1px solid #E3D9C4;padding:10px 12px}
+.tjsh2 .bar a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.06em;text-decoration:none}
+.tjsh2 .pad{display:block;height:70px}
+html body .tjsh2 .bar a.btn-dark{background:#173B38!important;border:1px solid #173B38!important;color:#fff!important}
+.tjsh2 .cap{left:10px;right:10px;bottom:10px;padding:9px 11px;border-radius:12px}
+.tjsh2 .cap b{font-size:10px;letter-spacing:.08em}
+.tjsh2 .cap span{font-size:12.5px}
+html body .tjsh2 .bar a.btn-gold{background:#F2C84B!important;border:1px solid #F2C84B!important;color:#173B38!important}
+}
+</style>
+<div class="tjsh2">
+<section class="hero"><div class="w">
+<div>
+<p class="eyebrow">Fine jewellery · Deira, Dubai</p>
+<?php if ( $has_silver ) : ?>
+<h1 class="serif">Silver to wear now.<br>Gold made for you.</h1>
+<p class="lead">Shop sterling silver with prices online, or request a personal quotation for gold, sized and priced for you.</p>
+<div class="btns"><a class="btn btn-dark" href="<?php echo esc_url( $silver_url ); ?>">Shop Silver</a><a class="btn btn-gold" href="#tjsh2-gold">Request a Gold Quote</a></div>
+<?php else : ?>
+<h1 class="serif">Gold &amp; diamond jewellery,<br>made for you.</h1>
+<p class="lead">Shop pieces priced online, or request a personal quotation for gold, sized and priced for you.</p>
+<div class="btns"><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop Jewellery</a><a class="btn btn-gold" href="#tjsh2-gold">Request a Gold Quote</a></div>
+<?php endif; ?>
+<p class="small">Free UAE delivery · Card, Tabby or bank transfer · WhatsApp live video</p>
+</div>
+<div class="media">
+<?php if ( $silver_hero || ! $lead_piece ) : ?>
+<div class="sv">
+<?php if ( $silver_hero ) : ?><img src="<?php echo esc_url( $img( $silver_hero ) ); ?>" alt="<?php echo esc_attr( $silver_hero->get_name() ); ?>" loading="lazy"><?php endif; ?>
+<span class="tag">SILVER ITEMS</span>
+<?php if ( ! $silver_hero ) : ?><span style="position:relative;text-align:center;color:#5B6B76;font-size:14px">Silver collection coming soon</span><?php endif; ?>
+<span class="tag" style="font-weight:600;letter-spacing:.02em">Priced online</span>
+</div>
+<?php else : ?>
+<a class="sv" href="<?php echo esc_url( get_permalink( $lead_piece->get_id() ) ); ?>" style="background:#F4EEE2;border-color:#ECE3D2;text-decoration:none">
+<img src="<?php echo esc_url( $img( $lead_piece ) ); ?>" alt="<?php echo esc_attr( $lead_piece->get_name() ); ?>" loading="lazy">
+<span class="tag" style="color:#7A5A1C">SHOP ONLINE</span>
+<span class="tag" style="font-weight:600;letter-spacing:.02em">Priced online</span>
+</a>
+<?php endif; ?>
+<?php if ( $hero ) : ?>
+<a class="gd" href="<?php echo esc_url( get_permalink( $hero->get_id() ) ); ?>">
+<img src="<?php echo esc_url( $img( $hero, 'large' ) ); ?>" alt="<?php echo esc_attr( $hero->get_name() ); ?>" fetchpriority="high">
+<span class="cap"><b>GOLD ITEMS · PERSONAL QUOTATION</b><span><?php echo esc_html( $hero->get_name() ); ?></span></span>
+</a>
+<?php endif; ?>
+</div>
+</div></section>
+
+<?php if ( $cats ) : ?>
+<section class="sec" id="tjsh2-cats"><div class="w">
+<div class="head"><div><p class="eyebrow">Shop by category</p><h2 class="serif">Find your piece</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
+<div class="catg">
+<?php foreach ( $cats as $c ) : $src = $c['img'] ? wp_get_attachment_image_url( $c['img'], 'woocommerce_single' ) : ''; ?>
+<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b><span><?php echo esc_html( sprintf( _n( '%d piece', '%d pieces', $c['count'] ), $c['count'] ) ); ?></span></span></a>
+<?php endforeach; ?>
+</div>
+</div></section>
+<?php endif; ?>
+
+<?php if ( $has_silver ) : ?>
+<section class="sec silver" id="tjsh2-silver"><div class="w">
+<div class="head"><div><p class="eyebrow" style="color:#3E5566">Silver items</p><h2 class="serif">New in silver</h2></div><a class="more" href="<?php echo esc_url( $silver_url ); ?>">View all silver →</a></div>
+<?php if ( $silver ) : ?>
+<div class="grid4">
+<?php foreach ( $silver as $p ) : $ring = function_exists( 'tjs_ring_size_applies' ) && tjs_ring_size_applies( $p->get_id() ); ?>
+<article class="card">
+<a href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><img src="<?php echo esc_url( $img( $p ) ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" loading="lazy"></a>
+<div class="b">
+<span class="t">STERLING SILVER</span>
+<a class="n" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
+<span class="p"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
+<a class="go o" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo $ring ? 'Choose size' : 'View piece'; ?></a>
+</div>
+</article>
+<?php endforeach; ?>
+</div>
+<?php else : ?>
+<div class="empty">Our silver collection is being added. Message us on <a href="<?php echo esc_url( $wa ); ?>">WhatsApp</a> to hear when it arrives.</div>
+<?php endif; ?>
+</div></section>
+<?php endif; ?>
+
+<section class="sec" id="tjsh2-gold"><div class="w">
+<?php /* 2026-11-19: the three gold-quote step cards were removed at the owner's request ($steps is no longer printed). */ ?>
+<div class="head"><h3 class="serif" style="font-size:28px">Featured gold</h3><a class="more" href="<?php echo esc_url( $gold_url ); ?>">View all gold →</a></div>
+<div class="grid4">
+<?php foreach ( $gold as $p ) :
+	$has_form = function_exists( 'tjs_quote_applies' ) && tjs_quote_applies( $p->get_id() );
+	$priced   = ! $has_form && $p->is_purchasable() && (float) $p->get_price() > 0;
+	?>
+<article class="card">
+<a href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><img src="<?php echo esc_url( $img( $p ) ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" loading="lazy"></a>
+<div class="b">
+<a class="n" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
+<?php if ( $priced ) : ?>
+<span class="p"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
+<a class="go o" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>">View piece</a>
+<?php else : ?>
+<span class="q">Price on request</span>
+<a class="go y" href="<?php echo esc_url( get_permalink( $p->get_id() ) . ( $has_form ? '#tjsQuote' : '' ) ); ?>">Request a quote</a>
+<?php endif; ?>
+</div>
+</article>
+<?php endforeach; ?>
+</div>
+</div></section>
+
+<?php if ( $adds ) : ?>
+<section class="sec story" id="tjsh2-story"><div class="w storyg">
+<div><p class="eyebrow">Our story</p><h2 class="serif">Fine jewellery, made personal.</h2><p class="t">From our home in Dubai, we curate and create gold jewellery designed to be worn, celebrated and kept close. Every piece is chosen for its character, craftsmanship and ability to feel distinctly yours.</p><a class="more" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">Read our story →</a></div>
+<ul class="vals">
+<li><b>Considered design</b><span>Proportion, finish and wearability guide every choice, so your jewellery feels effortless from the first wear.</span></li>
+<li><b>Personal guidance</b><span>Our team can help with styling, gifting, sizing and the details that make a piece feel right for you.</span></li>
+<li><b>Crafted quality</b><span>Fine gold, diamonds and gemstones selected for lasting beauty and everyday enjoyment.</span></li>
+</ul>
+</div></section>
+
+<section class="sec" id="tjsh2-bespoke"><div class="w">
+<div class="head"><div><p class="eyebrow">Custom requests</p><h2 class="serif">Designed around you</h2><p class="t2">Bring us a reference, a favourite stone or simply the feeling you want the piece to hold. We'll guide you through the design, material and budget choices.</p></div><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Start a custom request</a></div>
+<div class="grid3">
+<div class="step"><span class="num">1</span><h3 class="serif">Share your inspiration</h3><p>Tell us the occasion, style or story behind the piece.</p></div>
+<div class="step"><span class="num">2</span><h3 class="serif">Refine the details</h3><p>Explore gold, stones, proportions and a direction that suits your budget.</p></div>
+<div class="step"><span class="num">3</span><h3 class="serif">Make it yours</h3><p>Approve the design and let the piece take shape with careful craftsmanship.</p></div>
+</div>
+</div></section>
+<?php endif; ?>
+
+<section class="trust"><div class="w">
+<?php foreach ( $trust as $t ) : ?><div><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><?php endforeach; ?>
+</div></section>
+
+<section class="sec" style="padding-bottom:24px"><div class="w">
+<div class="style"><div style="flex:1 1 420px"><p class="eyebrow">Personal styling</p><h2 class="serif">Not sure what suits you?</h2><p class="t">Send us a photo of your look on WhatsApp and we'll suggest <?php echo $has_silver ? 'silver and gold pieces' : 'pieces'; ?> to match.</p></div><a class="btn btn-wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</div></section>
+
+<section class="sec" style="padding-top:40px"><div class="w faq">
+<h2 class="serif" style="text-align:center;margin-bottom:20px">Questions, answered</h2>
+<?php foreach ( $faq as $f ) : ?><details><summary><?php echo esc_html( $f[0] ); ?></summary><p><?php echo esc_html( $f[1] ); ?></p></details><?php endforeach; ?>
+</div></section>
+<?php
+if ( is_front_page() ) {
+	$entities = array();
+	foreach ( $faq as $f ) {
+		$entities[] = array( '@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f[1] ) );
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+}
+?>
+<div class="pad" aria-hidden="true"></div>
+<nav class="bar tjs-mobile-conversion" aria-label="Shop by path"><?php if ( $has_silver ) : ?><a class="btn-dark" href="<?php echo esc_url( $silver_url ); ?>">SHOP SILVER</a><?php else : ?><a class="btn-dark" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">SHOP ALL</a><?php endif; ?><a class="btn-gold" href="#tjsh2-gold">GOLD QUOTE</a></nav>
+</div>
+	<?php
+	return ob_get_clean();
+} );

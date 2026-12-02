@@ -1,0 +1,6 @@
+/* 2 Dec (owner: "Take off the marquee in every page" and "make the header flush up when scrolling, and it won't block the content"):
+   the two strips are removed and the header sits at the very top. On inner pages the delivery strip's top margin is kept as an
+   invisible 0-height spacer, so page content still starts below the fixed header on phones and tablets. */
+html body #page>div.tjs-announcement.tjs-announcement{display:none!important}
+html body #page>#tjsDeliveryPromise#tjsDeliveryPromise{visibility:hidden!important;height:0!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;border:0!important;overflow:hidden!important}
+html body.home:not(.admin-bar) #masthead.site-header.site-header{top:0!important}

@@ -1,0 +1,203 @@
+/*
+ * The Jewels Store — responsive layout repair
+ * Prepared for WPCode as a site-wide CSS snippet.
+ */
+
+html,
+body,
+#page,
+.site-content {
+  max-width: 100%;
+}
+
+img,
+video,
+canvas,
+iframe,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+.woocommerce input,
+.woocommerce select,
+.woocommerce textarea,
+.woocommerce button,
+.woocommerce a.button {
+  max-width: 100%;
+}
+
+/* Preserve the logo's real 3:1 proportions at every small breakpoint. */
+#masthead #rt-light-logo,
+#masthead #rt-dark-logo {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+}
+
+@media (max-width: 1024px) {
+  /* Product template: stack image and details instead of vertically centering
+     a short image beside a very tall details column on tablets. */
+  body.single-product .elementor-element-b6de082 > .e-con-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 24px !important;
+    padding-top: 32px !important;
+  }
+
+  body.single-product .elementor-element-b6de082 > .e-con-inner > .e-con {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.single-product .elementor-element-f4790ca {
+    padding-top: 0 !important;
+  }
+
+  /* The same categories are repeated in Product Meta later on the page. */
+  body.single-product .rtsb-product-categories {
+    display: none !important;
+  }
+
+  body.single-product .rtwpvg-images,
+  body.single-product .rtwpvg-wrapper,
+  body.single-product .rtwpvg-container,
+  body.single-product .rtwpvg-slider,
+  body.single-product .rtwpvg-gallery-image,
+  body.single-product .rtwpvg-single-image-container,
+  body.single-product .rtwpvg-post-image {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.single-product .woocommerce-tabs ul.tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    overflow-x: auto !important;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    white-space: nowrap;
+  }
+}
+
+/* Keep the shop filter beside the catalogue on tablet widths. */
+@media (min-width: 700px) and (max-width: 1024px) {
+  body.post-type-archive-product
+    .elementor-element-489072c
+    > .elementor-container {
+    flex-wrap: nowrap !important;
+    align-items: flex-start !important;
+  }
+
+  body.post-type-archive-product .elementor-element-df2ea54 {
+    width: 32% !important;
+    flex: 0 0 32% !important;
+  }
+
+  body.post-type-archive-product .elementor-element-a59823d {
+    width: 68% !important;
+    flex: 0 0 68% !important;
+  }
+
+  body.post-type-archive-product .elementor-element-909fc80 {
+    padding-inline: 10px !important;
+  }
+
+  body.post-type-archive-product .rtsb-archive-filters-wrapper {
+    padding: 18px !important;
+  }
+}
+
+@media (max-width: 699px) {
+  /* Remove desktop-sized top gutters from commerce pages. */
+  body.single-product .elementor-element-b6de082 > .e-con-inner,
+  body.woocommerce-account
+    .elementor-507
+    > .e-con
+    > .e-con-inner {
+    padding-top: 24px !important;
+    padding-bottom: 36px !important;
+  }
+
+  body.post-type-archive-product .elementor-element-489072c {
+    padding-top: 24px !important;
+  }
+
+  body.woocommerce-account #customer_login,
+  body.woocommerce-account #customer_login .u-column1,
+  body.woocommerce-account #customer_login .u-column2 {
+    width: 100% !important;
+    max-width: 100% !important;
+    float: none !important;
+  }
+
+  body.woocommerce-account #customer_login {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+
+  .woocommerce form .form-row,
+  .woocommerce form .form-row input.input-text,
+  .woocommerce form .form-row textarea,
+  .woocommerce form select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .woocommerce-cart-form,
+  .woocommerce-checkout,
+  .woocommerce-checkout-review-order,
+  .woocommerce-MyAccount-content,
+  .woocommerce-MyAccount-navigation {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    float: none !important;
+  }
+
+  .woocommerce table.shop_table {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  body.page .elementor-heading-title,
+  body.page .elementor-widget-text-editor,
+  body.page .elementor-widget-text-editor p,
+  body.page .elementor-widget-text-editor a {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+}
+
+@media (max-width: 360px) {
+  #masthead .header-top-content {
+    padding-inline: 12px !important;
+  }
+
+  #masthead .site-branding,
+  #masthead .site-title,
+  #masthead .has-mobile-logo {
+    min-width: 0 !important;
+    max-width: 112px !important;
+    flex: 1 1 112px !important;
+  }
+
+  #masthead #rt-light-logo,
+  #masthead #rt-dark-logo {
+    max-width: 112px !important;
+  }
+
+  .woocommerce .woocommerce-ordering,
+  .woocommerce .woocommerce-result-count {
+    width: 100% !important;
+    float: none !important;
+  }
+}

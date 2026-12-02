@@ -1,0 +1,45 @@
+
+---Downloaded files---
+The import files for: Home 01 were successfully downloaded!
+Initial max execution time = 120
+Files info:
+Site URL = https://thejewelsstore.com
+Data file = /home/customer/www/thejewelsstore.com/public_html/wp-content/plugins/velvet-core//demo-content/demo/contents.xml
+Widget file = /home/customer/www/thejewelsstore.com/public_html/wp-content/plugins/velvet-core//demo-content/demo/widgets.wie
+Customizer file = /home/customer/www/thejewelsstore.com/public_html/wp-content/plugins/velvet-core//demo-content/demo/customizer.dat
+Redux files:
+not defined!
+
+---ocdi/before_content_import---
+
+
+------
+New AJAX call!
+
+
+------
+New AJAX call!
+
+
+---Importing widgets---
+Main Sidebar : 
+
+Velvet: Search - No Title - Imported
+Categories - Categories - Imported
+Velvet: Blog Post - Latest Posts - Imported
+Tag Cloud - Tag Cloud - Imported
+
+Single Sidebar : 
+
+Velvet: Search - No Title - Imported
+Categories - Categories - Imported
+Velvet: Blog Post - Latest Posts - Imported
+Tag Cloud - Tag Cloud - Imported
+
+
+
+---Importing customizer settings---
+Customizer settings import finished!
+
+---ocdi/after_import---
+
