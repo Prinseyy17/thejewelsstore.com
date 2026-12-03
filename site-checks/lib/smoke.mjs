@@ -16,7 +16,8 @@ for (const ph of [false, true]) {
     const p = await ctx.newPage(); await p.setUserAgent(ph ? PUA : DUA); await p.setViewport(ph ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1440, height: 900 });
     await p.setRequestInterception(true); p.on('request', r => { if (r.method() === 'POST' && /wc-ajax=checkout|wc\/store\/v1\/checkout|place_order/.test(r.url() + (r.postData() || ''))) r.abort(); else r.continue(); });
     const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 90))); p.on('console', m => { if (m.type() === 'error' && !/favicon|ERR_BLOCKED|net::/i.test(m.text())) errs.push('console: ' + m.text().slice(0, 90)); });
-    const t0 = Date.now(); const resp = await p.goto('https://thejewelsstore.com' + u, { waitUntil: 'networkidle2', timeout: 120000 }); const ms = Date.now() - t0; await sleep(2500);
+    let resp, ms; for (let a = 0; a < 4; a++) { try { const t0 = Date.now(); resp = await p.goto('https://thejewelsstore.com' + u, { waitUntil: 'networkidle2', timeout: 120000 }); ms = Date.now() - t0; if (/sgcaptcha/.test(p.url())) throw new Error('bot check'); await p.evaluate(() => 1); break; } catch (e) { if (a === 3) throw e; await sleep(8000); } } // SiteGround's bot check can interrupt a page: retry
+    await sleep(2500);
     if (tag === 'product') { // real add-to-cart click
       await p.evaluate(() => { document.getElementById('cookiez-banner')?.shadowRoot?.querySelector('.cc-dialog-container--box')?.remove(); document.documentElement.style.scrollBehavior = 'auto'; document.querySelector('form.cart .single_add_to_cart_button')?.scrollIntoView({ block: 'center' }); }); await sleep(700);
       const pos = await p.evaluate(() => { const e = document.querySelector('form.cart .single_add_to_cart_button'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });

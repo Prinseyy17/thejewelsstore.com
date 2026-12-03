@@ -1,0 +1,7 @@
+// Per-band difference between two screenshots (aligned at the top), to find where a page first changes.
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; import path from 'path';
+const [TMP, A, B, BAND = '200'] = process.argv.slice(2);
+const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'bd-' + Date.now()) });
+const p = await br.newPage(); const d = f => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
+const out = await p.evaluate(async (a, b, band) => { const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; }); const [ia, ib] = [await load(a), await load(b)]; const w = ia.width, h = Math.min(ia.height, ib.height); const g = i => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return x.getImageData(0, 0, w, h).data; }; const da = g(ia), db = g(ib); const res = []; for (let y0 = 0; y0 < h; y0 += band) { let n = 0, t = 0; for (let y = y0; y < Math.min(h, y0 + band); y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4; t++; if (Math.abs(da[k] - db[k]) + Math.abs(da[k + 1] - db[k + 1]) + Math.abs(da[k + 2] - db[k + 2]) > 60) n++; } res.push(`${y0}:${(100 * n / t).toFixed(1)}`); } return res.join(' '); }, d(A), d(B), +BAND);
+console.log(out); await br.close();
