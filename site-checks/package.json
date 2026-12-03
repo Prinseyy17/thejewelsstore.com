@@ -1,0 +1,8 @@
+{
+  "name": "tjs-site-checks",
+  "private": true,
+  "type": "module",
+  "description": "Weekly guest check for thejewelsstore.com (no orders are ever placed)",
+  "scripts": { "check": "node weekly-check.mjs" },
+  "dependencies": { "puppeteer-core": "25.17.0" }
+}
