@@ -187,7 +187,7 @@ if ( ! function_exists( 'tjs_css_file_url' ) ) {
 			foreach ( $g as $k => $t ) {
 				$css .= ( $k ? "\n" : '' ) . $t['css'];
 			}
-			$url = tjs_css_file_url( $css, $made );
+			$url = tjs_css_file_url( tjs_css_slim_on() ? tjs_css_slim( $css ) : $css, $made );
 			if ( ! $url ) {
 				continue;
 			}
@@ -207,6 +207,129 @@ if ( ! function_exists( 'tjs_css_file_url' ) ) {
 			$html = substr_replace( $html, $r[2], $r[0], $r[1] );
 		}
 		return $html;
+	}
+}
+
+/* 2026-12-04 (owner: "Do 1, 2, and 3": tidy our style fixes). Before a combined file is written: comments are removed,
+   spacing is squeezed, and selectors naming page parts that no longer exist anywhere on the site are dropped (35 old
+   Elementor element ids and menu item 4622, checked against a full content export on 4 Dec that includes private, draft
+   and binned posts). Text in quotes is never changed. Rules for the private old "Home Page" (page 1317) are kept.
+   Tested offline first: the browser reads the result as exactly the same rules minus those selectors.
+   Files get new names (a name is a hash of the content); old files stay for pages cached before the change.
+   ?tjs_css_full=1 builds the files as before (for testing). Undo: make tjs_css_slim_on() return false and purge the cache. */
+if ( ! function_exists( 'tjs_css_slim' ) ) {
+	function tjs_css_slim_on() {
+		return ! isset( $_GET['tjs_css_full'] );
+	}
+	function tjs_css_split_top( $sel ) {
+		$out = array();
+		$d   = 0;
+		$st  = 0;
+		$n   = strlen( $sel );
+		for ( $i = 0; $i < $n; $i++ ) {
+			$c = $sel[ $i ];
+			if ( '(' === $c || '[' === $c ) {
+				$d++;
+			} elseif ( ')' === $c || ']' === $c ) {
+				$d--;
+			} elseif ( ',' === $c && 0 === $d ) {
+				$out[] = substr( $sel, $st, $i - $st );
+				$st    = $i + 1;
+			}
+		}
+		$out[] = substr( $sel, $st );
+		return $out;
+	}
+	function tjs_css_prune_list( $s, $re ) {
+		$out = '';
+		$i   = 0;
+		$n   = strlen( $s );
+		while ( $i < $n ) {
+			$o = strpos( $s, '{', $i );
+			if ( false === $o ) {
+				$out .= substr( $s, $i );
+				break;
+			}
+			$semi = strpos( $s, ';', $i );
+			$cl   = strpos( $s, '}', $i );
+			if ( false !== $cl && $cl < $o ) {
+				$out .= substr( $s, $i, $cl - $i + 1 );
+				$i    = $cl + 1;
+				continue;
+			}
+			if ( false !== $semi && $semi < $o ) {
+				$out .= substr( $s, $i, $semi - $i + 1 );
+				$i    = $semi + 1;
+				continue;
+			}
+			$d = 0;
+			for ( $j = $o; $j < $n; $j++ ) {
+				if ( '{' === $s[ $j ] ) {
+					$d++;
+				} elseif ( '}' === $s[ $j ] ) {
+					$d--;
+					if ( 0 === $d ) {
+						break;
+					}
+				}
+			}
+			if ( $j >= $n ) {
+				$out .= substr( $s, $i );
+				break;
+			}
+			$pre  = substr( $s, $i, $o - $i );
+			$body = substr( $s, $o + 1, $j - $o - 1 );
+			$i    = $j + 1;
+			$tp   = ltrim( $pre );
+			if ( '' !== $tp && '@' === $tp[0] ) {
+				if ( preg_match( '#^@(media|supports|container|layer|document)\b#i', $tp ) ) {
+					$inner = tjs_css_prune_list( $body, $re );
+					if ( '' === trim( $inner ) ) {
+						continue;
+					}
+					$out .= $pre . '{' . $inner . '}';
+				} else {
+					$out .= $pre . '{' . $body . '}';
+				}
+				continue;
+			}
+			$parts = tjs_css_split_top( $pre );
+			$kept  = array();
+			foreach ( $parts as $p ) {
+				if ( ! preg_match( $re, $p ) ) {
+					$kept[] = $p;
+				}
+			}
+			if ( ! $kept ) {
+				continue;
+			}
+			$out .= ( count( $kept ) === count( $parts ) ? $pre : implode( ',', $kept ) ) . '{' . $body . '}';
+		}
+		return $out;
+	}
+	function tjs_css_slim( $css ) {
+		$keep = array();
+		$s    = preg_replace_callback( '#"(?:[^"\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\n]|\\\\.)*\'|/\*.*?\*/#s', function ( $m ) use ( &$keep ) {
+			if ( '/' === $m[0][0] ) {
+				return ' ';
+			}
+			$keep[] = $m[0];
+			return "\x01" . ( count( $keep ) - 1 ) . "\x02";
+		}, $css );
+		if ( null === $s || false !== strpos( $s, '/*' ) || false !== strpos( $css, "\x01" ) ) {
+			return $css;
+		}
+		$s = preg_replace( '#\s+#', ' ', $s );
+		$s = preg_replace( '#\s*([{};,>])\s*#', '$1', $s );
+		$s = preg_replace( '#:\s+#', ':', $s );
+		$s = preg_replace( '#\s+!important#i', '!important', $s );
+		$s = str_replace( ';}', '}', $s );
+		$s = tjs_css_prune_list( $s, '#[.\#](?:elementor-element-(?:0aa3ed2|0b79726|21a6551|25a7fff|2a44b52|2d30709|373ef39|39164ff|3e086e8|429f668|512c31e|56c977b|58029a0|6711beb|67451d9|7a8339d|7ec6755|8d8bdd4|9c36918|9c7e456|a0b2fe4|b2c0878|b613e1a|b87419f|cb9daad|ceb4cb8|ceba158|cf56a9f|dad6026|ddc5051|e55e355|e59f1c6|f84f1fc|fb8e05b|fbc5930)|menu-item-4622)(?![\w-])#' );
+		$s = preg_replace_callback( "#\x01(\\d+)\x02#", function ( $m ) use ( $keep ) {
+			return $keep[ (int) $m[1] ];
+		}, $s );
+		$s = trim( (string) $s );
+		return '' === $s ? $css : $s;
 	}
 }
 

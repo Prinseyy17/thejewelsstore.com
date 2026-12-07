@@ -1,8 +1,8 @@
 // Interleaved A/B on a throttled phone with HTML rewrites. Both modes fetch the page HTML through Node as a guest.
 // Usage: node abx.mjs <tmp> <runs> <lean5|ally|both> <path>...
-import puppeteer from 'puppeteer-core'; import path from 'path'; import { lean5, allyDelay } from './xform5.mjs';
+import puppeteer from 'puppeteer-core'; import path from 'path'; import { lean5, allyDelay, preloadMain } from './xform5.mjs';
 const [TMP, RUNS, X, ...PAGES] = process.argv.slice(2); const sleep = ms => new Promise(r => setTimeout(r, ms)); const B = 'https://thejewelsstore.com';
-const xf = (h, u) => X === 'lean5' ? lean5(h, u) : X === 'ally' ? allyDelay(h) : allyDelay(lean5(h, u));
+const xf = (h, u) => X === 'lean5' ? lean5(h, u) : X === 'ally' ? allyDelay(h) : X === 'preload' ? preloadMain(h) : allyDelay(lean5(h, u));
 const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'abx-' + Date.now()) });
 const res = {}; const seen = {};
 for (let run = 0; run < +RUNS; run++) for (const u of PAGES) for (const mode of (run % 2 ? ['B', 'A'] : ['A', 'B'])) {
