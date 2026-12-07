@@ -1,0 +1,339 @@
+/**
+ * TJS Gold Pricing — 2026-12-07 (WPCode PHP snippet, Run Everywhere). Owner: "Build it, with the daily gold price
+ * fluctuations in mind".
+ *
+ * Owner's formula (USD → AED, then ×1.4):
+ *   price (AED, VAT included) = ( gold g × gold rate + diamond ct × 150 + colour stone ct × 100 + gold g × 30 ) × 3.675 × 1.4
+ * The gold rate follows the world gold price day by day:
+ *   gold rate (USD/g) = 110 × ( today's gold price ÷ reference gold price )
+ * The reference is the world price when this went live (7 Dec 2026), the day the owner's 110/g applied, so prices on
+ * that day are exactly the owner's figures. Diamonds, colour stones, labour, the dollar rate and the ×1.4 stay fixed.
+ *
+ * Per product (WooCommerce › product › General tab): gold weight (g), diamonds (ct), colour stones (ct), saved as
+ * _tjs_gold_g / _tjs_dia_ct / _tjs_col_ct. Only products with a gold weight are priced; everything else is untouched
+ * (empty gold weight = manual price or price on request).
+ *
+ * Daily at 06:05 UAE: fetch the world gold price (gold-api.com, no key), cross-check it against a second public source
+ * (a gap over 4 % = skip the day), refuse a jump of more than 8 % since the last accepted price (kept for the owner to
+ * check), then save the new regular price on every weighted product that changed and purge the page cache. A failed
+ * fetch retries hourly, up to 3 times; otherwise yesterday's prices simply stay.
+ *
+ * Settings, preview and "update now": WooCommerce › Gold pricing. Mode 'dry' = fetch and preview only; 'live' = write.
+ * Undo: switch the snippet off (prices stay as last written; nothing else depends on it).
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'tjs_gp_opts' ) ) {
+
+	function tjs_gp_defaults() {
+		return array(
+			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4 ),
+			'ref_spot' => 0,     // USD per troy ounce on the reference day; set by the first accepted fetch
+			'spot'     => 0,     // last accepted world gold price, USD per troy ounce
+			'spot_at'  => '',
+			'mode'     => 'dry', // 'dry' = fetch + preview only; 'live' = write prices
+			'max_move' => 8,     // % move vs the last accepted price above which the day is held for checking
+			'last_run' => array(),
+			'history'  => array(),
+		);
+	}
+
+	function tjs_gp_opts() {
+		$d = tjs_gp_defaults();
+		$o = get_option( 'tjs_goldprice', array() );
+		$o = is_array( $o ) ? array_merge( $d, $o ) : $d;
+		$o['rates'] = array_merge( $d['rates'], is_array( $o['rates'] ) ? $o['rates'] : array() );
+		return $o;
+	}
+
+	function tjs_gp_save( $o ) {
+		update_option( 'tjs_goldprice', $o, false );
+	}
+
+	/* World gold price in USD per troy ounce, or WP_Error. */
+	function tjs_gp_fetch_spot() {
+		$r = wp_remote_get( 'https://api.gold-api.com/price/XAU', array( 'timeout' => 15, 'headers' => array( 'Accept' => 'application/json' ) ) );
+		if ( is_wp_error( $r ) ) {
+			return new WP_Error( 'feed', 'Gold price feed unreachable: ' . $r->get_error_message() );
+		}
+		$code = (int) wp_remote_retrieve_response_code( $r );
+		$j    = json_decode( wp_remote_retrieve_body( $r ), true );
+		$p    = ( is_array( $j ) && isset( $j['price'] ) ) ? (float) $j['price'] : 0;
+		if ( 200 !== $code || $p < 500 || $p > 20000 ) {
+			return new WP_Error( 'feed', 'Gold price feed gave no usable price (HTTP ' . $code . ').' );
+		}
+		/* Second public source as a check only (a futures price, normally within about 1-2 %). */
+		$check = 0;
+		$c     = wp_remote_get( 'https://query1.finance.yahoo.com/v8/finance/chart/GC=F?range=1d&interval=1d', array( 'timeout' => 10, 'headers' => array( 'User-Agent' => 'Mozilla/5.0' ) ) );
+		if ( ! is_wp_error( $c ) && 200 === (int) wp_remote_retrieve_response_code( $c ) ) {
+			$cj = json_decode( wp_remote_retrieve_body( $c ), true );
+			if ( isset( $cj['chart']['result'][0]['meta']['regularMarketPrice'] ) ) {
+				$check = (float) $cj['chart']['result'][0]['meta']['regularMarketPrice'];
+			}
+		}
+		if ( $check > 0 && abs( $check / $p - 1 ) > 0.04 ) {
+			return new WP_Error( 'feed', sprintf( 'The two gold price sources disagree by %.1f%% (%.2f vs %.2f USD/oz); prices left unchanged.', abs( $check / $p - 1 ) * 100, $p, $check ) );
+		}
+		return array(
+			'price' => $p,
+			'at'    => ( is_array( $j ) && ! empty( $j['updatedAt'] ) ) ? sanitize_text_field( $j['updatedAt'] ) : gmdate( 'c' ),
+			'check' => $check,
+		);
+	}
+
+	function tjs_gp_gold_rate( $o ) {
+		if ( empty( $o['ref_spot'] ) || empty( $o['spot'] ) ) {
+			return (float) $o['rates']['gold'];
+		}
+		return (float) $o['rates']['gold'] * ( (float) $o['spot'] / (float) $o['ref_spot'] );
+	}
+
+	function tjs_gp_price( $g, $d, $c, $gold_rate, $o ) {
+		$r   = $o['rates'];
+		$usd = $g * $gold_rate + $d * (float) $r['dia'] + $c * (float) $r['col'] + $g * (float) $r['lab'];
+		return round( $usd * (float) $r['fx'] * (float) $r['mk'] + 1e-9, 2 );
+	}
+
+	function tjs_gp_product_price( $p, $rate, $o ) {
+		$g = (float) $p->get_meta( '_tjs_gold_g' );
+		if ( $g <= 0 ) {
+			return 0;
+		}
+		return tjs_gp_price( $g, (float) $p->get_meta( '_tjs_dia_ct' ), (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o );
+	}
+
+	/* Products that carry a gold weight. */
+	function tjs_gp_products() {
+		$q = new WP_Query(
+			array(
+				'post_type'      => 'product',
+				'post_status'    => array( 'publish', 'private', 'draft', 'pending' ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				'no_found_rows'  => true,
+				'meta_query'     => array( array( 'key' => '_tjs_gold_g', 'value' => 0, 'compare' => '>', 'type' => 'DECIMAL(10,3)' ) ),
+			)
+		);
+		return array_map( 'intval', $q->posts );
+	}
+
+	/* Fetch today's gold price and (when $write) save every weighted product whose formula price changed. */
+	function tjs_gp_run( $write, $force = false, $source = 'daily' ) {
+		$o   = tjs_gp_opts();
+		$log = array( 'at' => current_time( 'mysql' ), 'source' => $source, 'write' => $write ? 1 : 0 );
+		$f   = tjs_gp_fetch_spot();
+		if ( is_wp_error( $f ) ) {
+			$log['msg']    = $f->get_error_message();
+			$log['failed'] = 1;
+			$o['last_run'] = $log;
+			tjs_gp_save( $o );
+			return $log;
+		}
+		$prev = (float) $o['spot'];
+		$move = $prev > 0 ? ( $f['price'] / $prev - 1 ) * 100 : 0;
+		if ( $prev > 0 && abs( $move ) > (float) $o['max_move'] && ! $force ) {
+			$log['msg']    = sprintf( 'Gold moved %+.1f%% since the last accepted price (%.2f → %.2f USD/oz), more than the %s%% limit; prices left unchanged until checked (WooCommerce › Gold pricing › Update prices now, with "accept a big move" ticked).', $move, $prev, $f['price'], $o['max_move'] );
+			$log['held']   = $f['price'];
+			$o['last_run'] = $log;
+			tjs_gp_save( $o );
+			return $log;
+		}
+		if ( empty( $o['ref_spot'] ) ) {
+			$o['ref_spot'] = $f['price'];
+		}
+		$o['spot']    = $f['price'];
+		$o['spot_at'] = $f['at'];
+		$rate         = tjs_gp_gold_rate( $o );
+		$changed      = 0;
+		$same         = 0;
+		foreach ( tjs_gp_products() as $id ) {
+			$p = wc_get_product( $id );
+			if ( ! $p ) {
+				continue;
+			}
+			$new = tjs_gp_product_price( $p, $rate, $o );
+			if ( $new <= 0 ) {
+				continue;
+			}
+			$cur = (string) $p->get_regular_price( 'edit' );
+			if ( '' !== $cur && abs( (float) $cur - $new ) < 0.005 ) {
+				$same++;
+				continue;
+			}
+			$changed++;
+			if ( $write ) {
+				$p->set_regular_price( wc_format_decimal( $new, 2 ) );
+				$p->save();
+			}
+		}
+		if ( $write && $changed && function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache();
+		}
+		$log['ok']      = 1;
+		$log['spot']    = $f['price'];
+		$log['rate']    = round( $rate, 4 );
+		$log['changed'] = $changed;
+		$log['same']    = $same;
+		$log['msg']     = sprintf( 'Gold %.2f USD/oz (%+.2f%% vs reference) → gold rate %.2f USD/g; %d price(s) %s, %d unchanged.', $f['price'], ( $f['price'] / $o['ref_spot'] - 1 ) * 100, $rate, $changed, $write ? 'updated' : 'would change', $same );
+		$o['last_run']  = $log;
+		array_unshift( $o['history'], array( 'at' => $log['at'], 'spot' => $f['price'], 'rate' => round( $rate, 4 ), 'changed' => $changed, 'write' => $log['write'] ) );
+		$o['history'] = array_slice( $o['history'], 0, 90 );
+		tjs_gp_save( $o );
+		delete_transient( 'tjs_gp_retry' );
+		return $log;
+	}
+
+	/* Daily run at 06:05 UAE; a failed fetch retries hourly, up to 3 times. */
+	add_action( 'tjs_gp_daily', function () {
+		$o = tjs_gp_opts();
+		$r = tjs_gp_run( 'live' === $o['mode'], false, 'daily' );
+		if ( ! empty( $r['failed'] ) ) {
+			$n = (int) get_transient( 'tjs_gp_retry' );
+			if ( $n < 3 ) {
+				set_transient( 'tjs_gp_retry', $n + 1, 20 * HOUR_IN_SECONDS );
+				wp_schedule_single_event( time() + HOUR_IN_SECONDS, 'tjs_gp_daily' );
+			}
+		}
+	} );
+	add_action( 'init', function () {
+		if ( ! wp_next_scheduled( 'tjs_gp_daily' ) ) {
+			$t = new DateTime( 'tomorrow 06:05', new DateTimeZone( 'Asia/Dubai' ) );
+			wp_schedule_event( $t->getTimestamp(), 'daily', 'tjs_gp_daily' );
+		}
+	} );
+
+	/* Product fields (General tab, under the price). With a gold weight and live mode, saving sets the price. */
+	add_action( 'woocommerce_product_options_pricing', function () {
+		echo '<div class="options_group tjs-gp-fields"><p class="form-field"><strong>Gold price formula</strong><br><span class="description">With a gold weight here the regular price is set by the formula (and follows the daily gold price). Leave gold weight empty for a manual price or price on request.</span></p>';
+		woocommerce_wp_text_input( array( 'id' => '_tjs_gold_g', 'label' => 'Gold weight (g)', 'data_type' => 'decimal' ) );
+		woocommerce_wp_text_input( array( 'id' => '_tjs_dia_ct', 'label' => 'Diamonds (ct total)', 'data_type' => 'decimal' ) );
+		woocommerce_wp_text_input( array( 'id' => '_tjs_col_ct', 'label' => 'Colour stones (ct total)', 'data_type' => 'decimal' ) );
+		echo '</div>';
+	} );
+	add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
+		foreach ( array( '_tjs_gold_g', '_tjs_dia_ct', '_tjs_col_ct' ) as $k ) {
+			if ( ! isset( $_POST[ $k ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce verified the product form
+				continue;
+			}
+			$v = wc_format_decimal( wc_clean( wp_unslash( $_POST[ $k ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification
+			if ( '' === $v || (float) $v <= 0 ) {
+				$product->delete_meta_data( $k );
+			} else {
+				$product->update_meta_data( $k, $v );
+			}
+		}
+		$o = tjs_gp_opts();
+		if ( 'live' === $o['mode'] ) {
+			$new = tjs_gp_product_price( $product, tjs_gp_gold_rate( $o ), $o );
+			if ( $new > 0 ) {
+				$product->set_regular_price( wc_format_decimal( $new, 2 ) );
+			}
+		}
+	}, 20 );
+
+	/* Admin page: WooCommerce › Gold pricing. */
+	add_action( 'admin_menu', function () {
+		add_submenu_page( 'woocommerce', 'Gold pricing', 'Gold pricing', 'manage_woocommerce', 'tjs-gold-pricing', 'tjs_gp_page' );
+	}, 99 );
+
+	add_action( 'admin_post_tjs_gp_settings', function () {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'tjs_gp_settings' );
+		$o = tjs_gp_opts();
+		foreach ( array_keys( $o['rates'] ) as $k ) {
+			if ( isset( $_POST['rate_' . $k ] ) && (float) $_POST['rate_' . $k ] > 0 ) {
+				$o['rates'][ $k ] = (float) wc_format_decimal( wp_unslash( $_POST['rate_' . $k ] ) );
+			}
+		}
+		if ( isset( $_POST['ref_spot'] ) && (float) $_POST['ref_spot'] > 0 ) {
+			$o['ref_spot'] = (float) wc_format_decimal( wp_unslash( $_POST['ref_spot'] ) );
+		}
+		if ( isset( $_POST['max_move'] ) && (float) $_POST['max_move'] > 0 ) {
+			$o['max_move'] = (float) wc_format_decimal( wp_unslash( $_POST['max_move'] ) );
+		}
+		if ( isset( $_POST['mode'] ) && in_array( $_POST['mode'], array( 'dry', 'live' ), true ) ) {
+			$o['mode'] = sanitize_key( $_POST['mode'] );
+		}
+		tjs_gp_save( $o );
+		wp_safe_redirect( admin_url( 'admin.php?page=tjs-gold-pricing&saved=1' ) );
+		exit;
+	} );
+
+	add_action( 'admin_post_tjs_gp_run', function () {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'tjs_gp_run' );
+		$write = ! empty( $_POST['write'] );
+		tjs_gp_run( $write, ! empty( $_POST['force'] ), $write ? 'manual update' : 'manual preview' );
+		wp_safe_redirect( admin_url( 'admin.php?page=tjs-gold-pricing&ran=1' ) );
+		exit;
+	} );
+
+	function tjs_gp_page() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		$o    = tjs_gp_opts();
+		$rate = tjs_gp_gold_rate( $o );
+		$next = wp_next_scheduled( 'tjs_gp_daily' );
+		$lr   = $o['last_run'];
+		echo '<div class="wrap"><h1>Gold pricing</h1>';
+		echo '<p>Price (AED, VAT included) = ( gold g × <b>gold rate</b> + diamond ct × ' . esc_html( $o['rates']['dia'] ) . ' + colour stone ct × ' . esc_html( $o['rates']['col'] ) . ' + gold g × ' . esc_html( $o['rates']['lab'] ) . ' ) × ' . esc_html( $o['rates']['fx'] ) . ' × ' . esc_html( $o['rates']['mk'] ) . '<br>Gold rate = ' . esc_html( $o['rates']['gold'] ) . ' USD/g × ( today’s gold price ÷ reference gold price ).</p>';
+		echo '<table class="widefat striped" style="max-width:780px"><tbody>';
+		echo '<tr><th>Mode</th><td><b>' . ( 'live' === $o['mode'] ? 'Live — prices update daily' : 'Dry run — preview only, nothing is saved' ) . '</b></td></tr>';
+		echo '<tr><th>Today’s gold price (last accepted)</th><td>' . ( $o['spot'] ? esc_html( number_format( $o['spot'], 2 ) ) . ' USD/oz (' . esc_html( number_format( $o['spot'] / 31.1034768, 2 ) ) . ' USD/g pure gold), feed time ' . esc_html( $o['spot_at'] ) : '—' ) . '</td></tr>';
+		echo '<tr><th>Reference gold price</th><td>' . ( $o['ref_spot'] ? esc_html( number_format( $o['ref_spot'], 2 ) ) . ' USD/oz' : 'set by the first fetch' ) . '</td></tr>';
+		echo '<tr><th>Gold rate used</th><td><b>' . esc_html( number_format( $rate, 2 ) ) . ' USD/g</b>' . ( $o['ref_spot'] && $o['spot'] ? ' (' . esc_html( sprintf( '%+.2f%%', ( $o['spot'] / $o['ref_spot'] - 1 ) * 100 ) ) . ' vs reference)' : '' ) . '</td></tr>';
+		echo '<tr><th>Next daily run</th><td>' . ( $next ? esc_html( wp_date( 'j M Y H:i', $next, new DateTimeZone( 'Asia/Dubai' ) ) ) . ' (UAE)' : '—' ) . '</td></tr>';
+		echo '<tr><th>Last run</th><td>' . ( $lr ? esc_html( $lr['at'] . ' · ' . $lr['source'] . ' · ' . $lr['msg'] ) : '—' ) . '</td></tr>';
+		echo '</tbody></table>';
+
+		echo '<h2>Run now</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'tjs_gp_run' );
+		echo '<input type="hidden" name="action" value="tjs_gp_run"><label><input type="checkbox" name="write" value="1"> Save the new prices (otherwise preview only)</label> &nbsp; <label><input type="checkbox" name="force" value="1"> Accept a big move (over the ' . esc_html( $o['max_move'] ) . '% limit)</label> &nbsp; ';
+		submit_button( 'Fetch today’s gold price', 'secondary', 'submit', false );
+		echo '</form>';
+
+		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'tjs_gp_settings' );
+		echo '<input type="hidden" name="action" value="tjs_gp_settings"><table class="form-table" style="max-width:780px"><tbody>';
+		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)' );
+		foreach ( $labels as $k => $l ) {
+			echo '<tr><th>' . esc_html( $l ) . '</th><td><input name="rate_' . esc_attr( $k ) . '" value="' . esc_attr( $o['rates'][ $k ] ) . '" size="8"></td></tr>';
+		}
+		echo '<tr><th>Reference gold price, USD/oz</th><td><input name="ref_spot" value="' . esc_attr( $o['ref_spot'] ) . '" size="10"> <span class="description">the world price at which the gold rate above applies</span></td></tr>';
+		echo '<tr><th>Hold the day if gold moves more than (%)</th><td><input name="max_move" value="' . esc_attr( $o['max_move'] ) . '" size="4"></td></tr>';
+		echo '<tr><th>Mode</th><td><select name="mode"><option value="dry"' . selected( $o['mode'], 'dry', false ) . '>Dry run (preview only)</option><option value="live"' . selected( $o['mode'], 'live', false ) . '>Live (update prices daily)</option></select></td></tr>';
+		echo '</tbody></table>';
+		submit_button( 'Save settings' );
+		echo '</form>';
+
+		if ( $o['history'] ) {
+			echo '<h2>Recent runs</h2><table class="widefat striped" style="max-width:780px"><thead><tr><th>When</th><th>Gold USD/oz</th><th>Gold rate USD/g</th><th>Prices changed</th><th>Saved?</th></tr></thead><tbody>';
+			foreach ( array_slice( $o['history'], 0, 14 ) as $h ) {
+				echo '<tr><td>' . esc_html( $h['at'] ) . '</td><td>' . esc_html( number_format( $h['spot'], 2 ) ) . '</td><td>' . esc_html( number_format( $h['rate'], 2 ) ) . '</td><td>' . esc_html( $h['changed'] ) . '</td><td>' . ( $h['write'] ? 'yes' : 'preview' ) . '</td></tr>';
+			}
+			echo '</tbody></table>';
+		}
+
+		echo '<h2>Products priced by the formula</h2><table class="widefat striped"><thead><tr><th>ID</th><th>Product</th><th>Gold g</th><th>Diamond ct</th><th>Colour ct</th><th>Current price</th><th>Formula today</th></tr></thead><tbody>';
+		$n = 0;
+		foreach ( tjs_gp_products() as $id ) {
+			$p = wc_get_product( $id );
+			if ( ! $p ) {
+				continue;
+			}
+			$n++;
+			$new = tjs_gp_product_price( $p, $rate, $o );
+			$cur = (string) $p->get_regular_price( 'edit' );
+			$hl  = ( '' === $cur || abs( (float) $cur - $new ) >= 0.005 ) ? ' style="color:#b32d2e;font-weight:600"' : '';
+			echo '<tr><td>' . esc_html( $id ) . '</td><td><a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( $p->get_name() ) . '</a>' . ( 'derived' === $p->get_meta( '_tjs_wt_src' ) ? ' <span class="description">(gold weight worked out from the old price)</span>' : '' ) . '</td><td>' . esc_html( $p->get_meta( '_tjs_gold_g' ) ) . '</td><td>' . esc_html( $p->get_meta( '_tjs_dia_ct' ) ) . '</td><td>' . esc_html( $p->get_meta( '_tjs_col_ct' ) ) . '</td><td>' . esc_html( $cur ) . '</td><td' . $hl . '>' . esc_html( number_format( $new, 2, '.', '' ) ) . '</td></tr>';
+		}
+		echo '</tbody></table><p>' . esc_html( $n ) . ' products. Red = differs from the current price (it will change at the next saved run).</p></div>';
+	}
+}

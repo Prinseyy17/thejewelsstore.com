@@ -713,5 +713,18 @@
   "modified": "2026-12-02 12:14:49",
   "file": "5537-tjs-page-polish-2-faq-silver-strip-product-icons-contact-hours-old-men.php",
   "bytes": 26037
+ },
+ {
+  "id": 5629,
+  "title": "TJS Gold Pricing — 2026-12-07",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-07",
+  "file": "5629-tjs-gold-pricing-2026-12-07.php",
+  "bytes": 18164
  }
 ]
