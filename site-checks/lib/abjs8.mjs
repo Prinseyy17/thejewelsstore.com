@@ -1,9 +1,9 @@
 // Step 8 (late style blocks printed with the page). Interleaved A/B on a throttled phone (4x CPU, 9/1.5 Mbps, 60 ms). The real page response is rewritten in flight
 // (CDP Fetch, response stage), so both modes take the same path and cart/checkout keep their session (one piece in the
 // basket, added before throttling). Places no orders. Usage: node abjs.mjs <tmp> <runs> <xform> <path>...
-import puppeteer from 'puppeteer-core'; import path from 'path'; import { lean8 } from './xform8.mjs'; const FILE_URL = 'https://none.invalid/'; const store = {};
+import puppeteer from 'puppeteer-core'; import path from 'path'; import { lean8 } from './xform8.mjs'; import { rail10 } from './xform10.mjs'; import { filt11 } from './xform11.mjs'; const FILE_URL = 'https://none.invalid/'; const store = {};
 const [TMP, RUNS, X, ...PAGES] = process.argv.slice(2); const sleep = ms => new Promise(r => setTimeout(r, ms)); const B = 'https://thejewelsstore.com';
-const XF = { lean8, q8: h => h }; // q8: no rewrite; A/B use the live flags ?tjs_pre_off=1 / ?tjs_pre=1
+const XF = { lean8, rail10, filt11, q8: h => h }; // q8: no rewrite; A/B use the live flags ?tjs_pre_off=1 / ?tjs_pre=1
 const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'abjs8-' + Date.now()) });
 const res = {}; const seen = {};
 async function addPiece(p) {

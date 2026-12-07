@@ -1,0 +1,6 @@
+// Filter panel test rewrite: on phones/tablets (<=1023px) the Shop / category / tag filter panel is a closed slide-out
+// (visibility hidden, off-canvas) until body.tjs-filter-open. While closed, its ~620 parts were still styled and laid out
+// on every style pass. content-visibility:hidden lets the browser skip them; the discrete transition keeps the contents
+// drawn until the 0.28 s slide-out has finished, and shows them at the start of the slide-in.
+export const FILT_CSS = '@media (max-width:1023px){html body.woocommerce.archive:is(.woocommerce-shop,.tax-product_cat,.tax-product_tag):not(.tjs-filter-open) .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{content-visibility:hidden}html body.woocommerce.archive:is(.woocommerce-shop,.tax-product_cat,.tax-product_tag) .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{transition:transform .28s,opacity .2s,visibility .2s,content-visibility .28s allow-discrete!important}}';
+export function filt11(h) { const i = h.indexOf('</head>'); if (i < 0) throw new Error('no </head>'); return h.slice(0, i) + '<style id="tjs-filter-panel-skip">' + FILT_CSS + '</style>' + h.slice(i); }
