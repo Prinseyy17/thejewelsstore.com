@@ -37,6 +37,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 			'max_move' => 8,     // % move vs the last accepted price above which the day is held for checking
 			'last_run' => array(),
 			'history'  => array(),
+			'last_alert' => array(),
 		);
 	}
 
@@ -185,15 +186,55 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		return $log;
 	}
 
-	/* Daily run at 06:05 UAE; a failed fetch retries hourly, up to 3 times. */
+	/* Alert email (added 7 Dec night): built from a run log that failed or was held. */
+	function tjs_gp_alert_mail( $r ) {
+		$o    = tjs_gp_opts();
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$held = ! empty( $r['held'] );
+		$subj = sprintf( '[%s] Gold prices %s today', $site, $held ? 'held for checking' : 'not updated' );
+		$b    = array();
+		$b[]  = $held
+			? 'The automatic gold price update did not change any product prices today, because gold moved more than the ' . $o['max_move'] . '% safety limit since the last accepted price.'
+			: 'The automatic gold price update could not get today\'s gold price after 4 tries (06:05 and three hourly retries), so product prices were not updated.';
+		$b[]  = '';
+		$b[]  = 'What happened: ' . $r['msg'];
+		$b[]  = '';
+		$b[]  = $o['spot']
+			? sprintf( 'Prices on the site are unchanged. They still use the last accepted gold price of %s USD/oz (feed time %s).', number_format( (float) $o['spot'], 2 ), $o['spot_at'] )
+			: 'Prices on the site are unchanged.';
+		$b[]  = '';
+		$b[]  = 'Check it here: ' . admin_url( 'admin.php?page=tjs-gold-pricing' );
+		$b[]  = $held
+			? '- If the move is real, tick "Save the new prices" and "Accept a big move", then press "Fetch today\'s gold price". Until then each daily run will be held again while the move stays over the limit.'
+			: '- Nothing needs doing if it is a short outage: the next daily run is at 06:05 UAE. To update sooner, tick "Save the new prices" and press "Fetch today\'s gold price" later.';
+		$b[]  = '';
+		$b[]  = '(Sent automatically by the Gold pricing snippet on ' . home_url( '/' ) . ' — run at ' . $r['at'] . ', UAE time.)';
+		return array( 'to' => get_option( 'admin_email' ), 'subject' => $subj, 'body' => implode( "\n", $b ) );
+	}
+
+	function tjs_gp_send_alert( $r, $test = false ) {
+		$m    = tjs_gp_alert_mail( $r );
+		$sent = wp_mail( $m['to'], ( $test ? '[TEST] ' : '' ) . $m['subject'], ( $test ? "This is a test of the gold price alert. Nothing has gone wrong.\n\n" : '' ) . $m['body'] );
+		$o    = tjs_gp_opts();
+		$o['last_alert'] = array( 'at' => current_time( 'mysql' ), 'subject' => $m['subject'], 'sent' => $sent ? 1 : 0, 'test' => $test ? 1 : 0 );
+		tjs_gp_save( $o );
+		return $sent;
+	}
+
+	/* Daily run at 06:05 UAE; a failed fetch retries hourly, up to 3 times, then emails the alert. A held day emails at once. */
 	add_action( 'tjs_gp_daily', function () {
 		$o = tjs_gp_opts();
 		$r = tjs_gp_run( 'live' === $o['mode'], false, 'daily' );
-		if ( ! empty( $r['failed'] ) ) {
+		if ( ! empty( $r['held'] ) ) {
+			tjs_gp_send_alert( $r );
+		} elseif ( ! empty( $r['failed'] ) ) {
 			$n = (int) get_transient( 'tjs_gp_retry' );
 			if ( $n < 3 ) {
 				set_transient( 'tjs_gp_retry', $n + 1, 20 * HOUR_IN_SECONDS );
 				wp_schedule_single_event( time() + HOUR_IN_SECONDS, 'tjs_gp_daily' );
+			} else {
+				delete_transient( 'tjs_gp_retry' );
+				tjs_gp_send_alert( $r );
 			}
 		}
 	} );
@@ -274,6 +315,27 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		exit;
 	} );
 
+	add_action( 'admin_post_tjs_gp_alert_test', function () {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		check_admin_referer( 'tjs_gp_alert_test' );
+		$sent = tjs_gp_send_alert( tjs_gp_sample_log( 'failed' ), true );
+		wp_safe_redirect( admin_url( 'admin.php?page=tjs-gold-pricing&alert_test=' . ( $sent ? 'sent' : 'failed' ) ) );
+		exit;
+	} );
+
+	/* Example run logs, for the alert preview and the test email. */
+	function tjs_gp_sample_log( $kind ) {
+		$o = tjs_gp_opts();
+		$p = (float) $o['spot'];
+		if ( 'held' === $kind ) {
+			$n = round( $p * 1.1, 2 );
+			return array( 'at' => current_time( 'mysql' ), 'held' => $n, 'msg' => sprintf( 'Gold moved %+.1f%% since the last accepted price (%.2f → %.2f USD/oz), more than the %s%% limit; prices left unchanged until checked (example).', 10, $p, $n, $o['max_move'] ) );
+		}
+		return array( 'at' => current_time( 'mysql' ), 'failed' => 1, 'msg' => 'Gold price feed unreachable: example error.' );
+	}
+
 	function tjs_gp_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
@@ -290,6 +352,8 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		echo '<tr><th>Reference gold price</th><td>' . ( $o['ref_spot'] ? esc_html( number_format( $o['ref_spot'], 2 ) ) . ' USD/oz' : 'set by the first fetch' ) . '</td></tr>';
 		echo '<tr><th>Gold rate used</th><td><b>' . esc_html( number_format( $rate, 2 ) ) . ' USD/g</b>' . ( $o['ref_spot'] && $o['spot'] ? ' (' . esc_html( sprintf( '%+.2f%%', ( $o['spot'] / $o['ref_spot'] - 1 ) * 100 ) ) . ' vs reference)' : '' ) . '</td></tr>';
 		echo '<tr><th>Next daily run</th><td>' . ( $next ? esc_html( wp_date( 'j M Y H:i', $next, new DateTimeZone( 'Asia/Dubai' ) ) ) . ' (UAE)' : '—' ) . '</td></tr>';
+		$la = $o['last_alert'];
+		echo '<tr><th>Alert email</th><td>Sent to the site admin address (Settings › General: ' . esc_html( get_option( 'admin_email' ) ) . ') when the daily update cannot get a gold price after 4 tries, or is held by the % limit.' . ( $la ? '<br>Last alert: ' . esc_html( $la['at'] . ' · ' . ( $la['test'] ? 'test · ' : '' ) . $la['subject'] . ' · ' . ( $la['sent'] ? 'handed to the mail system' : 'mail system refused it' ) ) : '' ) . '</td></tr>';
 		echo '<tr><th>Last run</th><td>' . ( $lr ? esc_html( $lr['at'] . ' · ' . $lr['source'] . ' · ' . $lr['msg'] ) : '—' ) . '</td></tr>';
 		echo '</tbody></table>';
 
@@ -297,6 +361,20 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		wp_nonce_field( 'tjs_gp_run' );
 		echo '<input type="hidden" name="action" value="tjs_gp_run"><label><input type="checkbox" name="write" value="1"> Save the new prices (otherwise preview only)</label> &nbsp; <label><input type="checkbox" name="force" value="1"> Accept a big move (over the ' . esc_html( $o['max_move'] ) . '% limit)</label> &nbsp; ';
 		submit_button( 'Fetch today’s gold price', 'secondary', 'submit', false );
+		echo '</form>';
+
+		if ( isset( $_GET['alert_test'] ) ) {
+			echo 'sent' === $_GET['alert_test'] ? '<div class="notice notice-success"><p>Test alert handed to the mail system. Check the admin inbox (and spam).</p></div>' : '<div class="notice notice-error"><p>The mail system refused the test alert; emails from this site may not be working.</p></div>';
+		}
+		echo '<h2>Alert email</h2><p><a href="' . esc_url( admin_url( 'admin.php?page=tjs-gold-pricing&alert_preview=failed#tjs-gp-alert' ) ) . '">Preview: feed failed</a> · <a href="' . esc_url( admin_url( 'admin.php?page=tjs-gold-pricing&alert_preview=held#tjs-gp-alert' ) ) . '">Preview: big move held</a></p>';
+		if ( isset( $_GET['alert_preview'] ) ) {
+			$m = tjs_gp_alert_mail( tjs_gp_sample_log( 'held' === $_GET['alert_preview'] ? 'held' : 'failed' ) );
+			echo '<div id="tjs-gp-alert" style="max-width:780px;background:#fff;border:1px solid #c3c4c7;padding:12px 16px"><p><b>To:</b> ' . esc_html( $m['to'] ) . '<br><b>Subject:</b> ' . esc_html( $m['subject'] ) . '</p><pre style="white-space:pre-wrap;font:inherit;margin:0">' . esc_html( $m['body'] ) . '</pre></div>';
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		wp_nonce_field( 'tjs_gp_alert_test' );
+		echo '<input type="hidden" name="action" value="tjs_gp_alert_test">';
+		submit_button( 'Send a test alert', 'secondary', 'submit', false );
 		echo '</form>';
 
 		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
