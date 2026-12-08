@@ -85,7 +85,7 @@ if ( ! function_exists( 'tjs_quote_mode' ) ) {
 	function tjs_quote_choices() {
 		return array(
 			'colour' => array( 'As shown', 'Yellow gold', 'White gold', 'Rose gold' ),
-			'karat'  => array( 'As shown', '9K', '14K', '18K', '22K' ),
+			'karat'  => array( 'As shown', '14K', '18K', '22K' ),
 			'reply'  => array( 'WhatsApp', 'Email', 'Phone call' ),
 		);
 	}

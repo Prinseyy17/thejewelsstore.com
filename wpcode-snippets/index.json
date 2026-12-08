@@ -437,9 +437,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-23 10:55:30",
+  "modified": "2026-12-08",
   "file": "5384-tjs-gold-quote-2026-11-18.php",
-  "bytes": 19442
+  "bytes": 19084
  },
  {
   "id": 5386,
@@ -658,9 +658,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-26 12:40:55",
+  "modified": "2026-12-08",
   "file": "5518-tjs-mobile-menu-redesign-2026-11-26.php",
-  "bytes": 19597
+  "bytes": 19469
  },
  {
   "id": 5519,
@@ -723,8 +723,21 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-07",
+  "modified": "2026-12-08",
   "file": "5629-tjs-gold-pricing-2026-12-07.php",
-  "bytes": 23523
+  "bytes": 23610
+ },
+ {
+  "id": 5635,
+  "title": "TJS Gold Options — 2026-12-08",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "20",
+  "modified": "2026-12-08",
+  "file": "5635-tjs-gold-options-2026-12-08.php",
+  "bytes": 18727
  }
 ]

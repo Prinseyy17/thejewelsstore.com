@@ -107,7 +107,7 @@ var L={'rt-search':'Search','tjs-account-link':'Account','header-wishlist-icon':
 d.querySelectorAll('.offcanvas-drawer-actions .item-icon').forEach(function(el){Object.keys(L).forEach(function(k){if(el.classList.contains(k)){var t=el.classList.contains('header-wishlist-icon')?el.querySelector('a'):el;if(t){t.setAttribute('data-tjs-label',L[k]);if(!el.getAttribute('aria-label'))el.setAttribute('aria-label',L[k]);}}});});
 var nav=d.querySelector('.offcanvas-navigation');
 if(nav&&!d.querySelector('.tjs-mm-metals')){var m=document.createElement('div');m.className='tjs-mm-metals';
-m.innerHTML='<a class="tjs-mm-metal tjs-mm-gold" href="'+GOLD+'"><b>Shop Gold</b><span>9K to 22K</span></a><a class="tjs-mm-metal tjs-mm-silver" href="'+SILVER+'"><b>Shop Silver</b><span>Sterling silver</span></a>';
+m.innerHTML='<a class="tjs-mm-metal tjs-mm-gold" href="'+GOLD+'"><b>Shop Gold</b><span>14K to 22K</span></a><a class="tjs-mm-metal tjs-mm-silver" href="'+SILVER+'"><b>Shop Silver</b><span>Sterling silver</span></a>';
 nav.parentNode.insertBefore(m,nav);}
 d.querySelectorAll('#rt-offcanvas-menu>li>a').forEach(function(a){var h=a.getAttribute('href')||'';var li=a.parentNode;if(/product-category\/gold\/?$/.test(h))li.classList.add('tjs-mm-dot','tjs-mm-gold-li');if(/product-category\/silver\/?$/.test(h))li.classList.add('tjs-mm-dot','tjs-mm-silver-li');});
 var info=d.querySelector('.offcanvas-address .offcanvas-info');

@@ -29,7 +29,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 
 	function tjs_gp_defaults() {
 		return array(
-			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4 ),
+			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4, 'labdia' => 75 ),
 			'ref_spot' => 0,     // USD per troy ounce on the reference day; set by the first accepted fetch
 			'spot'     => 0,     // last accepted world gold price, USD per troy ounce
 			'spot_at'  => '',
@@ -380,7 +380,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'tjs_gp_settings' );
 		echo '<input type="hidden" name="action" value="tjs_gp_settings"><table class="form-table" style="max-width:780px"><tbody>';
-		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)' );
+		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)', 'labdia' => 'Lab-grown diamonds, USD per carat (gold options picker)' );
 		foreach ( $labels as $k => $l ) {
 			echo '<tr><th>' . esc_html( $l ) . '</th><td><input name="rate_' . esc_attr( $k ) . '" value="' . esc_attr( $o['rates'][ $k ] ) . '" size="8"></td></tr>';
 		}
