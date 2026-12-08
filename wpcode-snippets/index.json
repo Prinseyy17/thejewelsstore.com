@@ -47,9 +47,9 @@
    "site_wide_header"
   ],
   "priority": "10",
-  "modified": "2026-10-29 15:22:03",
+  "modified": "2026-12-07",
   "file": "4902-tjs-storefront-cleanup.css",
-  "bytes": 135415
+  "bytes": 135825
  },
  {
   "id": 4904,
@@ -140,7 +140,7 @@
   "priority": "10",
   "modified": "2026-12-07",
   "file": "5231-tjs-site-consistency-search-repair.php",
-  "bytes": 77909
+  "bytes": 77882
  },
  {
   "id": 5232,
@@ -398,9 +398,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-19 16:16:01",
+  "modified": "2026-12-07",
   "file": "5378-tjs-header-strips-server-rendered-2026-11-16.php",
-  "bytes": 10125
+  "bytes": 10740
  },
  {
   "id": 5379,

@@ -1408,7 +1408,7 @@ HTML;
 add_action( 'wp_head', function () {
     echo <<<'HTML'
 <style id="tjs-shop-currency-label-robust">
-html body.tjs-currency-aed:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-currencySymbol {
+html body.tjs-currency-aed.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-currencySymbol {
     display: inline !important;
     width: auto !important;
     height: auto !important;

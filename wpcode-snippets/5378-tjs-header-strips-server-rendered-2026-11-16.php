@@ -92,6 +92,13 @@ add_action( 'template_redirect', function () {
 		if ( false !== strpos( $html, 'class="fixed-header-space"' ) ) {
 			$html = preg_replace( '#(<body\b[^>]*\bclass=")#i', '$1tjs-has-header-space ', $html, 1 );
 		}
+		/* v6 (7 Dec 2026): "is AED the selected currency?" as a body class, read from the currency switcher in the page being
+		   sent (it marks the current currency with wcuCurrent), so our CSS no longer needs the page-wide
+		   body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) check, which phones re-check on every
+		   restyle. Undo: delete this block (and put the :has() selectors back in 4902, 5231). */
+		if ( false !== strpos( $html, '<li class="wcuCurrent" data-currency="AED">' ) ) {
+			$html = preg_replace( '#(<body\b[^>]*\bclass=")#i', '$1tjs-aed-now ', $html, 1 );
+		}
 		/* v4 (2026-11-17): the footer's old logo image widget 4c59aad is hidden by the footer brand script (snippet 4891), which
 		   only needs the widget as an anchor to insert the brand after it; its 150/300 px logo image was still downloaded on
 		   every page. Drop that <img> and keep the empty widget (hidden from the first paint by the CSS below). */

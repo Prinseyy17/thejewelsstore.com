@@ -108,13 +108,13 @@ html body #tjsWhatsappFloat svg {
 }
 
 /* Use a clear left-to-right AED code while AED is the selected currency. */
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-currencySymbol {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-currencySymbol {
   font-size: 0 !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
   white-space: nowrap !important;
 }
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-currencySymbol::before {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-currencySymbol::before {
   content: "AED";
   font-family: Manrope, Arial, sans-serif;
   font-size: .875rem !important;
@@ -124,7 +124,7 @@ html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED
 
 
 /* Keep AED before the amount in left-to-right reading order. */
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-amount bdi {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-amount bdi {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: baseline;
@@ -1835,13 +1835,13 @@ html body #tjsWhatsappFloat svg {
 }
 
 /* Use a clear left-to-right AED code while AED is the selected currency. */
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-currencySymbol {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-currencySymbol {
   font-size: 0 !important;
   direction: ltr !important;
   unicode-bidi: isolate !important;
   white-space: nowrap !important;
 }
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-currencySymbol::before {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-currencySymbol::before {
   content: "AED";
   font-family: Manrope, Arial, sans-serif;
   font-size: .875rem !important;
@@ -1851,7 +1851,7 @@ html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED
 
 
 /* Keep AED before the amount in left-to-right reading order. */
-html body:has(#wcuCurrencySwitcherSimpleClassic li.wcuCurrent[data-currency="AED"]) .woocommerce-Price-amount bdi {
+html body.tjs-aed-now:not(#tjs-z):not(.tjs-z):not(tjs-z) .woocommerce-Price-amount bdi {
   display: inline-flex !important;
   flex-direction: row !important;
   align-items: baseline;
@@ -4086,3 +4086,8 @@ html body.tjs-currency-aed .woocommerce-Price-currencySymbol::before {
   content: none !important;
 }
 /* Keep one copyright line in every footer. */body .elementor-element-48979ca .elementor-text-editor::before{content:none!important;display:none!important;}
+/* 7 Dec 2026: on Shop / category grids, let phones skip drawing product cards after the first 4 until they come near the screen.
+   Phone test (4x CPU, 6 rounds): Shop style work 4.2 -> 2.4 s, blocking time 7.0 -> 3.9 s; Rings 3.4 -> 2.4 s, 5.6 -> 4.3 s.
+   300px is a stand-in height kept below the real card height (the grid rows are as tall as the tallest card, so a taller
+   stand-in stretched every card). Undo: delete this rule. */
+html body .rtsb-row.rtsb-grid-layout1>.rtsb-col-grid:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 300px}

@@ -1,0 +1,6 @@
+// Card sizes on the Shop grid (phone + desktop), for contain-intrinsic-size. Usage: node cardh13.mjs <tmp>
+import puppeteer from 'puppeteer-core'; import path from 'path'; const [TMP] = process.argv.slice(2);
+const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'ch-' + Date.now()) });
+for (const vp of [{ width: 390, height: 844, isMobile: true }, { width: 1440, height: 900 }]) { const p = await br.newPage(); await p.setViewport(vp); await p.goto('https://thejewelsstore.com/shop/', { waitUntil: 'load', timeout: 120000 }); await new Promise(r => setTimeout(r, 3000));
+  console.log(vp.width, JSON.stringify(await p.evaluate(() => { const c = [...document.querySelectorAll('.rtsb-row.rtsb-grid-layout1>.rtsb-col-grid')]; const hs = c.map(e => Math.round(e.getBoundingClientRect().height)); return { n: c.length, perRow: c.filter(e => Math.abs(e.getBoundingClientRect().top - c[0].getBoundingClientRect().top) < 2).length, h: [...new Set(hs)].slice(0, 6), firstTop: Math.round(c[0].getBoundingClientRect().top + scrollY), fifthTop: Math.round(c[4].getBoundingClientRect().top + scrollY), viewport: innerHeight }; }))); await p.close(); }
+await br.close();

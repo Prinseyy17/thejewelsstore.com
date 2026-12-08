@@ -43,7 +43,13 @@ for (const [vk, vp] of Object.entries(VPS)) {
     const hh = Math.min(200, (f.headerH || 80) + 70);
     await p.screenshot({ path: path.join(OUT, `${vk}-${pk}-header.png`), clip: { x: 0, y: 0, width: vp.width, height: hh } });
     await p.screenshot({ path: path.join(OUT, `${vk}-${pk}.jpg`), type: 'jpeg', quality: 70 });
-    if ((vk === 'd1440' || vk === 'p390') && (pk === 'product' || pk === 'shop' || pk === 'quote')) await p.screenshot({ path: path.join(OUT, `${vk}-${pk}-full.jpg`), type: 'jpeg', quality: 60, fullPage: true });
+    if ((vk === 'd1440' || vk === 'p390') && (pk === 'product' || pk === 'shop' || pk === 'quote')) {
+      // Since 7 Dec, Shop / category cards 5+ are drawn only near the screen (content-visibility:auto, 300px stand-in height),
+      // so scroll the whole page first: each card is then drawn once and keeps its real height for the full-page capture.
+      for (let y = 0; y < 40000; y += 500) { if (y > await p.evaluate(() => document.documentElement.scrollHeight)) break; await p.evaluate(y => scrollTo(0, y), y); await new Promise(r => setTimeout(r, 100)); }
+      await p.evaluate(() => scrollTo(0, 0)); await new Promise(r => setTimeout(r, 800));
+      await p.screenshot({ path: path.join(OUT, `${vk}-${pk}-full.jpg`), type: 'jpeg', quality: 60, fullPage: true });
+    }
   }
   await ctx.close();
 }
