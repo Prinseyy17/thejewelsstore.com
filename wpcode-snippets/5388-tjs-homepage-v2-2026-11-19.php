@@ -181,6 +181,8 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 		$faq[0] = array( 'Can I buy online, or do I need a quote?', 'Pieces that show a price can be bought online. Pieces marked “Price on request” are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' );
 	}
 
+	/* 8 Dec: hero video files (desktop film, phone film, desktop still, phone still) */
+	$tjs_hv = array( 'd' => wp_get_attachment_url( 5649 ), 'm' => wp_get_attachment_url( 5650 ), 'pd' => wp_get_attachment_url( 5651 ), 'pm' => wp_get_attachment_url( 5652 ) );
 	ob_start();
 	?>
 <style id="tjs-home-v2-css">
@@ -292,10 +294,45 @@ html body .tjsh2 .bar a.btn-dark{background:#173B38!important;border:1px solid #
 .tjsh2 .cap span{font-size:12.5px}
 html body .tjsh2 .bar a.btn-gold{background:#F2C84B!important;border:1px solid #F2C84B!important;color:#173B38!important}
 }
+/* 8 Dec (owner: a video hero, dark and cinematic, in the site's colours, no products): full-width looping silk film
+   recoloured to the site's teal and gold (Pexels video 7677320, Pexels licence), a teal shade for legible text, one solid
+   gold button. The film loads only after the page (poster first), never with reduced motion or data saver, and has a
+   pause button. Files: media 5649 (desktop 1920x1080, 1.9 MB), 5650 (phone 540x960, 0.65 MB), stills 5651 / 5652 — a
+   seamless 9 s loop rendered frame by frame: the clip's two brightest shots at half speed, joined by 1 s dissolves. */
+.tjsh2 .hero.hero-v{display:flex;align-items:center;min-height:clamp(560px,82vh,780px);padding:96px 0!important;background:#05302B url(<?php echo esc_url( $tjs_hv['pd'] ); ?>) 50% 50%/cover no-repeat!important}
+.tjsh2 .hero.hero-v::after{display:none!important}
+.tjsh2 .hero.hero-v>.hv,.tjsh2 .hero.hero-v>.hv-shade{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important}
+.tjsh2 .hero.hero-v>.hv{object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.tjsh2 .hero.hero-v.is-playing>.hv{opacity:1}
+.tjsh2 .hero.hero-v>.hv-shade{background:linear-gradient(90deg,rgba(4,38,34,.9) 0%,rgba(4,38,34,.66) 42%,rgba(4,38,34,.18) 100%),linear-gradient(0deg,rgba(4,38,34,.55),rgba(4,38,34,0) 40%)}
+.tjsh2 .hero.hero-v>.w{display:block;width:100%;z-index:1}
+.tjsh2 .hero-v .hv-copy{max-width:640px}
+.tjsh2 .hero-v .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.tjsh2 .hero-v .eyebrow::before{content:"";width:36px;height:1px;background:#E9C25A}
+.tjsh2 .hero.hero-v h1{font-size:clamp(44px,5.6vw,80px);line-height:1.02;margin-bottom:22px;letter-spacing:-.01em}
+.tjsh2 .hero.hero-v .lead{font-size:18px;max-width:500px;color:rgba(241,248,245,.86)!important}
+html body .tjsh2 .hero.hero-v .btn-dark{background:transparent!important;border:1.5px solid rgba(255,249,234,.72)!important;color:#FFF9EA!important}
+html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!important}
+.tjsh2 .hero.hero-v .small{color:rgba(241,248,245,.72)!important;font-size:13px;letter-spacing:.02em}
+.tjsh2 .hero.hero-v>.hv-btn{position:absolute!important;right:24px;top:24px;z-index:2!important;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid rgba(255,249,234,.55);background:rgba(4,38,34,.45);color:#FFF9EA;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.tjsh2 .hero.hero-v>.hv-btn[hidden]{display:none}
+.tjsh2 .hero.hero-v>.hv-btn:focus-visible{outline:2px solid #F2C84B;outline-offset:3px}
+.tjsh2 .hv-btn .i-play{display:none}.tjsh2 .hero-v.is-paused .hv-btn .i-play{display:block}.tjsh2 .hero-v.is-paused .hv-btn .i-pause{display:none}
+@media (max-width:767px){
+.tjsh2 .hero.hero-v{align-items:flex-end;min-height:clamp(520px,80svh,700px);padding:120px 0 36px!important;background-image:url(<?php echo esc_url( $tjs_hv['pm'] ); ?>)!important}
+.tjsh2 .hero.hero-v>.hv-shade{background:linear-gradient(0deg,rgba(4,38,34,.94) 0%,rgba(4,38,34,.72) 48%,rgba(4,38,34,.25) 100%)}
+.tjsh2 .hero.hero-v h1{font-size:40px}
+.tjsh2 .hero.hero-v .lead{font-size:16px}
+.tjsh2 .hero.hero-v>.hv-btn{right:14px;top:14px;width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){.tjsh2 .hero.hero-v>.hv{display:none}}
 </style>
 <div class="tjsh2">
-<section class="hero"><div class="w">
-<div>
+<section class="hero hero-v" data-tjs-hv>
+<video class="hv" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $tjs_hv['d'] ); ?>" data-m="<?php echo esc_url( $tjs_hv['m'] ); ?>"></video>
+<span class="hv-shade" aria-hidden="true"></span>
+<div class="w">
+<div class="hv-copy">
 <p class="eyebrow">Fine jewellery · Deira, Dubai</p>
 <?php if ( $has_silver ) : ?>
 <h1 class="serif">Gold &amp; silver jewellery,<br>made for you.</h1>
@@ -309,29 +346,10 @@ html body .tjsh2 .bar a.btn-gold{background:#F2C84B!important;border:1px solid #
 <?php endif; ?>
 <p class="small">Free UAE delivery · Card, Tabby or bank transfer · WhatsApp live video</p>
 </div>
-<div class="media">
-<?php if ( $silver_hero || ! $lead_piece ) : ?>
-<div class="sv">
-<?php if ( $silver_hero ) : ?><img src="<?php echo esc_url( $img( $silver_hero ) ); ?>" alt="<?php echo esc_attr( $silver_hero->get_name() ); ?>" loading="lazy"><?php endif; ?>
-<span class="tag">SILVER ITEMS</span>
-<?php if ( ! $silver_hero ) : ?><span style="position:relative;text-align:center;color:#5B6B76;font-size:14px">Silver collection coming soon</span><?php endif; ?>
-<span class="tag" style="font-weight:600;letter-spacing:.02em">Priced online</span>
 </div>
-<?php else : ?>
-<a class="sv" href="<?php echo esc_url( get_permalink( $lead_piece->get_id() ) ); ?>" style="background:#F4EEE2;border-color:#ECE3D2;text-decoration:none">
-<img src="<?php echo esc_url( $img( $lead_piece ) ); ?>" alt="<?php echo esc_attr( $lead_piece->get_name() ); ?>" loading="lazy">
-<span class="tag" style="color:#7A5A1C">SHOP ONLINE</span>
-<span class="tag" style="font-weight:600;letter-spacing:.02em">Priced online</span>
-</a>
-<?php endif; ?>
-<?php if ( $hero ) : ?>
-<a class="gd" href="<?php echo esc_url( get_permalink( $hero->get_id() ) ); ?>">
-<img src="<?php echo esc_url( $img( $hero, 'large' ) ); ?>" alt="<?php echo esc_attr( $hero->get_name() ); ?>" fetchpriority="high">
-<span class="cap"><b>GOLD ITEMS · PERSONAL QUOTATION</b><span><?php echo esc_html( $hero->get_name() ); ?></span></span>
-</a>
-<?php endif; ?>
-</div>
-</div></section>
+<button type="button" class="hv-btn" aria-label="Pause background video" aria-pressed="false" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></button>
+</section>
+<script>(function(){var s=document.querySelector('[data-tjs-hv]');if(!s)return;var v=s.querySelector('.hv'),b=s.querySelector('.hv-btn'),on=true;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=navigator.connection;if(c&&c.saveData)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}function go(){v.src=window.innerWidth<768?v.getAttribute('data-m'):v.getAttribute('data-d');v.addEventListener('playing',function(){s.classList.add('is-playing');b.hidden=false;},{once:true});play();if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(on){e[0].isIntersecting?play():v.pause();}}).observe(s);}}b.addEventListener('click',function(){on=!on;on?play():v.pause();s.classList.toggle('is-paused',!on);b.setAttribute('aria-pressed',on?'false':'true');b.setAttribute('aria-label',on?'Pause background video':'Play background video');});if(document.readyState==='complete'){go();}else{window.addEventListener('load',go,{once:true});}})();</script>
 
 <?php if ( $cats ) : ?>
 <section class="sec" id="tjsh2-cats"><div class="w">
