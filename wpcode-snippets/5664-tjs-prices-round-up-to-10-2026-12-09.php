@@ -11,6 +11,8 @@
  * Prices of 0 or empty (price on request) are untouched.
  * USD (owner: "Yes, next $10"): when a visitor picks another currency in the WBW currency switcher, the converted price
  * is rounded up to the next 10 in that currency as well, by a second pass that runs after the conversion.
+ * No ".00" (owner: "Hide the .00 decimals on prices"): whole amounts show without decimals (2,430 AED, $670); amounts
+ * with fils or cents keep them (2,551.50 incl. VAT). Display only: the amounts charged are unchanged.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -57,4 +59,6 @@ if ( ! function_exists( 'tjs_ru10' ) ) {
 		add_filter( $tjs_ru10_hook, 'tjs_ru10_fx', PHP_INT_MAX - 10, 2 );
 	}
 	unset( $tjs_ru10_hook );
+
+	add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
 }

@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-09",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 73003
+  "bytes": 73030
  },
  {
   "id": 5658,
@@ -790,6 +790,6 @@
   "priority": "10",
   "modified": "2026-12-09",
   "file": "5664-tjs-prices-round-up-to-10-2026-12-09.php",
-  "bytes": 3312
+  "bytes": 3599
  }
 ]

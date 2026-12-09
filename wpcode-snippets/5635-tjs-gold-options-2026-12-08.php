@@ -744,7 +744,7 @@ function RU(x,pit){x=+x;if(!(x>0))return x;var e=pit?x/D.vat:x;e=Math.ceil(Math.
 function FXR(){return D.fxr&&Math.abs(D.fxr-1)>1e-6?+D.fxr:0;}
 function FX(base,ratio){var pit=D.pit&&D.vat>1,e0=pit?Math.round(RU(D.price,pit)/D.vat*100)/100:RU(D.price,pit),r=FXR();return r&&e0>0?Math.ceil(Math.round(e0*ratio*r*100)/1000-1e-9)*10:base*ratio;}
 function fct(x){return (+x).toFixed(2).replace(/\.?0+$/,'');}
-function fmt(x){var p=x.toFixed(D.dec).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,D.ts);return p.join(D.ds);}
+function fmt(x){var p=x.toFixed(D.dec).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,D.ts);return /^0*$/.test(p[1]||'')?p[0]:p.join(D.ds);}
 function numNode(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){if(/\d/.test(n.nodeValue))return n;}return null;}
 function parse(s){return parseFloat(s.replace(new RegExp('\\'+D.ts,'g'),'').replace(D.ds,'.').replace(/[^\d.]/g,''));}
 /* Scale a price shown on the page (in whatever currency it was rendered) by the change in the formula. */

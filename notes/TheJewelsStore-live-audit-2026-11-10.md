@@ -1523,3 +1523,9 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - Marquise ring: $670.00 + VAT ($703.50). 22K: $750.00 + VAT ($787.50).
   - Cart for the 22K ring: $750.00 + $37.50 VAT = $787.50. No order placed.
   - AED re-check unchanged (2,430 / 22K 2,730 / cart 2,866.50). No JS errors.
+
+- **9 Dec (evening, later): no ".00" on prices (owner: "Hide the .00 decimals on prices").** Display only. Snippet 5664 switches on WooCommerce's `woocommerce_price_trim_zeros`, so whole amounts show without decimals (2,430 AED, $670), and amounts with fils or cents keep them (2,551.50 incl. VAT, VAT 121.50). The decimals setting stays at 2, so no charged amount, VAT or total changes. Snippet 5635's own price formatter (`fmt`) drops ".00" the same way, for the karat/diamond prices and the budget suggestions. Checksums: 5664 → 2456965541, 5635 → 3613915980. Guest check (`ru31.mjs`, AED and USD):
+  - Shop: 2,430 / 2,770 / … AED and $670 / 760 / ….
+  - Product page: 2,430 AED + VAT (2,551.50 incl.). 22K: 2,730 + VAT.
+  - Cart for the 22K ring: 2,730 + 136.50 VAT = 2,866.50 AED, or $750 + $37.50 = $787.50.
+  - No JS errors. No order placed.
