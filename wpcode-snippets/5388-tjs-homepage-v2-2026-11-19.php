@@ -182,7 +182,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 	}
 
 	/* 8 Dec: hero video files (desktop film, phone film, desktop still, phone still) */
-	$tjs_hv = array( 'd' => wp_get_attachment_url( 5649 ), 'm' => wp_get_attachment_url( 5650 ), 'pd' => wp_get_attachment_url( 5651 ), 'pm' => wp_get_attachment_url( 5652 ) );
+	$tjs_hv = array( 'd' => wp_get_attachment_url( 5653 ), 'm' => wp_get_attachment_url( 5657 ), 'pd' => wp_get_attachment_url( 5655 ), 'pm' => wp_get_attachment_url( 5656 ) );
 	ob_start();
 	?>
 <style id="tjs-home-v2-css">
@@ -294,11 +294,11 @@ html body .tjsh2 .bar a.btn-dark{background:#173B38!important;border:1px solid #
 .tjsh2 .cap span{font-size:12.5px}
 html body .tjsh2 .bar a.btn-gold{background:#F2C84B!important;border:1px solid #F2C84B!important;color:#173B38!important}
 }
-/* 8 Dec (owner: a video hero, dark and cinematic, in the site's colours, no products): full-width looping silk film
-   recoloured to the site's teal and gold (Pexels video 7677320, Pexels licence), a teal shade for legible text, one solid
-   gold button. The film loads only after the page (poster first), never with reduced motion or data saver, and has a
-   pause button. Files: media 5649 (desktop 1920x1080, 1.9 MB), 5650 (phone 540x960, 0.65 MB), stills 5651 / 5652 — a
-   seamless 9 s loop rendered frame by frame: the clip's two brightest shots at half speed, joined by 1 s dissolves. */
+/* 8 Dec (owner: a video hero, dark and cinematic, in the site's colours; then real jewellery footage, not silk): a
+   full-width looping film of loose diamonds (Pexels video 8971890, Pexels licence) in natural colour, its blacks lifted
+   to the site's teal, a teal shade for legible text, one solid gold button. The film loads only after the page (poster first), never with reduced motion or data saver, and has a
+   pause button. Files: media 5653 (desktop 1920x1080, 1.8 MB), 5657 (phone 540x960, 0.9 MB), stills 5655 / 5656 — a
+   seamless 6.4 s loop at normal speed, rendered frame by frame (the last 1 s crossfades into the start). */
 .tjsh2 .hero.hero-v{display:flex;align-items:center;min-height:clamp(560px,82vh,780px);padding:96px 0!important;background:#05302B url(<?php echo esc_url( $tjs_hv['pd'] ); ?>) 50% 50%/cover no-repeat!important}
 .tjsh2 .hero.hero-v::after{display:none!important}
 .tjsh2 .hero.hero-v>.hv,.tjsh2 .hero.hero-v>.hv-shade{position:absolute!important;inset:0;width:100%;height:100%;z-index:0!important}
