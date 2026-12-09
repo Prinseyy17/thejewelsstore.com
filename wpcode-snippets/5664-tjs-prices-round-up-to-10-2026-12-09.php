@@ -1,0 +1,60 @@
+/**
+ * TJS Prices round up to 10 — 2026-12-09 (WPCode PHP snippet, Run Everywhere). Owner: "For the pricing of everything,
+ * round it always up" → "Next 10 AED".
+ *
+ * Every product price, as the shop shows it, is rounded UP to the next 10 AED: 2,428.87 → 2,430, 2,430.00 stays 2,430.
+ * Prices are stored with VAT included and shown without it ("+ VAT"), so the price without VAT is rounded and VAT is
+ * added back (2,430 + 5 % = 2,551.50 stored, 2,430.00 shown, 121.50 VAT at checkout).
+ * Applied when WooCommerce reads a price for the shop (shop cards, product page, cart, checkout, orders, product feeds,
+ * schema), not to the number saved in the product, so the daily gold pricing (snippet 5629) keeps working and switching
+ * this snippet off restores the exact prices. The gold options on the product page (snippet 5635) use the same rounding.
+ * Prices of 0 or empty (price on request) are untouched.
+ * USD (owner: "Yes, next $10"): when a visitor picks another currency in the WBW currency switcher, the converted price
+ * is rounded up to the next 10 in that currency as well, by a second pass that runs after the conversion.
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'tjs_ru10' ) ) {
+
+	function tjs_ru10( $price, $product ) {
+		if ( '' === $price || null === $price || ! is_numeric( $price ) || (float) $price <= 0 || ! is_object( $product ) ) {
+			return $price;
+		}
+		$p   = (float) $price;
+		$vat = 1;
+		if ( function_exists( 'wc_tax_enabled' ) && wc_tax_enabled() && class_exists( 'WC_Tax' ) ) {
+			$shown_excl = 'excl' === get_option( 'woocommerce_tax_display_shop' );
+			$rates      = WC_Tax::get_base_tax_rates( $product->get_tax_class( 'edit' ) );
+			$rate       = 1 + array_sum( WC_Tax::calc_tax( 100, $rates, false ) ) / 100;
+			if ( wc_prices_include_tax() && $shown_excl ) {
+				$vat = $rate;          // stored with VAT, shown without: round the shown figure
+			} elseif ( ! wc_prices_include_tax() && ! $shown_excl ) {
+				$vat = 1 / $rate;      // stored without VAT, shown with it
+			}
+		}
+		$shown = round( $p / $vat, 2 );
+		$shown = ceil( $shown / 10 - 1e-9 ) * 10;
+		return (string) round( $shown * $vat, 2 );
+	}
+
+	foreach ( array( 'woocommerce_product_get_price', 'woocommerce_product_get_regular_price', 'woocommerce_product_get_sale_price',
+		'woocommerce_product_variation_get_price', 'woocommerce_product_variation_get_regular_price', 'woocommerce_product_variation_get_sale_price' ) as $tjs_ru10_hook ) {
+		add_filter( $tjs_ru10_hook, 'tjs_ru10', 1, 2 );
+	}
+	unset( $tjs_ru10_hook );
+
+	/* After the currency switcher has converted the price: round again in the visitor's currency (USD → next $10). */
+	function tjs_ru10_fx( $price, $product ) {
+		if ( ! function_exists( 'get_woocommerce_currency' ) || get_woocommerce_currency() === get_option( 'woocommerce_currency' ) ) {
+			return $price;
+		}
+		return tjs_ru10( $price, $product );
+	}
+	foreach ( array( 'woocommerce_product_get_price', 'woocommerce_product_get_regular_price', 'woocommerce_product_get_sale_price',
+		'woocommerce_product_variation_get_price', 'woocommerce_product_variation_get_regular_price', 'woocommerce_product_variation_get_sale_price' ) as $tjs_ru10_hook ) {
+		add_filter( $tjs_ru10_hook, 'tjs_ru10_fx', PHP_INT_MAX - 10, 2 );
+	}
+	unset( $tjs_ru10_hook );
+}

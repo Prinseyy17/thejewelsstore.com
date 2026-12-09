@@ -357,11 +357,23 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		$paths = tjs_go_shape_paths();
 		$excl  = wc_tax_enabled() && 'excl' === get_option( 'woocommerce_tax_display_shop' );
 		$vat   = $excl ? 1 + array_sum( WC_Tax::calc_tax( 100, WC_Tax::get_base_tax_rates( $product->get_tax_class() ), false ) ) / 100 : 1;
+		/* 9 Dec: the currency switcher's rate for the visitor's currency (1 in AED), read by converting 1000 with snippet 5664's rounding switched off for a moment, so the page rounds USD the same way as the cart. */
+		$fxr = 1;
+		if ( function_exists( 'tjs_ru10_fx' ) && get_woocommerce_currency() !== get_option( 'woocommerce_currency' ) ) {
+			remove_filter( 'woocommerce_product_get_price', 'tjs_ru10', 1 );
+			remove_filter( 'woocommerce_product_get_price', 'tjs_ru10_fx', PHP_INT_MAX - 10 );
+			$fxr = (float) apply_filters( 'woocommerce_product_get_price', '1000', $product ) / 1000;
+			add_filter( 'woocommerce_product_get_price', 'tjs_ru10', 1, 2 );
+			add_filter( 'woocommerce_product_get_price', 'tjs_ru10_fx', PHP_INT_MAX - 10, 2 );
+			if ( $fxr <= 0 ) {
+				$fxr = 1;
+			}
+		}
 		$data  = array(
 			'g' => $a['g'], 'd' => $a['d'], 'c' => $a['c'], 'price' => $a['price'], 'r' => $r, 'def' => $def,
 			'dec' => wc_get_price_decimals(), 'ds' => wc_get_price_decimal_separator(), 'ts' => wc_get_price_thousand_separator(),
 			'name' => $product->get_name(), 'sku' => $product->get_sku(), 'url' => get_permalink( $product->get_id() ),
-			'ring' => $a['ring'], 'solo' => (bool) preg_match( '/solitaire/i', $product->get_name() ), 'vat' => round( $vat, 4 ), 'pit' => wc_prices_include_tax(),
+			'ring' => $a['ring'], 'solo' => (bool) preg_match( '/solitaire/i', $product->get_name() ), 'vat' => round( $vat, 4 ), 'pit' => wc_prices_include_tax(), 'fxr' => round( $fxr, 6 ),
 			'paths' => $paths, 'pid' => $product->get_id(), 'ranges' => tjs_go_ranges(),
 		);
 		$fmt_ct = function ( $x ) {
@@ -726,12 +738,17 @@ function f(k,o,ct){var r=D.r,dr=o==='lab'?r.labdia:r.dia;return (D.g*r.gold18*k/
 function inp(nm){return form.querySelector('[name="'+nm+'"]:checked')||form.querySelector('select[name="'+nm+'"]');}
 function val(nm,def){var el=inp(nm);return el&&el.value!==''?el.value:def;}
 function lab(nm){var el=inp(nm);if(!el)return '';if(el.tagName==='SELECT')return el.value?el.options[el.selectedIndex].text:'';return el.getAttribute('data-label')||el.value;}
+/* 9 Dec: prices round UP to the next 10 AED as shown (before VAT when the shop shows prices without VAT), the same as snippet 'TJS Prices round up to 10'. */
+function RU(x,pit){x=+x;if(!(x>0))return x;var e=pit?x/D.vat:x;e=Math.ceil(Math.round(e*100)/1000-1e-9)*10;return pit?Math.round(e*D.vat*100)/100:e;}
+/* In another currency (USD from the currency switcher, rate D.fxr) the converted price also rounds UP to the next 10, exactly as the cart does (snippet 5664's second pass). */
+function FXR(){return D.fxr&&Math.abs(D.fxr-1)>1e-6?+D.fxr:0;}
+function FX(base,ratio){var pit=D.pit&&D.vat>1,e0=pit?Math.round(RU(D.price,pit)/D.vat*100)/100:RU(D.price,pit),r=FXR();return r&&e0>0?Math.ceil(Math.round(e0*ratio*r*100)/1000-1e-9)*10:base*ratio;}
 function fct(x){return (+x).toFixed(2).replace(/\.?0+$/,'');}
 function fmt(x){var p=x.toFixed(D.dec).split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,D.ts);return p.join(D.ds);}
 function numNode(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){if(/\d/.test(n.nodeValue))return n;}return null;}
 function parse(s){return parseFloat(s.replace(new RegExp('\\'+D.ts,'g'),'').replace(D.ds,'.').replace(/[^\d.]/g,''));}
 /* Scale a price shown on the page (in whatever currency it was rendered) by the change in the formula. */
-function setAmt(el,ratio){var n=numNode(el);if(!n)return null;if(!el.getAttribute('data-tjs-base')){var b=parse(n.nodeValue);if(!(b>0))return null;el.setAttribute('data-tjs-base',b);}var v=+el.getAttribute('data-tjs-base')*ratio;n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(v));return v;}
+function setAmt(el,ratio){var n=numNode(el);if(!n)return null;if(!el.getAttribute('data-tjs-base')){var b=parse(n.nodeValue);if(!(b>0))return null;el.setAttribute('data-tjs-base',b);}var v=FX(+el.getAttribute('data-tjs-base'),ratio);n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(v));return v;}
 function topP(){return q('.elementor-widget-rtsb-product-price p.price')||q('.summary p.price')||q('.product p.price');}
 /* Prefill from a shared design link. */
 (function(){if(!window.URLSearchParams)return;var s=new URLSearchParams(location.search);NAMES.forEach(function(k){var v=s.get(k);if(v===null)return;qa('[name="'+k+'"]',form).forEach(function(el){if(el.tagName==='SELECT'){if(qa('option',el).some(function(o){return o.value===v;}))el.value=v;}else if(el.value===v)el.checked=true;});});})();
@@ -820,9 +837,9 @@ function gradeText(){var L=[];if(val('tjs_go_color','std')!=='std')L.push(lab('t
 function askBtn(){var o=form.querySelector('.tjs-order-now');if(!o||form.querySelector('.tjs-go-ask'))return;var a=document.createElement('a');a.className='tjs-go-ask';a.target='_blank';a.rel='noopener';a.textContent='Ask for a price on WhatsApp';o.insertAdjacentElement('afterend',a);}
 /* Budget: every karat, origin and weight of this piece, priced like the page; up to three suggestions. */
 function money(v){var am=topP()&&topP().querySelector('.woocommerce-Price-amount'),s=document.createElement('span');if(!am){s.textContent=fmt(v);return s;}var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d., \s]*\d/,fmt(v));s.appendChild(c);return s;}
-function combos(){var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,ex0=pit?r2(D.price/D.vat):D.price,am=topP()&&topP().querySelector('.woocommerce-Price-amount'),base=am?+am.getAttribute('data-tjs-base'):0,F=base>0?base/ex0:1,nat=q('[data-tjs-go-bnat]',box);
+function combos(){var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,ex0=pit?r2(RU(D.price,pit)/D.vat):RU(D.price,pit),am=topP()&&topP().querySelector('.woocommerce-Price-amount'),base=am?+am.getAttribute('data-tjs-base'):0,F=base>0?base/ex0:1,nat=q('[data-tjs-go-bnat]',box);
  var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}),O=D.d>0?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
- K.forEach(function(k){O.forEach(function(o){C.forEach(function(ct){var vi=r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),inc=pit?vi:r2(vi*D.vat);L.push({k:k,o:o,ct:ct,p:inc*F});});});});return L;}
+ K.forEach(function(k){O.forEach(function(o){C.forEach(function(ct){var vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit),inc=pit?vi:r2(vi*D.vat),ex=pit?r2(vi/D.vat):vi,exs=FXR()?Math.ceil(Math.round(ex*FXR()*100)/1000-1e-9)*10:ex*F;L.push({k:k,o:o,ct:ct,p:exs*inc/ex});});});});return L;}
 function bdesc(x){return x.k+'K '+lab('tjs_go_metal')+(D.d>0?' · '+fct(x.ct)+' ct '+(x.o==='lab'?'lab-grown':'natural'):'');}
 function card(out,t,x){var d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('button'),s=document.createElement('span'),p=document.createElement('span');d.className='tjs-go__bcard';b.textContent=t;u.type='button';u.className='tjs-go__buse';u.textContent='Use this design';s.textContent=bdesc(x);p.appendChild(money(x.p));if(D.vat>1)p.appendChild(document.createTextNode(' incl. VAT'));
  u.addEventListener('click',function(){[['tjs_go_karat',x.k],['tjs_go_origin',x.o],['tjs_go_ct',x.ct]].forEach(function(r){var el=find(r[0],r[1]);if(el)el.checked=true;});upd();u.textContent='Selected';});
@@ -841,13 +858,13 @@ function trust(){qa('.tjs-ai-grid > div').forEach(function(c){var s=c.querySelec
  qa('.tjs-specs__row').forEach(function(r){var t=r.querySelector('dt'),v=r.querySelector('dd');if(t&&v&&t.textContent.trim()==='Metal')v.textContent=val('tjs_go_karat',18)+'K '+lab('tjs_go_metal');});}
 function upd(){
  var k=+val('tjs_go_karat',18),o=val('tjs_go_origin','natural'),ct=+val('tjs_go_ct',D.def.ct),m=val('tjs_go_metal',D.def.metal),sh=val('tjs_go_shape',D.def.shape);
- /* Same rounding as the cart: the price with the choices is rounded including VAT (prices are stored with VAT), then shown without it. */
- var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,vi=r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9);
- var ex=pit?r2(vi/D.vat):vi,ex0=pit?r2(D.price/D.vat):D.price,inc=pit?vi:r2(vi*D.vat),ratio=ex/ex0;
+ /* Same rounding as the cart: the price with the choices is rounded up to the next 10 AED as shown (without VAT), then VAT is added back (prices are stored with VAT). */
+ var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit);
+ var ex=pit?r2(vi/D.vat):vi,ex0=pit?r2(RU(D.price,pit)/D.vat):RU(D.price,pit),inc=pit?vi:r2(vi*D.vat),ratio=ex/ex0;
  var tp=topP(),shown=null,priceText='',am=null;
  if(tp){am=tp.querySelector('.woocommerce-Price-amount');if(am)shown=setAmt(am,ratio);priceText=tp.textContent.replace(/\s+/g,' ').replace(/(\d)([A-Z$])/,'$1 $2').trim();
   if(shown&&D.vat>1){var s=tp.parentNode.querySelector('.tjs-go-incl');if(!s){s=document.createElement('span');s.className='tjs-go-incl';tp.insertAdjacentElement('afterend',s);}
-   var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(shown/ratio*inc/ex0));s.innerHTML='';s.appendChild(c);s.appendChild(document.createTextNode(' incl. '+Math.round((D.vat-1)*100)+'% VAT'));
+   var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(shown*inc/ex));s.innerHTML='';s.appendChild(c);s.appendChild(document.createTextNode(' incl. '+Math.round((D.vat-1)*100)+'% VAT'));
    priceText+=' ('+s.textContent.replace(/\s+/g,' ').replace(/(\d)([A-Z$])/,'$1 $2').trim()+')';}}
  rangeUI();title(k,m,ct,sh);var qt=quote();form.classList.toggle('tjs-go-quote',qt);
  var cur=q('[data-tjs-go-cur]',box);if(cur&&am)cur.textContent=am.textContent.replace(/[\d.,\s ]/g,'')||'AED';

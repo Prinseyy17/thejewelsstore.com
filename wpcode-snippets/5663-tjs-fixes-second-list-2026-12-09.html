@@ -16,6 +16,8 @@ html body #preloader{animation:tjsVeilOut .2s ease 0s forwards!important}
 /* 8. The WhatsApp button: the same slim right-edge tab as the accessibility button, on every screen size (the ID is repeated so this beats the older #tjsWhatsappFloat size rules). */
 html:root body a#tjsWhatsappFloat#tjsWhatsappFloat{right:0!important;left:auto!important;width:24px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:22px 0 0 22px!important;transform:none!important}
 html:root body a#tjsWhatsappFloat#tjsWhatsappFloat svg{width:16px!important;height:16px!important}
+/* 8b. Phones: the home page's right-aligned section links ("Shop all →") stop 10 px short of the edge tabs. */
+@media (max-width:767px){body.home .sec .w>.head{padding-right:10px!important}}
 </style>
 <script id="tjs-fix-0912b-js">
 (function(){
