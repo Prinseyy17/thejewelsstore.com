@@ -3,7 +3,8 @@
  2. Phones: the product cards' cart / wishlist / quick-view icons move to the left of the photo, clear of the WhatsApp and accessibility buttons on the right.
  5. The calling number +971 4 370 8132 is added first, next to +971 50 651 3677 and +971 52 885 4793 (footer, Contact page, menu contact info).
  6. The theme's full-page loading veil fades out after a moment instead of waiting for every image and script to finish.
- 7. The accessibility button is a slim tab on the right edge at every screen size, clear of titles (with the global Footer change to positionUtilityButtons); footer list lines may wrap. -->
+ 7. The accessibility button is a slim tab on the right edge at every screen size, clear of titles (with the global Footer change to positionUtilityButtons); footer list lines may wrap.
+ 8. The WhatsApp button is the same slim tab, below the accessibility tab. -->
 <style id="tjs-fix-0912b">
 @media (max-width:767px){
 html body.single-product .rtwpvg-slider-wrapper .rtwpvg-gallery-image img.rtwpvg-post-image{max-height:min(300px,38vh)!important;width:100%!important;height:auto!important;object-fit:contain!important}
@@ -12,6 +13,9 @@ html body.single-product .rtwpvg-slider-wrapper .swiper-wrapper{height:auto!impo
 }
 html body #preloader{animation:tjsVeilOut .2s ease 0s forwards!important}
 @keyframes tjsVeilOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* 8. The WhatsApp button: the same slim right-edge tab as the accessibility button, on every screen size (the ID is repeated so this beats the older #tjsWhatsappFloat size rules). */
+html:root body a#tjsWhatsappFloat#tjsWhatsappFloat{right:0!important;left:auto!important;width:24px!important;height:44px!important;min-width:0!important;padding:0!important;border-radius:22px 0 0 22px!important;transform:none!important}
+html:root body a#tjsWhatsappFloat#tjsWhatsappFloat svg{width:16px!important;height:16px!important}
 </style>
 <script id="tjs-fix-0912b-js">
 (function(){
