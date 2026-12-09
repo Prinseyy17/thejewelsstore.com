@@ -738,6 +738,19 @@
   "priority": "20",
   "modified": "2026-12-09",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 35390
+  "bytes": 68749
+ },
+ {
+  "id": 5658,
+  "title": "TEMP TJS bespoke setup (one-time) 2026-12-09",
+  "active": false,
+  "type": "php",
+  "location": [
+   "admin_only"
+  ],
+  "priority": "10",
+  "modified": "2026-12-09",
+  "file": "5658-temp-tjs-bespoke-setup-one-time-2026-12-09.php",
+  "bytes": 5300
  }
 ]
