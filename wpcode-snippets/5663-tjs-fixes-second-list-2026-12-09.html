@@ -1,0 +1,28 @@
+<!-- 9 Dec 2026 (second list):
+ 1. Phones: product photos are capped so the name and price show on the first screen (the price + Order now bar is already pinned at the bottom).
+ 2. Phones: the product cards' cart / wishlist / quick-view icons move to the left of the photo, clear of the WhatsApp and accessibility buttons on the right.
+ 5. The calling number +971 4 370 8132 is added first, next to +971 50 651 3677 and +971 52 885 4793 (footer, Contact page, menu contact info).
+ 6. The theme's full-page loading veil fades out after a moment instead of waiting for every image and script to finish. -->
+<style id="tjs-fix-0912b">
+@media (max-width:767px){
+html body.single-product .rtwpvg-slider-wrapper .rtwpvg-gallery-image img.rtwpvg-post-image{max-height:min(300px,38vh)!important;width:100%!important;height:auto!important;object-fit:contain!important}
+html body.single-product .rtwpvg-slider-wrapper .swiper-wrapper{height:auto!important}
+:root body .rtsb-product .rtsb-product-img .rtsb-action-buttons,:root body .rtsb-product .rtsb-product-img .rtsb-action-buttons.horizontal-floating-btn{left:8px!important;right:auto!important}
+}
+html body #preloader{animation:tjsVeilOut .2s ease 0s forwards!important}
+@keyframes tjsVeilOut{to{opacity:0;visibility:hidden;pointer-events:none}}
+</style>
+<script id="tjs-fix-0912b-js">
+(function(){
+var NEW='+971 4 370 8132',TEL='tel:+97143708132';
+function dg(a){return (a.getAttribute('href')||'').replace(/[^0-9]/g,'');}
+function before(a,txt){var li=a.closest('li');var n=(li||a).cloneNode(true);var b=n.tagName==='A'?n:n.querySelector('a');b.href=TEL;b.textContent=txt;b.removeAttribute('target');(li||a).parentNode.insertBefore(n,li||a);}
+/* The menu list and the Contact buttons are filled in by snippet 5537 first (the menu gets its 052 line, the buttons data-tjs-2); after 3 s they are done regardless. */
+function phones(force){
+document.querySelectorAll('.tjs-footer-links, .offcanvas-info').forEach(function(ul){var ls=[].slice.call(ul.querySelectorAll('a[href^="tel:"]'));if(!ls.length||ls.some(function(a){return dg(a)==='97143708132';}))return;if(!force&&ul.classList.contains('offcanvas-info')&&!ls.some(function(a){return dg(a)==='971528854793';}))return;before(ls[0],NEW);});
+var act=document.querySelector('.tjs-contact-actions>div');if(act&&!act.querySelector('a[href="'+TEL+'"]')&&(force||act.getAttribute('data-tjs-2'))){var t=act.querySelector('a[href^="tel:"]');if(t){var c=t.cloneNode(true);c.href=TEL;c.textContent='Call '+NEW;t.parentNode.insertBefore(c,t);}}
+var w=document.querySelector('.elementor-element-2842fea');if(w&&!w.getAttribute('data-tjs-04')){var tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),n;while((n=tw.nextNode())){if(/\+971 52 885 4793/.test(n.nodeValue)&&n.nodeValue.indexOf(NEW)<0){n.nodeValue=n.nodeValue.replace('+971 52 885 4793',NEW+' / +971 52 885 4793');w.setAttribute('data-tjs-04','1');break;}}}
+}
+phones();document.addEventListener('DOMContentLoaded',function(){phones();});window.addEventListener('load',function(){phones();[600,2000].forEach(function(t){setTimeout(phones,t);});setTimeout(function(){phones(true);},3000);});
+})();
+</script>

@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-09",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 69282
+  "bytes": 71274
  },
  {
   "id": 5658,
@@ -752,5 +752,31 @@
   "modified": "2026-12-09",
   "file": "5658-temp-tjs-bespoke-setup-one-time-2026-12-09.php",
   "bytes": 5300
+ },
+ {
+  "id": 5662,
+  "title": "TJS Header retracts on scroll — 2026-12-09",
+  "active": true,
+  "type": "html",
+  "location": [
+   "site_wide_footer"
+  ],
+  "priority": "10",
+  "modified": "2026-12-09",
+  "file": "5662-tjs-header-retracts-on-scroll-2026-12-09.html",
+  "bytes": 1532
+ },
+ {
+  "id": 5663,
+  "title": "TJS Fixes, second list — 2026-12-09",
+  "active": true,
+  "type": "html",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-12-09",
+  "file": "5663-tjs-fixes-second-list-2026-12-09.html",
+  "bytes": 3153
  }
 ]

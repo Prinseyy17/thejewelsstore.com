@@ -1,0 +1,25 @@
+// 9 Dec: checks for the second list (snippet 5663): phone photo height, card icons vs floating buttons, the 04 number, loading veil time. Usage: <tmp> <outdir> <inject-file or ->
+import puppeteer from 'puppeteer-core'; import path from 'path'; import fs from 'fs';
+const [TMP, OUT, INJ] = process.argv.slice(2); const sleep = ms => new Promise(r => setTimeout(r, ms));
+const html = INJ && INJ !== '-' ? fs.readFileSync(INJ, 'utf8') : ''; const css = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/) || [])[1], js = (html.match(/<script[^>]*>([\s\S]*?)<\/script>/) || [])[1];
+const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'fix27-' + Date.now()) });
+const phone = { width: 390, height: 844, isMobile: true, hasTouch: true };
+const open = async (u, vp = phone) => { const p = await br.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.errs = errs; await p.setViewport(vp); await p.goto(u + (u.includes('?') ? '&' : '?') + 'nocache=' + Date.now(), { waitUntil: 'load', timeout: 120000 }); await sleep(3000); if (css) { await p.addStyleTag({ content: css }); await p.addScriptTag({ content: js }); await sleep(800); } return p; };
+const noCookie = p => p.evaluate(() => { const h = document.getElementById('cookiez-banner'); if (h) h.style.display = 'none'; });
+for (const id of [4988, 4844, 4937]) { const p = await open('https://thejewelsstore.com/?p=' + id); await noCookie(p);
+  console.log('photo', id, await p.evaluate(() => { const r = s => { const e = document.querySelector(s); if (!e) return '-'; const b = e.getBoundingClientRect(); return Math.round(b.top + scrollY) + '+' + Math.round(b.height); }; return 'img ' + r('.rtwpvg-slider-wrapper') + ' gallery ' + r('.rtwpvg-wrapper') + ' | title ' + r('h1') + ' | price ' + r('.summary .price, p.price') + ' | bar ' + r('.tjs-mobile-conversion'); }), 'errors', p.errs.length ? p.errs : 'none');
+  if (id === 4988) await p.screenshot({ path: path.join(OUT, 'fix-photo-4988.png') }); await p.close(); }
+{ const p = await open('https://thejewelsstore.com/shop/'); await noCookie(p); await p.evaluate(() => scrollTo(0, 900)); await sleep(1000);
+  console.log('cards', await p.evaluate(() => { const fl = [document.getElementById('tjsWhatsappFloat')].concat([...document.querySelectorAll('body *')].filter(e => e.shadowRoot && getComputedStyle(e).position !== 'static')).filter(Boolean); const R = fl.map(e => e.getBoundingClientRect()).filter(b => b.width > 20);
+    const ctl = [...document.querySelectorAll('.rtsb-action-button-list a, .rtsb-action-button-list button')].map(e => e.getBoundingClientRect()).filter(b => b.width > 10 && b.bottom > 0 && b.top < innerHeight);
+    const hit = ctl.filter(c => R.some(f => c.left < f.right && c.right > f.left && c.top < f.bottom && c.bottom > f.top)).length;
+    return 'floats ' + R.map(b => Math.round(b.left) + ',' + Math.round(b.top) + ' ' + Math.round(b.width)).join(' / ') + ' | icon columns at x ' + [...new Set(ctl.map(c => Math.round(c.left)))].join(',') + ' | icons under a float: ' + hit; }), 'errors', p.errs.length ? p.errs : 'none');
+  await p.screenshot({ path: path.join(OUT, 'fix-cards.png') }); await p.close(); }
+for (const u of ['https://thejewelsstore.com/contact/', 'https://thejewelsstore.com/']) { const p = await open(u);
+  console.log('numbers', u.replace('https://thejewelsstore.com', '') || '/', await p.evaluate(() => JSON.stringify({ footer: [...document.querySelectorAll('.tjs-footer-links a[href^="tel:"]')].map(a => a.textContent.trim()), menu: [...document.querySelectorAll('.offcanvas-info a[href^="tel:"]')].map(a => a.textContent.trim()), contactBtns: [...document.querySelectorAll('.tjs-contact-actions a')].map(a => a.textContent.trim()), contactLine: ((document.querySelector('.elementor-element-2842fea') || {}).innerText || '').replace(/\s+/g, ' ').match(/\+971[^A-Za-z]*/g) })), 'errors', p.errs.length ? p.errs : 'none');
+  if (u.includes('contact')) { await noCookie(p); const el = await p.$('.tjs-contact-actions'); if (el) { await el.scrollIntoView(); await sleep(400); await p.screenshot({ path: path.join(OUT, 'fix-contact.png') }); } } await p.close(); }
+{ const p = await br.newPage(); await p.setViewport(phone); const t0 = Date.now(); let first = 0, gone = 0;
+  const go = p.goto('https://thejewelsstore.com/product-category/rings/?nocache=' + Date.now(), { waitUntil: 'load', timeout: 120000 });
+  for (let i = 0; i < 60 && !gone; i++) { await sleep(100); try { const v = await p.evaluate(() => { const e = document.getElementById('preloader'); if (!e) return 'none'; const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0.05 ? 'on' : 'off'; }); if (v === 'on' && !first) first = Date.now() - t0; if (v !== 'on' && first) gone = Date.now() - t0; } catch (e) {} }
+  await go; console.log('veil', 'shown from', first, 'ms, gone by', gone, 'ms, page load at', Date.now() - t0, 'ms'); await p.close(); }
+await br.close();

@@ -1,0 +1,13 @@
+<!-- 9 Dec 2026: the header slides up out of view while scrolling down and comes back on the first scroll up. The theme's headroom script already adds headroom--unpinned / --pinned; this acts on it. margin-top is used because two older scripts set the header's top inline. The shop filter and product details panel move up into the freed space. -->
+<style id="tjs-header-retract">
+html body header#masthead.headroom{transition:margin-top .28s ease!important}
+html body header#masthead.headroom.headroom--unpinned.headroom--not-top:not(:focus-within){margin-top:calc(-1 * var(--tjs-hdr-h, 150px) - 40px)!important}
+html body .elementor-element-df2ea54,html body.single-product .elementor-434 .elementor-element-11c5887{transition:top .28s ease!important}
+html body:has(header#masthead.headroom--unpinned.headroom--not-top:not(:focus-within)).woocommerce.archive .elementor-element-df2ea54{top:12px!important}
+html body.single-product:has(header#masthead.headroom--unpinned.headroom--not-top:not(:focus-within)) .elementor-434 .elementor-element-11c5887{top:24px!important}
+</style>
+<script id="tjs-header-retract-js">
+(function(){var h=document.getElementById('masthead');if(!h)return;var q=0;
+function set(){q=0;if(h.classList.contains('headroom--unpinned'))return;var v=h.offsetHeight;if(v>0)document.documentElement.style.setProperty('--tjs-hdr-h',v+'px');}
+set();addEventListener('resize',set);addEventListener('load',set);addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(set);},{passive:true});})();
+</script>
