@@ -802,6 +802,8 @@ function bud(){var out=q('[data-tjs-go-bout]',box),bi=q('#tjsGoBudget',box);if(!
  picks.forEach(function(pk){var key=pk[1].k+'|'+pk[1].o+'|'+pk[1].ct;if(seen[key]){seen[key].push(pk[0]);return;}seen[key]=[pk[0]];pk.push(seen[key]);});
  picks.forEach(function(pk){if(pk[2])card(out,pk[2].join(' · '),pk[1]);});}
 function budInit(){var bi=q('#tjsGoBudget',box),bn=q('[data-tjs-go-bnat]',box);if(bi)bi.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();bud();}});if(bn)bn.addEventListener('change',function(){if(q('[data-tjs-go-bout]',box).childNodes.length)bud();});}
+/* The "Metal" trust tile under the buttons (snippet 5537, from the description) follows the chosen karat and colour. */
+function trust(){qa('.tjs-ai-grid > div').forEach(function(c){var s=c.querySelector('span'),b=c.querySelector('b');if(!s||!b||s.textContent!=='Metal')return;b.textContent=val('tjs_go_karat',18)+'K '+lab('tjs_go_metal').toLowerCase();});}
 function upd(){
  var k=+val('tjs_go_karat',18),o=val('tjs_go_origin','natural'),ct=+val('tjs_go_ct',D.def.ct),m=val('tjs_go_metal',D.def.metal),sh=val('tjs_go_shape',D.def.shape);
  /* Same rounding as the cart: the price with the choices is rounded including VAT (prices are stored with VAT), then shown without it. */
@@ -824,7 +826,7 @@ function upd(){
  cmp();
  var b=bar(),bs=b.querySelector('[data-tjs-go-bar]');if(bs&&tp)bs.innerHTML=tp.innerHTML;var bl=b.querySelector('a');if(bl)bl.textContent=qt?'ASK ON WHATSAPP':'ORDER NOW';
  var no=q('[data-tjs-go-no]',box);if(no)no.textContent='Design no. '+code();
- diff(am,shown);lastPrice=priceText;
+ diff(am,shown);lastPrice=priceText;trust();
  wa(priceText);
 }
 function fold(){var on=phone.matches;box.classList.toggle('is-fold',on);qa('.tjs-go__row',box).forEach(function(r){if(!on)r.classList.add('is-open');else if(!r.hasAttribute('data-fold')){r.setAttribute('data-fold','1');r.classList.remove('is-open');}q('.tjs-go__head',r).setAttribute('aria-expanded',r.classList.contains('is-open')?'true':'false');});}
@@ -844,6 +846,7 @@ function lift(){var b=q('.tjs-go-bar'),cs=b&&getComputedStyle(b),h=cs&&cs.displa
   if(!e.hasAttribute('data-tjs-lift')){e.setAttribute('data-tjs-lift','1');new MutationObserver(lift).observe(e,{attributes:true,attributeFilter:['style']});}});}
 window.addEventListener('resize',lift);window.addEventListener('load',lift);[300,1200,2500,5000,9000].forEach(function(t){setTimeout(lift,t);});
 editNote();sizeHelp();renderSaved();askBtn();budInit();fold();upd();
+[600,1500,3500,8000].forEach(function(t){setTimeout(trust,t);});window.addEventListener('load',function(){[0,900,2700].forEach(function(t){setTimeout(trust,t);});});
 window.addEventListener('load',upd);[1600,3200].forEach(function(t){setTimeout(upd,t);});
 })();
 </script>
