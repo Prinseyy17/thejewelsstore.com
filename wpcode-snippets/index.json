@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-08",
+  "modified": "2026-12-09",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 32784
+  "bytes": 33018
  },
  {
   "id": 5391,
@@ -712,7 +712,7 @@
   "priority": "10",
   "modified": "2026-12-08",
   "file": "5537-tjs-page-polish-2-faq-silver-strip-product-icons-contact-hours-old-men.php",
-  "bytes": 69647
+  "bytes": 69687
  },
  {
   "id": 5629,
@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-09",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 73030
+  "bytes": 73803
  },
  {
   "id": 5658,
@@ -791,5 +791,31 @@
   "modified": "2026-12-09",
   "file": "5664-tjs-prices-round-up-to-10-2026-12-09.php",
   "bytes": 3599
+ },
+ {
+  "id": 5668,
+  "title": "TJS Collections, Offers & Holiday Specials — 2026-12-09",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-09",
+  "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
+  "bytes": 26652
+ },
+ {
+  "id": 5676,
+  "title": "TJS Motion & UX principles — 2026-12-09",
+  "active": true,
+  "type": "html",
+  "location": [
+   "site_wide_footer"
+  ],
+  "priority": "20",
+  "modified": "2026-12-09",
+  "file": "5676-tjs-motion-ux-principles-2026-12-09.html",
+  "bytes": 12197
  }
 ]

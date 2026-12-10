@@ -206,7 +206,7 @@ b.addEventListener('click',function(){var on=!a.classList.contains('tjs-open');a
 }
 /* 7. Silver from AED X */
 function fromText(lead){var f=el('span');f.appendChild(document.createTextNode(lead));
-if(D.from>0){var pr=el('span','tjs-from-price');pr.appendChild(document.createTextNode(', from '));pr.appendChild(el('b','',money(D.from)));pr.appendChild(document.createTextNode(' + VAT'));f.appendChild(pr);}
+if(D.from>0){var pr=el('span','tjs-from-price');pr.appendChild(document.createTextNode(', from '));pr.appendChild(el('b','',money(D.from)));/* 9 Dec: no "+ VAT" after the price (owner: "Hide the \"+ VAT\" text next to prices"). */f.appendChild(pr);}
 return f;}
 function silverStrip(){
 /* shown on Shop and on the Silver and Gold category pages (and their sub-categories) */

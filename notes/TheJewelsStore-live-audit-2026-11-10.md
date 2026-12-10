@@ -1529,3 +1529,54 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - Product page: 2,430 AED + VAT (2,551.50 incl.). 22K: 2,730 + VAT.
   - Cart for the 22K ring: 2,730 + 136.50 VAT = 2,866.50 AED, or $750 + $37.50 = $787.50.
   - No JS errors. No order placed.
+
+- **9 Dec (evening, later): no "+ VAT" next to prices (owner: "Hide the \"+ VAT\" text next to prices").** Two changes. WooCommerce › Settings › Tax › "Price display suffix" was "+ VAT" and is now empty (REST `woocommerce_price_display_suffix`; undo by setting it back to `+ VAT`). Snippet 5537's Shop/home silver strip no longer adds " + VAT" after "from AED X" (checksum 3757352595 → 2284724782). Unchanged:
+  - Prices are still shown without VAT, and VAT is still added at checkout.
+  - The product page keeps its "2,551.50 AED incl. 5% VAT" line.
+  - Cart and checkout keep "(ex. VAT)" and the VAT row.
+
+  Guest check in AED and USD (`ru31.mjs`): shop cards and product page show "2,430 AED" / "$670" with no suffix. No JS errors.
+  - **Flagged to the owner:** UAE rules expect consumer prices to be shown VAT-inclusive. With the suffix gone, shop cards no longer say the price is before VAT.
+
+- **9–10 Dec: collection pages, sales and holiday specials, and the motion/UX layer.** Owner's list: a higher-purity 21K–22K gold page, discounted-jewellery pages, holiday-special pages, sales on chosen items (for example solitaire rings), and sales tied to holidays, each reached from the homepage with its own video. Owner's answers: "Find in online please" (videos), "Build it, no live sale yet" (sales), holidays = Christmas & New Year, Ramadan & Eid al-Fitr, Eid al-Adha and UAE National Day, and "Yes, download all three" (videos). Then: "Act as a senior UI/UX designer and apply these as well", followed by nine principles (listed below).
+  - **Videos (free Pexels licence, uploaded to Media):**
+    - 5665 molten gold (portrait, 3.8 MB)
+    - 5666 gift wrapping (portrait, 5.4 MB)
+    - 5667 gold bokeh lights (landscape, 1.1 MB)
+  - **New PHP snippet 5668 "TJS Collections, Offers & Holiday Specials — 2026-12-09"** (Run Everywhere, checksum 2887017962, repo `wpcode-snippets/5668-…php`).
+    - Admin page: **WooCommerce › Sales & holidays** (`page=tjs-sales`), with item sale rules (product IDs, name words or `cat:slug`, a % off, always or during one holiday) and editable holiday dates. Defaults:
+      - Christmas & New Year 15 Dec – 2 Jan 2027
+      - Ramadan & Eid al-Fitr 8 Feb – 12 Mar 2027
+      - Eid al-Adha 15–19 May 2027
+      - UAE National Day 30 Nov – 3 Dec 2027
+
+      The one example rule ("Solitaire rings", 10 %) is **off**, so **no sale is live** and no price changed.
+    - A rule that is on sets WooCommerce's sale price at priority 0, before the round-up-to-10 (5664) and the currency switcher. Shop, product, cart and checkout therefore show the crossed-out price and the sale price, rounded the same way as everything else.
+    - An hourly check clears the SiteGround cache when a holiday starts or ends.
+    - Shortcode `[tjs_cx page="purity|offers|holiday"]`.
+  - **New pages:**
+    - `/higher-purity-gold/` (5669): the newest 24 gold pieces with their 22K price; each card links to the piece with 22K preselected.
+    - `/offers/` (5670): pieces with an active sale, otherwise "No offers right now".
+    - `/holiday-specials/` (5671): the four holidays with dates, and holiday-sale pieces when one is running.
+
+    Each page has a split hero: the copy on the left and the video in a rounded frame on the right; on phones the video fills the hero behind the text. Videos load only when on screen, pause off screen, and stay still under reduce motion or data saver.
+  - **Homepage (5388, checksum 2483336080):** a new "Purity, offers & seasons" row after the hero, with three video tiles linking to the three pages. The tile under the pointer widens.
+  - **Product page (5635, checksum 2665867572):** when an item is on sale, the sale price and the "incl. VAT" line follow the karat, origin and carat choices (`D.off`).
+  - **New HTML snippet 5676 "TJS Motion & UX principles — 2026-12-09"** (site-wide footer, priority 20, checksum 2600579809). All motion is off under "reduce motion". Undo by deactivating the snippet. The nine principles:
+    1. **Pulse to confirm:** Add to cart, Save design, Copy link and wishlist pulse once, and the header counters pulse when they change.
+    2. **Expand the same element:** cross-page view transitions. A home tile's video grows into the page hero, and a card photo grows into the product photo (Chrome, Edge, Safari 18; other browsers just load the page).
+    3. **Crossfade icons with blur:** toggle icons fade in from a blur when their state changes.
+    4. **Rubberband past the edge:** sideways rows stretch slightly past their ends on touch, then spring back.
+    5. **Reveal with masks:** headings, tiles and card photos below the fold are revealed by a sliding mask. Nothing visible on load is hidden; a 4-second fallback reveals anything left.
+    6. **Stage the focus:** collection heroes enter in sequence. Hovering a product card dims the other cards. On phones, the open product option stays bright and the others dim.
+    7. **Fitts's law:** larger invisible hit areas on card icon buttons, quantity buttons, the WhatsApp tab and "Shop all" links.
+    8. **Hick's law:** on phones only one product option panel is open at a time (on desktop all of them stay open).
+    9. **Doherty threshold:** links are prefetched when the pointer rests on them (Speculation Rules; never cart, checkout, account, admin or URLs with a query), buttons react on press, and Add to cart shows a spinner at once (cleared after 8 s at most).
+  - **Guest checks** (`site-checks/lib/cx32.mjs`, `ux34.mjs`; 1280 px and 390 px):
+    - All three videos load and play on the home page and on each page.
+    - The 21K–22K page shows 24 cards (for example "In 22K: 7,040 AED").
+    - Offers and Holiday specials show their empty states.
+    - No sideways scrolling and no JS errors.
+    - All masked items reveal while scrolling.
+    - Prices are unchanged: cart for the 22K ring = 2,730 + 136.50 = 2,866.50 AED, or $750 + $37.50 = $787.50. No order placed.
+  - **Not tested live:** a sale actually running. No rule is on, and switching one on would change real prices; it needs the owner's go-ahead.

@@ -1,0 +1,413 @@
+/**
+ * TJS Collections, Offers & Holiday Specials — 2026-12-09 (WPCode PHP snippet, Run Everywhere).
+ * Owner's list: homepage hero links, each to its own page with its own video: a 21K–22K higher-purity gold page,
+ * a discounted-jewellery page and a holiday-specials page; sales on specific pieces (e.g. solitaire rings) and on
+ * specific pieces for specific holidays (Christmas, Ramadan, ...). Owner: "Build it, no live sale yet"; holidays:
+ * Christmas & New Year, Ramadan & Eid al-Fitr, Eid al-Adha, UAE National Day. Videos: Pexels (free licence), Media
+ * 5665 (molten gold), 5666 (gift wrap), 5667 (gold bokeh).
+ *
+ * 1. Sales: WooCommerce › Sales & holidays. Each rule = pieces (product IDs, words in the name such as "solitaire",
+ *    or cat:category-slug, comma-separated), % off, and when (always, or during one holiday), with an on/off switch.
+ *    Nothing is discounted until a rule is switched on. The sale price is the price minus the %, then rounded up to the
+ *    next 10 like every price (snippet 5664), so the shop shows the usual crossed-out price. The highest % wins.
+ *    Holiday dates are editable there (Ramadan and the Eids follow the moon: update them each year).
+ * 2. Pages: [tjs_cx page="purity|offers|holiday"] — a video hero and the pieces: 21K–22K = every piece the gold
+ *    options can make in 22K, with its 22K price and a link that opens it in 22K; Offers = pieces on sale now;
+ *    Holiday specials = the holiday running now (or the next ones, with dates) and its pieces.
+ * 3. Homepage: tjs_cx_home_tiles() prints the three video tiles under the hero (called from snippet 5388).
+ * The page cache is purged when a holiday starts or ends, and when the settings are saved.
+ * Undo: switch the snippet off (prices go back to normal; the pages show their shortcode text until removed).
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! function_exists( 'tjs_cx_opts' ) ) {
+
+	function tjs_cx_holiday_defaults() {
+		return array(
+			'xmas'    => array( 'name' => 'Christmas & New Year', 'from' => '2026-12-15', 'to' => '2027-01-02' ),
+			'ramadan' => array( 'name' => 'Ramadan & Eid al-Fitr', 'from' => '2027-02-08', 'to' => '2027-03-12' ),
+			'adha'    => array( 'name' => 'Eid al-Adha', 'from' => '2027-05-15', 'to' => '2027-05-19' ),
+			'uae'     => array( 'name' => 'UAE National Day', 'from' => '2027-11-30', 'to' => '2027-12-03' ),
+		);
+	}
+
+	function tjs_cx_opts() {
+		$o = get_option( 'tjs_cx', array() );
+		$o = is_array( $o ) ? $o : array();
+		$h = tjs_cx_holiday_defaults();
+		foreach ( $h as $k => $d ) {
+			if ( ! empty( $o['holidays'][ $k ]['from'] ) ) {
+				$h[ $k ]['from'] = $o['holidays'][ $k ]['from'];
+			}
+			if ( ! empty( $o['holidays'][ $k ]['to'] ) ) {
+				$h[ $k ]['to'] = $o['holidays'][ $k ]['to'];
+			}
+		}
+		$rules = isset( $o['rules'] ) && is_array( $o['rules'] ) ? $o['rules'] : array(
+			array( 'label' => 'Solitaire rings', 'match' => 'solitaire', 'pct' => 10, 'when' => 'always', 'on' => 0 ),
+		);
+		return array( 'holidays' => $h, 'rules' => $rules );
+	}
+
+	function tjs_cx_today() {
+		return wp_date( 'Y-m-d' );
+	}
+
+	/* Holiday key running today, or ''. */
+	function tjs_cx_active_holiday() {
+		static $a = null;
+		if ( null !== $a ) {
+			return $a;
+		}
+		$a = '';
+		$t = tjs_cx_today();
+		foreach ( tjs_cx_opts()['holidays'] as $k => $h ) {
+			if ( $h['from'] <= $t && $t <= $h['to'] ) {
+				$a = $k;
+				break;
+			}
+		}
+		return $a;
+	}
+
+	function tjs_cx_rule_live( $r ) {
+		if ( empty( $r['on'] ) || (float) $r['pct'] <= 0 ) {
+			return false;
+		}
+		return 'always' === $r['when'] || $r['when'] === tjs_cx_active_holiday();
+	}
+
+	function tjs_cx_rule_matches( $r, $product ) {
+		$id   = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+		$name = strtolower( $product->get_name() );
+		foreach ( array_filter( array_map( 'trim', explode( ',', (string) $r['match'] ) ) ) as $tok ) {
+			if ( ctype_digit( $tok ) && (int) $tok === $id ) {
+				return true;
+			}
+			if ( 0 === strpos( $tok, 'cat:' ) && has_term( substr( $tok, 4 ), 'product_cat', $id ) ) {
+				return true;
+			}
+			if ( ! ctype_digit( $tok ) && 0 !== strpos( $tok, 'cat:' ) && false !== strpos( $name, strtolower( $tok ) ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/* % off for a product right now (0 = none). $holiday = only rules for that holiday (for the holiday page). */
+	function tjs_cx_pct( $product, $holiday = null ) {
+		static $cache = array();
+		if ( ! is_object( $product ) ) {
+			return 0;
+		}
+		$key = $product->get_id() . '|' . ( null === $holiday ? '' : $holiday );
+		if ( isset( $cache[ $key ] ) ) {
+			return $cache[ $key ];
+		}
+		$best = 0;
+		foreach ( tjs_cx_opts()['rules'] as $r ) {
+			$ok = null === $holiday ? tjs_cx_rule_live( $r ) : ( ! empty( $r['on'] ) && $r['when'] === $holiday && (float) $r['pct'] > 0 );
+			if ( $ok && tjs_cx_rule_matches( $r, $product ) ) {
+				$best = max( $best, min( 90, (float) $r['pct'] ) );
+			}
+		}
+		return $cache[ $key ] = $best;
+	}
+
+	/* Sale price and price, before the rounding (snippet 5664, priority 1) and the currency switcher. */
+	function tjs_cx_sale_price( $sale, $product ) {
+		$pct = tjs_cx_pct( $product );
+		if ( $pct <= 0 ) {
+			return $sale;
+		}
+		$reg = (float) $product->get_regular_price( 'edit' );
+		return $reg > 0 ? (string) round( $reg * ( 1 - $pct / 100 ), 2 ) : $sale;
+	}
+	function tjs_cx_price( $price, $product ) {
+		$pct = tjs_cx_pct( $product );
+		if ( $pct <= 0 || '' === $price || ! is_numeric( $price ) || (float) $price <= 0 ) {
+			return $price;
+		}
+		return (string) round( (float) $price * ( 1 - $pct / 100 ), 2 );
+	}
+	foreach ( array( 'woocommerce_product_get_sale_price', 'woocommerce_product_variation_get_sale_price' ) as $tjs_cx_h ) {
+		add_filter( $tjs_cx_h, 'tjs_cx_sale_price', 0, 2 );
+	}
+	foreach ( array( 'woocommerce_product_get_price', 'woocommerce_product_variation_get_price' ) as $tjs_cx_h ) {
+		add_filter( $tjs_cx_h, 'tjs_cx_price', 0, 2 );
+	}
+	unset( $tjs_cx_h );
+
+	/* Purge the page cache when a holiday starts or ends (checked hourly), so cached pages show the right prices. */
+	function tjs_cx_purge() {
+		if ( function_exists( 'sg_cachepress_purge_everything' ) ) {
+			sg_cachepress_purge_everything();
+		} elseif ( function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache();
+		}
+	}
+	add_action( 'init', function () {
+		if ( ! wp_next_scheduled( 'tjs_cx_hourly' ) ) {
+			wp_schedule_event( time() + 300, 'hourly', 'tjs_cx_hourly' );
+		}
+	} );
+	add_action( 'tjs_cx_hourly', function () {
+		$now = tjs_cx_active_holiday();
+		if ( get_option( 'tjs_cx_last_holiday', '' ) !== $now ) {
+			update_option( 'tjs_cx_last_holiday', $now, false );
+			tjs_cx_purge();
+		}
+	} );
+
+	/* ---------- Settings: WooCommerce › Sales & holidays ---------- */
+	add_action( 'admin_menu', function () {
+		add_submenu_page( 'woocommerce', 'Sales & holidays', 'Sales & holidays', 'manage_woocommerce', 'tjs-sales', 'tjs_cx_page' );
+	}, 60 );
+
+	add_action( 'admin_post_tjs_cx_save', function () {
+		if ( ! current_user_can( 'manage_woocommerce' ) || ! check_admin_referer( 'tjs_cx_save' ) ) {
+			wp_die( 'Not allowed.' );
+		}
+		$in  = wp_unslash( $_POST );
+		$out = array( 'holidays' => array(), 'rules' => array() );
+		foreach ( tjs_cx_holiday_defaults() as $k => $d ) {
+			$f = isset( $in['h'][ $k ]['from'] ) ? sanitize_text_field( $in['h'][ $k ]['from'] ) : $d['from'];
+			$t = isset( $in['h'][ $k ]['to'] ) ? sanitize_text_field( $in['h'][ $k ]['to'] ) : $d['to'];
+			$out['holidays'][ $k ] = array(
+				'from' => preg_match( '/^\d{4}-\d{2}-\d{2}$/', $f ) ? $f : $d['from'],
+				'to'   => preg_match( '/^\d{4}-\d{2}-\d{2}$/', $t ) ? $t : $d['to'],
+			);
+		}
+		$whens = array_merge( array( 'always' ), array_keys( tjs_cx_holiday_defaults() ) );
+		foreach ( ( isset( $in['r'] ) && is_array( $in['r'] ) ? $in['r'] : array() ) as $r ) {
+			$match = isset( $r['match'] ) ? sanitize_text_field( $r['match'] ) : '';
+			if ( '' === trim( $match ) ) {
+				continue;
+			}
+			$out['rules'][] = array(
+				'label' => isset( $r['label'] ) ? sanitize_text_field( $r['label'] ) : '',
+				'match' => $match,
+				'pct'   => max( 0, min( 90, (float) ( isset( $r['pct'] ) ? $r['pct'] : 0 ) ) ),
+				'when'  => isset( $r['when'] ) && in_array( $r['when'], $whens, true ) ? $r['when'] : 'always',
+				'on'    => empty( $r['on'] ) ? 0 : 1,
+			);
+		}
+		update_option( 'tjs_cx', $out, false );
+		tjs_cx_purge();
+		wp_safe_redirect( admin_url( 'admin.php?page=tjs-sales&saved=1' ) );
+		exit;
+	} );
+
+	function tjs_cx_page() {
+		$o     = tjs_cx_opts();
+		$rules = $o['rules'];
+		$rules[] = array( 'label' => '', 'match' => '', 'pct' => '', 'when' => 'always', 'on' => 0 );
+		$rules[] = array( 'label' => '', 'match' => '', 'pct' => '', 'when' => 'always', 'on' => 0 );
+		$act   = tjs_cx_active_holiday();
+		echo '<div class="wrap"><h1>Sales &amp; holidays</h1>';
+		if ( isset( $_GET['saved'] ) ) {
+			echo '<div class="notice notice-success"><p>Saved. The page cache was cleared.</p></div>';
+		}
+		echo '<p>Each sale applies to the pieces it names: product IDs, words in the product name (for example <code>solitaire</code>), or <code>cat:category-slug</code>, separated by commas. The sale price is the price minus the %, rounded up to the next 10 AED like every price. Only rules that are switched on count; the highest % wins. Pages: <a href="' . esc_url( home_url( '/offers/' ) ) . '" target="_blank">Offers</a> · <a href="' . esc_url( home_url( '/holiday-specials/' ) ) . '" target="_blank">Holiday specials</a> · <a href="' . esc_url( home_url( '/higher-purity-gold/' ) ) . '" target="_blank">21K &amp; 22K gold</a>.</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="tjs_cx_save">';
+		wp_nonce_field( 'tjs_cx_save' );
+		echo '<h2>Sales</h2><table class="widefat striped" style="max-width:1100px"><thead><tr><th>On</th><th>Name (for you)</th><th>Pieces</th><th>% off</th><th>When</th><th>Pieces now</th></tr></thead><tbody>';
+		foreach ( $rules as $i => $r ) {
+			$n = '';
+			if ( '' !== $r['match'] ) {
+				$c = 0;
+				foreach ( wc_get_products( array( 'status' => 'publish', 'limit' => -1 ) ) as $p ) {
+					if ( tjs_cx_rule_matches( $r, $p ) ) {
+						$c++;
+					}
+				}
+				$n = $c . ( tjs_cx_rule_live( $r ) ? ' · live now' : '' );
+			}
+			echo '<tr><td><input type="checkbox" name="r[' . (int) $i . '][on]" value="1"' . checked( ! empty( $r['on'] ), true, false ) . '></td>';
+			echo '<td><input type="text" name="r[' . (int) $i . '][label]" value="' . esc_attr( $r['label'] ) . '"></td>';
+			echo '<td><input type="text" class="regular-text" name="r[' . (int) $i . '][match]" value="' . esc_attr( $r['match'] ) . '" placeholder="solitaire, 4844, cat:rings"></td>';
+			echo '<td><input type="number" min="0" max="90" step="1" style="width:70px" name="r[' . (int) $i . '][pct]" value="' . esc_attr( $r['pct'] ) . '"></td><td><select name="r[' . (int) $i . '][when]"><option value="always">Always</option>';
+			foreach ( $o['holidays'] as $k => $h ) {
+				echo '<option value="' . esc_attr( $k ) . '"' . selected( $r['when'], $k, false ) . '>During ' . esc_html( $h['name'] ) . '</option>';
+			}
+			echo '</select></td><td>' . esc_html( $n ) . '</td></tr>';
+		}
+		echo '</tbody></table><p class="description">Clear the Pieces box to delete a rule. Two empty rows are added each time you save.</p>';
+		echo '<h2>Holiday dates</h2><table class="widefat striped" style="max-width:700px"><thead><tr><th>Holiday</th><th>From</th><th>To</th><th></th></tr></thead><tbody>';
+		foreach ( $o['holidays'] as $k => $h ) {
+			echo '<tr><td>' . esc_html( $h['name'] ) . '</td><td><input type="date" name="h[' . esc_attr( $k ) . '][from]" value="' . esc_attr( $h['from'] ) . '"></td><td><input type="date" name="h[' . esc_attr( $k ) . '][to]" value="' . esc_attr( $h['to'] ) . '"></td><td>' . ( $act === $k ? '<b>Running now</b>' : '' ) . '</td></tr>';
+		}
+		echo '</tbody></table><p class="description">Ramadan and the Eids follow the moon: check the dates each year.</p>';
+		submit_button( 'Save' );
+		echo '</form></div>';
+	}
+
+	/* ---------- Pages and homepage tiles ---------- */
+	function tjs_cx_pages() {
+		return array(
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5665, 'eyebrow' => 'Higher purity gold', 'title' => '21K & 22K gold', 'tile' => 'Your piece in 21K or 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 21K or 22K, made to order.' ),
+			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5666, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
+			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
+		);
+	}
+
+	function tjs_cx_video_url( $id ) {
+		$u = wp_get_attachment_url( $id );
+		return $u ? $u : '';
+	}
+
+	function tjs_cx_css() {
+		static $done = false;
+		if ( $done ) {
+			return '';
+		}
+		$done = true;
+		return '<style id="tjs-cx-css">
+.tjscx{--ink:#173B38;--deep:#05302B;--gold:#F2C84B;--gold-ink:#7A5A1C;--cream:#FBF7EF;--line:#ECE3D2;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif}
+.tjscx .w{max-width:1240px;margin:0 auto;padding:0 40px}
+.tjscx .serif{font-family:Philosopher,"Cormorant Garamond",Georgia,serif;font-weight:700}
+.tjscx .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink)}
+.tjscx .cx-hero{position:relative;overflow:hidden;background:var(--deep);color:#fff}
+.tjscx .cx-hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:56px}
+.tjscx .cx-hero .frame{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;max-width:440px;justify-self:end;border-radius:28px;overflow:hidden;background:#0B3F38;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tjscx .cx-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;view-transition-name:var(--vt,none)}
+.tjscx .cx-hero .copy{position:relative;z-index:1}
+.tjscx .cx-hero .eyebrow{color:#FBE9B4}
+.tjscx .cx-hero h1{font-size:clamp(36px,5vw,60px);line-height:1.05;margin:0 0 14px;color:#fff;text-wrap:balance}
+.tjscx .cx-hero p.lead{max-width:56ch;font-size:18px;line-height:1.55;margin:0;color:#F3EEE3}
+.tjscx .cx-body{padding:56px 0 72px}
+.tjscx .cx-note{max-width:70ch;font-size:16px;line-height:1.6;margin:0 0 28px}
+.tjscx .cx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tjscx .card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.tjscx .card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#F4EEE2}
+.tjscx .card .b{padding:16px;display:flex;flex-direction:column;gap:6px;flex-grow:1}
+.tjscx .card .t{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--gold-ink);text-transform:uppercase}
+.tjscx .card .n{font-size:15px;font-weight:600;line-height:1.35;text-decoration:none;color:var(--ink)}
+.tjscx .card .p{font-size:15px;font-weight:700}
+.tjscx .card .p del{opacity:.55;font-weight:500;margin-right:6px}
+.tjscx .card .p ins{text-decoration:none}
+.tjscx .card .go{margin-top:auto;display:inline-flex;justify-content:center;align-items:center;min-height:44px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;background:var(--ink);color:#fff}
+.tjscx .badge{align-self:flex-start;background:var(--gold);color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:3px 10px}
+.tjscx .empty{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:720px}
+.tjscx .empty h2{margin:0 0 8px;font-size:26px}
+.tjscx .empty p{margin:0 0 16px;line-height:1.6}
+.tjscx .hol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 32px}
+.tjscx .hol div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.tjscx .hol b{display:block;font-size:15px}
+.tjscx .hol span{font-size:13px;color:#4A5F5C}
+.tjscx .hol .now{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,200,75,.45)}
+.tjscx .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff!important}
+@media (max-width:1024px){.tjscx .cx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tjscx .hol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.tjscx .cx-hero .w{display:block;padding-top:220px;padding-bottom:36px}.tjscx .cx-hero .frame{position:absolute;inset:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}.tjscx .cx-hero .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,38,34,.95) 0%,rgba(4,38,34,.55) 50%,rgba(4,38,34,.1) 100%)}.tjscx .w{padding:0 18px}.tjscx .cx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tjscx .card .b{padding:12px}.tjscx .card .n{font-size:14px}.tjscx .cx-hero{min-height:min(72vh,560px)}.tjscx .cx-hero p.lead{font-size:16px}.tjscx .cx-body{padding:36px 0 56px}}
+.tjsh2 .cx-tiles{display:flex;gap:16px;height:clamp(280px,34vw,400px)}
+.tjsh2 .cx-tile{position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;background:#05302B;color:#fff;text-decoration:none;display:flex;align-items:flex-end;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.tjsh2 .cx-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tjsh2 .cx-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,38,34,.86) 0%,rgba(4,38,34,.2) 60%,rgba(4,38,34,.05) 100%)}
+.tjsh2 .cx-tile .c{position:relative;z-index:1;padding:22px}
+.tjsh2 .cx-tile .k{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FBE9B4;margin-bottom:6px}
+.tjsh2 .cx-tile b{display:block;font-family:Philosopher,"Cormorant Garamond",Georgia,serif;font-size:clamp(20px,2.2vw,28px);line-height:1.15}
+.tjsh2 .cx-tile .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.06em;color:#FBE9B4}
+@media (hover:hover) and (min-width:768px){.tjsh2 .cx-tiles:hover .cx-tile{flex-grow:.8}.tjsh2 .cx-tiles .cx-tile:hover,.tjsh2 .cx-tiles .cx-tile:focus-visible{flex-grow:1.6}.tjsh2 .cx-tile:hover video{transform:scale(1.04)}}
+@media (max-width:767px){.tjsh2 .cx-tiles{flex-direction:column;height:auto}.tjsh2 .cx-tile{min-height:180px}}
+@media (prefers-reduced-motion:reduce){.tjsh2 .cx-tile,.tjsh2 .cx-tile video{transition:none}}
+</style>';
+	}
+
+	/* Videos load and play only while visible; still frame when the visitor prefers less motion or saves data. */
+	function tjs_cx_video_js() {
+		static $done = false;
+		if ( $done ) {
+			return '';
+		}
+		$done = true;
+		return '<script id="tjs-cx-video">(function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;var vs=[].slice.call(document.querySelectorAll("video[data-cx-src]"));if(!vs.length)return;function load(v){if(!v.src){v.src=v.getAttribute("data-cx-src");}}
+if(!("IntersectionObserver" in window)){vs.forEach(function(v){load(v);if(!rm&&!sd){var p=v.play();if(p&&p.catch)p.catch(function(){});}});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);if(rm||sd){v.preload="metadata";return;}var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused){v.pause();}});},{rootMargin:"200px"});vs.forEach(function(v){io.observe(v);});})();</script>';
+	}
+
+	function tjs_cx_home_tiles() {
+		$h = '';
+		foreach ( tjs_cx_pages() as $k => $p ) {
+			$h .= '<a class="cx-tile" href="' . esc_url( $p['url'] ) . '" data-cx="' . esc_attr( $k ) . '"><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-cx-src="' . esc_url( tjs_cx_video_url( $p['video'] ) ) . '" style="view-transition-name:none"></video><span class="c"><span class="k">' . esc_html( $p['eyebrow'] ) . '</span><b>' . esc_html( $p['tile'] ) . '</b><span class="go">Explore →</span></span></a>';
+		}
+		return tjs_cx_css() . '<section class="sec" id="tjsh2-collections" style="padding-bottom:16px"><div class="w"><div class="head"><div><p class="eyebrow">Collections</p><h2 class="serif">Purity, offers &amp; seasons</h2></div></div><div class="cx-tiles">' . $h . '</div></div></section>' . tjs_cx_video_js();
+	}
+
+	function tjs_cx_card( $p, $tag, $price_html, $url, $cta, $badge = '' ) {
+		$img = wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_thumbnail' );
+		return '<article class="card"><a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true"><img src="' . esc_url( $img ? $img : wc_placeholder_img_src() ) . '" alt="" loading="lazy" decoding="async" width="600" height="600"></a><div class="b">'
+			. ( $badge ? '<span class="badge">' . esc_html( $badge ) . '</span>' : '' )
+			. '<span class="t">' . esc_html( $tag ) . '</span><a class="n" href="' . esc_url( $url ) . '">' . esc_html( '22K gold' === $tag ? trim( preg_replace( '/\b(9|14|18)K\s+/i', '', $p->get_name() ) ) : $p->get_name() ) . '</a><span class="p">' . wp_kses_post( $price_html ) . '</span><a class="go" href="' . esc_url( $url ) . '">' . esc_html( $cta ) . '</a></div></article>';
+	}
+
+	function tjs_cx_products() {
+		return wc_get_products( array( 'status' => 'publish', 'limit' => -1, 'visibility' => 'catalog', 'orderby' => 'date', 'order' => 'DESC' ) );
+	}
+
+	function tjs_cx_purity_cards() {
+		if ( ! function_exists( 'tjs_go_applies' ) || ! function_exists( 'tjs_go_price' ) ) {
+			return '';
+		}
+		$out = '';
+		$n   = 0;
+		foreach ( tjs_cx_products() as $p ) {
+			$a = tjs_go_applies( $p );
+			if ( ! $a || ! array_key_exists( 22, tjs_go_karats_for( $a ) ) ) {
+				continue;
+			}
+			$sel          = tjs_go_defaults( $a );
+			$sel['karat'] = 22;
+			$q            = clone $p;
+			$q->set_price( tjs_go_price( $a, $sel ) );
+			$price = wc_price( wc_get_price_to_display( $q ) );
+			$out  .= tjs_cx_card( $p, '22K gold', 'In 22K: ' . $price, add_query_arg( 'tjs_go_karat', 22, get_permalink( $p->get_id() ) ), 'See it in 22K' );
+			if ( ++$n >= 24 ) {
+				break;
+			}
+		}
+		return $out;
+	}
+
+	function tjs_cx_sale_cards( $holiday = null ) {
+		$out = '';
+		foreach ( tjs_cx_products() as $p ) {
+			$pct = tjs_cx_pct( $p, $holiday );
+			if ( $pct <= 0 || (float) $p->get_regular_price() <= 0 ) {
+				continue;
+			}
+			$out .= tjs_cx_card( $p, $p->is_on_sale() ? 'On offer' : 'Coming soon', $p->get_price_html(), get_permalink( $p->get_id() ), 'View piece', round( $pct ) . '% off' );
+		}
+		return $out;
+	}
+
+	add_shortcode( 'tjs_cx', function ( $atts ) {
+		$atts  = shortcode_atts( array( 'page' => 'purity' ), $atts );
+		$pages = tjs_cx_pages();
+		$k     = isset( $pages[ $atts['page'] ] ) ? $atts['page'] : 'purity';
+		$pg    = $pages[ $k ];
+		$wa    = 'https://wa.me/971506513677';
+		$body  = '';
+		if ( 'purity' === $k ) {
+			$cards = tjs_cx_purity_cards();
+			$body  = '<p class="cx-note">21K is 87.5% gold and 22K is 91.6%, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Each piece below is shown with its 22K price; open it to choose 21K or 22K, the colour and the stones. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
+				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><p class="cx-note" style="margin:28px 0 16px">These are our newest pieces. Every gold piece with a price in the shop can be made in 21K or 22K: open it and choose the karat.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 21K or 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );
+		} elseif ( 'offers' === $k ) {
+			$cards = tjs_cx_sale_cards();
+			$body  = $cards ? '<div class="cx-grid">' . $cards . '</div>' : '<div class="empty"><h2 class="serif">No offers right now</h2><p>New offers appear here first. Browse the full collection in the meantime, or ask us on WhatsApp about a piece you love.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>';
+		} else {
+			$act  = tjs_cx_active_holiday();
+			$hols = tjs_cx_opts()['holidays'];
+			$list = '';
+			foreach ( $hols as $hk => $h ) {
+				$list .= '<div class="' . ( $act === $hk ? 'now' : '' ) . '"><b>' . esc_html( $h['name'] ) . '</b><span>' . ( $act === $hk ? 'On now · until ' : '' ) . esc_html( $act === $hk ? wp_date( 'j M', strtotime( $h['to'] ) ) : wp_date( 'j M', strtotime( $h['from'] ) ) . ' – ' . wp_date( 'j M Y', strtotime( $h['to'] ) ) ) . '</span></div>';
+			}
+			$cards = $act ? tjs_cx_sale_cards( $act ) : '';
+			$body  = '<div class="hol">' . $list . '</div>'
+				. ( $cards ? '<h2 class="serif" style="font-size:30px;margin:0 0 18px">' . esc_html( $hols[ $act ]['name'] ) . ' specials</h2><div class="cx-grid">' . $cards . '</div>'
+					: '<div class="empty"><h2 class="serif">' . ( $act ? esc_html( $hols[ $act ]['name'] ) . ' specials are on their way' : 'Our next holiday specials are on their way' ) . '</h2><p>Special prices on chosen pieces appear here for each holiday. Until then, every piece in the shop comes with free delivery across the UAE.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>' );
+		}
+		return tjs_cx_css() . '<div class="tjscx" data-cx="' . esc_attr( $k ) . '"><section class="cx-hero" style="--vt:cx-' . esc_attr( $k ) . '"><div class="w"><div class="copy"><p class="eyebrow">' . esc_html( $pg['eyebrow'] ) . '</p><h1 class="serif">' . esc_html( $pg['title'] ) . '</h1><p class="lead">' . esc_html( $pg['lead'] ) . '</p></div><div class="frame"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1" data-cx-src="' . esc_url( tjs_cx_video_url( $pg['video'] ) ) . '"></video></div></div></section><section class="cx-body"><div class="w">' . $body . '</div></section></div>' . tjs_cx_video_js();
+	} );
+}
