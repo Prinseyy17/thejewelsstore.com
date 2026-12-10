@@ -1,0 +1,10 @@
+// 10 Dec: product photo contact sheets from the public store (split out of qa35). Usage: <tmp> <outdir>
+import puppeteer from 'puppeteer-core'; import path from 'path';
+const [TMP, OUT] = process.argv.slice(2);
+let items = []; for (let n = 1; n < 4; n++) { const r = await (await fetch('https://thejewelsstore.com/wp-json/wc/store/v1/products?per_page=100&page=' + n + '&orderby=id&order=asc')).json(); items = items.concat(r); if (r.length < 100) break; }
+const u = im => { const m = (im.srcset || '').split(',').map(s => s.trim().split(' ')).find(a => a[1] === '600w'); return m ? m[0] : im.src; };
+const br = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, userDataDir: path.join(TMP, 'qs-' + Date.now()) });
+async function sheet(list, cols, h, file) { const p = await br.newPage(); await p.setViewport({ width: 1500, height: 900 }); await p.setContent('<body style="margin:6px;font:13px Arial;display:grid;grid-template-columns:repeat(' + cols + ',1fr);gap:6px">' + list.map(x => '<div><img style="width:100%;height:' + h + 'px;object-fit:contain;background:#eee" src="' + x.src + '"><b>' + x.id + '</b> ' + x.name + '</div>').join(''), { waitUntil: 'domcontentloaded' }); const ok = await p.evaluate(() => Promise.race([Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = r; i.onerror = r; }))).then(() => 'all'), new Promise(r => setTimeout(() => r('timeout'), 60000))])); await p.screenshot({ path: path.join(OUT, file), type: 'jpeg', quality: 80, fullPage: true }); console.log(file, list.length, ok, await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).length)); await p.close(); }
+for (let i = 0, n = 1; i < items.length; i += 20, n++) await sheet(items.slice(i, i + 20).map(x => ({ id: x.id, name: x.name, src: x.images[0] ? u(x.images[0]) : '' })), 5, 265, 'qa-sheet-' + n + '.jpg');
+await sheet(items.filter(x => x.images.length > 1).flatMap(x => x.images.slice(1).map((im, k) => ({ id: x.id + '.' + (k + 2), name: '', src: u(im) }))), 7, 190, 'qa-extra.jpg');
+await br.close();

@@ -142,7 +142,15 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'metal'   => $metal,
 			'shape'   => $shape,
 			'ct_opts' => tjs_go_ct_options( $d ),
+			'lab'     => $d > 0 && tjs_go_is_lab( $product ),
 		);
+	}
+
+	/* 10 Dec: a piece listed as lab-grown (Diamond Origin attribute, and not also natural) is sold only as lab-grown, at its listed price. */
+	function tjs_go_is_lab( $product ) {
+		$t = wc_get_product_terms( $product->get_id(), 'pa_diamond-origin', array( 'fields' => 'names' ) );
+		$t = is_wp_error( $t ) ? '' : strtolower( implode( ' ', $t ) );
+		return false !== strpos( $t, 'lab' ) && false === strpos( $t, 'natural' );
 	}
 
 	/* Total diamond weights offered: the piece's own weight plus standard steps around it. */
@@ -178,12 +186,12 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 
 	/* Formula value (AED incl. VAT, unrounded) for given choices. */
 	function tjs_go_formula( $a, $karat, $origin, $ct, $r ) {
-		$drate = 'lab' === $origin ? $r['labdia'] : $r['dia'];
+		$drate = 'lab' === $origin && empty( $a['lab'] ) ? $r['labdia'] : $r['dia']; /* 10 Dec: lab-grown pieces keep the diamond rate their listed price was worked out with */
 		return ( $a['g'] * $r['gold18'] * $karat / 18 + $ct * $drate + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'] * $r['mk'];
 	}
 
 	function tjs_go_defaults( $a ) {
-		return array( 'metal' => $a['metal'], 'karat' => 18, 'origin' => 'natural', 'ct' => $a['d'] > 0 ? round( $a['d'], 2 ) : 0, 'shape' => $a['shape'], 'setting' => 'Standard', 'min' => 0, 'color' => 'std', 'clarity' => 'std' );
+		return array( 'metal' => $a['metal'], 'karat' => 18, 'origin' => ! empty( $a['lab'] ) ? 'lab' : 'natural', 'ct' => $a['d'] > 0 ? round( $a['d'], 2 ) : 0, 'shape' => $a['shape'], 'setting' => 'Standard', 'min' => 0, 'color' => 'std', 'clarity' => 'std' );
 	}
 
 	/* Read and check the choices from the request; anything missing or not offered falls back to the default. */
@@ -199,7 +207,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			$sel['karat'] = (int) $get( 'tjs_go_karat' );
 		}
 		if ( $a['d'] > 0 ) {
-			if ( in_array( $get( 'tjs_go_origin' ), array( 'natural', 'lab' ), true ) ) {
+			if ( empty( $a['lab'] ) && in_array( $get( 'tjs_go_origin' ), array( 'natural', 'lab' ), true ) ) {
 				$sel['origin'] = $get( 'tjs_go_origin' );
 			}
 			$ct = round( (float) $get( 'tjs_go_ct' ), 2 );
@@ -354,6 +362,10 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		$def   = tjs_go_defaults( $a );
 		$r     = tjs_go_rates();
 		$hints = tjs_go_hints();
+		if ( ! empty( $a['lab'] ) ) {
+			$r['labdia']            = $r['dia'];
+			$hints['origin']['lab'] = 'Grown in a laboratory with the same crystal structure as a mined diamond.';
+		}
 		$paths = tjs_go_shape_paths();
 		$excl  = wc_tax_enabled() && 'excl' === get_option( 'woocommerce_tax_display_shop' );
 		$vat   = $excl ? 1 + array_sum( WC_Tax::calc_tax( 100, WC_Tax::get_base_tax_rates( $product->get_tax_class() ), false ) ) / 100 : 1;
@@ -374,7 +386,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'dec' => wc_get_price_decimals(), 'ds' => wc_get_price_decimal_separator(), 'ts' => wc_get_price_thousand_separator(),
 			'name' => $product->get_name(), 'sku' => $product->get_sku(), 'url' => get_permalink( $product->get_id() ),
 			'ring' => $a['ring'], 'solo' => (bool) preg_match( '/solitaire/i', $product->get_name() ), 'vat' => round( $vat, 4 ), 'pit' => wc_prices_include_tax(), 'fxr' => round( $fxr, 6 ), 'off' => function_exists( 'tjs_cx_pct' ) ? (float) tjs_cx_pct( $product ) : 0,
-			'paths' => $paths, 'pid' => $product->get_id(), 'ranges' => tjs_go_ranges(),
+			'paths' => $paths, 'pid' => $product->get_id(), 'ranges' => tjs_go_ranges(), 'lab' => ! empty( $a['lab'] ),
 		);
 		$fmt_ct = function ( $x ) {
 			return rtrim( rtrim( number_format( $x, 2, '.', '' ), '0' ), '.' );
@@ -406,10 +418,10 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 
 		if ( $a['d'] > 0 ) {
 			$in = '<div class="tjs-go__pills tjs-go__pills--wide">';
-			foreach ( array( 'natural' => 'Natural', 'lab' => 'Lab-grown' ) as $k => $l ) {
-				$in .= $pill( 'tjs_go_origin', $k, $l, 'natural' === $k, $hints['origin'][ $k ] );
+			foreach ( ! empty( $a['lab'] ) ? array( 'lab' => 'Lab-grown' ) : array( 'natural' => 'Natural', 'lab' => 'Lab-grown' ) as $k => $l ) {
+				$in .= $pill( 'tjs_go_origin', $k, $l, $def['origin'] === $k, $hints['origin'][ $k ] );
 			}
-			$row( 'origin', 'Diamond origin', 'Natural', $in . '</div>', true );
+			$row( 'origin', 'Diamond origin', ! empty( $a['lab'] ) ? 'Lab-grown' : 'Natural', $in . '</div>', true );
 
 			$in = '<div class="tjs-go__shapes">';
 			$shl = array_filter( tjs_go_shapes(), function ( $s ) use ( $def ) {
@@ -457,7 +469,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			. '<input class="tjs-go__link" type="text" readonly hidden aria-label="Link to this design">'
 			. '<details class="tjs-go__saved" data-tjs-go-saved hidden><summary>Your saved designs (<span></span>)</summary><ul></ul></details></div>';
 		echo '<details class="tjs-go__budget" data-tjs-go-budget><summary>Find a design within your budget</summary><div class="tjs-go__bbody"><label for="tjsGoBudget">Your budget, total including VAT (<span data-tjs-go-cur>AED</span>)</label><div class="tjs-go__bin"><input id="tjsGoBudget" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,000"><button type="button" class="tjs-go__bgo" data-tjs-go-bgo>Show options</button></div>'
-			. ( $a['d'] > 0 ? '<label class="tjs-go__min"><input type="checkbox" data-tjs-go-bnat> Natural diamonds only</label>' : '' ) . '<div class="tjs-go__bout" data-tjs-go-bout aria-live="polite"></div></div></details>';
+			. ( $a['d'] > 0 && empty( $a['lab'] ) ? '<label class="tjs-go__min"><input type="checkbox" data-tjs-go-bnat> Natural diamonds only</label>' : '' ) . '<div class="tjs-go__bout" data-tjs-go-bout aria-live="polite"></div></div></details>';
 		echo '<p class="tjs-go__note">Made to order in your chosen gold and diamonds. Prices follow the daily gold price.</p>';
 		echo '</div>';
 	}, 5 );
@@ -515,6 +527,10 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 	add_filter( 'woocommerce_get_cart_item_from_session', function ( $item, $values ) {
 		if ( ! empty( $values['tjs_go'] ) ) {
 			$item['tjs_go'] = $values['tjs_go'];
+			$a = tjs_go_applies( wc_get_product( $item['product_id'] ) );
+			if ( $a && ! empty( $a['lab'] ) ) {
+				$item['tjs_go']['origin'] = 'lab'; /* bags filled before 10 Dec could say natural */
+			}
 		}
 		return tjs_go_apply_price( $item );
 	}, 20, 2 );
@@ -838,7 +854,7 @@ function askBtn(){var o=form.querySelector('.tjs-order-now');if(!o||form.querySe
 /* Budget: every karat, origin and weight of this piece, priced like the page; up to three suggestions. */
 function money(v){var am=topP()&&topP().querySelector('.woocommerce-Price-amount'),s=document.createElement('span');if(!am){s.textContent=fmt(v);return s;}var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d., \s]*\d/,fmt(v));s.appendChild(c);return s;}
 function combos(){var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,ex0=pit?r2(RU(D.price,pit)/D.vat):RU(D.price,pit),am=topP()&&topP().querySelector('.woocommerce-Price-amount'),base=am?+am.getAttribute('data-tjs-base'):0,F=base>0?base/ex0:1,nat=q('[data-tjs-go-bnat]',box);
- var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}),O=D.d>0?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
+ var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}),O=D.d>0&&!D.lab?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
  K.forEach(function(k){O.forEach(function(o){C.forEach(function(ct){var vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit),inc=pit?vi:r2(vi*D.vat),ex=pit?r2(vi/D.vat):vi,exs=FXR()?Math.ceil(Math.round(ex*FXR()*100)/1000-1e-9)*10:ex*F;L.push({k:k,o:o,ct:ct,p:exs*inc/ex});});});});return L;}
 function bdesc(x){return x.k+'K '+lab('tjs_go_metal')+(D.d>0?' · '+fct(x.ct)+' ct '+(x.o==='lab'?'lab-grown':'natural'):'');}
 function card(out,t,x){var d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('button'),s=document.createElement('span'),p=document.createElement('span');d.className='tjs-go__bcard';b.textContent=t;u.type='button';u.className='tjs-go__buse';u.textContent='Use this design';s.textContent=bdesc(x);p.appendChild(money(x.p));if(D.vat>1)p.appendChild(document.createTextNode(' incl. VAT'));

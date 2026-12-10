@@ -736,9 +736,9 @@
    "everywhere"
   ],
   "priority": "20",
-  "modified": "2026-12-09",
+  "modified": "2026-12-10",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 73803
+  "bytes": 74988
  },
  {
   "id": 5658,
@@ -817,5 +817,18 @@
   "modified": "2026-12-09",
   "file": "5676-tjs-motion-ux-principles-2026-12-09.html",
   "bytes": 12197
+ },
+ {
+  "id": 5688,
+  "title": "TJS Google Tag Manager — 2026-12-10",
+  "active": true,
+  "type": "html",
+  "location": [
+   "site_wide_header"
+  ],
+  "priority": "10",
+  "modified": "2026-12-10",
+  "file": "5688-tjs-google-tag-manager-2026-12-10.html",
+  "bytes": 222
  }
 ]
