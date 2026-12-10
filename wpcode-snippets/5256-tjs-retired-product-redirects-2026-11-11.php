@@ -26,6 +26,21 @@ add_action( 'template_redirect', function () {
 		'product/18k-white-gold-diamond-necklace'     => '/product-category/necklaces/',
 		'product/18k-gold-diamond-sapphire-earrings'  => '/product-category/earrings/',
 		'product/18k-gold-diamond-emerald-bangle'     => '/product-category/bracelets/',
+		// 2026-12-10: 14 repeat designs trashed at the owner's request; each address goes to the one listing kept for that design.
+		'product/18k-white-gold-pear-diamond-pave-wrap-ring' => '/product/18k-white-gold-2-01ct-pear-diamond-pave-wrap-ring/',
+		'product/silver-mauve-baguette-infinity-accent-ring' => '/product/silver-mauve-baguette-infinity-ring-warm-tone/',
+		'product/18k-white-gold-diamond-halo-stud-earrings' => '/product/18k-white-gold-diamond-heart-stud-earrings/',
+		'product/18k-white-gold-2-20ct-emerald-diamond-stud-earrings' => '/product/18k-white-gold-3-20ct-emerald-diamond-stud-earrings/',
+		'product/18k-white-gold-certified-emerald-cut-diamond-stud-earrings' => '/product/18k-white-gold-3-20ct-emerald-diamond-stud-earrings/',
+		'product/18k-white-gold-4-01ct-marquise-diamond-solitaire-ring' => '/product/igi-certified-3-07-ct-marquise-lab-grown-diamond-solitaire-ring/',
+		'product/18k-white-gold-2-09ct-marquise-diamond-solitaire-ring' => '/product/igi-certified-3-07-ct-marquise-lab-grown-diamond-solitaire-ring/',
+		'product/18k-white-gold-certified-marquise-diamond-solitaire-ring' => '/product/igi-certified-3-07-ct-marquise-lab-grown-diamond-solitaire-ring/',
+		'product/18k-rose-gold-1-01ct-marquise-diamond-solitaire-ring' => '/product/igi-certified-3-07-ct-marquise-lab-grown-diamond-solitaire-ring/',
+		'product/18k-white-gold-4-60ct-radiant-pear-diamond-ring' => '/product/18k-white-gold-radiant-pear-diamond-three-stone-ring/',
+		'product/18k-white-gold-radiant-pear-three-stone-diamond-ring' => '/product/18k-white-gold-radiant-pear-diamond-three-stone-ring/',
+		'product/18k-white-gold-radiant-cut-and-pear-diamond-three-stone-ring' => '/product/18k-white-gold-radiant-pear-diamond-three-stone-ring/',
+		'product/18k-white-gold-certified-emerald-cut-diamond-ring' => '/product/18k-white-gold-9-48ct-emerald-cut-diamond-solitaire-ring/',
+		'product/18k-white-gold-marquise-pear-diamond-three-stone-ring' => '/product/18k-white-gold-marquise-and-pear-diamond-three-stone-ring/',
 		// 2026-11-11: the WooCommerce cart and checkout pages live at /shopping-cart/ and /my-checkout/. Typed /cart/ and
 		// /checkout/ used to fall through to ShopBuilder templates and then the homepage.
 		'cart'     => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '/shopping-cart/',

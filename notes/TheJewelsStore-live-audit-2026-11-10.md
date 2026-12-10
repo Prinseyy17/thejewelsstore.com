@@ -1621,3 +1621,11 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **5078** (old homepage hero) switched off. **5658** was already off. Old videos 5665/5666 are unused, kept.
 - **Customizer CSS** saved in this repo: `customizer/additional-css.css` (110 KB).
 - Checked as a guest (`site-checks/lib/video44.mjs`): every video plays on phone and desktop, no script errors, no sideways scroll.
+
+## 2026-12-10: one listing per design (14 repeats trashed)
+
+- The owner asked for one of each design. All 120 live products were compared by photo and specs; 22 shared 8 designs. **14 moved to Trash** at the owner's request (recoverable, not permanently deleted; none had sold): JOB-3857, RJSRN00035, JOB-3777, JOB-3797, JOB-3864, JOB-3845, JOB-3665, JOB-3937, JOB-3666, JOB-3827, JOB-3548, JOB-4038, JOB-3596, JOB-3732. **106 live.**
+- Kept: JOB-3856, RJSRN00032, JOB-3823, JOB-3801, JOB-3425, JOB-3828, JOB-3601, JOB-4042.
+- Old addresses go to the kept piece: 5256 (3465539139 to 3752510182); 5358's JOB-4047 redirect now points straight to JOB-3828 (4148304939).
+- Checked as a guest: 14 of 14 redirects right, no links left to them on 99 pages.
+- Open: JOB-3811 (Mother-of-Pearl Africa pendant) shows a round eye pendant photo.
