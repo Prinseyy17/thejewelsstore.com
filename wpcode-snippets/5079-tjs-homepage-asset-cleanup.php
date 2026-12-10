@@ -60,35 +60,6 @@ add_action( 'wp_footer', 'tjs_remove_unused_homepage_assets', 19 );
 add_filter( 'print_scripts_array', 'tjs_filter_unused_homepage_scripts', PHP_INT_MAX );
 add_filter( 'print_styles_array', 'tjs_filter_unused_homepage_styles', PHP_INT_MAX );
 
-/** Correct the homepage heading hierarchy without changing the visible design. */
-function tjs_rewrite_homepage_headings( $html ) {
-    $html = preg_replace(
-        '~<h1([^>]*class="[^"]*\bsite-title\b[^"]*"[^>]*)>(.*?)</h1>~is',
-        '<div$1>$2</div>',
-        $html,
-        1
-    );
-
-    $html = preg_replace(
-        '~<h2([^>]*class="[^"]*\bmain-title\b[^"]*"[^>]*)>\s*Jewellery for every version of you\.\s*</h2>~is',
-        '<h1$1>Jewellery for every version of you.</h1>',
-        $html,
-        1
-    );
-
-    return str_replace(
-        '<h1 id="link-modal-title">Insert/edit link</h1>',
-        '<div id="link-modal-title">Insert/edit link</div>',
-        $html
-    );
-}
-
-add_action( 'template_redirect', function () {
-    if ( ! is_admin() && is_front_page() ) {
-        ob_start( 'tjs_rewrite_homepage_headings' );
-    }
-}, 0 );
-
 /** Use a real TheJewelsStore product image for homepage social previews. */
 function tjs_homepage_social_image_tags( $tags ) {
     if ( ! is_front_page() ) {
@@ -202,28 +173,13 @@ add_filter( 'woocommerce_product_is_on_sale', function ( $is_on_sale, $product )
     return $is_on_sale;
 }, 999, 2 );
 
-
-/**
- * Ensure the accepted-payment logo has useful alternative text even when the
- * footer template emits an empty alt attribute.
- */
-function tjs_add_payment_image_alt_to_markup( $html ) {
-    return preg_replace_callback(
-        '~<img\b[^>]*\bsrc=["\'][^"\']*payment_image-1\.png[^"\']*["\'][^>]*>~i',
-        function ( $matches ) {
-            return preg_replace(
-                '~\balt=(["\'])(?:.*?)\1~i',
-                'alt="Accepted payment methods"',
-                $matches[0],
-                1
-            );
-        },
-        $html
-    );
-}
-
-add_action( 'template_redirect', function () {
-    if ( ! is_admin() ) {
-        ob_start( 'tjs_add_payment_image_alt_to_markup' );
-    }
-}, 2 );
+/** The header spacer's final homepage height from the first paint (moved here from 5379, whose layout code was for the old homepage). */
+add_action( 'wp_head', function () {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<style id="tjs-home-header-space">'
+		. '@media (min-width:768px) and (max-width:991px){html body.home .fixed-header-space{height:72px}}'
+		. '@media (min-width:992px){html body.home .fixed-header-space{height:74px}}'
+		. '</style>' . "\n";
+}, 99 );

@@ -10,7 +10,6 @@
 .elementor-element-eddc989:not(.elementor-motion-effects-element-type-background) { background: linear-gradient(135deg, #1b2e2a 0%, #0a1210 100%) !important; }
 .wishlist-icon-num.rtsb-wishlist-counter, .rtsb-cart-icon-num, .rtsb-cart-float-menu.rtsb-flying-cart, .cart-count, .wcuCurrencySwitcher li span, .header-search-wrap .search-btn, a.button.checkout.wc-forward { background: linear-gradient(135deg, #f0c78a 0%, #c17f2e 100%) !important; }
 .rt-normal-header .site-title a, .rt-normal-header .site-title { color: #1a2e29 !important; }
-.rt-normal-header .main-navigation ul li a { color: #1a2e29 !important; }
 .rtwpvs .rtwpvs-terms-wrapper .rtwpvs-button-term span.rtwpvs-term-span-button { color: #4a4a4a !important; border-color: #c9a25a !important; }
 .rtwpvs .rtwpvs-terms-wrapper .rtwpvs-term.selected span.rtwpvs-term-span-button { color: #1a2e29 !important; }
 .rtsb-cart-float-menu { display: none !important; }
@@ -28,48 +27,7 @@ header#masthead .velvet-topbar .topbar-row { min-height: 34px !important; paddin
 .rt-topbar-inner { height: auto !important; line-height: 20px !important; display: flex !important; align-items: center !important; gap: 6px; }
 .rt-topbar-inner svg { flex-shrink: 0; }
 /* Shop New Arrivals grid restyle - scoped to this widget only */
-.elementor-element-2af14ad .rtsb-product-img,
-.elementor-element-2af14ad .rtsb-thumb-wrapper {
- border-radius: 12px;
- overflow: hidden;
-}
-.elementor-element-2af14ad .rtsb-product-img img {
- transition: transform 0.45s ease;
-}
-.elementor-element-2af14ad .rtsb-grid-item:hover .rtsb-product-img img {
- transform: scale(1.06);
-}
-.elementor-element-2af14ad .fade-action-button {
- transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.elementor-element-2af14ad .rtsb-grid-item:hover .fade-action-button {
- opacity: 1 !important;
- visibility: visible !important;
- transform: translateY(0) !important;
-}
 /* Gifting Made Easy grid restyle - scoped to this widget only (Section 10) */
-.elementor-element-9c7e456 .rtsb-grid-item {
- box-shadow: 0 0 10px rgba(20, 20, 20, 0.12);
-}
-.elementor-element-9c7e456 .rtsb-product-img,
-.elementor-element-9c7e456 .rtsb-thumb-wrapper {
- border-radius: 12px;
- overflow: hidden;
-}
-.elementor-element-9c7e456 .rtsb-product-img img {
- transition: transform 0.45s ease;
-}
-.elementor-element-9c7e456 .rtsb-grid-item:hover .rtsb-product-img img {
- transform: scale(1.06);
-}
-.elementor-element-9c7e456 .fade-action-button {
- transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.elementor-element-9c7e456 .rtsb-grid-item:hover .fade-action-button {
- opacity: 1 !important;
- visibility: visible !important;
- transform: translateY(0) !important;
-}
 /* Responsive fix: shrink logo text on mobile/tablet so it doesn't overlap the mobile nav (hamburger) icon */
 @media (max-width: 767px) {
  .site-title a {
@@ -179,19 +137,6 @@ a.btn.button-1:hover {
  color: var(--tjs-emerald-dark) !important;
 }
 /* --- 5. Benefits cards --- */
-.elementor-element-be8c2c3 .rt-info-box {
- max-width: 210px;
- min-height: 145px;
- padding: 20px 16px !important;
- border: 1px solid var(--tjs-champagne) !important;
- border-radius: 10px;
-}
-.elementor-element-be8c2c3 .rt-info-box .info-icon-holder,
-.elementor-element-be8c2c3 .rt-info-box svg,
-.elementor-element-be8c2c3 .rt-info-box img {
- width: 40px !important;
- height: 40px !important;
-}
 /* --- 7. Top Categories --- */
 .rtsb-category-grid .category-wrapper {
  aspect-ratio: 4 / 5;
@@ -216,27 +161,12 @@ a.btn.button-1:hover {
  text-shadow: 0 1px 6px rgba(0,0,0,0.35);
 }
 /* --- 8. Editorial "Made to mix" — remove circular treatment --- */
-.elementor-element-95751b8 .rt-image img.wp-post-image,
-.elementor-element-b12337a .rt-image img.wp-post-image {
- border-radius: 6px !important;
- width: 100% !important;
- height: 100% !important;
- object-fit: cover !important;
-}
 /* --- 14. FAQ — compact --- */
-.elementor-element-0fcf290 {
- max-width: 1000px;
- margin-left: auto !important;
- margin-right: auto !important;
- padding-top: 40px !important;
- padding-bottom: 40px !important;
-}
 /* --- 15. Footer — luxury feel --- */
 .elementor-element-9c36918,
 .elementor-element-eddc989 {
  background: var(--tjs-emerald-dark) !important;
 }
-.elementor-element-9c36918 { padding-top: 64px !important; }
 .site-footer h2, .site-footer h3, .site-footer h4,
 .site-footer .elementor-heading-title {
  color: var(--tjs-champagne) !important;
@@ -245,7 +175,6 @@ a.btn.button-1:hover {
 .site-footer a { color: var(--tjs-ivory) !important; }
 .site-footer p, .site-footer span, .site-footer li { color: var(--tjs-ivory) !important; }
 /* --- 12. Wear it / Layer it / Gift it — brighten + consistent overlay --- */
-.elementor-element-19e8fea img { filter: brightness(1.08); }
 /* --- 13. WhatsApp section — vertical padding --- */
 .elementor-element-92e94c0 { padding-top: 56px !important; padding-bottom: 56px !important; }
 /* --- currency switcher position fix (override higher-specificity plugin rule) --- */
@@ -295,36 +224,6 @@ body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
  display: none !important;
 }
 /* --- Benefits cards: compact redesign (all 3 cards, correct shared-parent selector) --- */
-.elementor-element-7384249 .rt-info-box {
- max-width: 210px !important;
- width: 100% !important;
- min-height: unset !important;
- height: auto !important;
- border: 1px solid var(--tjs-champagne) !important;
- border-radius: 10px !important;
-}
-.elementor-element-7384249 .rt-info-box .info-box {
- padding: 22px 18px !important;
-}
-.elementor-element-7384249 .rt-info-box .info-icon-holder {
- width: 30px !important;
- height: 30px !important;
- margin: 0 0 10px 0 !important;
-}
-.elementor-element-7384249 .rt-info-box svg {
- width: 30px !important;
- height: 30px !important;
-}
-.elementor-element-7384249 .rt-info-box .info-title {
- font-size: 17px !important;
- margin: 0 0 6px 0 !important;
- line-height: 1.2 !important;
-}
-.elementor-element-7384249 .rt-info-box p {
- font-size: 12.5px !important;
- margin: 0 !important;
- line-height: 1.35 !important;
-}
 /* --- Top Categories: fix overlay positioning + editorial titles (overrides earlier partial rule) --- */
 .rtsb-category-grid .category-wrapper {
  position: relative !important;
@@ -382,30 +281,7 @@ a.btn.button-1 {
  border-color: inherit;
  color: inherit;
 }
-.elementor-element-40a55f5 a.btn.button-1,
-.elementor-element-51813a8 a.btn.button-1,
-.elementor-element-dbe041d a.btn.button-1 {
- border-color: var(--tjs-champagne) !important;
- color: var(--tjs-ivory) !important;
-}
-.elementor-element-40a55f5 a.btn.button-1:hover,
-.elementor-element-51813a8 a.btn.button-1:hover,
-.elementor-element-dbe041d a.btn.button-1:hover {
- background-color: var(--tjs-champagne) !important;
- color: var(--tjs-emerald-dark) !important;
-}
 /* Light-background CTA buttons (editorial "Shop the Edit", Gold Essentials section) */
-.elementor-element-569872c a.btn.button-1,
-.elementor-element-ceba158 a.btn.button-1 {
- border-color: var(--tjs-emerald) !important;
- color: var(--tjs-emerald-dark) !important;
- background-color: transparent !important;
-}
-.elementor-element-569872c a.btn.button-1:hover,
-.elementor-element-ceba158 a.btn.button-1:hover {
- background-color: var(--tjs-emerald) !important;
- color: var(--tjs-ivory) !important;
-}
 /* --- LAYOUT FIX PASS: currency switcher width + benefit cards global selector --- */
 #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
  width: 96px !important;
@@ -479,24 +355,8 @@ body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
  transform: translateY(-50%) !important;
 }
 /* --- FIX: FAQ two-column layout constraint (max width, center, heading left-align) --- */
-.elementor-element-0fcf290 {
- max-width: 1000px !important;
- margin-left: auto !important;
- margin-right: auto !important;
-}
-.elementor-element-35db7ea .main-title,
-.elementor-element-35db7ea .top-title,
-.elementor-element-35db7ea .section-title-wrapper {
- text-align: left !important;
-}
 /* --- FIX: Elementor hardcodes flex-direction:column on boxed containers (.e-con-boxed.e-flex), overriding our row setting for the FAQ two-column layout --- */
-.elementor-element-0fcf290.e-con-boxed.e-flex {
- flex-direction: row !important;
-}
 @media (max-width: 1024px) {
- .elementor-element-0fcf290.e-con-boxed.e-flex {
- flex-direction: column !important;
- }
 }
 /* --- HEADER RESTYLE: match reference layout (circular icon buttons, lighter nav) — content/links unchanged --- */
 /* restore the header's own cart icon (was hidden by an earlier blanket .rtsb-cart-float-menu rule meant only for the separate bottom-right floating cart) */
@@ -690,8 +550,6 @@ body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
  padding: 3px !important;
 }
 @media (max-width: 1024px) {
- .elementor-element-7384249.e-con-full.e-flex { flex-direction: column !important; }
- .elementor-element-7384249.e-con-full.e-flex > .e-con { width: 100% !important; }
 }
 #wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
 #wcuCurrencySwitcherRotating.wcuCurrencySwitcher * {
@@ -1129,20 +987,11 @@ header.site-header.headroom {
 /* Fix "Gift Ready" homepage info-box: this one widget instance (elementor-element-6dcb001) has a
  stray "margin: -40px 0 0" on its .info-content-holder that the other two cards (Style
  Assistance, UAE Delivery) don't have, pulling the heading up to overlap the icon above it. */
-.elementor-element-6dcb001 .rt-info-box .info-content-holder {
- margin-top: 0 !important;
-}
 /* Fix "Gift Ready / Style Assistance / UAE Delivery" homepage feature row: each card's icon
  (.info-icon-holder, a fixed 30px-wide block box) was left-aligned within its card instead of
  centered — it never had margin:auto, so it hugs the content area's left edge while the
  heading/paragraph below it (centered via text-align) stay properly centered. This made the
  icon look shifted left relative to its own heading. */
-.elementor-element-6dcb001 .rt-info-box .info-icon-holder,
-.elementor-element-66580f8 .rt-info-box .info-icon-holder,
-.elementor-element-9c098fb .rt-info-box .info-icon-holder {
- margin-left: auto !important;
- margin-right: auto !important;
-}
 /* Fix mobile off-canvas drawer collapsing/mispositioning - force correct open position with max specificity */
 html body .site-header .velvet-offcanvas-drawer.is-open {
  position: fixed !important;
@@ -1201,10 +1050,6 @@ a.checkout-button.button.alt.wc-forward {
  height: 50px !important;
 }
 /* Remove the 'Gift Ready / Style Assistance / UAE Delivery' info-box row and the 'Proudly Brought to You by Rayd Trading LLC' line below it from the homepage, per request. */
-.elementor-1317 .elementor-element-7384249,
-.elementor-1317 .elementor-element-3b1e292 {
- display: none !important;
-}
 /* Fix: WhatsApp floating button (#tjsWhatsappFloat) is wrapped in an Elementor container with a 3D "transform" motion-effect (.elementor-element-761ea4a). Any CSS transform on an ancestor creates a new containing block for position:fixed children, so instead of anchoring to the true browser viewport (bottom-right corner), the button was anchoring to that container's box -- landing in the middle of the footer and overlapping the copyright text and payment icons. Neutralizing that transform lets the button's fixed positioning resolve against the real viewport again, like it's meant to. */
 .elementor-element-761ea4a {
  transform: none !important;
@@ -1301,30 +1146,13 @@ html body header#masthead.site-header.headroom--not-top {
  font-weight: 600;
 }
 /* 5. Everyday Edit: champagne/ivory gradient, keep 50/50 layout */
-.elementor-element-9795e41 {
- background: linear-gradient(135deg, #F8EFE0 0%, #FFF9F0 50%, #F2E5D2 100%) !important;
-}
 /* 6. Signature Gold: almost-white champagne bg with subtle gold radial glow */
 .elementor-element-980fb45 {
  background-color: #FBF6EA !important;
  background-image: radial-gradient(circle at 50% 20%, rgba(184,135,60,0.14), transparent 60%) !important;
 }
 /* 7. Remove Gold Essentials - duplicates Signature Gold */
-.elementor-element-8d8bdd4 {
- display: none !important;
-}
 /* 8. Wear / Layer / Gift: brighten photos ~9%, add gradient to preserve white text legibility */
-.elementor-element-19e8fea, .elementor-element-2254b56, .elementor-element-e2dc0bc {
- filter: brightness(1.09);
- position: relative;
-}
-.elementor-element-19e8fea::after, .elementor-element-2254b56::after, .elementor-element-e2dc0bc::after {
- content: '';
- position: absolute;
- inset: 0;
- background: linear-gradient(180deg, rgba(4,35,31,0) 45%, rgba(4,35,31,0.5) 100%);
- pointer-events: none;
-}
 /* 9. Personal Styling: deep emerald gradient + solid champagne button */
 .elementor-element-92e94c0 {
  background: linear-gradient(135deg, #075047 0%, #043B35 100%) !important;
@@ -1335,16 +1163,6 @@ html body header#masthead.site-header.headroom--not-top {
  color: #043B35 !important;
 }
 /* 10. FAQ: ivory, compact, larger question typography */
-.elementor-element-0fcf290 {
- background-color: #FFF9F0 !important;
-}
-.elementor-element-0fcf290 .rtsb-faq-title {
- font-size: 22px !important;
-}
-.elementor-element-0fcf290 .rtsb-faq-list-item {
- padding-top: 12px !important;
- padding-bottom: 12px !important;
-}
 /* 11. Footer: darkest emerald gradient, champagne headings, ivory copy, brighter logo */
 html body footer.site-footer.velvet-footer-builder {
  background: linear-gradient(160deg, #032F2B 0%, #043B35 100%) !important;
@@ -1630,9 +1448,6 @@ footer.site-footer .elementor-element.elementor-element-eddc989 {
  Fix: use the same light warm off-white already used elsewhere on this same
  page for text on the dark green background (e.g. the "Send us your look"
  section), for a consistent, readable look. */
-.elementor-element-008db4f .description {
- color: #E7E2D6 !important;
-}
 /* Wishlist table (My Account > Wishlist icon): on mobile the table forced
  its default 5-column layout (Products, Price, Availability, Add To Cart,
  Remove) into a fixed wide width, so only "Products" and "Price" fit on
@@ -1710,9 +1525,6 @@ footer.site-footer .elementor-element.elementor-element-eddc989 {
  width only so tablet/mobile (where the heading itself reverts to
  center) are left untouched and stay matched. */
 @media (min-width: 1024px) {
- .elementor-element-8313e8e p {
- text-align: left !important;
- }
 }
 /* Polish pass, fix 2: shop/category archive product grid — thumbnails have
  no fixed aspect ratio, so images with different natural proportions
@@ -2099,9 +1911,6 @@ html body.elementor-page-1317 .scrollToTop {
  }
 }  /* TJS: keep footer payment methods clear of floating controls */
 @media (min-width: 783px) {
- body.page-id-1317 .site-footer .elementor-element-6003c0b {
- transform: translateX(-64px) !important;
- }
 }  /* TJS: keep product titles to two consistent lines */
 .rtsb-product h3.product-title {
  display: -webkit-box !important;
@@ -2124,18 +1933,6 @@ html body.elementor-page-1317 .scrollToTop {
  }
 }  /* TJS: mobile product-title specificity */
 @media (max-width: 575px) {
- html body.page-id-1317 .rtsb-product h3.product-title,
- html body.page-id-1317 .rtsb-product h3.product-title a {
- font-size: 16px !important;
- line-height: 22px !important;
- }
- html body.page-id-1317 .rtsb-product h3.product-title a {
- display: -webkit-box !important;
- max-height: 44px !important;
- overflow: hidden !important;
- -webkit-box-orient: vertical !important;
- -webkit-line-clamp: 2 !important;
- }
 }  /* TJS: enforce 4:5 product image viewport on catalogue cards */
 .rtsb-product .rtsb-img-link {
  height: 0 !important;
@@ -2196,212 +1993,11 @@ html body .rtsb-product .price {
  background: #FFF9F0;
  color: #14231F;
 }
-body.page-id-326 .elementor-element-373ef39 {
- padding-top: 72px;
- padding-bottom: 80px;
- background:
- radial-gradient(circle at 90% 0%, rgba(184,135,60,.10), transparent 26rem),
- linear-gradient(135deg, #FFF9F0 0%, #F7EFE3 100%);
-}
-body.page-id-326 .elementor-element-dad6026,
-body.page-id-326 .elementor-element-b87419f {
- min-height: 520px;
-}
-body.page-id-326 .elementor-element-dad6026 img,
-body.page-id-326 .elementor-element-0aa3ed2 img,
-body.page-id-326 .elementor-element-7ec6755 img {
- width: 100% !important;
- height: 100% !important;
- object-fit: cover !important;
-}
-body.page-id-326 .elementor-element-dad6026 img {
- border-radius: 18px;
-}
-body.page-id-326 .elementor-element-e55e355 .top-sub-title {
- color: #8C6228 !important;
- font-family: Manrope, sans-serif;
- font-size: 13px !important;
- font-weight: 700 !important;
- letter-spacing: .16em;
-}
-body.page-id-326 .elementor-element-e55e355 .main-title,
-body.page-id-326 .elementor-element-ddc5051 .main-title,
-body.page-id-326 .elementor-element-67451d9 .main-title {
- color: #043B35 !important;
- font-family: "Cormorant Garamond", serif;
- font-weight: 600 !important;
- line-height: 1.02 !important;
- text-wrap: balance;
-}
-body.page-id-326 .elementor-element-e55e355 .main-title {
- font-size: clamp(46px, 5vw, 72px) !important;
-}
-body.page-id-326 .elementor-element-e55e355 .description,
-body.page-id-326 .elementor-element-a0b2fe4,
-body.page-id-326 .elementor-element-429f668 {
- color: #77746F !important;
- font-family: Manrope, sans-serif;
- font-size: 16px;
- line-height: 1.75;
-}
-body.page-id-326 .elementor-element-b2c0878 {
- gap: 14px;
-}
-body.page-id-326 .elementor-element-f84f1fc,
-body.page-id-326 .elementor-element-2d30709,
-body.page-id-326 .elementor-element-e59f1c6 {
- padding: 18px 16px !important;
- border: 1px solid rgba(184,135,60,.22);
- border-radius: 12px;
- background: rgba(255,249,240,.82);
-}
-body.page-id-326 .elementor-element-cf56a9f {
- padding-top: 54px;
- padding-bottom: 54px;
- background: #F7EFE3;
-}
-body.page-id-326 .elementor-element-0b79726,
-body.page-id-326 .elementor-element-21a6551,
-body.page-id-326 .elementor-element-3e086e8,
-body.page-id-326 .elementor-element-25a7fff {
- padding: 22px !important;
- border: 1px solid rgba(184,135,60,.25);
- border-radius: 14px;
- background: #FFF9F0;
- box-shadow: 0 10px 28px rgba(4,59,53,.06);
-}
-body.page-id-326 .elementor-element-cb9daad,
-body.page-id-326 .elementor-element-ceb4cb8 {
- padding: 72px 20px !important;
- background: #FFF9F0;
-}
-body.page-id-326 .elementor-element-cb9daad > .e-con-inner,
-body.page-id-326 .elementor-element-ceb4cb8 > .e-con-inner {
- overflow: hidden;
- border: 1px solid rgba(184,135,60,.18);
- border-radius: 20px;
- background: #F7EFE3;
- box-shadow: 0 18px 45px rgba(4,59,53,.08);
-}
-body.page-id-326 .elementor-element-58029a0,
-body.page-id-326 .elementor-element-6711beb {
- padding: clamp(40px, 6vw, 84px) !important;
-}
-body.page-id-326 .elementor-element-ddc5051 .main-title,
-body.page-id-326 .elementor-element-67451d9 .main-title {
- font-size: clamp(42px, 4.5vw, 64px) !important;
-}
-body.page-id-326 .elementor-element-fb8e05b {
- display: none !important;
-}
-body.page-id-326 .elementor-element-fbc5930 a.btn {
- display: inline-flex !important;
- align-items: center;
- justify-content: center;
- gap: 12px;
- min-width: 190px;
- padding: 16px 24px !important;
- border: 1px solid #B8873C !important;
- border-radius: 2px;
- background: #0B665A !important;
- color: #FFF9F0 !important;
- font-family: Manrope, sans-serif;
- font-size: 13px !important;
- font-weight: 700;
- letter-spacing: .08em;
- text-transform: uppercase;
-}
-body.page-id-326 .elementor-element-fbc5930 a.btn svg path {
- fill: #FFF9F0 !important;
-}
-body.page-id-326 .elementor-element-fbc5930 a.btn:hover {
- transform: translateY(-2px);
- background: #075047 !important;
-}
 @media (max-width: 767px) {
- body.page-id-326 .elementor-element-373ef39 {
- padding: 36px 16px 48px !important;
- }
- body.page-id-326 .elementor-element-dad6026,
- body.page-id-326 .elementor-element-b87419f {
- min-height: auto;
- }
- body.page-id-326 .elementor-element-e55e355 .main-title {
- font-size: 42px !important;
- }
- body.page-id-326 .elementor-element-b2c0878 {
- display: grid !important;
- grid-template-columns: 1fr !important;
- }
- body.page-id-326 .elementor-element-cf56a9f {
- padding: 34px 16px !important;
- }
- body.page-id-326 .elementor-element-cb9daad,
- body.page-id-326 .elementor-element-ceb4cb8 {
- padding: 36px 16px !important;
- }
- body.page-id-326 .elementor-element-cb9daad > .e-con-inner,
- body.page-id-326 .elementor-element-ceb4cb8 > .e-con-inner {
- border-radius: 14px;
- }
- body.page-id-326 .elementor-element-58029a0,
- body.page-id-326 .elementor-element-6711beb {
- padding: 34px 24px !important;
- }
- body.page-id-326 .elementor-element-ddc5051 .main-title,
- body.page-id-326 .elementor-element-67451d9 .main-title {
- font-size: 38px !important;
- }
 }
 /* About page refinement */
-.elementor-element-373ef39 > .e-con-inner{padding:0!important;}
 /* About page final layout refinements */
-body.page-id-326 .elementor-element-373ef39 > .e-con-inner{padding:0!important;}
-body.page-id-326 .elementor-element-cf56a9f > .e-con-inner{gap:16px!important;}
-body.page-id-326 .elementor-element-0b79726,
-body.page-id-326 .elementor-element-21a6551,
-body.page-id-326 .elementor-element-3e086e8,
-body.page-id-326 .elementor-element-25a7fff{
- padding:0!important;
- border:0!important;
- background:transparent!important;
- box-shadow:none!important;
-}
-body.page-id-326 .elementor-element-cf56a9f .rt-info-box{
- height:100%;
- border:1px solid rgba(184,135,60,.25)!important;
- border-radius:14px;
- background:#FFF9F0;
- box-shadow:0 10px 28px rgba(4,59,53,.06);
-}
-body.page-id-326 .elementor-element-cf56a9f .info-box{
- min-height:132px;
- padding:24px 16px!important;
- display:flex;
- flex-direction:column;
- justify-content:center;
-}
-body.page-id-326 .elementor-element-cf56a9f .info-icon-holder svg{
- width:36px!important;
- height:36px!important;
-}
 @media (max-width:767px){
- body.page-id-326 .elementor-element-cf56a9f > .e-con-inner{
- display:grid!important;
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:12px!important;
- }
- body.page-id-326 .elementor-element-cf56a9f > .e-con-inner > .e-con{
- width:auto!important;
- }
- body.page-id-326 .elementor-element-cf56a9f .info-box{
- min-height:126px;
- padding:18px 10px!important;
- }
- body.page-id-326 .elementor-element-cf56a9f .info-title{
- font-size:14px!important;
- line-height:1.35!important;
- }
  #tjsWhatsappFloat,
  .scrollToTop{
  width:44px!important;
@@ -2416,16 +2012,6 @@ body.page-id-326 .elementor-element-cf56a9f .info-icon-holder svg{
  }
 }
 @media (max-width:767px){
- body.page-id-326 .elementor-element-512c31e,
- body.page-id-326 .elementor-element-58029a0,
- body.page-id-326 .elementor-element-6711beb,
- body.page-id-326 .elementor-element-2a44b52{
- min-height:auto!important;
- }
- body.page-id-326 .elementor-element-58029a0,
- body.page-id-326 .elementor-element-6711beb{
- justify-content:flex-start!important;
- }
 }  body.home .elementor-element-d8149df{
  position:relative!important;
  overflow:hidden!important;
@@ -2444,24 +2030,6 @@ body.home .elementor-element-d8149df::after{
  box-shadow:0 20px 48px rgba(1,32,28,.30);
  pointer-events:none;
 }
-body.home .elementor-element-bfcf510,
-body.home .elementor-element-b2318d4,
-body.home .elementor-element-1a1cae3{
- overflow:hidden!important;
- border:1px solid rgba(231,212,174,.42);
- box-shadow:0 18px 44px rgba(1,32,28,.25);
-}
-body.home .elementor-element-bfcf510 img,
-body.home .elementor-element-b2318d4 img,
-body.home .elementor-element-1a1cae3 img{
- width:100%!important;
- height:100%!important;
- object-fit:cover!important;
-}
-body.home .elementor-element-008db4f .description{
- max-width:42rem;
- line-height:1.65!important;
-}
 @media (max-width:767px){
  body.home .elementor-element-d8149df{
  margin:0!important;
@@ -2469,95 +2037,6 @@ body.home .elementor-element-008db4f .description{
  }
  body.home .elementor-element-d8149df > .e-con-inner{
  gap:0!important;
- }
- body.home .elementor-element-204494e{
- width:100%!important;
- height:auto!important;
- padding:0!important;
- text-align:center;
- }
- body.home .elementor-element-008db4f{
- width:100%!important;
- padding:0!important;
- }
- body.home .elementor-element-008db4f .top-sub-title{
- font-size:13px!important;
- letter-spacing:.14em!important;
- }
- body.home .elementor-element-008db4f .main-title{
- font-size:42px!important;
- line-height:1.02!important;
- margin-top:12px!important;
- }
- body.home .elementor-element-008db4f .description{
- font-size:15px!important;
- line-height:1.6!important;
- margin-top:14px!important;
- }
- body.home .elementor-element-feb8028{
- display:flex!important;
- flex-direction:row!important;
- flex-wrap:nowrap!important;
- align-items:stretch!important;
- gap:10px!important;
- width:100%!important;
- height:auto!important;
- padding:18px 0 12px!important;
- }
- body.home .elementor-element-40a55f5,
- body.home .elementor-element-51813a8{
- flex:1 1 0!important;
- width:auto!important;
- margin:0!important;
- }
- body.home .elementor-element-40a55f5 a.btn,
- body.home .elementor-element-51813a8 a.btn{
- display:flex!important;
- width:100%!important;
- min-width:0!important;
- min-height:54px;
- align-items:center;
- justify-content:center;
- padding:14px 8px!important;
- font-size:12px!important;
- }
- body.home .elementor-element-9bff292{
- width:100%!important;
- margin:0!important;
- padding:8px 0 0!important;
- text-align:center;
- font-size:13px!important;
- line-height:1.55!important;
- }
- body.home .elementor-element-612febd{
- display:block!important;
- position:relative!important;
- width:100%!important;
- height:430px!important;
- min-height:430px!important;
- margin:22px 0 0!important;
- padding:0!important;
- }
- body.home .elementor-element-bfcf510{
- left:0!important;
- top:8px!important;
- width:63%!important;
- height:265px!important;
- }
- body.home .elementor-element-b2318d4{
- right:0!important;
- left:auto!important;
- top:34px!important;
- width:35%!important;
- height:150px!important;
- }
- body.home .elementor-element-1a1cae3{
- right:4px!important;
- left:auto!important;
- top:auto!important;
- bottom:20px!important;
- width:52%!important;
- height:176px!important;
  }
  body.home .elementor-element-d8149df::after{
  width:36%;
@@ -2573,40 +2052,6 @@ body.home .elementor-element-008db4f .description{
  padding:0!important;
  min-height:0!important;
  }
- body.home .elementor-element-612febd{
- height:430px!important;
- min-height:430px!important;
- }
- body.home .elementor-element-bfcf510{
- height:265px!important;
- min-height:265px!important;
- }
- body.home .elementor-element-b2318d4{
- height:150px!important;
- min-height:150px!important;
- }
- body.home .elementor-element-1a1cae3{
- height:176px!important;
- min-height:176px!important;
- }
- body.home .elementor-element-9bff292,
- body.home .elementor-element-9bff292 p{
- white-space:normal!important;
- overflow-wrap:anywhere;
- }
-}
-body.home .elementor-element-bfcf510,
-body.home .elementor-element-b2318d4,
-body.home .elementor-element-1a1cae3{
- overflow:visible!important;
- border:0!important;
- box-shadow:none!important;
-}
-body.home .elementor-element-bfcf510 img,
-body.home .elementor-element-b2318d4 img,
-body.home .elementor-element-1a1cae3 img{
- border:1px solid rgba(231,212,174,.52);
- box-shadow:0 18px 44px rgba(1,32,28,.25);
 }  /* TJS no product hover 2026-09 */
 html body .rtsb-product,html body .rtsb-product:hover,html body .rtsb-product-img,html body .rtsb-product-img *,html body ul.products li.product,html body ul.products li.product:hover{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
 html body .product-fade-content,html body .fade-action-button,html body .rtsb-action-buttons{display:none!important;opacity:0!important;visibility:hidden!important}

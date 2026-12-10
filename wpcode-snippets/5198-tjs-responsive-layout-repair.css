@@ -1,3 +1,5 @@
+/* TJS Header and Layout CSS. 2026-12-10: snippets 5198, 5232, 5243 and 5245 joined here in their old order; 5245 also lost 18 unused rules. */
+
 /*
  * The Jewels Store — responsive layout repair
  * Prepared for WPCode as a site-wide CSS snippet.
@@ -200,4 +202,796 @@ video {
     width: 100% !important;
     float: none !important;
   }
+}
+
+/* The Jewels Store — responsive header polish */
+@media (min-width: 1200px) {
+  #masthead .header-top-content {
+    min-height: 76px;
+    align-items: center;
+    gap: 24px;
+  }
+
+  #masthead .rt-top-left-side {
+    flex: 0 0 190px;
+    align-items: center;
+    gap: 0;
+  }
+
+  #masthead .velvet-navigation {
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    margin-left: 16px;
+  }
+
+  #masthead #primary-menu {
+    display: flex;
+    align-items: center;
+  }
+
+  #masthead #primary-menu > li > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  /* Account already has a clear icon on desktop. */
+  #masthead #menu-item-4749 {
+    display: none !important;
+  }
+
+  #masthead .rt-header-bottom {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 14px;
+    height: auto;
+    margin-left: auto;
+  }
+
+  #masthead #wcuCurrencySwitcherSimpleClassic {
+    flex: 0 0 auto;
+    height: 44px;
+    margin: 0 !important;
+    border: 1px solid rgba(8, 92, 84, .24);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  #masthead #wcuCurrencySwitcherSimpleClassic ul,
+  #masthead #wcuCurrencySwitcherSimpleClassic li {
+    height: 44px;
+  }
+
+  #masthead #wcuCurrencySwitcherSimpleClassic li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    padding: 0 13px;
+  }
+
+  #masthead .rt-shop-icons {
+    align-items: center;
+    gap: 10px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #masthead .menu-icon-wrapper {
+    align-items: center;
+    gap: 10px !important;
+    margin-left: 0 !important;
+  }
+
+  #masthead .menu-icon-wrapper .item-icon,
+  #masthead .menu-icon-wrapper .tjs-account-link,
+  #masthead .menu-icon-wrapper .rt-search,
+  #masthead .menu-icon-wrapper .header-wishlist-icon,
+  #masthead .menu-icon-wrapper .rt-cart-float-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0 !important;
+    border: 1px solid rgba(8, 92, 84, .12);
+    border-radius: 50%;
+    background: #fffdf8;
+    box-shadow: 0 5px 16px rgba(20, 42, 38, .08);
+  }
+}
+
+@media (min-width: 1400px) {
+  #masthead .rt-header-cat-inner {
+    display: block !important;
+    flex: 0 0 auto;
+  }
+
+  #masthead .rt-header-cat-inner #header-search {
+    display: block !important;
+    flex: 0 0 clamp(220px, 15vw, 270px);
+    width: clamp(220px, 15vw, 270px);
+    height: 44px;
+  }
+
+  #masthead .rt-header-cat-inner #header-search .header-search-wrap,
+  #masthead .rt-header-cat-inner #header-search .rt-search-box-wrap,
+  #masthead .rt-header-cat-inner #header-search form,
+  #masthead .rt-header-cat-inner #header-search .category-search-dropdown-js,
+  #masthead .rt-header-cat-inner #header-search .rt-action-list-2,
+  #masthead .rt-header-cat-inner #header-search .rt-advanced-search,
+  #masthead .rt-header-cat-inner #header-search .rt-input-group {
+    width: 100%;
+    height: 44px;
+  }
+
+  #masthead .rt-header-cat-inner #header-search .product-search-form {
+    width: 100%;
+    height: 44px;
+    padding: 0 54px 0 17px;
+    border: 1px solid rgba(8, 92, 84, .25);
+    border-radius: 9px;
+    background: #fffdf8;
+    font-size: 15px;
+  }
+
+  #masthead .rt-header-cat-inner #header-search .search-btn {
+    width: 44px;
+    height: 44px;
+    margin: 0 0 0 -44px;
+    border-radius: 0 9px 9px 0;
+  }
+
+  /* Keep the mobile search panel out of desktop document flow. */
+  #masthead > #header-search {
+    display: none !important;
+  }
+
+  /* Do not show two search controls at once. */
+  #masthead .rt-shop-icons .rt-search {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  #masthead .rt-header-cat-inner {
+    display: none !important;
+  }
+
+  #masthead .rt-shop-icons .rt-search {
+    display: flex !important;
+  }
+}
+
+
+/* Override the theme's fixed 58px desktop search control. */
+@media (min-width: 1400px) {
+  #masthead .rt-header-cat-inner #header-search .product-search-form {
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+
+  #masthead .rt-header-cat-inner #header-search .search-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin-left: -44px !important;
+  }
+}
+
+
+/* Compact desktop search dropdown. */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  #masthead {
+    position: relative;
+  }
+
+  #masthead > #header-search {
+    display: none !important;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 28px;
+    width: min(380px, calc(100vw - 56px));
+    height: auto !important;
+    padding: 12px;
+    border: 1px solid rgba(8, 92, 84, .18);
+    border-radius: 12px;
+    background: #fffdf8;
+    box-shadow: 0 16px 38px rgba(20, 42, 38, .16);
+    z-index: 9999;
+  }
+
+  #masthead > #header-search.open {
+    display: block !important;
+  }
+
+  #masthead > #header-search .header-search-wrap,
+  #masthead > #header-search .rt-search-box-wrap,
+  #masthead > #header-search form,
+  #masthead > #header-search .category-search-dropdown-js,
+  #masthead > #header-search .rt-action-list-2,
+  #masthead > #header-search .rt-advanced-search,
+  #masthead > #header-search .rt-input-group {
+    width: 100%;
+  }
+
+  #masthead > #header-search .product-search-form {
+    width: 100%;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 54px 0 15px;
+    border: 1px solid rgba(8, 92, 84, .25);
+    border-radius: 9px;
+    background: #fff;
+  }
+
+  #masthead > #header-search .search-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    margin-left: -44px !important;
+    border-radius: 0 9px 9px 0;
+  }
+
+  #masthead > #header-search .close {
+    position: absolute;
+    top: -11px;
+    right: -11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(8, 92, 84, .18);
+    border-radius: 50%;
+    background: #fffdf8;
+    color: #075e57;
+    font-size: 22px;
+    line-height: 1;
+    box-shadow: 0 5px 14px rgba(20, 42, 38, .12);
+    z-index: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  html body #masthead .rt-top-left-side,
+  html body #masthead .site-branding,
+  html body #masthead .site-title {
+    height: 40px !important;
+    min-height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  html body #masthead .site-title > a.has-mobile-logo {
+    display: flex !important;
+    align-items: center !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: 40px !important;
+  }
+  html body #masthead #rt-site-logo {
+    display: block !important;
+    width: 120px !important;
+    max-width: 120px !important;
+    height: 40px !important;
+    max-height: 40px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+  }
+}
+
+/* Compact mobile product trust panel — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.single-product #tjsProductTrust {
+    gap: 10px !important;
+    margin-top: 14px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid > div {
+    min-height: 0 !important;
+    padding: 12px 10px !important;
+    border-radius: 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid b {
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid span {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-product-tools {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    margin-top: 0 !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-tool-button {
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border-radius: 999px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* Mobile catalog actions — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.post-type-archive-product .rtsb-product .rtsb-product-img,
+  html body.tax-product_cat .rtsb-product .rtsb-product-img {
+    position: relative !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    position: absolute !important;
+    left: 6px !important;
+    right: 6px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    z-index: 8 !important;
+    transform: none !important;
+    justify-content: center !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-list,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-list {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-item,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-item {
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product a.rtsb-action-btn,
+  html body.tax-product_cat .rtsb-product a.rtsb-action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(0, 108, 99, .18) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 253, 248, .96) !important;
+    color: #006c63 !important;
+    box-shadow: 0 6px 18px rgba(0, 67, 62, .18) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product a.rtsb-action-btn .button-text,
+  html body.tax-product_cat .rtsb-product a.rtsb-action-btn .button-text {
+    display: none !important;
+  }
+}
+
+
+/* Keep mobile catalog actions on one row */
+@media (max-width: 767px) {
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html body.post-type-archive-product .rtsb-product .rtsb-action-button-list,
+  html body.tax-product_cat .rtsb-product .rtsb-action-button-list {
+    width: 100% !important;
+    flex-wrap: nowrap !important;
+  }
+}
+
+/* Mobile product purchase flow — 2026-11-06 */
+@media (max-width: 767px) {
+  html body.single-product .elementor-element-5d184aa {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body.single-product .elementor-element-76c51f8 { order: 1 !important; }
+  html body.single-product .elementor-element-9d0631b { order: 2 !important; }
+  html body.single-product .elementor-element-0a7cab5 { order: 3 !important; }
+  html body.single-product .elementor-element-7663636 { order: 4 !important; }
+  html body.single-product #tjsProductTrust {
+    order: 5 !important;
+    margin: 16px 0 0 !important;
+    padding: 12px !important;
+  }
+  html body.single-product .elementor-element-194572a { order: 6 !important; }
+  html body.single-product .elementor-element-d71378e { order: 7 !important; }
+  html body.single-product .elementor-element-b401d4c { order: 8 !important; }
+  html body.single-product #tjsProductTrust .tjs-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid > div {
+    min-height: 0 !important;
+    padding: 10px !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-trust-grid span {
+    display: none !important;
+  }
+  html body.single-product #tjsProductTrust .tjs-product-tools {
+    display: none !important;
+  }
+}
+
+/* Preserve VIP concierge quote action on mobile */
+@media (max-width: 767px) {
+  html body.single-product.tjs-quote-only #tjsProductTrust {
+    order: 4 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  html body.single-product.tjs-quote-only .elementor-element-7663636 {
+    order: 5 !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-product-tools {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    order: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-product-tools .tjs-tool-button:not(.tjs-whatsapp-button) {
+    display: none !important;
+  }
+  html body.single-product.tjs-quote-only #tjsProductTrust .tjs-trust-grid {
+    order: 2 !important;
+    margin-top: 8px !important;
+  }
+}
+
+/* TJS Mobile Filter Drawer + Header Fit — 2026-11-10 */
+/* 1) Shop filter drawer lives inside a sticky Elementor column (z-index 9990), which traps it under the body-level backdrop (z-index 199990). Lift that column while the drawer is open. */
+html body.tjs-filter-open.woocommerce.archive .elementor-column.elementor-element.elementor-element-df2ea54 { z-index: 200001 !important; }
+html body.tjs-filter-open.woocommerce.archive .elementor-column.elementor-element:has(.rtsb-archive-filters-wrapper) { z-index: 200001 !important; }
+
+/* 2) Phones: logo + USD/AED + menu + search must fit in one row (search was pushed off-screen at 375-390px). */
+@media (max-width: 480px) {
+  html body #masthead.site-header .header-top-content { gap: 8px !important; }
+  html body #masthead.site-header .header-top-content > .rt-top-left-side,
+  html body #masthead.site-header .header-top-content .site-branding,
+  html body #masthead.site-header .header-top-content .site-title,
+  html body #masthead.site-header .header-top-content .site-title a.has-mobile-logo { flex: 0 1 162px !important; min-width: 0 !important; }
+  html body #masthead.site-header .header-top-content .site-title a.has-mobile-logo #rt-site-logo { flex: 0 1 auto !important; width: auto !important; max-width: 100% !important; height: auto !important; }
+  html body #masthead.site-header .header-top-content > .rt-header-bottom { flex: 0 0 auto !important; min-width: 0 !important; }
+  html body #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic { margin-left: 0 !important; margin-right: 6px !important; flex-shrink: 0 !important; }
+  html body #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic li { padding: 5px 6px !important; }
+  html body #masthead.site-header .header-top-content .rt-shop-icons { gap: 6px !important; flex-shrink: 0 !important; }
+  html body #masthead.site-header .header-top-content .header-offcanvas-menu.trigger-off-canvas { width: 44px !important; height: 44px !important; flex: 0 0 44px !important; }
+}
+
+/* 3) Homepage header (different template) showed the full desktop icon set on phones, squeezing the logo to 0px and pushing the menu button off-screen. On phones keep only the cart icon there; search has its own mobile button and account/wishlist are in the menu drawer. */
+@media (max-width: 767px) {
+}
+
+/* 4) The drawer styles in "TJS Product Discovery" (5244) only target /shop/ (body.woocommerce-shop). On category/tag archives the panel stayed display:none, so "Click to Filter" opened only the backdrop. Same rules, scoped to those archives. */
+@media (max-width: 1023px) {
+  html body.woocommerce.archive.tax-product_cat .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel,
+  html body.woocommerce.archive.tax-product_tag .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{display:block!important;position:fixed!important;inset:0 auto 0 0!important;z-index:200000!important;width:min(88vw,360px)!important;max-width:360px!important;height:100vh!important;max-height:100vh!important;margin:0!important;padding:0 20px 28px!important;border:0!important;border-radius:0!important;background:#fffdf8!important;box-shadow:22px 0 60px rgba(0,43,40,.28)!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;transform:translateX(-105%)!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:transform .28s ease,opacity .2s ease,visibility .2s ease!important}
+  html body.woocommerce.archive.tax-product_cat.tjs-filter-open .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel,
+  html body.woocommerce.archive.tax-product_tag.tjs-filter-open .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper.tjs-mobile-filter-panel{transform:translateX(0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+  html body.woocommerce.archive.tax-product_cat .rtsb-archive-filters.has-mobile-toggle .rtsb-filter-mobile-toggle,
+  html body.woocommerce.archive.tax-product_tag .rtsb-archive-filters.has-mobile-toggle .rtsb-filter-mobile-toggle{display:block!important}
+  html body.woocommerce.archive.tax-product_cat .rtsb-archive-filters.has-mobile-toggle .product-filter-toggle,
+  html body.woocommerce.archive.tax-product_tag .rtsb-archive-filters.has-mobile-toggle .product-filter-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:48px!important;padding:12px 18px!important;border:1px solid rgba(6,108,99,.16)!important;border-radius:999px!important;background:#fffdf8!important;color:#076c64!important;font-weight:800!important;letter-spacing:.04em!important;box-shadow:0 7px 22px rgba(0,67,62,.1)!important}
+  html body.woocommerce.archive.tax-product_cat .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper .filter-content,
+  html body.woocommerce.archive.tax-product_tag .rtsb-archive-filters.has-mobile-toggle .rtsb-archive-filters-wrapper .filter-content{max-width:100%!important}
+}
+
+/* 5) Narrow phones (<375px, e.g. 360px Android): the logo has an inline 152px width set by script, so tighten everything else instead. */
+@media (max-width: 374px) {
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content { padding-left: 0 !important; padding-right: 0 !important; gap: 4px !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic { margin-right: 4px !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic li { padding: 5px 4px !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .rt-shop-icons { gap: 4px !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .header-offcanvas-menu.trigger-off-canvas { width: 42px !important; height: 42px !important; flex: 0 0 42px !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .tjs-mobile-search-button { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+}
+
+/* 6) Add to cart: the click ripple (snippet 4891) appends span.tjs-ripple, and ShopBuilder forces the button's last span to position:static !important.
+   The span then widened the button and pushed it to a new line mid-press, so the click never fired and nothing was added. Keep the ripple absolutely positioned. */
+html body .rtsb-product-add-to-cart .cart .single_add_to_cart_button.button > span.tjs-ripple:last-child { position: absolute !important; }
+
+/* 7) Phones: show the cart (with item count) in every header, not only on the homepage.
+   Other pages hid the whole desktop icon group on phones; show just its cart icon, after search.
+   The logo has an inline 152px width set by script, so zoom it slightly to make room. */
+@media (max-width: 767px) {
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .rt-shop-icons > .menu-icon-wrapper { display: flex !important; align-items: center !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .menu-icon-wrapper > .d-flex { gap: 0 !important; margin: 0 !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .menu-icon-wrapper .rt-search,
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .menu-icon-wrapper .tjs-account-link,
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .menu-icon-wrapper .header-wishlist-icon { display: none !important; }
+  /* same order as the homepage: cart, search, menu */
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .rt-shop-icons > .menu-icon-wrapper { order: 1 !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .rt-shop-icons > .tjs-mobile-search-button { order: 2 !important; }
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .rt-shop-icons > .header-offcanvas-menu { order: 3 !important; }
+  /* the cart glyph is an icon-font character; on inner pages it was white on the white button. Use the search icon's teal everywhere. */
+  html body #masthead.site-header .header-top-content .menu-icon-wrapper .rtsb-cart-float-menu .icon-rt-cart-2,
+  html body #masthead.site-header .header-top-content .menu-icon-wrapper .rtsb-cart-float-menu .icon-rt-cart-2::before { color: #076c64 !important; }
+}
+@media (max-width: 480px) {
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .site-title a.has-mobile-logo #rt-site-logo { zoom: .8; }
+  html body #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic li { padding: 5px 5px !important; }
+  html body #masthead.site-header .header-top-content .header-offcanvas-menu.trigger-off-canvas { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+  html body #masthead.site-header .header-top-content .tjs-mobile-search-button { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+  html body #masthead.site-header .header-top-content .menu-icon-wrapper .rtsb-cart-float-menu { width: 40px !important; height: 40px !important; flex: 0 0 40px !important; }
+  html body #masthead.site-header .header-top-content .rt-shop-icons { gap: 5px !important; }
+}
+@media (max-width: 374px) {
+  html body:not(.page-id-1317) #masthead.site-header .header-top-content .site-title a.has-mobile-logo #rt-site-logo { zoom: .74; }
+  html body #masthead.site-header .header-top-content { gap: 4px !important; }
+  html body #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic { margin-right: 2px !important; }
+  html body #masthead.site-header .header-top-content #wcuCurrencySwitcherSimpleClassic li { padding: 5px 4px !important; }
+  html body #masthead.site-header .header-top-content .rt-shop-icons { gap: 4px !important; }
+}
+
+/* 8) Phones: extra space at the bottom of the footer so its last links and payment logos can scroll clear of the floating WhatsApp / accessibility buttons. */
+@media (max-width: 767px) {
+  html body footer.site-footer .elementor-element-eddc989 { padding-bottom: 96px !important; }
+}
+
+/* 9) Tablets and small laptops (768–1024px).
+   a) The theme hides the desktop menu up to 1024px while Additional CSS hides the hamburger from 992px, so 992–1024px had no menu at all. Show the hamburger there. */
+@media (min-width: 992px) and (max-width: 1024px) {
+  html body #masthead.site-header .header-top-content .rt-shop-icons .header-offcanvas-menu.trigger-off-canvas { display: inline-flex !important; }
+}
+/* b) Two search icons (the mobile search button and the desktop one) showed below 1024px; keep only the mobile one there.
+      Product pages have older rules that force the desktop icon back on from 992px, so they need a stronger selector. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html body #masthead.site-header .header-top-content .menu-icon-wrapper .rt-search { display: none !important; }
+  html body.single-product #masthead.site-header .header-top-content .rt-header-bottom .rt-shop-icons .menu-icon-wrapper .item-icon.rt-search { display: none !important; }
+}
+/* c) Shop and search results forced the filter into a 32% side column that only holds the "Click to filter" button (the filter itself is a drawer).
+      Stack it above a full-width product grid, as category pages already do. */
+@media (min-width: 700px) and (max-width: 1024px) {
+  html body.post-type-archive-product .elementor-container:has(> .elementor-element-df2ea54) { flex-wrap: wrap !important; }
+  html body.post-type-archive-product .elementor-container > .elementor-element-df2ea54,
+  html body.post-type-archive-product .elementor-container > .elementor-element-a59823d { width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important; }
+}
+/* d) Product-card titles were capped at two lines by height, slicing through a third line. Allow up to three lines and end longer names with an ellipsis. */
+html body .rtsb-product .product-title.rtsb-text-limit.limit-default { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 3 !important; line-clamp: 3; overflow: hidden !important; max-height: none !important; height: auto !important; }
+
+/* 10) Homepage search, hero cards and small-text contrast (2026-11-11).
+   a) From 1400px the header polish hides the search icon (a header search box was meant to replace it). Inner pages restore the icon
+      with a script that skips the homepage, and the homepage header has no search box, so the homepage had no search at all. */
+@media (min-width: 1400px) {
+  html body.home #masthead.site-header .rt-shop-icons .menu-icon-wrapper .rt-search { display: flex !important; }
+}
+/* b) Homepage hero collage: on desktop the ring card overlaps the bottom-right of the large pendant card and hid the end of its
+      name, and the cream "Featured piece" eyebrows sat on a pale gradient. Keep the pendant's caption clear of the overlap
+      (up to three lines) and darken the bottom of every card. */
+@media (min-width: 1025px) {
+}
+/*    On tablets (768–1024px) the collage overlapped badly: the ring card covered the bracelet's name and the decorative model
+      photo (the hero's ::after) sat on top of the ring card. Use a tidy grid there instead: pendant on the left, bracelet and
+      ring stacked on the right, decorative photo hidden. Phones and desktops keep their layouts. */
+@media (min-width: 768px) and (max-width: 1024px) {
+  html body.home #page .elementor-element-d8149df::after { display: none !important; }
+  /* The grid's fixed shape (36:25) makes the pendant about 4:5 and the bracelet and ring cards about 4:3. */
+}
+/* c) Small text at 4.5:1 or better. Deeper gold #8a6420 (about 5.3:1 on white) for small gold text, darker greys for body
+      and helper text. Large display type and button colours are unchanged. */
+html body.single-product .rtsb-product-price .price,
+html body.single-product .rtsb-product-price .price *,
+html body .product-price.rtsb-item-space-between .price,
+html body .product-price.rtsb-item-space-between .price *,
+html body .tjs-price-on-request,
+html body .rtsb-category-list-item a,
+html body .woocommerce-terms-and-conditions-link,
+html body .rtsb-checkout-payment a,
+html body #primary-menu .tjs-ready-nav > a,
+html body #rt-offcanvas-menu .tjs-ready-nav > a,
+html body .rtsb-apply-coupon-toggle a,
+html body .woocommerce-shipping-calculator .shipping-calculator-button,
+html body .tjs-mobile-conversion__copy small,
+html body .tjs-two-track__card:first-of-type > span,
+html body .elementor-element-a2659ca p,
+html body .elementor-element-6467c1f p,
+html body .elementor-element-65dd81e p { color: #8a6420 !important; }
+html body .tjs-gender-edit .tjs-section-kicker { color: #087068 !important; }
+html body .woocommerce-product-details__short-description,
+html body .woocommerce-product-details__short-description p,
+html body .woocommerce-Tabs-panel p,
+html body .woocommerce-Tabs-panel li,
+html body .rt_canva_description,
+html body .rtsb-wishlist-btn .button-text,
+html body .sku_wrapper .rtsb-meta-label,
+html body .rtsb-clear-cart,
+html body .rtsb-social-header p,
+html body .shop_table tr.cart-subtotal th,
+html body .shop_table tr.woocommerce-shipping-totals th,
+html body .shop_table tr.order-total th,
+html body .woocommerce-checkout-review-order-table th,
+html body .woocommerce-checkout-review-order-table td.product-name,
+html body .woocommerce-checkout-review-order-table .product-quantity,
+html body #shipping_method li label,
+html body .woocommerce-form__label-for-checkbox span { color: #5c5c5c !important; }
+html body .rtsb-filter-group .rtsb-count,
+html body .woocommerce-tabs ul.tabs li:not(.active) a,
+html body .woocommerce-tabs ul.tabs .review-count { color: #6b6f76 !important; }
+
+/* 11) Polish (2026-11-11).
+   a) Phones: product, cart and category/shop pages opened with 80–110px of stacked template padding under the delivery strip. */
+@media (max-width: 767px) {
+  html body.single-product #page .site-content { padding-top: 8px !important; }
+  html body.single-product .elementor-434 .elementor-element-b6de082 > .e-con-inner { padding-top: 8px !important; }
+  html body.single-product .elementor-434 .elementor-element-11c5887 { padding-top: 0 !important; }
+  html body.single-product .elementor-434 .elementor-element-f4790ca { padding-top: 0 !important; }
+  html body.woocommerce-cart #page .site-content { padding-top: 12px !important; }
+  html body.woocommerce-cart .elementor-525 .elementor-element-c32c662 { padding-top: 8px !important; }
+  html body.tax-product_cat .elementor-486 .elementor-element-489072c,
+  html body.post-type-archive-product .elementor-element-489072c { padding-top: 8px !important; }
+}
+/* b) Search results on phones and tablets: the filter button sat above the "Search results for…" heading. The heading is injected
+      into the products column, so let that column's children join the row and order heading, filter, sorting, products. */
+@media (max-width: 1024px) {
+  html body.search .elementor-element-489072c > .elementor-container { display: flex !important; flex-wrap: wrap !important; }
+  html body.search .elementor-element-489072c .elementor-element-a59823d,
+  html body.search .elementor-element-489072c .elementor-element-a59823d > .elementor-widget-wrap { display: contents !important; }
+  html body.search .elementor-element-489072c .elementor-element-df2ea54 { order: 2; flex: 0 0 100% !important; max-width: 100% !important; width: 100% !important; }
+  /* The products column's 15px side padding no longer applies to its children, so add it back on them. */
+  html body.search .elementor-element-489072c .tjs-search-heading,
+  html body.search .elementor-element-489072c .elementor-element-224e942,
+  html body.search .elementor-element-489072c .elementor-element-f09cec0 { flex: 0 0 calc(100% - 30px); max-width: calc(100% - 30px); margin-left: 15px !important; margin-right: 15px !important; }
+  html body.search .elementor-element-489072c .tjs-search-heading { order: 1; }
+  html body.search .elementor-element-489072c .elementor-element-224e942 { order: 3; }
+  html body.search .elementor-element-489072c .elementor-element-f09cec0 { order: 4; }
+}
+/* c) Cart and checkout page titles (Heading widgets with the class tjs-wc-page-title), styled like the archive titles; and one
+      heading style on checkout ("Billing details" was uppercase and smaller than "Your order"). */
+html body .tjs-wc-page-title .elementor-heading-title { font-family: Philosopher, "Cormorant Garamond", Georgia, serif !important; font-size: 44px !important; font-weight: 600 !important; line-height: 1.1 !important; letter-spacing: -0.015em !important; color: #064f49 !important; text-transform: none !important; margin: 0 0 18px !important; }
+@media (max-width: 767px) { html body .tjs-wc-page-title .elementor-heading-title { font-size: 32px !important; margin-bottom: 12px !important; } }
+html body.woocommerce-checkout .woocommerce-billing-fields > h3 { text-transform: none !important; font-size: 28px !important; letter-spacing: normal !important; }
+/* d) Bigger tap targets on product pages (were 17px tall links and 23px wide share buttons). */
+html body .tjs-product-assurance__links a { display: inline-flex !important; align-items: center !important; min-height: 40px !important; }
+html body .rtsb-share-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; min-width: 40px !important; min-height: 40px !important; }
+/* e) Checkout: space between the payment method labels and their logos (Tabby, and card payments via PayTabs). */
+html body.woocommerce-checkout #payment ul.wc_payment_methods li.wc_payment_method.payment_method_paytabs_tabby > label img,
+html body.woocommerce-checkout #payment ul.wc_payment_methods li.wc_payment_method.payment_method_paytabs_all > label img { margin-left: 10px !important; vertical-align: middle !important; }
+/* f) 404 page button in the site's primary button style (teal pill, like Add to cart). */
+html body.error404 .btn.btn-primary { background: #0b665a !important; border: 0 !important; color: #fff9f0 !important; border-radius: 999px !important; padding: 18px 34px !important; font-size: 14px !important; font-weight: 600 !important; line-height: 1 !important; letter-spacing: .08em !important; text-transform: uppercase !important; box-shadow: 0 10px 22px rgba(3, 77, 73, .16) !important; }
+html body.error404 .btn.btn-primary:hover, html body.error404 .btn.btn-primary:focus-visible { background: #08524a !important; color: #fff9f0 !important; }
+
+/* 12) One theme across the site (2026-11-11): DM Sans body text with Philosopher headings, the same menu on every page,
+   one button system (teal pill = main action, gold pill = highlight, teal outline pill = secondary), the shop's phone grid
+   matching the category pages, and the 404 graphic in brand colours. The Manrope -> DM Sans font alias lives in the separate
+   footer snippet "TJS Theme Font Alias — 2026-11-11". */
+/* a) Fonts. The theme and Elementor kit use DM Sans, but Additional CSS forced Manrope on the page body, the menu used the
+      system font and the homepage set "AED" in Arial. */
+html body, html body.elementor-page-1317 { font-family: "DM Sans", sans-serif !important; }
+html body #masthead .velvet-navbar > li > a { font-family: "DM Sans", sans-serif !important; }
+html body .woocommerce-Price-currencySymbol, html body.elementor-page-1317 .woocommerce-Price-currencySymbol { font-family: inherit !important; }
+html body button, html body input, html body select, html body textarea { font-family: "DM Sans", sans-serif; }
+/* b) Menu: inner pages painted the dropdown arrows white on the cream header, so only the homepage showed them; one link colour. */
+html body #masthead .velvet-navbar .caret svg, html body #masthead .velvet-navbar .caret svg path { fill: currentColor !important; }
+html body #masthead .velvet-navbar > li:not(.tjs-ready-nav) > a:not(:hover):not(:focus-visible) { color: #0b665a !important; }
+/* c) Buttons: one shape and typeface. */
+html body .velvet-button .btn,
+html body .tjs-two-track__card > a,
+html body a.tjs-buy-now,
+html body a.tjs-buy-now--inline,
+html body .tjs-mobile-conversion a,
+html body .tjs-tool-button,
+html body form.cart .single_add_to_cart_button,
+html body .rtsb-load-more-btn, html body .rtsb-load-more button, html body [class*="load-more"] > button,
+html body .woocommerce-cart-form .coupon .button,
+html body .woocommerce-cart-form button[name="update_cart"],
+html body .wc-proceed-to-checkout .checkout-button,
+html body #place_order,
+html body .woocommerce-mini-cart__buttons .button,
+html body .rbsb-button,
+html body .e-button-base,
+html body a.tjs-live-video,
+html body .tjs-contact-primary, html body .tjs-contact-secondary {
+  border-radius: 999px !important; font-family: "DM Sans", sans-serif !important; font-weight: 600 !important; letter-spacing: .06em !important; text-transform: uppercase !important;
+}
+html body.woocommerce-checkout #payment #place_order#place_order.button.alt { font-size: 15px !important; font-weight: 600 !important; }
+html body .tjs-tool-button { font-size: 12px !important; }
+html body form.cart .single_add_to_cart_button, html body a.tjs-buy-now--inline { min-height: 50px !important; font-size: 14px !important; }
+/* Main action: teal pill. */
+html body a.tjs-buy-now,
+html body.woocommerce-cart .cart_totals .wc-proceed-to-checkout a.checkout-button.button.button,
+html body.woocommerce-checkout #payment #place_order#place_order.button.alt,
+html body.elementor-page-1317 #page .elementor-element-569872c a.btn,
+html body .tjs-two-track__card:first-of-type > a,
+html body .woocommerce-mini-cart__buttons .button.checkout,
+html body .rbsb-button,
+html body .tjs-contact-primary { background: #0b665a !important; border: 1px solid #0b665a !important; color: #fff9f0 !important; }
+html body a.tjs-buy-now:hover, html body.woocommerce-cart .cart_totals .wc-proceed-to-checkout a.checkout-button.button.button:hover, html body.woocommerce-checkout #payment #place_order#place_order.button.alt:hover, html body.elementor-page-1317 #page .elementor-element-569872c a.btn:hover, html body .tjs-two-track__card:first-of-type > a:hover, html body .woocommerce-mini-cart__buttons .button.checkout:hover, html body .rbsb-button:hover, html body .tjs-contact-primary:hover { background: #08524a !important; border-color: #08524a !important; color: #fff9f0 !important; }
+/* Highlight: the site's gold-yellow pill with dark teal text. */
+html body .elementor-element-40a55f5 .btn,
+html body .elementor-element-51813a8 .btn,
+html body a.tjs-buy-now--inline,
+html body .tjs-mobile-conversion a,
+html body .tjs-two-track__card:last-of-type > a { background: #f2c94c !important; border: 1px solid #f2c94c !important; color: #173c38 !important; }
+html body .elementor-element-40a55f5 .btn:hover, html body .elementor-element-51813a8 .btn:hover, html body a.tjs-buy-now--inline:hover, html body .tjs-mobile-conversion a:hover, html body .tjs-two-track__card:last-of-type > a:hover { background: #e9bb2f !important; border-color: #e9bb2f !important; color: #173c38 !important; }
+/* Secondary: teal outline pill. */
+html body .tjs-tool-button,
+html body a.tjs-live-video,
+html body.woocommerce-cart .woocommerce-cart-form .actions .coupon button.button.button,
+html body.woocommerce-cart .woocommerce-cart-form .actions button.button.button[name="update_cart"],
+html body .rtsb-load-more-btn, html body .rtsb-load-more button, html body [class*="load-more"] > button,
+html body .woocommerce-mini-cart__buttons .button.wc-forward:not(.checkout) { background: #fffdf8 !important; border: 1px solid #0b665a !important; color: #0b665a !important; box-shadow: none !important; }
+html body .tjs-tool-button:hover, html body a.tjs-live-video:hover, html body.woocommerce-cart .woocommerce-cart-form .actions .coupon button.button.button:hover, html body.woocommerce-cart .woocommerce-cart-form .actions button.button.button[name="update_cart"]:hover, html body .rtsb-load-more-btn:hover, html body .rtsb-load-more button:hover, html body [class*="load-more"] > button:hover, html body .woocommerce-mini-cart__buttons .button.wc-forward:not(.checkout):hover { background: rgba(11, 102, 90, .08) !important; color: #08524a !important; }
+/* d) Shop on phones: the same 2-column grid as the category pages (it had one-per-row side-by-side cards). */
+@media (max-width: 480px) {
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .rtsb-grid-item { display: flex !important; flex-direction: column !important; grid-template-columns: none !important; min-height: 0 !important; }
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .rtsb-product-img,
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .rtsb-product-img figure,
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .rtsb-img-link { height: auto !important; min-height: 0 !important; }
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .rtsb-product-content { padding: 11px 9px 13px !important; justify-content: flex-start !important; align-items: center !important; text-align: center !important; }
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .product-title { font-size: 15px !important; line-height: 1.32 !important; margin: 6px 0 !important; text-align: center !important; }
+  html body.woocommerce-shop .rtsb-row.rtsb-grid-layout1 .price { justify-content: center !important; }
+}
+/* e) 404: the theme's default graphic was navy and gold; show the number in the brand serif and gold instead. */
+html body.error404 .error-404 img[src*="404.svg"] { display: none !important; }
+html body.error404 .error-404::before { content: "404"; content: "404" / ""; display: block; font-family: Philosopher, "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: clamp(110px, 18vw, 190px); line-height: .9; letter-spacing: -0.02em; color: #b8873c; text-shadow: 6px 6px 0 rgba(11, 102, 90, .16); text-align: center; margin: 0 auto 26px; }
+/* f) Product page, phones and tablets: the template gave Add to cart a 10-20px top margin (meant for when it wraps under the
+      quantity box), so beside the box it sat lower, with no gap between them. Lay the row out with a 10px gap that wraps
+      cleanly; on phones the quantity box is a little narrower so Add to cart fits beside it on one line. */
+@media (max-width: 1024px) {
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart::before,
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart::after { display: none !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart .quantity { float: none !important; margin: 0 !important; flex: 0 0 auto !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart .button { float: none !important; margin: 0 !important; flex: 0 0 auto !important; white-space: nowrap !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart > a.tjs-buy-now--inline { margin: 0 !important; }
+}
+@media (max-width: 767px) {
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart .quantity { width: 136px !important; max-width: 136px !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart .button { flex: 1 1 140px !important; padding-left: 12px !important; padding-right: 12px !important; justify-content: center !important; }
+  html body.single-product .elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart form.cart > a.tjs-buy-now--inline { flex: 1 1 100% !important; }
+}
+/* 13) Shop and category cards on phones (2026-11-12): the add-to-cart, wishlist and quick-view buttons (always shown on phones,
+       which can't hover) sat as three 42px squares across the bottom of every photo. Stack them as small round buttons in the
+       photo's top-right corner so the jewellery stays visible. Extra-specific selectors are needed to beat the archive template's
+       own rule (.elementor-486 … .rtsb-action-btn {border-radius:0; background:#fff}).
+       Also fixes taps: a tap puts the card in :hover, and an older rule (.rtsb-grid-item:hover .rtsb-action-buttons {display:none})
+       then hid the buttons before the click, so every tap fell through to the photo link and opened the product page. */
+@media (max-width: 767px) {
+  html body.post-type-archive-product .rtsb-products-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn.horizontal-floating-btn,
+  html body.tax-product_cat .rtsb-products-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn.horizontal-floating-btn { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons.horizontal-floating-btn,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons.horizontal-floating-btn { top: 8px !important; bottom: auto !important; left: auto !important; right: 8px !important; width: auto !important; }
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-list,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-list { flex-direction: column !important; gap: 6px !important; margin: 0 !important; padding: 0 !important; }
+  html body.post-type-archive-product .rtsb-elementor-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item a.rtsb-action-btn.rtsb-action-btn,
+  html body.tax-product_cat .rtsb-elementor-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item a.rtsb-action-btn.rtsb-action-btn { width: 36px !important; height: 36px !important; min-width: 0 !important; min-height: 36px !important; padding: 0 !important; border-radius: 50% !important; border: 1px solid rgba(0, 108, 99, .18) !important; background: rgba(255, 253, 248, .94) !important; background-color: rgba(255, 253, 248, .94) !important; box-shadow: 0 1px 6px rgba(23, 60, 56, .16) !important; justify-content: center !important; align-items: center !important; }
+  html body.post-type-archive-product .rtsb-elementor-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item a.rtsb-action-btn i,
+  html body.tax-product_cat .rtsb-elementor-container .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item a.rtsb-action-btn i { font-size: 15px !important; }
+  html body.post-type-archive-product .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item,
+  html body.tax-product_cat .rtsb-product .rtsb-action-buttons.horizontal-floating-btn .rtsb-action-button-item { height: auto !important; min-height: 0 !important; }
 }

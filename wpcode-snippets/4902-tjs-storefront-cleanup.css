@@ -586,10 +586,6 @@ html body.home .elementor-element-9795e41 img {
   }
 }
 
-html body.home .elementor-element-defcf53 img {
-  filter: brightness(1.09) saturate(.96) contrast(1.02) !important;
-}
-
 /* Cleaner section rhythm and champagne dividers */
 html body.home .elementor-element-3028e62,
 html body.home .elementor-element-9795e41,
@@ -633,19 +629,9 @@ html body .tjs-utility-dock-backdrop {
     padding: 32px 14px !important;
   }
 
-  html body.home .elementor-element-ae07587 {
-    padding-top: 32px !important;
-    padding-bottom: 36px !important;
-  }
-
   html body.home .elementor-element-3028e62 {
     padding-top: 48px !important;
     padding-bottom: 54px !important;
-  }
-
-  html body.home .elementor-element-9795e41 {
-    padding-top: 46px !important;
-    padding-bottom: 48px !important;
   }
 
   html body.home .elementor-element-980fb45 {
@@ -657,11 +643,6 @@ html body .tjs-utility-dock-backdrop {
     margin: 20px 12px !important;
     padding-top: 42px !important;
     padding-bottom: 44px !important;
-  }
-
-  html body.home .elementor-element-0fcf290 {
-    min-height: 0 !important;
-    padding: 48px 16px !important;
   }
 }
 
@@ -1433,12 +1414,6 @@ html body .rtsb-products-container .rtsb-grid-item:hover .fade-action-button {
 }
 
 /* TJS storefront clutter cleanup — 2026-09 */
-html body.page-id-326 .elementor-element-39164ff,
-html body.page-id-326 .elementor-element-56c977b,
-html body.page-id-326 .elementor-element-b613e1a,
-html body.page-id-326 .elementor-element-7a8339d {
-  padding: 80px 32px !important;
-}
 
 html body footer .elementor-element-48979ca p {
   margin: 0 !important;
@@ -1461,21 +1436,9 @@ html body footer .elementor-element-48979ca p > a {
 }
 
 @media (max-width: 1024px) {
-  html body.page-id-326 .elementor-element-39164ff,
-  html body.page-id-326 .elementor-element-56c977b,
-  html body.page-id-326 .elementor-element-b613e1a,
-  html body.page-id-326 .elementor-element-7a8339d {
-    padding: 68px 24px !important;
-  }
 }
 
 @media (max-width: 767px) {
-  html body.page-id-326 .elementor-element-39164ff,
-  html body.page-id-326 .elementor-element-56c977b,
-  html body.page-id-326 .elementor-element-b613e1a,
-  html body.page-id-326 .elementor-element-7a8339d {
-    padding: 54px 18px !important;
-  }
 
   html body footer .elementor-element-48979ca p::before {
     font-size: 11px;
@@ -1500,15 +1463,7 @@ html body.home .elementor-element-980fb45 {
   padding-bottom: 72px !important;
 }
 
-html body.home .elementor-element-0fcf290 {
-  padding-top: 64px !important;
-  padding-bottom: 64px !important;
-}
-
 /* Remove the redundant About editorial panel */
-html body.page-id-326 .elementor-element-ceb4cb8 {
-  display: none !important;
-}
 
 /* Keep Related Products curated to one four-piece set */
 html body.single-product .elementor-element-f3abb6b .swiper-slide:nth-child(n+5) {
@@ -1593,27 +1548,7 @@ html body .rtsb-products-container .rtsb-product-image {
 
 
 /* TJS late-loaded homepage spacing lock — 2026-09 */
-html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-3aa0346 {
-  padding-top: 52px !important;
-  padding-bottom: 52px !important;
-}
-html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-3028e62,
-html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-980fb45 {
-  padding-top: 72px !important;
-  padding-bottom: 72px !important;
-}
-html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-0fcf290 {
-  padding-top: 64px !important;
-  padding-bottom: 64px !important;
-}
 @media (max-width: 767px) {
-  html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-3aa0346,
-  html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-3028e62,
-  html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-980fb45,
-  html body.home.page-id-1317.elementor-page-1317 .elementor-element.elementor-element-0fcf290 {
-    padding-top: 52px !important;
-    padding-bottom: 52px !important;
-  }
 }
 
 
@@ -1654,24 +1589,6 @@ html body.woocommerce-account #content {
 }
 
 /* About benefits row: stay inside the viewport at every breakpoint */
-html body.page-id-326 .elementor-element-cf56a9f > .e-con-inner {
-  box-sizing: border-box !important;
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 24px !important;
-  width: min(100%, 1240px) !important;
-  max-width: 1240px !important;
-  margin-inline: auto !important;
-  padding-inline: 20px !important;
-}
-html body.page-id-326 .elementor-element-cf56a9f > .e-con-inner > .e-con {
-  width: auto !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-}
-html body.page-id-326 .elementor-element-cf56a9f .info-box {
-  height: 100% !important;
-}
 
 html body img.tjs-placeholder-image {
   box-sizing: border-box !important;
@@ -1682,10 +1599,6 @@ html body img.tjs-placeholder-image {
 }
 
 @media (max-width: 1024px) {
-  html body.page-id-326 .elementor-element-cf56a9f > .e-con-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-  }
 }
 @media (max-width: 767px) {
   html body.woocommerce-shop #content,
@@ -1694,11 +1607,6 @@ html body img.tjs-placeholder-image {
   html body.woocommerce-checkout #content,
   html body.woocommerce-account #content {
     padding-top: 32px !important;
-  }
-  html body.page-id-326 .elementor-element-cf56a9f > .e-con-inner {
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
-    padding-inline: 16px !important;
   }
 }
 

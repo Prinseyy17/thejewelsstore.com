@@ -1629,3 +1629,12 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - Old addresses go to the kept piece: 5256 (3465539139 to 3752510182); 5358's JOB-4047 redirect now points straight to JOB-3828 (4148304939).
 - Checked as a guest: 14 of 14 redirects right, no links left to them on 99 pages.
 - Open: JOB-3811 (Mother-of-Pearl Africa pendant) shows a round eye pendant photo.
+
+## 2026-12-10: code clean-up, items 4 and 5
+
+- **Item 4 (styling with no effect):** removed 150 rules (24 KB) that can never apply: they were for the old homepage, the old About page and the old hero. 4902: 18 rules (77778869 to 2618540617); 5245: 18; Customizer CSS: 114 (saved through the Customizer). The rest of the 1,231 "no effect" rules stay: most only act on hover, pop-ups, signed-in or unusual pages, so they cannot be called dead.
+- **Item 5, header:** CSS snippets 5232, 5243 and 5245 joined into **5198** (now 645382070); PHP 5520 joined into **5519** (851423019). Same order as before.
+- **Item 5, page rewriters:** 17 down to 9. 5231's six are now one (3449376799); 5079's two and 5379's one did nothing on the new homepage and are gone (5079 now 1549362092, and it holds 5379's small header-space style).
+- **Switched off, not deleted:** 5232, 5243, 5245, 5379, 5520. Undo: switch them back on and restore 5198, 5519, 5231, 5079 and 4902 from commit f6366b0.
+- **Not removed:** the 11 old desktop-header blocks in 5231 look unused, but taking them out moves pages down 82 px.
+- **Checked:** page output of 226 pages unchanged except two CSS file names; old and new styling identical on 8 pages at 1440/1100/820/390 px (`site-checks/lib/ablate45.mjs`); cart, checkout, terms pop-up and sign-in pass (`co42.mjs`).

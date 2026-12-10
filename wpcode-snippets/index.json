@@ -145,7 +145,7 @@
  {
   "id": 5232,
   "title": "TJS Responsive Shop Header Polish",
-  "active": true,
+  "active": false,
   "type": "css",
   "location": [
    "site_wide_header"
@@ -171,7 +171,7 @@
  {
   "id": 5243,
   "title": "TJS Mobile Header Logo Readability",
-  "active": true,
+  "active": false,
   "type": "css",
   "location": [
    "site_wide_header"
@@ -197,7 +197,7 @@
  {
   "id": 5245,
   "title": "TJS Mobile Filter Drawer & Header Fit — 2026-11-10",
-  "active": true,
+  "active": false,
   "type": "css",
   "location": [
    "site_wide_header"
@@ -405,7 +405,7 @@
  {
   "id": 5379,
   "title": "TJS Homepage Layout, server-rendered — 2026-11-17",
-  "active": true,
+  "active": false,
   "type": "php",
   "location": [
    "everywhere"
@@ -678,7 +678,7 @@
  {
   "id": 5520,
   "title": "TJS Desktop Header — 2026-11-26",
-  "active": true,
+  "active": false,
   "type": "php",
   "location": [
    "everywhere"

@@ -564,30 +564,6 @@ add_action( 'wp', function () {
 }, PHP_INT_MAX );
 
 
-/* tjs-quote-schema-buffer-guard */
-add_action( 'template_redirect', function () {
-    if ( ! is_product() ) return;
-    $page_product = wc_get_product( get_queried_object_id() );
-    if ( ! $page_product || ! tjs_is_quote_only_product( $page_product ) ) return;
-    ob_start( function ( $html ) {
-        return preg_replace_callback(
-            '#(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)</script>#is',
-            function ( $matches ) {
-                $data = json_decode( trim( $matches[2] ), true );
-                if ( ! is_array( $data ) || ( $data['@type'] ?? '' ) !== 'Product' || ! isset( $data['offers'] ) || ! is_array( $data['offers'] ) ) {
-                    return $matches[0];
-                }
-                $price = $data['offers']['price'] ?? null;
-                if ( $price === null || (float) $price !== 0.0 ) return $matches[0];
-                unset( $data['offers'] );
-                return $matches[1] . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
-            },
-            $html
-        );
-    } );
-}, 1 );
-
-
 /* tjs-audit-repairs-20261026 */
 
 /* Keep empty catalogue destinations out of the public navigation. */
@@ -697,43 +673,6 @@ add_filter( 'posts_clauses', function ( $clauses, $query ) {
     return $clauses;
 }, 999, 2 );
 
-/* Repair document headings without changing the visual header design. */
-add_action( 'template_redirect', function () {
-    if ( is_admin() ) {
-        return;
-    }
-
-    ob_start( function ( $html ) {
-        $html = preg_replace_callback(
-            '#<h1\\b([^>]*)>(.*?)</h1>#is',
-            function ( $matches ) {
-                if ( false === stripos( $matches[1], 'site-title' ) ) {
-                    return $matches[0];
-                }
-                return '<div' . $matches[1] . '>' . $matches[2] . '</div>';
-            },
-            $html,
-            1
-        );
-
-        if ( is_page( 'contact-us' ) ) {
-            $html = preg_replace(
-                '#<h2([^>]*)>\\s*Contact Information\\s*</h2>#i',
-                '<h1$1>Contact Information</h1>',
-                $html,
-                1
-            );
-            $html = str_replace( '>Send a message<', '>Speak with our jewellery team<', $html );
-        }
-
-        if ( is_404() ) {
-            $html = preg_replace( '#<h2([^>]*\berror-title\b[^>]*)>(.*?)</h2>#is', '<h1$1>$2</h1>', $html, 1 );
-        }
-
-        return $html;
-    } );
-}, 0 );
-
 /* Presentation and robust fallbacks for the ShopBuilder controls. */
 add_action( 'wp_head', function () {
     ?>
@@ -780,39 +719,6 @@ add_action( 'wp_footer', function () {
     <?php
 }, 160 );
 
-/* tjs-archive-heading-fallback-20261026 */
-add_action( 'template_redirect', function () {
-    if ( is_admin() || ( ! is_shop() && ! is_product_category() ) ) {
-        return;
-    }
-    ob_start( function ( $html ) {
-        /* 2026-11-12: check for the heading markup itself; the JS fallback's id also contains 'tjs-archive-heading', which made this always skip. */
-        if ( false !== strpos( $html, '<header class="tjs-page-heading tjs-archive-heading"' ) ) {
-            return $html;
-        }
-        if ( is_shop() ) {
-            $title = 'Shop fine jewellery';
-            $eyebrow = 'THE JEWELS STORE';
-        } else {
-            $term = get_queried_object();
-            $title = $term && ! is_wp_error( $term ) ? $term->name : 'Jewellery collection';
-            $eyebrow = 'EXPLORE THE COLLECTION';
-        }
-        $heading = sprintf(
-            '<header class="tjs-page-heading tjs-archive-heading"><p>%s</p><h1>%s</h1></header>',
-            esc_html( $eyebrow ),
-            esc_html( $title )
-        );
-        return preg_replace(
-            '#(<div\b[^>]*id=["\x27]rtsb-builder-content["\x27][^>]*>)#i',
-            '$1' . $heading,
-            $html,
-            1
-        );
-    } );
-}, 2 );
-
-
 /* tjs-cart-title-repair-20261026 */
 add_filter( 'pre_get_document_title', function ( $title ) {
     if ( is_cart() || 525 === (int) get_queried_object_id() ) {
@@ -822,52 +728,84 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 }, 999 );
 
 
-/* tjs-cart-title-buffer-repair-20261026 */
+/* tjs-page-rewriter-20261210: one pass over the finished page. Replaces six separate rewriters (document headings, quote-only
+   product schema, shop/category heading fallback, cart page title, and two copies of the search-heading clean-up). */
 add_action( 'template_redirect', function () {
-    if ( is_admin() || ( ! is_cart() && 525 !== (int) get_queried_object_id() ) ) {
+    if ( is_admin() ) {
         return;
     }
-    ob_start( function ( $html ) {
-        return preg_replace(
-            '#<title\b[^>]*>.*?</title>#is',
-            '<title>Shopping Cart | The Jewels Store UAE</title>',
+
+    $cart  = is_cart() || 525 === (int) get_queried_object_id();
+    $quote = false;
+    if ( is_product() ) {
+        $page_product = wc_get_product( get_queried_object_id() );
+        $quote        = $page_product && tjs_is_quote_only_product( $page_product );
+    }
+
+    ob_start( function ( $html ) use ( $cart, $quote ) {
+        /* Shop and category pages: one heading. Search results: none (the results block prints its own). */
+        $heading_tag = '<header class="tjs-page-heading tjs-archive-heading"';
+        if ( is_search() ) {
+            $html = preg_replace( '#<header class="tjs-page-heading tjs-archive-heading">.*?</header>#is', '', $html, 1 );
+        } elseif ( ( is_shop() || is_product_category() ) && false === strpos( $html, $heading_tag ) ) {
+            if ( is_shop() ) {
+                $title   = 'Shop fine jewellery';
+                $eyebrow = 'THE JEWELS STORE';
+            } else {
+                $term    = get_queried_object();
+                $title   = $term && ! is_wp_error( $term ) ? $term->name : 'Jewellery collection';
+                $eyebrow = 'EXPLORE THE COLLECTION';
+            }
+            $heading = sprintf( $heading_tag . '><p>%s</p><h1>%s</h1></header>', esc_html( $eyebrow ), esc_html( $title ) );
+            $html    = preg_replace( '#(<div\b[^>]*id=["\x27]rtsb-builder-content["\x27][^>]*>)#i', '$1' . $heading, $html, 1 );
+        }
+
+        if ( $cart ) {
+            $html = preg_replace( '#<title\b[^>]*>.*?</title>#is', '<title>Shopping Cart | The Jewels Store UAE</title>', $html, 1 );
+        }
+
+        /* Price-on-request products: no zero price in the product schema. */
+        if ( $quote ) {
+            $html = preg_replace_callback(
+                '#(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)</script>#is',
+                function ( $matches ) {
+                    $data = json_decode( trim( $matches[2] ), true );
+                    if ( ! is_array( $data ) || ( $data['@type'] ?? '' ) !== 'Product' || ! isset( $data['offers'] ) || ! is_array( $data['offers'] ) ) {
+                        return $matches[0];
+                    }
+                    $price = $data['offers']['price'] ?? null;
+                    if ( $price === null || (float) $price !== 0.0 ) {
+                        return $matches[0];
+                    }
+                    unset( $data['offers'] );
+                    return $matches[1] . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+                },
+                $html
+            );
+        }
+
+        /* Headings: the site title in the header is not the page's H1. */
+        $html = preg_replace_callback(
+            '#<h1\b([^>]*)>(.*?)</h1>#is',
+            function ( $matches ) {
+                if ( false === stripos( $matches[1], 'site-title' ) ) {
+                    return $matches[0];
+                }
+                return '<div' . $matches[1] . '>' . $matches[2] . '</div>';
+            },
             $html,
             1
         );
+        if ( is_page( 'contact-us' ) ) {
+            $html = preg_replace( '#<h2([^>]*)>\s*Contact Information\s*</h2>#i', '<h1$1>Contact Information</h1>', $html, 1 );
+            $html = str_replace( '>Send a message<', '>Speak with our jewellery team<', $html );
+        }
+        if ( is_404() ) {
+            $html = preg_replace( '#<h2([^>]*\berror-title\b[^>]*)>(.*?)</h2>#is', '<h1$1>$2</h1>', $html, 1 );
+        }
+        return $html;
     } );
-}, 4 );
-
-
-/* tjs-search-heading-dedup-20261026 */
-add_action( 'template_redirect', function () {
-    if ( is_admin() || ! is_search() ) {
-        return;
-    }
-    ob_start( function ( $html ) {
-        return preg_replace(
-            '#<header class="tjs-page-heading tjs-archive-heading">.*?</header>#is',
-            '',
-            $html,
-            1
-        );
-    } );
-}, 5 );
-
-
-/* tjs-search-heading-dedup-final-20261026 */
-add_action( 'template_redirect', function () {
-    if ( is_admin() || ! is_search() ) {
-        return;
-    }
-    ob_start( function ( $html ) {
-        return preg_replace(
-            '#<header class="tjs-page-heading tjs-archive-heading">.*?</header>#is',
-            '',
-            $html,
-            1
-        );
-    } );
-}, 1 );
+}, 2 ); /* after priority 0, so the category intro (5359) finds the heading this adds */
 
 
 /* tjs-product-detail-meta-cleanup-live-20261027 */
