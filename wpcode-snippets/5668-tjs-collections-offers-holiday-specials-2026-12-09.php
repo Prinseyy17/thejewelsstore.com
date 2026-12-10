@@ -247,8 +247,8 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 	/* ---------- Pages and homepage tiles ---------- */
 	function tjs_cx_pages() {
 		return array(
-			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5665, 'eyebrow' => 'Higher purity gold', 'title' => '21K & 22K gold', 'tile' => 'Your piece in 21K or 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 21K or 22K, made to order.' ),
-			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5666, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '21K & 22K gold', 'tile' => 'Your piece in 21K or 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 21K or 22K, made to order.' ),
+			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
 			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
 	}
@@ -324,7 +324,7 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 		$done = true;
 		return '<script id="tjs-cx-video">(function(){var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,sd=navigator.connection&&navigator.connection.saveData;var vs=[].slice.call(document.querySelectorAll("video[data-cx-src]"));if(!vs.length)return;function load(v){if(!v.src){v.src=v.getAttribute("data-cx-src");}}
 if(!("IntersectionObserver" in window)){vs.forEach(function(v){load(v);if(!rm&&!sd){var p=v.play();if(p&&p.catch)p.catch(function(){});}});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);if(rm||sd){v.preload="metadata";return;}var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused){v.pause();}});},{rootMargin:"200px"});vs.forEach(function(v){io.observe(v);});})();</script>';
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){load(v);if(rm||sd){v.preload="metadata";return;}var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(!v.paused){v.pause();}});},{rootMargin:"0px"});vs.forEach(function(v){io.observe(v);});})();</script>';
 	}
 
 	function tjs_cx_home_tiles() {

@@ -1,0 +1,3179 @@
+/* Fix: removed a pre-existing rule that was forcing
+ .rtsb-sticky-cart-container (the ShopBuilder plugin's built-in sticky
+ "add to cart" bar on product pages) to display:none the moment its own
+ JS added the "element-visible" class - i.e. exactly when it was
+ supposed to appear after scrolling past the trigger point. This
+ silently disabled the feature entirely on every product page; removing
+ it lets the plugin's own sticky-cart bar work as designed. */
+.archive .col-xl-8 { flex: 1 1 100%; max-width: 100%; }
+.elementor-element-d8149df:not(.elementor-motion-effects-element-type-background), .elementor-element-9c36918:not(.elementor-motion-effects-element-type-background), body.velvet-header-4 header.headroom--pinned.scrolling { background: linear-gradient(135deg, #1f7d6e 0%, #123f38 100%) !important; }
+.elementor-element-eddc989:not(.elementor-motion-effects-element-type-background) { background: linear-gradient(135deg, #1b2e2a 0%, #0a1210 100%) !important; }
+.wishlist-icon-num.rtsb-wishlist-counter, .rtsb-cart-icon-num, .rtsb-cart-float-menu.rtsb-flying-cart, .cart-count, .wcuCurrencySwitcher li span, .header-search-wrap .search-btn, a.button.checkout.wc-forward { background: linear-gradient(135deg, #f0c78a 0%, #c17f2e 100%) !important; }
+.rt-normal-header .site-title a, .rt-normal-header .site-title { color: #1a2e29 !important; }
+.rt-normal-header .main-navigation ul li a { color: #1a2e29 !important; }
+.rtwpvs .rtwpvs-terms-wrapper .rtwpvs-button-term span.rtwpvs-term-span-button { color: #4a4a4a !important; border-color: #c9a25a !important; }
+.rtwpvs .rtwpvs-terms-wrapper .rtwpvs-term.selected span.rtwpvs-term-span-button { color: #1a2e29 !important; }
+.rtsb-cart-float-menu { display: none !important; }
+.site-title a { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif !important; font-size: 30px !important; letter-spacing: 2px !important; text-transform: uppercase !important; font-weight: 600 !important; }
+.velvet-navigation .menu > li > a { padding: 16px 10px !important; font-size: 13px !important; }
+.velvet-navigation .menu > li:first-child > a { padding-left: 0 !important; }
+.site-title a { white-space: nowrap !important; }
+.site-branding { min-width: fit-content; }
+.main-header-section .header-top-content { flex-wrap: nowrap !important; }
+header#masthead .velvet-topbar { min-height: 34px !important; }
+header#masthead .velvet-topbar .topbar-row { min-height: 34px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+.velvet-navigation ul.velvet-navbar > li > a { padding: 16px 10px !important; font-size: 13px !important; }
+.velvet-navigation ul.velvet-navbar > li:first-child > a { padding-left: 0 !important; }
+.velvet-navigation ul.velvet-navbar { flex-wrap: nowrap !important; white-space: nowrap !important; }
+.rt-topbar-inner { height: auto !important; line-height: 20px !important; display: flex !important; align-items: center !important; gap: 6px; }
+.rt-topbar-inner svg { flex-shrink: 0; }
+/* Shop New Arrivals grid restyle - scoped to this widget only */
+.elementor-element-2af14ad .rtsb-product-img,
+.elementor-element-2af14ad .rtsb-thumb-wrapper {
+ border-radius: 12px;
+ overflow: hidden;
+}
+.elementor-element-2af14ad .rtsb-product-img img {
+ transition: transform 0.45s ease;
+}
+.elementor-element-2af14ad .rtsb-grid-item:hover .rtsb-product-img img {
+ transform: scale(1.06);
+}
+.elementor-element-2af14ad .fade-action-button {
+ transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.elementor-element-2af14ad .rtsb-grid-item:hover .fade-action-button {
+ opacity: 1 !important;
+ visibility: visible !important;
+ transform: translateY(0) !important;
+}
+/* Gifting Made Easy grid restyle - scoped to this widget only (Section 10) */
+.elementor-element-9c7e456 .rtsb-grid-item {
+ box-shadow: 0 0 10px rgba(20, 20, 20, 0.12);
+}
+.elementor-element-9c7e456 .rtsb-product-img,
+.elementor-element-9c7e456 .rtsb-thumb-wrapper {
+ border-radius: 12px;
+ overflow: hidden;
+}
+.elementor-element-9c7e456 .rtsb-product-img img {
+ transition: transform 0.45s ease;
+}
+.elementor-element-9c7e456 .rtsb-grid-item:hover .rtsb-product-img img {
+ transform: scale(1.06);
+}
+.elementor-element-9c7e456 .fade-action-button {
+ transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.elementor-element-9c7e456 .rtsb-grid-item:hover .fade-action-button {
+ opacity: 1 !important;
+ visibility: visible !important;
+ transform: translateY(0) !important;
+}
+/* Responsive fix: shrink logo text on mobile/tablet so it doesn't overlap the mobile nav (hamburger) icon */
+@media (max-width: 767px) {
+ .site-title a {
+ font-size: 20px !important;
+ }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+ .site-title a {
+ font-size: 24px !important;
+ }
+}
+/* Polish: add letter-spacing to overline/eyebrow labels sitewide for a more premium feel */
+.top-sub-title {
+ letter-spacing: 1.5px;
+}
+/* Polish: add subtle depth (shadow + gold ring) to FAQ number circles */
+.rtsb-faq-count {
+ box-shadow: 0 4px 14px rgba(23, 95, 85, 0.3);
+ border: 2px solid rgba(212, 148, 74, 0.35);
+}
+/* Fix: add spacing between SKU and Category in product meta (single product page) */
+.product_meta {
+ gap: 6px 16px;
+ flex-wrap: wrap;
+}
+/* Header background matched to logo's cream background color (client request, Aug 2026) */
+header.site-header,
+header.site-header.headroom--pinned,
+header.site-header.headroom--top,
+header.site-header.headroom--not-top {
+ background-color: #FFF8F0 !important;
+}
+.main-header-section {
+ background-color: #FFF8F0 !important;
+}
+/* ============================================================
+ TJS HOMEPAGE REDESIGN — LOCKED SPEC (Aug 2026)
+ ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap');
+:root {
+ --tjs-emerald-dark: #073D36;
+ --tjs-emerald: #0B574C;
+ --tjs-emerald-light: #176E63;
+ --tjs-ivory: #FFF9F0;
+ --tjs-cream: #F7F0E5;
+ --tjs-champagne: #E7D4AE;
+ --tjs-gold: #AD7B36;
+ --tjs-ink: #17211E;
+ --tjs-muted: #68736F;
+}
+body { font-family: 'Manrope', sans-serif; }
+h1, h2, h3, h4,
+.main-title, .section-title-wrapper .main-title,
+.site-title a, .top-title, .category-title { font-family: 'Cormorant Garamond', serif; }
+/* --- 1. Announcement bar / topbar --- */
+.topbar-row {
+ background-color: var(--tjs-emerald-dark) !important;
+}
+.rt-topbar-inner, .rt-topbar-inner * ,
+.topbar-row a, .topbar-row span, .topbar-row svg path {
+ color: var(--tjs-ivory) !important;
+ fill: var(--tjs-ivory) !important;
+}
+.rt-topbar-inner {
+ font-family: 'Manrope', sans-serif;
+ letter-spacing: 0.06em;
+ font-size: 12px;
+ text-transform: uppercase;
+}
+/* --- Header background (kept from earlier fix, now redundant with transparent logo but harmless) --- */
+header.site-header,
+header.site-header.headroom--pinned,
+header.site-header.headroom--top,
+header.site-header.headroom--not-top,
+.main-header-section {
+ background-color: var(--tjs-ivory) !important;
+}
+/* --- 2. Currency converter --- */
+.wcuCurrencySwitcher {
+ left: 20px !important;
+ right: auto !important;
+ top: 45% !important;
+ border: 1px solid var(--tjs-champagne) !important;
+ box-shadow: 0 2px 10px rgba(7,61,54,0.12) !important;
+ border-radius: 8px !important;
+ overflow: hidden;
+}
+.wcuCurrencySwitcher li {
+ background: var(--tjs-ivory) !important;
+ color: var(--tjs-emerald-dark) !important;
+ border-color: var(--tjs-champagne) !important;
+}
+.wcuCurrencySwitcher li.wcuCurrent {
+ background: var(--tjs-emerald) !important;
+ color: var(--tjs-ivory) !important;
+}
+.wcuCurrencySwitcher li span { background: transparent !important; }
+/* --- 3. Floating WhatsApp/cart placeholder spacing (currency now left; keep right side clear) --- */
+.rtsb-cart-float-menu { right: 20px !important; left: auto !important; }
+/* --- 4. Hero button polish --- */
+a.btn.button-1 {
+ border-color: var(--tjs-champagne) !important;
+ color: var(--tjs-ivory) !important;
+}
+a.btn.button-1:hover {
+ background-color: var(--tjs-champagne) !important;
+ color: var(--tjs-emerald-dark) !important;
+}
+/* --- 5. Benefits cards --- */
+.elementor-element-be8c2c3 .rt-info-box {
+ max-width: 210px;
+ min-height: 145px;
+ padding: 20px 16px !important;
+ border: 1px solid var(--tjs-champagne) !important;
+ border-radius: 10px;
+}
+.elementor-element-be8c2c3 .rt-info-box .info-icon-holder,
+.elementor-element-be8c2c3 .rt-info-box svg,
+.elementor-element-be8c2c3 .rt-info-box img {
+ width: 40px !important;
+ height: 40px !important;
+}
+/* --- 7. Top Categories --- */
+.rtsb-category-grid .category-wrapper {
+ aspect-ratio: 4 / 5;
+ overflow: hidden;
+ border-radius: 4px;
+}
+.rtsb-category-grid .category-wrapper .rtsb-product-img img {
+ height: 100%;
+ object-fit: cover;
+}
+.rtsb-category-grid .category-wrapper::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(to top, rgba(7,61,54,0.55) 0%, rgba(7,61,54,0) 45%);
+ pointer-events: none;
+}
+.rtsb-category-grid .category-title {
+ color: #fff !important;
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 22px;
+ text-shadow: 0 1px 6px rgba(0,0,0,0.35);
+}
+/* --- 8. Editorial "Made to mix" — remove circular treatment --- */
+.elementor-element-95751b8 .rt-image img.wp-post-image,
+.elementor-element-b12337a .rt-image img.wp-post-image {
+ border-radius: 6px !important;
+ width: 100% !important;
+ height: 100% !important;
+ object-fit: cover !important;
+}
+/* --- 14. FAQ — compact --- */
+.elementor-element-0fcf290 {
+ max-width: 1000px;
+ margin-left: auto !important;
+ margin-right: auto !important;
+ padding-top: 40px !important;
+ padding-bottom: 40px !important;
+}
+/* --- 15. Footer — luxury feel --- */
+.elementor-element-9c36918,
+.elementor-element-eddc989 {
+ background: var(--tjs-emerald-dark) !important;
+}
+.elementor-element-9c36918 { padding-top: 64px !important; }
+.site-footer h2, .site-footer h3, .site-footer h4,
+.site-footer .elementor-heading-title {
+ color: var(--tjs-champagne) !important;
+ font-family: 'Cormorant Garamond', serif;
+}
+.site-footer a { color: var(--tjs-ivory) !important; }
+.site-footer p, .site-footer span, .site-footer li { color: var(--tjs-ivory) !important; }
+/* --- 12. Wear it / Layer it / Gift it — brighten + consistent overlay --- */
+.elementor-element-19e8fea img { filter: brightness(1.08); }
+/* --- 13. WhatsApp section — vertical padding --- */
+.elementor-element-92e94c0 { padding-top: 56px !important; padding-bottom: 56px !important; }
+/* --- currency switcher position fix (override higher-specificity plugin rule) --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: 120px !important;
+ transform: none !important;
+}
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: 152px !important;
+}
+/* --- currency switcher: compact horizontal pill (overrides earlier stacked version) --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: 120px !important;
+ transform: none !important;
+ width: auto !important;
+ height: auto !important;
+}
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: 152px !important;
+}
+#wcuCurrencySwitcherRotating ul {
+ display: flex !important;
+ flex-direction: row !important;
+ margin: 0 !important;
+ padding: 0 !important;
+ list-style: none !important;
+}
+#wcuCurrencySwitcherRotating ul li {
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ width: 48px !important;
+ height: 32px !important;
+ min-height: 32px !important;
+ font-size: 11px !important;
+ line-height: 1 !important;
+ padding: 0 !important;
+ margin: 0 !important;
+ letter-spacing: 0.03em;
+ overflow: hidden;
+}
+#wcuCurrencySwitcherRotating ul li span {
+ font-size: 11px !important;
+ padding: 0 !important;
+ margin: 0 !important;
+ background: transparent !important;
+ display: none !important;
+}
+/* --- Benefits cards: compact redesign (all 3 cards, correct shared-parent selector) --- */
+.elementor-element-7384249 .rt-info-box {
+ max-width: 210px !important;
+ width: 100% !important;
+ min-height: unset !important;
+ height: auto !important;
+ border: 1px solid var(--tjs-champagne) !important;
+ border-radius: 10px !important;
+}
+.elementor-element-7384249 .rt-info-box .info-box {
+ padding: 22px 18px !important;
+}
+.elementor-element-7384249 .rt-info-box .info-icon-holder {
+ width: 30px !important;
+ height: 30px !important;
+ margin: 0 0 10px 0 !important;
+}
+.elementor-element-7384249 .rt-info-box svg {
+ width: 30px !important;
+ height: 30px !important;
+}
+.elementor-element-7384249 .rt-info-box .info-title {
+ font-size: 17px !important;
+ margin: 0 0 6px 0 !important;
+ line-height: 1.2 !important;
+}
+.elementor-element-7384249 .rt-info-box p {
+ font-size: 12.5px !important;
+ margin: 0 !important;
+ line-height: 1.35 !important;
+}
+/* --- Top Categories: fix overlay positioning + editorial titles (overrides earlier partial rule) --- */
+.rtsb-category-grid .category-wrapper {
+ position: relative !important;
+}
+.rtsb-category-grid .rtsb-product-img {
+ position: relative !important;
+ overflow: hidden !important;
+ border-radius: 4px;
+}
+.rtsb-category-grid .rtsb-product-img::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(to top, rgba(7,61,54,0.65) 0%, rgba(7,61,54,0.15) 35%, rgba(7,61,54,0) 55%);
+ pointer-events: none;
+ z-index: 1;
+}
+.rtsb-category-grid .category-title {
+ position: absolute !important;
+ left: 0;
+ right: 0;
+ bottom: 18px;
+ z-index: 2;
+ margin: 0 !important;
+ padding: 0 20px !important;
+ text-align: left;
+}
+.rtsb-category-grid .category-title a {
+ color: #fff !important;
+ font-family: 'Cormorant Garamond', serif;
+ font-size: 24px;
+ font-weight: 600;
+ text-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+.rtsb-category-grid .category-title::after {
+ content: "Shop \2192";
+ display: block;
+ font-family: 'Manrope', sans-serif;
+ font-size: 11px;
+ letter-spacing: 0.08em;
+ text-transform: uppercase;
+ margin-top: 4px;
+ color: var(--tjs-champagne);
+}
+.rtsb-category-grid .rtsb-category-content {
+ display: none !important;
+}
+/* --- Top Categories: force title always visible (theme defaults to hover-reveal) --- */
+.rtsb-category-grid .category-title {
+ opacity: 1 !important;
+ visibility: visible !important;
+}
+/* --- Button contrast fix: scope ivory-on-emerald style to hero + WhatsApp buttons only --- */
+a.btn.button-1 {
+ border-color: inherit;
+ color: inherit;
+}
+.elementor-element-40a55f5 a.btn.button-1,
+.elementor-element-51813a8 a.btn.button-1,
+.elementor-element-dbe041d a.btn.button-1 {
+ border-color: var(--tjs-champagne) !important;
+ color: var(--tjs-ivory) !important;
+}
+.elementor-element-40a55f5 a.btn.button-1:hover,
+.elementor-element-51813a8 a.btn.button-1:hover,
+.elementor-element-dbe041d a.btn.button-1:hover {
+ background-color: var(--tjs-champagne) !important;
+ color: var(--tjs-emerald-dark) !important;
+}
+/* Light-background CTA buttons (editorial "Shop the Edit", Gold Essentials section) */
+.elementor-element-569872c a.btn.button-1,
+.elementor-element-ceba158 a.btn.button-1 {
+ border-color: var(--tjs-emerald) !important;
+ color: var(--tjs-emerald-dark) !important;
+ background-color: transparent !important;
+}
+.elementor-element-569872c a.btn.button-1:hover,
+.elementor-element-ceba158 a.btn.button-1:hover {
+ background-color: var(--tjs-emerald) !important;
+ color: var(--tjs-ivory) !important;
+}
+/* --- LAYOUT FIX PASS: currency switcher width + benefit cards global selector --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ width: 96px !important;
+ min-width: 96px !important;
+}
+.rt-info-box {
+ max-width: 210px !important;
+ width: 100% !important;
+ min-height: unset !important;
+ height: auto !important;
+ border: 1px solid var(--tjs-champagne) !important;
+ border-radius: 10px !important;
+}
+.rt-info-box .info-box {
+ padding: 22px 18px !important;
+ border: none !important;
+}
+.rt-info-box .info-icon-holder {
+ width: 30px !important;
+ height: 30px !important;
+ margin: 0 0 10px 0 !important;
+}
+.rt-info-box svg {
+ width: 30px !important;
+ height: 30px !important;
+}
+.rt-info-box .info-title {
+ font-size: 17px !important;
+ margin: 0 0 6px 0 !important;
+ line-height: 1.2 !important;
+}
+.rt-info-box p {
+ font-size: 12.5px !important;
+ margin: 0 !important;
+ line-height: 1.35 !important;
+}
+/* --- FIX: category card image full-bleed (removes sage gap below image) --- */
+.rtsb-category-grid .rtsb-product-img {
+ position: absolute !important;
+ inset: 0 !important;
+ overflow: hidden !important;
+}
+.rtsb-category-grid .rtsb-product-img figure,
+.rtsb-category-grid .rtsb-product-img a.rtsb-img-link,
+.rtsb-category-grid .rtsb-product-img img {
+ height: 100% !important;
+ width: 100% !important;
+ object-fit: cover !important;
+ margin: 0 !important;
+}
+/* --- FIX: footer background (kill dark default gradient, use flat deep emerald) --- */
+.elementor-element-eddc989:not(.tjs-never-matches) {
+ background-image: none !important;
+ background-color: var(--tjs-emerald-dark) !important;
+}
+/* --- FIX: override accessibility-plugin's auto-injected gold contrast fix on the inactive currency pill --- */
+div#wcuCurrencySwitcherRotating > ul > li:nth-of-type(2):not(.wcuCurrent) {
+ background-color: var(--tjs-ivory) !important;
+ color: var(--tjs-emerald-dark) !important;
+}
+div#wcuCurrencySwitcherRotating > ul > li:nth-of-type(1):not(.wcuCurrent) {
+ background-color: var(--tjs-ivory) !important;
+ color: var(--tjs-emerald-dark) !important;
+}
+/* --- FIX: move currency converter to a fixed vertical-center dock on the left edge, out of the content flow --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: 50% !important;
+ left: 16px !important;
+ bottom: auto !important;
+ transform: translateY(-50%) !important;
+}
+/* --- FIX: FAQ two-column layout constraint (max width, center, heading left-align) --- */
+.elementor-element-0fcf290 {
+ max-width: 1000px !important;
+ margin-left: auto !important;
+ margin-right: auto !important;
+}
+.elementor-element-35db7ea .main-title,
+.elementor-element-35db7ea .top-title,
+.elementor-element-35db7ea .section-title-wrapper {
+ text-align: left !important;
+}
+/* --- FIX: Elementor hardcodes flex-direction:column on boxed containers (.e-con-boxed.e-flex), overriding our row setting for the FAQ two-column layout --- */
+.elementor-element-0fcf290.e-con-boxed.e-flex {
+ flex-direction: row !important;
+}
+@media (max-width: 1024px) {
+ .elementor-element-0fcf290.e-con-boxed.e-flex {
+ flex-direction: column !important;
+ }
+}
+/* --- HEADER RESTYLE: match reference layout (circular icon buttons, lighter nav) — content/links unchanged --- */
+/* restore the header's own cart icon (was hidden by an earlier blanket .rtsb-cart-float-menu rule meant only for the separate bottom-right floating cart) */
+header .item-icon.rt-cart-float-inner.rtsb-cart-float-menu {
+ display: inline-flex !important;
+ align-items: center;
+ justify-content: center;
+}
+/* circular icon-button treatment for search / wishlist / cart, matching the reference's light rounded buttons */
+.menu-icon-wrapper .item-icon {
+ width: 40px !important;
+ height: 40px !important;
+ border-radius: 50% !important;
+ background: var(--tjs-ivory) !important;
+ box-shadow: 0 2px 8px rgba(7,61,54,0.10) !important;
+ display: inline-flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ transition: background 0.2s ease;
+}
+.menu-icon-wrapper .item-icon:hover {
+ background: var(--tjs-champagne) !important;
+}
+.menu-icon-wrapper .item-icon svg,
+.menu-icon-wrapper .item-icon i {
+ width: 16px;
+ height: 16px;
+ font-size: 16px;
+}
+.menu-icon-wrapper .d-flex.gap-20 {
+ gap: 12px !important;
+}
+.menu-icon-wrapper .item-icon .cart-number-wrapper,
+.menu-icon-wrapper .item-icon .wishlist-icon-num {
+ background: var(--tjs-emerald) !important;
+ color: var(--tjs-ivory) !important;
+}
+/* lighter, tighter nav to match the reference's cleaner look (labels/links unchanged) */
+.velvet-navbar .dropdown-toggle,
+.velvet-navbar > li > a {
+ font-size: 13px !important;
+ font-weight: 500 !important;
+ letter-spacing: 0.02em !important;
+}
+.velvet-navbar > li > a {
+ padding-top: 14px !important;
+ padding-bottom: 14px !important;
+ padding-right: 22px !important;
+}
+.velvet-navbar .caret svg {
+ width: 8px !important;
+ height: 8px !important;
+ opacity: 0.6;
+}
+.velvet-navbar .caret {
+ margin-left: 5px !important;
+}
+/* --- FIX v2: dock currency converter inside the fixed header's own empty gap (between logo and nav) so it never overlaps scrolling page content --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ position: fixed !important;
+ top: 67px !important;
+ left: 130px !important;
+ bottom: auto !important;
+ transform: none !important;
+}
+@media (max-width: 1024px) {
+ /* header collapses to a mobile layout (hamburger nav) — dock bottom-left, clear of the bottom-right WhatsApp/cart controls */
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+ body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ top: auto !important;
+ left: 12px !important;
+ bottom: 12px !important;
+ }
+}
+/* --- FIX v3: the header-gap dock (v2) broke on laptop/tablet-desktop widths where the nav crowds right up to the logo with zero spare gap — revert to a stable bottom-left corner dock, mirroring the WhatsApp button on the opposite corner. Always-empty real estate regardless of header width. --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ position: fixed !important;
+ top: auto !important;
+ left: 24px !important;
+ bottom: 24px !important;
+ transform: none !important;
+}
+/* --- FIX v4: dock the currency switcher as a genuine flex child inside the top utility bar (the thin strip above the header, between "UAE Delivery..." and the WhatsApp text) instead of a viewport-fixed element. A footer script reparents it into .velvet-topbar .topbar-row on load, and this makes it lay out naturally with the bar's own flexbox at any width, with zero page-content collision risk since that bar is chrome, not scrolling content. --- */
+.velvet-topbar .topbar-row #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ position: static !important;
+ top: auto !important;
+ left: auto !important;
+ right: auto !important;
+ bottom: auto !important;
+ transform: none !important;
+ margin: 0 auto !important;
+}
+/* --- FIX: reserve clearance at the true bottom of the page so the fixed WhatsApp/accessibility-widget cluster never overlaps the footer's payment-icon row once a visitor scrolls all the way down --- */
+footer.site-footer.velvet-footer-builder {
+ padding-bottom: 96px !important;
+}
+/* --- HEADER LOGO RESTYLE: icon + live text wordmark in Philosopher font, matching the reference brand-lockup (icon mark beside a wide-tracked serif wordmark) --- */
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap');
+.site-title a.has-mobile-logo {
+ display: inline-flex !important;
+ align-items: center !important;
+ gap: 12px !important;
+}
+#rt-site-logo {
+ width: 40px !important;
+ height: auto !important;
+}
+.tjs-wordmark {
+ font-family: 'Philosopher', serif;
+ font-weight: 700;
+ font-size: 22px;
+ letter-spacing: 0.14em;
+ text-transform: uppercase;
+ color: var(--tjs-emerald, #0B574C);
+ white-space: nowrap;
+ line-height: 1;
+}
+@media (max-width: 1024px) {
+ .tjs-wordmark {
+ display: none;
+ }
+}
+/* --- RESPONSIVE: apply the icon + Philosopher wordmark header logo across all breakpoints, not just desktop --- */
+/* the desktop logo now uses the same icon-only asset as the theme's dedicated "mobile logo" (both point to the same image), so the separate mobile-logo element is a redundant duplicate below 1025px — hide it everywhere and let the single icon+wordmark lockup handle every breakpoint */
+#rt-mobile-logo {
+ display: none !important;
+}
+/* re-show and resize the wordmark at tablet/phone widths instead of hiding it */
+@media (min-width: 768px) and (max-width: 1024px) {
+ .tjs-wordmark {
+ display: inline-block !important;
+ font-size: 18px;
+ letter-spacing: 0.10em;
+ }
+ #rt-site-logo { width: 34px !important; }
+ .site-title a.has-mobile-logo { gap: 10px !important; }
+}
+@media (max-width: 767px) {
+ .tjs-wordmark {
+ display: inline-block !important;
+ font-size: 14px;
+ letter-spacing: 0.05em;
+ }
+ #rt-site-logo { width: 28px !important; }
+ .site-title a.has-mobile-logo { gap: 8px !important; }
+}
+/* --- FIX v5: move the currency switcher back out of the topbar to a fixed side-dock (bottom-left), mirroring the WhatsApp button on the opposite corner — per request to keep it "on the side" rather than in the top bar. Selector matches v4's specificity exactly so this wins the cascade regardless of where the reparenting script physically moved the element in the DOM (fixed positioning is relative to the viewport either way). --- */
+.velvet-topbar .topbar-row #wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+body.admin-bar .velvet-topbar .topbar-row #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ position: fixed !important;
+ top: auto !important;
+ left: 24px !important;
+ right: auto !important;
+ bottom: 24px !important;
+ transform: none !important;
+ margin: 0 !important;
+}
+@media (max-width: 1024px) {
+ .velvet-topbar .topbar-row #wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+ body.admin-bar .velvet-topbar .topbar-row #wcuCurrencySwitcherRotating.wcuCurrencySwitcher {
+ bottom: 16px !important;
+ left: 16px !important;
+ }
+}
+/* --- FIX v6: the currency switcher is back to being a direct child of<body> (v5's topbar-reparenting broke position:fixed against a transformed ancestor). This rule matches it there and outranks the plugin's own inline "top:50%" rule via the extra .right class + ID. Fixed side-dock, bottom-left, mirroring WhatsApp on the opposite corner. --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ position: fixed !important;
+ top: auto !important;
+ left: 24px !important;
+ right: auto !important;
+ bottom: 24px !important;
+ transform: none !important;
+ margin: 0 !important;
+}
+@media (max-width: 1024px) {
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right,
+ body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ bottom: 16px !important;
+ left: 16px !important;
+ }
+}
+/* --- Currency switcher: solid ivory card background so it doesn't blend/show-through with page content behind it, matching the WhatsApp button's solid floating-widget treatment --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ background: var(--tjs-ivory, #FFF9F0) !important;
+ border-radius: 999px !important;
+ box-shadow: 0 4px 14px rgba(7,61,54,0.25) !important;
+ padding: 3px !important;
+}
+@media (max-width: 1024px) {
+ .elementor-element-7384249.e-con-full.e-flex { flex-direction: column !important; }
+ .elementor-element-7384249.e-con-full.e-flex > .e-con { width: 100% !important; }
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher,
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher * {
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher li {
+ cursor: pointer !important;
+}
+/* --- Remove teal top utility bar, enlarge main header row to compensate --- */
+.velvet-topbar { display: none !important; }
+.main-header-section, .header-top-wrapper { padding-top: 16px !important; padding-bottom: 16px !important; }
+/* --- Currency switcher relocated into header: override old fixed-pill styling with inline button-group look --- */
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ position: static !important;
+ top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+ transform: none !important;
+ margin: 0 18px 0 0 !important;
+ background: transparent !important;
+ box-shadow: none !important;
+ border-radius: 0 !important;
+ padding: 0 !important;
+ overflow: visible !important;
+ border: none !important;
+ display: inline-flex !important;
+ vertical-align: middle !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right ul {
+ display: flex !important;
+ gap: 6px !important;
+ list-style: none !important;
+ margin: 0 !important;
+ padding: 0 !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li {
+ border-radius: 4px !important;
+ padding: 6px 12px !important;
+ border: 1px solid var(--tjs-emerald, #0B574C) !important;
+ background: transparent !important;
+ color: var(--tjs-emerald, #0B574C) !important;
+ font-size: 13px !important;
+ font-weight: 600 !important;
+ cursor: pointer !important;
+ list-style: none !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li span { color: inherit !important; }
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li.wcuCurrent {
+ background: var(--tjs-emerald, #0B574C) !important;
+ color: #FFF9F0 !important;
+}
+@media (max-width: 1024px) {
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li {
+ padding: 5px 9px !important;
+ font-size: 12px !important;
+ }
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ margin: 0 10px 0 0 !important;
+ }
+}
+/* ================================================================
+ HEADER REDESIGN — FINAL SPEC (height, logo, nav, currency toggle,
+ icon circles, champagne border, gold hover, sticky blur)
+ ================================================================ */
+:root {
+ --tjs-cream: #FFF9F0;
+ --tjs-emerald: #073D36;
+ --tjs-gold: #AD7B36;
+ --tjs-gold-tint: rgba(173,123,54,.18);
+ --tjs-icon-bg: #FFFDF8;
+}
+.main-header-section {
+ position: sticky !important;
+ top: 0 !important;
+ z-index: 999 !important;
+ background: var(--tjs-cream) !important;
+ border-bottom: 1px solid var(--tjs-gold-tint) !important;
+ transition: box-shadow .25s ease, backdrop-filter .25s ease;
+}
+.main-header-section.tjs-scrolled {
+ box-shadow: 0 2px 14px rgba(7,61,54,0.10) !important;
+ backdrop-filter: blur(8px) saturate(1.1);
+ -webkit-backdrop-filter: blur(8px) saturate(1.1);
+}
+.main-header-section, .header-top-wrapper {
+ padding-top: 0 !important;
+ padding-bottom: 0 !important;
+}
+.header-top-content {
+ display: flex !important;
+ align-items: center !important;
+ padding-top: 14px !important;
+ padding-bottom: 14px !important;
+ min-height: 82px !important;
+}
+@media (min-width: 1025px) {
+ #rt-site-logo {
+ width: 50px !important;
+ height: auto !important;
+ }
+ .tjs-wordmark {
+ font-family: Georgia, 'Times New Roman', serif !important;
+ font-size: 28px !important;
+ letter-spacing: 0.02em !important;
+ color: var(--tjs-emerald) !important;
+ }
+}
+.velvet-navbar > li > a {
+ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+ font-size: 13px !important;
+ font-weight: 600 !important;
+ letter-spacing: 0.06em !important;
+ color: var(--tjs-emerald) !important;
+ transition: color .2s ease !important;
+ position: relative !important;
+}
+.velvet-navbar > li > a:hover,
+.velvet-navbar > li.dropdown:hover > a {
+ color: var(--tjs-gold) !important;
+}
+.velvet-navbar > li > a::after {
+ content: '' !important;
+ position: absolute !important;
+ left: 0; right: 0; bottom: -6px;
+ height: 2px !important;
+ background: var(--tjs-gold) !important;
+ transform: scaleX(0) !important;
+ transform-origin: left !important;
+ transition: transform .2s ease !important;
+}
+.velvet-navbar > li:hover > a::after {
+ transform: scaleX(1) !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right,
+body.admin-bar #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right {
+ position: static !important;
+ top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+ transform: none !important;
+ margin: 0 16px 0 0 !important;
+ background: transparent !important;
+ box-shadow: none !important;
+ padding: 0 !important;
+ border: none !important;
+ display: inline-flex !important;
+ vertical-align: middle !important;
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right ul {
+ display: flex !important;
+ list-style: none !important;
+ margin: 0 !important;
+ padding: 2px !important;
+ gap: 0 !important;
+ border: 1px solid var(--tjs-emerald) !important;
+ border-radius: 6px !important;
+ background: var(--tjs-icon-bg) !important;
+ overflow: hidden !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li {
+ list-style: none !important;
+ margin: 0 !important;
+ padding: 6px 14px !important;
+ font-size: 12px !important;
+ font-weight: 700 !important;
+ letter-spacing: 0.04em !important;
+ color: var(--tjs-emerald) !important;
+ background: transparent !important;
+ border: none !important;
+ border-radius: 4px !important;
+ cursor: pointer !important;
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li * {
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li.wcuCurrent {
+ background: var(--tjs-emerald) !important;
+ color: #FFF9F0 !important;
+}
+#wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li span {
+ color: inherit !important;
+}
+@media (max-width: 1024px) {
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right { margin: 0 10px 0 0 !important; }
+ #wcuCurrencySwitcherRotating.wcuCurrencySwitcher.right li { padding: 5px 10px !important; font-size: 11px !important; }
+}
+.rt-shop-icons .item-icon {
+ width: 43px !important;
+ height: 43px !important;
+ display: inline-flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ border-radius: 50% !important;
+ background: var(--tjs-icon-bg) !important;
+ border: 1px solid var(--tjs-gold-tint) !important;
+ position: relative !important;
+ transition: border-color .2s ease !important;
+}
+.rt-shop-icons .item-icon:hover {
+ border-color: var(--tjs-gold) !important;
+}
+.rt-shop-icons .item-icon svg {
+ width: 17px !important;
+ height: 17px !important;
+}
+.rt-shop-icons .wishlist-icon-num,
+.rt-shop-icons .rt-cart-icon,
+.rt-shop-icons .item-count {
+ position: absolute !important;
+ top: -4px !important;
+ right: -4px !important;
+ background: var(--tjs-gold) !important;
+ color: #fff !important;
+ font-size: 10px !important;
+ min-width: 16px !important;
+ height: 16px !important;
+ line-height: 16px !important;
+ border-radius: 50% !important;
+ text-align: center !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+}
+.rt-shop-icons .rtsb-cart-icon-num {
+ position: absolute !important;
+ top: -0.8px !important;
+ right: -0.8px !important;
+ background: var(--tjs-gold) !important;
+ color: #fff !important;
+ font-size: 10px !important;
+ min-width: 16px !important;
+ height: 16px !important;
+ line-height: 16px !important;
+ border-radius: 50% !important;
+ text-align: center !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ padding: 0 !important;
+}
+.rt-shop-icons .rtsb-cart-icon-num .items { display: none !important; }
+/* Fix: theme's headroom.js hides header via transform on scroll-down (headroom--unpinned).
+ Spec wants header to stay pinned/visible at all times, only gaining blur/shadow on scroll. */
+header.site-header.headroom {
+ transform: none !important;
+}
+/* ================================================================
+ CURRENCY TOGGLE — re-target after switching plugin Type from
+ "Rotating" to "Simple" (old ID no longer exists; this fixes the
+ hover-flicker since "Simple" + "full size view" has no hover-driven
+ show/hide animation, unlike "Rotating" which was designed to
+ animate/rotate on hover).
+ ================================================================ */
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher {
+ position: static !important;
+ top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+ transform: none !important;
+ margin: 0 16px 0 0 !important;
+ background: transparent !important;
+ box-shadow: none !important;
+ padding: 0 !important;
+ border: none !important;
+ display: inline-flex !important;
+ vertical-align: middle !important;
+ transition: none !important;
+ animation: none !important;
+ float: none !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul {
+ display: flex !important;
+ list-style: none !important;
+ margin: 0 !important;
+ padding: 2px !important;
+ gap: 0 !important;
+ border: 1px solid var(--tjs-emerald) !important;
+ border-radius: 6px !important;
+ background: var(--tjs-icon-bg) !important;
+ overflow: hidden !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li {
+ list-style: none !important;
+ margin: 0 !important;
+ padding: 6px 14px !important;
+ font-size: 12px !important;
+ font-weight: 700 !important;
+ letter-spacing: 0.04em !important;
+ color: var(--tjs-emerald) !important;
+ background: transparent !important;
+ border: none !important;
+ border-radius: 4px !important;
+ cursor: pointer !important;
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li * {
+ transition: none !important;
+ animation: none !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li.wcuCurrent {
+ background: var(--tjs-emerald) !important;
+ color: #FFF9F0 !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li span {
+ color: inherit !important;
+}
+@media (max-width: 1024px) {
+ #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher { margin: 0 10px 0 0 !important; }
+ #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li { padding: 5px 10px !important; font-size: 11px !important; }
+}
+/* ================================================================
+ HEADER SPACING FIX — replace theme's justify-content:space-between
+ (which stretched logo/nav/currency/icons apart with huge, uneven
+ gaps) with a controlled layout: logo+nav grouped left, currency
+ toggle + icon cluster grouped right with small consistent gaps.
+ Also fixes two legacy inline offset hacks that broke icon-to-icon
+ gap consistency (cart had left:-20px, wishlist had margin-right:8px).
+ ================================================================ */
+.header-top-content {
+ justify-content: flex-start !important;
+}
+.velvet-navigation {
+ margin-left: 48px !important;
+ margin-right: auto !important;
+}
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher {
+ margin: 0 24px 0 0 !important;
+}
+.rt-shop-icons .item-icon.rt-cart-float-inner.rtsb-cart-float-menu {
+ left: 0 !important;
+}
+.rt-shop-icons .item-icon.header-wishlist-icon.wishlist-icon {
+ margin-right: 0 !important;
+}
+/* Responsive header fix: prevent overflow/crushing at narrow desktop widths (992px-1300px) */
+@media (max-width: 1300px) {
+ .velvet-navigation { margin-left: 20px !important; }
+ .velvet-navigation ul.velvet-navbar > li > a {
+ padding-left: 6px !important;
+ padding-right: 6px !important;
+ padding-top: 12px !important;
+ padding-bottom: 12px !important;
+ font-size: 12px !important;
+ letter-spacing: 0.02em !important;
+ }
+ #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher {
+ margin: 0 10px 0 0 !important;
+ flex-shrink: 0 !important;
+ }
+ #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul {
+ flex-shrink: 0 !important;
+ }
+ #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher ul li {
+ padding: 5px 8px !important;
+ font-size: 11px !important;
+ }
+ .rt-shop-icons { flex-shrink: 0 !important; }
+}
+/* Fix header-2 (all inner pages: shop/product/cart/checkout/about/etc.) - the wide product search box
+ (min-width:400px) was pushing the currency switcher and icon cluster (search/wishlist/cart) completely
+ off-screen and invisible on every page except the homepage. */
+.velvet-header-2 .rt-header-bottom {
+ flex-wrap: nowrap !important;
+}
+.velvet-header-2 .rt-header-cat-inner {
+ width: auto !important;
+ flex: 1 1 auto !important;
+ min-width: 0 !important;
+ max-width: 210px !important;
+}
+.velvet-header-2 .rt-header-cat-inner form,
+.velvet-header-2 .rt-header-cat-inner .rt-search-box-wrap,
+.velvet-header-2 .rt-header-cat-inner .header-search-wrap,
+.velvet-header-2 .rt-header-cat-inner .search-box-wrap {
+ width: 100% !important;
+}
+.velvet-header-2 input.product-search-form {
+ width: 100% !important;
+ min-width: 0 !important;
+}
+.velvet-header-2 #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher {
+ flex-shrink: 0 !important;
+ margin: 0 10px !important;
+}
+.velvet-header-2 .rt-shop-icons {
+ flex-shrink: 0 !important;
+}
+@media (max-width: 1300px) {
+ .velvet-header-2 .rt-header-cat-inner {
+ max-width: 160px !important;
+ }
+}
+/* Fix header-2 icon glyphs rendered invisible: theme rule ".menu-icon-wrapper .item-icon svg path { fill:#fff }"
+ was turning the search/wishlist icon fills white-on-white (invisible) on all inner pages. */
+.menu-icon-wrapper .item-icon svg path,
+.rt-shop-icons .item-icon svg path {
+ fill: #0A1F33 !important;
+}
+.rt-shop-icons .item-icon.rt-cart-float-inner.rtsb-cart-float-menu svg path {
+ fill: none !important;
+ stroke: #0A1F33 !important;
+}
+/* Tighten header-2 icon cluster spacing: header-2 has an extra 4th icon (off-canvas menu
+ hamburger trigger) that header-1/homepage doesn't have, causing ~40px overflow past the
+ header container at full desktop width. Reclaim space via nav margin, currency margin,
+ and icon gaps. */
+.velvet-header-2 .velvet-navigation {
+ margin-left: 24px !important;
+}
+.velvet-header-2 #wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher {
+ margin: 0 6px !important;
+}
+.velvet-header-2 .rt-shop-icons {
+ gap: 12px !important;
+}
+.velvet-header-2 .rt-shop-icons .menu-icon-wrapper.gap-15 {
+ gap: 10px !important;
+}
+/* Hide the redundant off-canvas menu hamburger trigger on header-2 desktop widths — it doesn't
+ exist on the homepage header (header-1) and was the main remaining cause of icon-cluster
+ overflow on all inner pages. Keep it for genuine mobile widths where the main nav is hidden. */
+@media (min-width: 992px) {
+ .velvet-header-2 .rt-shop-icons .header-offcanvas-menu.trigger-off-canvas {
+ display: none !important;
+ }
+}
+/* header-2's .header-top-content has a fixed 35px flex "gap" between branding/nav/right-cluster
+ (not present as an issue on header-1 since its content is narrower). Tighten it on header-2
+ to close the remaining overflow. */
+.velvet-header-2 .header-top-content {
+ gap: 16px !important;
+}
+/* Fix "Gift Ready" homepage info-box: this one widget instance (elementor-element-6dcb001) has a
+ stray "margin: -40px 0 0" on its .info-content-holder that the other two cards (Style
+ Assistance, UAE Delivery) don't have, pulling the heading up to overlap the icon above it. */
+.elementor-element-6dcb001 .rt-info-box .info-content-holder {
+ margin-top: 0 !important;
+}
+/* Fix "Gift Ready / Style Assistance / UAE Delivery" homepage feature row: each card's icon
+ (.info-icon-holder, a fixed 30px-wide block box) was left-aligned within its card instead of
+ centered — it never had margin:auto, so it hugs the content area's left edge while the
+ heading/paragraph below it (centered via text-align) stay properly centered. This made the
+ icon look shifted left relative to its own heading. */
+.elementor-element-6dcb001 .rt-info-box .info-icon-holder,
+.elementor-element-66580f8 .rt-info-box .info-icon-holder,
+.elementor-element-9c098fb .rt-info-box .info-icon-holder {
+ margin-left: auto !important;
+ margin-right: auto !important;
+}
+/* Fix mobile off-canvas drawer collapsing/mispositioning - force correct open position with max specificity */
+html body .site-header .velvet-offcanvas-drawer.is-open {
+ position: fixed !important;
+ top: 0 !important;
+ right: 0 !important;
+ left: auto !important;
+ width: min(300px, 85vw) !important;
+ max-width: 300px !important;
+ transform: none !important;
+ z-index: 999999 !important;
+}
+/* Mobile fix: .rt-shop-icons overflows on header-2 pages (shop/product/cart/checkout) - must match or exceed specificity of the earlier .velvet-header-2 .rt-shop-icons { flex-shrink:0 !important } rule from the narrow-desktop fix */
+@media (max-width: 767px) {
+ .velvet-header-2 .rt-shop-icons {
+ margin-left: auto !important;
+ padding-right: 0 !important;
+ padding-left: 0 !important;
+ gap: 0 !important;
+ flex-shrink: 1 !important;
+ width: auto !important;
+ }
+}
+/* The hamburger trigger itself carries 20px+20px margin meant for desktop icon spacing - collapse it on mobile so it doesn't push past the viewport */
+@media (max-width: 767px) {
+ .velvet-header-2 .rt-shop-icons .header-offcanvas-menu.trigger-off-canvas {
+ margin-left: 0 !important;
+ margin-right: 0 !important;
+ }
+}
+/* Fix: mobile off-canvas drawer cart icon inherits unrelated floating-cart-button positioning (top/left/right offsets meant for a fixed floating button elsewhere), dragging it out of alignment with the search/wishlist icons in the drawer's action row */
+.offcanvas-drawer-actions .item-icon.rt-cart-float-inner.rtsb-cart-float-menu {
+ position: relative !important;
+ top: 0 !important;
+ left: auto !important;
+ right: auto !important;
+ bottom: auto !important;
+}
+/* Fix: 'Proceed to Checkout' link on the cart page (.checkout-button.button.alt.wc-forward) is being rendered with a transparent background and no border by some other rule, so it shows as bare text instead of a button -- unlike every other .button.alt in the site (e.g. Add to Cart), which correctly gets a solid orange background with white text. Restoring that same look here for consistency, on both mobile and desktop. */
+.woocommerce-cart a.checkout-button.button.alt.wc-forward,
+a.checkout-button.button.alt.wc-forward {
+ background-color: var(--rt-primary-color, #d4944a) !important;
+ color: #ffffff !important;
+ border: 0 none !important;
+ padding: 5px 30px !important;
+ border-radius: 0 !important;
+ opacity: 1 !important;
+}
+/* Make the shop/product/cart/checkout header (velvet-header-2) match the homepage header (velvet-header-1): the homepage's .header-top-wrapper is transparent (showing the cream .main-header-section underneath) and its hamburger trigger is a self-contained orange circle button. On header-2 pages .header-top-wrapper instead painted solid orange full-width, and the trigger had no circle background (just white icon bars relying on that orange page background to stay visible). Removing the orange strip and giving the trigger the same orange-circle treatment as the homepage. */
+.velvet-header-2 .header-top-wrapper {
+ background-color: transparent !important;
+}
+.velvet-header-2 .header-offcanvas-menu.trigger-off-canvas {
+ background-color: var(--rt-primary-color, #d4944a) !important;
+ border-radius: 50% !important;
+ width: 50px !important;
+ height: 50px !important;
+}
+/* Remove the 'Gift Ready / Style Assistance / UAE Delivery' info-box row and the 'Proudly Brought to You by Rayd Trading LLC' line below it from the homepage, per request. */
+.elementor-1317 .elementor-element-7384249,
+.elementor-1317 .elementor-element-3b1e292 {
+ display: none !important;
+}
+/* Fix: WhatsApp floating button (#tjsWhatsappFloat) is wrapped in an Elementor container with a 3D "transform" motion-effect (.elementor-element-761ea4a). Any CSS transform on an ancestor creates a new containing block for position:fixed children, so instead of anchoring to the true browser viewport (bottom-right corner), the button was anchoring to that container's box -- landing in the middle of the footer and overlapping the copyright text and payment icons. Neutralizing that transform lets the button's fixed positioning resolve against the real viewport again, like it's meant to. */
+.elementor-element-761ea4a {
+ transform: none !important;
+}
+/* Fix: the footer wrapper (.site-footer.velvet-footer-builder) carries a hardcoded 96px bottom padding, leaving a large blank white gap after the green footer content on every page. Removing it since the footer is always the last element on the page. */
+html body footer.site-footer.velvet-footer-builder {
+ padding-bottom: 0 !important;
+}
+/* ============================================================
+ HOMEPAGE DESIGN SYSTEM LOCK-IN (Aug 2026)
+ Core palette: deep emerald #043B35, emerald #0B665A, ivory #FFF9F0,
+ champagne #E7D4AE, antique gold #B8873C, ink #14231F
+ ============================================================ */
+/* 13. Retint the theme's global accent variables so every themed
+ button/icon/badge that used the old orange (#d4944a) automatically
+ picks up antique gold / champagne / emerald instead. */
+:root {
+ --rt-primary-color: #B8873C !important;
+ --rt-primary-rgb: 184, 135, 60 !important;
+ --rt-primary-light-color: #E7D4AE !important;
+ --rt-secondary-color: #0B665A !important;
+ --rt-secondary-rgb: 11, 102, 90 !important;
+}
+/* 1. Header: already ivory/emerald - add champagne border + shadow-on-scroll only */
+html body header#masthead.site-header {
+ border-bottom: 1px solid #E7D4AE;
+ box-shadow: none !important;
+ transition: box-shadow 0.25s ease;
+}
+html body header#masthead.site-header.headroom--not-top {
+ box-shadow: 0 2px 14px rgba(4, 59, 53, 0.10) !important;
+}
+/* 2. Hero: luxury emerald gradient + faint antique-gold glow around jewelry */
+.elementor-element-d8149df {
+ background-image: linear-gradient(135deg, #0B665A 0%, #075047 55%, #043B35 100%) !important;
+}
+.elementor-element-d8149df .rt-image {
+ position: relative;
+}
+.elementor-element-d8149df .rt-image::before {
+ content: '';
+ position: absolute;
+ inset: -12%;
+ background: radial-gradient(circle at 50% 50%, rgba(184,135,60,0.32), transparent 70%);
+ z-index: 0;
+ pointer-events: none;
+}
+.elementor-element-d8149df .rt-image img {
+ position: relative;
+ z-index: 1;
+}
+/* 3. New in Jewellery: ivory bg, exactly 4 products in one row, uniform 4:5 cards */
+.elementor-element-3028e62 {
+ background-color: #FFF9F0 !important;
+}
+.elementor-element-3028e62 .rtsb-col-grid:nth-child(n+5) {
+ display: none !important;
+}
+.elementor-element-3028e62 .rtsb-row {
+ grid-template-columns: repeat(4, 1fr) !important;
+}
+.elementor-element-3028e62 .rtsb-thumb-wrapper {
+ aspect-ratio: 4 / 5 !important;
+ height: auto !important;
+}
+.elementor-element-3028e62 .rtsb-thumb-wrapper img {
+ width: 100% !important;
+ height: 100% !important;
+ object-fit: cover !important;
+}
+/* 4. Top Categories: consistent emerald image gradient, white titles, champagne CTA */
+.elementor-element-3aa0346 .category-wrapper::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(180deg, rgba(4,59,53,0) 35%, rgba(4,59,53,0.72) 100%);
+ pointer-events: none;
+ z-index: 1;
+}
+.elementor-element-3aa0346 .category-title {
+ color: #FFF9F0 !important;
+ z-index: 2;
+ bottom: 46px !important;
+}
+.elementor-element-3aa0346 .category-wrapper::before {
+ content: 'SHOP \2192';
+ position: absolute;
+ left: 24px;
+ bottom: 18px;
+ color: #E7D4AE;
+ font-size: 13px;
+ letter-spacing: 0.08em;
+ z-index: 2;
+ font-weight: 600;
+}
+/* 5. Everyday Edit: champagne/ivory gradient, keep 50/50 layout */
+.elementor-element-9795e41 {
+ background: linear-gradient(135deg, #F8EFE0 0%, #FFF9F0 50%, #F2E5D2 100%) !important;
+}
+/* 6. Signature Gold: almost-white champagne bg with subtle gold radial glow */
+.elementor-element-980fb45 {
+ background-color: #FBF6EA !important;
+ background-image: radial-gradient(circle at 50% 20%, rgba(184,135,60,0.14), transparent 60%) !important;
+}
+/* 7. Remove Gold Essentials - duplicates Signature Gold */
+.elementor-element-8d8bdd4 {
+ display: none !important;
+}
+/* 8. Wear / Layer / Gift: brighten photos ~9%, add gradient to preserve white text legibility */
+.elementor-element-19e8fea, .elementor-element-2254b56, .elementor-element-e2dc0bc {
+ filter: brightness(1.09);
+ position: relative;
+}
+.elementor-element-19e8fea::after, .elementor-element-2254b56::after, .elementor-element-e2dc0bc::after {
+ content: '';
+ position: absolute;
+ inset: 0;
+ background: linear-gradient(180deg, rgba(4,35,31,0) 45%, rgba(4,35,31,0.5) 100%);
+ pointer-events: none;
+}
+/* 9. Personal Styling: deep emerald gradient + solid champagne button */
+.elementor-element-92e94c0 {
+ background: linear-gradient(135deg, #075047 0%, #043B35 100%) !important;
+}
+.elementor-element-92e94c0 .btn.button-1 {
+ background-color: #E7D4AE !important;
+ border-color: #E7D4AE !important;
+ color: #043B35 !important;
+}
+/* 10. FAQ: ivory, compact, larger question typography */
+.elementor-element-0fcf290 {
+ background-color: #FFF9F0 !important;
+}
+.elementor-element-0fcf290 .rtsb-faq-title {
+ font-size: 22px !important;
+}
+.elementor-element-0fcf290 .rtsb-faq-list-item {
+ padding-top: 12px !important;
+ padding-bottom: 12px !important;
+}
+/* 11. Footer: darkest emerald gradient, champagne headings, ivory copy, brighter logo */
+html body footer.site-footer.velvet-footer-builder {
+ background: linear-gradient(160deg, #032F2B 0%, #043B35 100%) !important;
+}
+footer.site-footer.velvet-footer-builder .elementor-heading-title {
+ color: #E7D4AE !important;
+}
+footer.site-footer.velvet-footer-builder,
+footer.site-footer.velvet-footer-builder p,
+footer.site-footer.velvet-footer-builder a,
+footer.site-footer.velvet-footer-builder li,
+footer.site-footer.velvet-footer-builder span {
+ color: #FFF9F0 !important;
+}
+footer.site-footer.velvet-footer-builder img {
+ filter: brightness(1.18) saturate(1.05);
+}
+/* 12. Floating utilities: standardize size, orange already retinted via --rt-primary-color above */
+#tjsWhatsappFloat, a.scrollToTop {
+ width: 52px !important;
+ height: 52px !important;
+}
+/* Fix: mini-cart drawer causing horizontal scroll on mobile */
+html, body { overflow-x: hidden !important; max-width: 100vw; }
+/* ===== Shop/Product/Cart/Checkout consistency fixes ===== */
+/* Fix: Add to Cart button was off-palette navy blue - restyle to emerald */
+.woocommerce div.product form.cart .single_add_to_cart_button.button.alt.disabled,
+.woocommerce div.product form.cart .single_add_to_cart_button.button.alt {
+ background-color: #0B665A !important;
+ color: #FFF9F0 !important;
+ border-color: #0B665A !important;
+}
+.woocommerce div.product form.cart .single_add_to_cart_button.button.alt:hover,
+.woocommerce div.product form.cart .single_add_to_cart_button.button.alt:focus {
+ background-color: #075047 !important;
+ color: #FFF9F0 !important;
+}
+/* Fix: WooCommerce responsive tables (Cart, My Account Orders) were not
+ stacking into cards on mobile - the theme includes data-title attributes
+ but never wires up the stacked layout. */
+@media (max-width: 768px) {
+ .shop_table_responsive thead {
+ display: none;
+ }
+ .shop_table_responsive,
+ .shop_table_responsive tbody,
+ .shop_table_responsive tr,
+ .shop_table_responsive td {
+ display: block;
+ width: 100% !important;
+ }
+ .shop_table_responsive tr {
+ border-bottom: 1px solid #E7D4AE;
+ padding: 12px 0;
+ }
+ .shop_table_responsive td {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ text-align: right;
+ padding: 6px 0 !important;
+ border: none !important;
+ }
+ .shop_table_responsive td::before {
+ content: attr(data-title);
+ font-weight: 600;
+ color: #043B35;
+ text-align: left;
+ padding-right: 10px;
+ }
+ .shop_table_responsive td.actions,
+ .shop_table_responsive td.product-remove {
+ justify-content: flex-end;
+ }
+}
+/* Shop mobile filter toggle - match locked palette instead of plain black */
+.product-filter-toggle {
+ background-color: #043B35 !important;
+ color: #FFF9F0 !important;
+}
+/* Override page-specific Elementor widget color for Add to Cart (was navy) */
+.elementor-434.elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart .cart .button,
+.elementor-434.elementor-434 .elementor-element.elementor-element-7663636 .rtsb-product-add-to-cart .cart .single_add_to_cart_button {
+ background-color: #0B665A !important;
+ color: #FFF9F0 !important;
+}
+/* Fix: cart coupon/actions row was forcing nowrap flex, overflowing mobile viewport */
+@media (max-width: 768px) {
+ .shop_table_responsive .coupon,
+ .shop_table_responsive .actions-button-wrapper,
+ .shop_table_responsive td.actions {
+ flex-wrap: wrap !important;
+ width: 100% !important;
+ max-width: 100% !important;
+ row-gap: 10px;
+ }
+ .shop_table_responsive .coupon input.input-text {
+ flex: 1 1 100%;
+ max-width: 100%;
+ box-sizing: border-box;
+ }
+ .shop_table_responsive .coupon button,
+ .shop_table_responsive .actions-button-wrapper button,
+ .shop_table_responsive .actions-button-wrapper a {
+ flex: 1 1 auto;
+ }
+}
+/* Fix: long unbroken text (email addresses) overflowing info-box cards on mobile (Contact page) */
+.rt-info-box .content-holder,
+.rt-info-box .content-holder p,
+.rt-info-box .content-holder a {
+ overflow-wrap: anywhere;
+ word-break: break-word;
+}
+/* Recolor Compare page's "Return to shop" button to match brand palette (was generic gray) */
+.rtsb-compare-return-to-shop .button {
+ background-color: #0B665A !important;
+ color: #FFF9F0 !important;
+ border-color: #0B665A !important;
+}
+.rtsb-compare-return-to-shop .button:hover {
+ background-color: #043B35 !important;
+ color: #FFF9F0 !important;
+ border-color: #043B35 !important;
+}
+/* Fix: My Account Login/Register columns squeezed to ~8%/17% width.
+ Cause: theme's generic 12-col grid utility ".col-1"/".col-2" (max-width:8.33%/16.67%)
+ collides with WooCommerce's own ".col2-set .col-1/.col-2" (width:48%) used for the
+ Login/Register two-column layout on the My Account page. */
+#customer_login.col2-set .u-column1,
+#customer_login.col2-set .u-column2 {
+ float: left !important;
+ width: 48% !important;
+ max-width: 48% !important;
+}
+#customer_login.col2-set .u-column2 {
+ float: right !important;
+}
+@media (max-width: 767px) {
+ #customer_login.col2-set .u-column1,
+ #customer_login.col2-set .u-column2 {
+ float: none !important;
+ width: 100% !important;
+ max-width: 100% !important;
+ }
+}
+/* Fix: "Lost your password?" link on My Account rendered in off-palette red (#DE2F2F)
+ due to a page-specific Elementor override; recolor to match site palette (emerald, gold on hover) */
+.lost_password.lost_password.lost_password.lost_password.lost_password.lost_password a {
+ color: #0B665A !important;
+}
+.lost_password.lost_password.lost_password.lost_password.lost_password.lost_password a:hover {
+ color: #B8873C !important;
+}
+/* Fix: My Account sidebar nav labels (Downloads, Payment methods, Account details, etc.)
+ were inheriting font-family:icomoon (the icon font) because the theme's generic icon-glyph
+ selector [class*=" icon-"] also matches the layout class "icon-left" on each nav<li>.
+ In icomoon, the letter "n" maps to a chevron glyph, so any label containing "n" rendered
+ with a stray ">" character in place of the "n". Restore the site's body font on the label text. */
+.woocommerce-MyAccount-navigation-link a,
+.woocommerce-MyAccount-navigation-link {
+ font-family: "DM Sans", sans-serif !important;
+}
+/* Fix: WooCommerce Blocks "info" notice (empty Orders/Downloads/etc. state) used the
+ default WordPress blue (#007CBA) icon circle and unstyled dark-gray link text,
+ inconsistent with the site's emerald/gold palette. */
+.wc-block-components-notice-banner.is-info svg {
+ background-color: #C17F2E !important; /* fallback */
+ background-image: linear-gradient(135deg, #F0C78A 0%, #C17F2E 100%) !important; /* matches cart-badge/search-btn gold gradient */
+}
+.wc-block-components-notice-banner.is-info a.button {
+ color: #CE8B39 !important;
+}
+/* Strengthen: the Orders-page notice link is also matched by a higher-specificity theme
+ rule (.rtsb-notice .wc-block-components-notice-banner > .wc-block-components-notice-banner__content .wc-forward)
+ that keeps it dark gray; exceed that specificity to apply the gold color everywhere. */
+.rtsb-notice .wc-block-components-notice-banner.is-info.is-info .wc-forward,
+.wc-block-components-notice-banner.is-info .wc-block-components-notice-banner__content .wc-forward {
+ color: #CE8B39 !important;
+}
+/* Fix: Payment Methods page has no custom ShopBuilder template (PayTabs handles payment
+ collection off-site, so this endpoint was never built out), so it falls back to
+ WordPress's raw default template: the theme's blog sidebar (Archives/Categories) appears,
+ and the account nav renders unstyled. Not rebuilding the full template since the page
+ isn't used for stored cards, but bringing it visually in line with the rest of the site:
+ hide the stray sidebar, expand content full-width, and card-style the nav to match. */
+body.woocommerce-payment-methods aside.velvet-widget-area.sidebar-sticky {
+ display: none !important;
+}
+body.woocommerce-payment-methods .row > .col-xl-8 {
+ width: 100% !important;
+ max-width: 100% !important;
+ flex: 0 0 100% !important;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation {
+ display: block;
+ max-width: 320px;
+ border: 0.8px solid #E1E1E1;
+ padding: 30px;
+ margin-bottom: 30px;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation::before {
+ content: "My Account";
+ display: block;
+ font-family: "Cormorant Garamond", serif;
+ font-size: 22px;
+ color: #162623;
+ margin-bottom: 20px;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation ul {
+ list-style: none;
+ margin: 0;
+ padding: 0;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation-link {
+ padding: 8px 0;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation-link a {
+ font-family: "DM Sans", sans-serif;
+ font-size: 15px;
+ font-weight: 500;
+ text-decoration: none;
+}
+body.woocommerce-payment-methods .woocommerce-MyAccount-navigation-link--payment-methods a {
+ color: #B8873C;
+ font-weight: 700;
+}
+/* Also make the empty-state notice border gold everywhere (was still WordPress default
+ blue on pages, like this one, outside the .rtsb-notice wrapper). */
+.wc-block-components-notice-banner.is-info {
+ border-color: #B8873C !important;
+}
+/* Header: fix missing left-margin on currency switcher (was flush against nav/logo) */
+#wcuCurrencySwitcherSimpleClassic.wcuCurrencySwitcher.wcuCurrencySwitcher {
+ margin-left: 20px !important;
+}
+/* Footer: make the background gradient actually visible (was #032F2B->#043B35, nearly
+ imperceptible). Reuses the same emerald gradient already used on the "Personal Styling"
+ CTA box elsewhere on the site, for consistency, with real visible depth. */
+footer.site-footer .elementor-element.elementor-element-eddc989 {
+ background-image: linear-gradient(135deg, #0B665A 0%, #043B35 100%) !important;
+}
+/* Footer columns row: logo/about + SHOP + HELP + CONTACT is set to 4 columns whose
+ widths (30% / 23.33% / 23.33% / 23.33%) already sum to 100%, with NO room left for the
+ 40px flex gaps between them (3 gaps = 120px) — so CONTACT was overflowing and wrapping
+ to its own row, leaving a large empty block beside it and inflating the footer's height.
+ Trim each column's width to make room for the gaps so all 4 sit on one row. */
+/* Scoped to min-width:768px to match Elementor's own tablet/desktop
+ breakpoint for these columns (see --width:30% rule at min-width:768px).
+ Without this media query, the fix below was also forcing narrow
+ percentage widths on mobile (<768px), where Elementor's default
+ full-width single-column stack should apply instead — this broke the
+ mobile footer layout (columns crammed 3-wide instead of stacking). */
+@media (min-width: 768px) {
+ .elementor-element.elementor-element-fce1796 {
+ width: calc(30% - 40px) !important;
+ max-width: calc(30% - 40px) !important;
+ }
+ .elementor-element.elementor-element-1af8f20,
+ .elementor-element.elementor-element-6924963,
+ .elementor-element.elementor-element-4e9ff78 {
+ width: calc(23.33% - 30px) !important;
+ max-width: calc(23.33% - 30px) !important;
+ }
+}
+/* Category grid cards (homepage "Shop by Category" section) render TWO
+ "Shop" labels per card: one generated on .category-title::after (tied to
+ the title, e.g. "Necklaces / Shop →") and a second, redundant one
+ generated on .category-wrapper.no-count::before, absolutely positioned
+ near the bottom-left of the card. On most cards the two happen to sit
+ close enough to look like one label, but on taller/portrait-oriented
+ photos (Men's Collection, Necklaces) they visibly separate into two
+ stacked "SHOP" prompts. Remove the redundant bottom-pinned one, keep the
+ title-anchored one. */
+.rtsb-category-grid .category-wrapper.no-count::before {
+ content: "" !important;
+}
+/* Homepage hero section: the subtitle ("Curated rings, necklaces, bracelets,
+ earrings and sets made to mix, layer and gift.") uses the theme's default
+ muted gray (#848484), which was designed for light backgrounds. This hero
+ section has a dark green gradient background, so the gray text has very
+ poor contrast (as low as ~1.3:1 in places) and is nearly unreadable.
+ Fix: use the same light warm off-white already used elsewhere on this same
+ page for text on the dark green background (e.g. the "Send us your look"
+ section), for a consistent, readable look. */
+.elementor-element-008db4f .description {
+ color: #E7E2D6 !important;
+}
+/* Wishlist table (My Account > Wishlist icon): on mobile the table forced
+ its default 5-column layout (Products, Price, Availability, Add To Cart,
+ Remove) into a fixed wide width, so only "Products" and "Price" fit on
+ screen — "Availability" and the "Add To Cart" button (the primary action
+ on this page) were pushed off-screen, requiring a horizontal scroll to
+ reach them. Fix: below 768px, stack each row into a labeled card instead
+ of a horizontally-scrolling table row. Scoped narrowly to
+ .rtsb-wishlist-table so no other table on the site is affected. */
+@media (max-width: 767px) {
+ .rtsb-wishlist-table thead {
+ display: none;
+ }
+ .rtsb-wishlist-table,
+ .rtsb-wishlist-table tbody,
+ .rtsb-wishlist-table tr,
+ .rtsb-wishlist-table td {
+ display: block;
+ width: 100% !important;
+ }
+ .rtsb-wishlist-table tr {
+ border: 1px solid #e5e5e5;
+ border-radius: 4px;
+ margin-bottom: 16px;
+ padding: 16px 0;
+ }
+ .rtsb-wishlist-table td {
+ text-align: center;
+ border: none !important;
+ padding: 6px 16px !important;
+ }
+ .rtsb-wishlist-table td.rtsb-wl-product-price::before {
+ content: "Price: ";
+ font-weight: 600;
+ }
+ .rtsb-wishlist-table td.rtsb-wl-product-availability::before {
+ content: "Availability: ";
+ font-weight: 600;
+ }
+ .rtsb-wishlist-table td.rtsb-wl-product-add_to_cart {
+ padding-top: 10px !important;
+ }
+}
+/* Cart page table (ShopBuilder Cart widget): on mobile the widget's own JS
+ sets inline display:none on the Price, Quantity, and Remove columns
+ (along with the product thumbnail), leaving only the product name and
+ line total visible. This means a mobile customer has no way to change
+ an item's quantity or remove it from the cart page at all. Thumbnail
+ staying hidden on mobile is a reasonable space-saving choice, but
+ Quantity and Remove are essential controls and Price is useful context
+ when quantity > 1, so restore those three. Matches the same 767px
+ breakpoint the widget's own JS uses. */
+@media (max-width: 767px) {
+ table.shop_table.cart tbody tr td.product-price,
+ table.shop_table.cart tbody tr td.product-quantity,
+ table.shop_table.cart tbody tr td.product-remove {
+ display: block !important;
+ }
+ /* The remove ("x") cell is absolutely positioned (top:-20px) for the
+ desktop table layout, where it overlays a corner of the row. Once
+ un-hidden and set to display:block for mobile, that absolute
+ positioning made it float disconnected above the row instead of
+ flowing with it. Reset it to sit inline, right-aligned, at the end
+ of the stacked row. */
+ table.shop_table.cart tbody tr td.product-remove {
+ position: static !important;
+ text-align: right !important;
+ padding-top: 8px !important;
+ }
+}
+/* Polish pass, fix 1b: "New in Jewellery" homepage section — at true
+ desktop widths (>= 1024px) the heading ("New in Jewellery") has a
+ desktop-only left-align override, while its tagline ("The latest pieces
+ to arrive.") stays centered (its default at every breakpoint), an
+ inconsistent mix within one section header block. Scoped to desktop
+ width only so tablet/mobile (where the heading itself reverts to
+ center) are left untouched and stay matched. */
+@media (min-width: 1024px) {
+ .elementor-element-8313e8e p {
+ text-align: left !important;
+ }
+}
+/* Polish pass, fix 2: shop/category archive product grid — thumbnails have
+ no fixed aspect ratio, so images with different natural proportions
+ (e.g. a tall pendant photo vs. a wide bangle photo) render at wildly
+ different heights (measured 220px to 386px at the same 252px width),
+ making product cards in the same row end at different heights and the
+ whole grid look jagged/unaligned. The homepage's own product widgets
+ already crop to a uniform square, so this scopes the same treatment to
+ shop/category archive pages only, leaving the homepage untouched. */
+.archive.woocommerce-page .rtsb-product-img {
+ position: relative;
+ aspect-ratio: 1 / 1;
+ overflow: hidden;
+}
+.archive.woocommerce-page .rtsb-product-img figure {
+ height: 100%;
+}
+.archive.woocommerce-page .rtsb-product-img figure a.rtsb-img-link {
+ display: block;
+ height: 100%;
+}
+.archive.woocommerce-page .rtsb-product-img img.rtsb-product-image {
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100% !important;
+ height: 100% !important;
+ object-fit: cover;
+}
+/* Polish pass, fix 3: My Account sidebar - the "Payment methods" nav item
+ is the only one missing its icon (the ShopBuilder/RTSB account-nav icon
+ set has no mapping for this endpoint), leaving it visually misaligned
+ with every other icon+label row above and below it. Add the plugin's
+ own "payment" glyph (already defined in the same rtsb-font icon set,
+ used elsewhere on the site) so it matches its siblings, including
+ hover/active color. */
+.woocommerce-MyAccount-navigation-link--payment-methods .icon::before {
+ font-family: 'rtsb-font' !important;
+ content: "\e91e";
+ font-size: 22px;
+ line-height: 22px;
+ display: inline-block;
+ width: 25px;
+ color: rgb(152, 155, 162);
+}
+.woocommerce-MyAccount-navigation-link--payment-methods a:hover .icon::before,
+.woocommerce-MyAccount-navigation-link--payment-methods.is-active .icon::before {
+ color: rgb(206, 139, 57);
+}
+/* Polish pass, fix 4: footer "Accepted Payment Method" logo image sits
+ flush with the right edge of its column, which puts it directly behind
+ the fixed WhatsApp chat bubble and "scroll to top" button in the
+ bottom-right corner at most desktop widths - the last payment logo
+ (PayPal) is completely hidden behind the chat bubble whenever a visitor
+ scrolls to the bottom of any page. Give the image enough right
+ clearance to sit clear of both floating buttons. */
+@media (min-width: 1025px) {
+ .elementor-element-6003c0b {
+ padding-right: 180px;
+ }
+}
+/* Fix: the "scroll to top" button (originally bottom:15px, right:20px,
+ z-index:999) sat almost exactly on top of the accessibility-widget
+ toggle button (bottom:24px, right:24px, z-index:2147483645, in its own
+ shadow root), which always won the stack - scroll-to-top was
+ effectively invisible/unclickable on every page, at every width, any
+ time a visitor scrolled down. There's also a cookie-consent "reopen"
+ button (bottom:96px, right:24px, in its own shadow root) stacked
+ directly above the accessibility button, and the WhatsApp button sits
+ at bottom:24px, right:100px. The one open slot in this bottom-right
+ cluster is directly above WhatsApp, so scroll-to-top moves there. */
+.scrollToTop {
+ bottom: 96px !important;
+ right: 100px !important;
+}
+/* Fix: .site-footer has position:relative + z-index:1, which (per CSS
+ stacking rules) creates a new stacking context that caps EVERYTHING
+ nested inside it - including the WhatsApp floating button, which lives
+ in the footer and normally relies on its own very high z-index
+ (999998) to always stay on top. Because that z-index is scoped inside
+ the footer's low-priority (z-index:1) context, it can't outrank content
+ OUTSIDE the footer, such as the header's "Shop" mega-menu dropdown -
+ while that dropdown is open, it visually covers the WhatsApp button and
+ blocks clicks on it. Raise the footer's z-index just enough to clear the
+ header/its dropdowns (which top out around 999) while staying safely
+ below all real overlay UI (the cart drawer and mobile off-canvas menu
+ sit at z-index 99990-99999), so the footer's fixed WhatsApp button can
+ render above header menus again without outranking real overlays. */
+.site-footer.velvet-footer-builder {
+ z-index: 9000;
+}
+/* Fix: the mobile "hamburger" off-canvas menu (.velvet-offcanvas-drawer)
+ and its dark backdrop (.velvet-body-overlay) both live inside #masthead
+ (position:fixed, z-index:9) - the same header element whose "Shop"
+ mega-menu was fixed above by raising the footer's z-index to 9000.
+ That footer fix had an unintended side effect here: because the drawer
+ is also nested in #masthead and is therefore capped at #masthead's own
+ z-index of 9 no matter what z-index the drawer declares on itself, the
+ footer's WhatsApp button (now z-index 9000 effectively) started
+ rendering ON TOP of the open mobile menu and its backdrop instead of
+ being properly covered by it, like a full-screen modal should. Fix:
+ only while the drawer is actually open (.is-open class), temporarily
+ raise #masthead's own z-index above the footer's 9000, so the drawer
+ and its backdrop can cover the WhatsApp button again - without
+ reintroducing the original mega-menu-over-WhatsApp bug the rest of the
+ time, since this rule only applies while .is-open is present. */
+body:has(.velvet-offcanvas-drawer.is-open) #masthead {
+ z-index: 99998;
+}
+/* Fix: now that the sticky "add to cart" bar on product pages actually
+ works (see the removed display:none rule above), its quantity + Add to
+ Cart button group sits right up against the right edge of the page and
+ collides with the same bottom-right floating-button cluster (scroll-to-
+ top / accessibility / cookie-reopen / WhatsApp) fixed elsewhere on this
+ page - confirmed live: the buttons visibly overlapped roughly a third
+ of the Add to Cart button's clickable area at desktop width, and a
+ smaller portion of it at mobile width. That cluster sits a fixed ~150px
+ in from the right edge on wider layouts (where the sticky bar's content
+ is a single row) and needs less clearance on the narrow (<480px)
+ centered/stacked layout the bar switches to, so two breakpoint-specific
+ clearances are used instead of one value for both. */
+@media (min-width: 480px) {
+ .rtsb-sticky-cart-container .rtsb-sticky-btn {
+ padding-right: 160px;
+ }
+}
+@media (max-width: 479px) {
+ .rtsb-sticky-cart-container .rtsb-sticky-btn {
+ /* At this width the button is centered (justify-content:center), so
+ padding-right only shifts it by roughly half its value - verified
+ live that 65px left a 3px overlap, so this is upsized to 110px. */
+ padding-right: 110px;
+ }
+}
+/* Fix: #masthead (.site-header.headroom) is position:fixed with a top
+ offset (46px on mobile, 32px on desktop) reserved for the "UAE Delivery /
+ 5% VAT Included / WhatsApp Assistance" announcement bar that sits above
+ it. That announcement bar is normal in-flow content (not fixed/sticky),
+ so it only occupies that spot while the page is scrolled to the very
+ top. The moment a visitor scrolls down even slightly, the announcement
+ bar scrolls away with the rest of the page while the header keeps its
+ fixed top offset - leaving a permanent gap at the very top of the
+ viewport with nothing covering it. Whatever page content happens to be
+ scrolled into that gap (a product price, a stray line of text, etc.)
+ becomes visible peeking above the sticky header, looking like a broken/
+ overlapping layout - confirmed live on both mobile and desktop widths.
+ The theme's own headroom.js script already adds a "headroom--not-top"
+ class once the page has been scrolled away from the top, so use that
+ existing state to drop the header's offset to 0 once it's no longer
+ needed (i.e. once the announcement bar is no longer expected to be in
+ that position anyway), closing the gap without touching the initial
+ at-the-top layout. */
+.site-header.headroom.headroom--not-top {
+ top: 0 !important;
+}  /* Fix: three separate mobile-only floating widgets - the WhatsApp button
+ (#tjsWhatsappFloat), the theme scroll-to-top button (.scrollToTop), and
+ the cookie-consent revisit icon (moved via the Cookie Consent plugin's
+ own Mobile position setting to bottom-left) - were all tuned for desktop
+ spacing and collided with page content (the "Shop Men" hero button, blog
+ post titles) on narrow mobile viewports. This stacks the remaining two
+ in one consistent right-hand column below 480px, clear of the
+ accessibility widget's own default corner position (bottom:24px right:24px):
+ WhatsApp at bottom:80px, scroll-to-top at bottom:144px, ~12px gaps. */
+@media (max-width: 480px) {
+ a#tjsWhatsappFloat {
+ right: 24px !important;
+ bottom: 80px !important;
+ }
+ a.scrollToTop {
+ right: 24px !important;
+ bottom: 144px !important;
+ }
+}  /* TJS: keep the main header visible while scrolling */
+body.has-sticky-header {
+ padding-top: 74px !important;
+}
+body.has-sticky-header #masthead.site-header {
+ position: fixed !important;
+ top: 0 !important;
+ right: 0 !important;
+ left: 0 !important;
+ width: 100% !important;
+ transform: none !important;
+ z-index: 99999 !important;
+ transition: box-shadow .25s ease !important;
+}
+body.has-sticky-header #masthead.site-header.scrolling {
+ box-shadow: 0 8px 22px rgba(4,59,53,.12) !important;
+}
+body.admin-bar.has-sticky-header #masthead.site-header {
+ top: 32px !important;
+}
+@media (max-width: 782px) {
+ body.admin-bar.has-sticky-header #masthead.site-header {
+ top: 46px !important;
+ }
+}  /* TJS: full-width header and responsive alignment refinements */
+#masthead.site-header .header-container.rt-container-fluid {
+ width: 100% !important;
+ max-width: none !important;
+ margin: 0 !important;
+ padding-right: clamp(16px, 2vw, 28px) !important;
+ padding-left: clamp(16px, 2vw, 28px) !important;
+ box-sizing: border-box !important;
+}
+#masthead.site-header .header-container,
+#masthead.site-header .header-top-content {
+ height: 74px !important;
+ min-height: 74px !important;
+}
+#masthead.site-header .header-top-content {
+ width: 100% !important;
+ padding-top: 0 !important;
+ padding-bottom: 0 !important;
+ align-items: center !important;
+}
+@media (max-width: 991px) {
+ body.has-sticky-header {
+ padding-top: 72px !important;
+ }
+ #masthead.site-header,
+ #masthead.site-header .header-container,
+ #masthead.site-header .header-top-content {
+ height: 72px !important;
+ min-height: 72px !important;
+ }
+ #masthead.site-header .site-title a.has-mobile-logo {
+ width: 100% !important;
+ max-width: 100% !important;
+ }
+}
+@media (max-width: 782px) {
+ #wpadminbar {
+ position: fixed !important;
+ }
+}  /* TJS: normalize the header cart icon and counter badge */
+#masthead .rtsb-cart-float-menu {
+ position: relative !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+}
+#masthead .rtsb-cart-float-menu > .rt-cart-icon {
+ position: relative !important;
+ top: auto !important;
+ right: auto !important;
+ bottom: auto !important;
+ left: auto !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ width: 18px !important;
+ height: 18px !important;
+ background: transparent !important;
+ border-radius: 0 !important;
+}
+#masthead .rtsb-cart-float-menu .icon-rt-cart-2 {
+ display: flex !important;
+ width: 18px !important;
+ height: 18px !important;
+ align-items: center !important;
+ justify-content: center !important;
+}
+#masthead .rtsb-cart-float-menu .icon-rt-cart-2 svg {
+ width: 18px !important;
+ height: 18px !important;
+}
+#masthead .rtsb-cart-float-menu .cart-number-wrapper {
+ position: absolute !important;
+ top: -7px !important;
+ right: -9px !important;
+ display: block !important;
+ width: auto !important;
+ height: auto !important;
+ background: transparent !important;
+}
+#masthead .rtsb-cart-float-menu .rtsb-cart-icon-num {
+ position: static !important;
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ width: 16px !important;
+ min-width: 16px !important;
+ height: 16px !important;
+ padding: 0 !important;
+ border: 0 !important;
+ border-radius: 50% !important;
+ background: #0B665A !important;
+ color: #FFF9F0 !important;
+ box-shadow: 0 0 0 2px #FFF9F0 !important;
+ font-size: 9px !important;
+ font-weight: 700 !important;
+ line-height: 16px !important;
+}
+#masthead .rtsb-cart-float-menu .rtsb-cart-icon-num .items {
+ display: none !important;
+}  /* TJS: standardize product card image viewports */
+.rtsb-product .rtsb-img-link {
+ position: relative !important;
+ display: block !important;
+ width: 100% !important;
+ aspect-ratio: 4 / 5 !important;
+ overflow: hidden !important;
+ background: #F7EFE3 !important;
+}
+.rtsb-product .rtsb-img-link img.rtsb-product-image {
+ display: block !important;
+ width: 100% !important;
+ height: 100% !important;
+ max-width: 100% !important;
+ object-fit: contain !important;
+ object-position: center !important;
+}
+/* TJS: normalize header utility counters */
+#masthead .wishlist-icon-num.rtsb-wishlist-counter {
+ display: flex !important;
+ align-items: center !important;
+ justify-content: center !important;
+ width: 16px !important;
+ min-width: 16px !important;
+ height: 16px !important;
+ padding: 0 !important;
+ border: 0 !important;
+ border-radius: 50% !important;
+ background: #0B665A !important;
+ color: #FFF9F0 !important;
+ box-shadow: 0 0 0 2px #FFF9F0 !important;
+ font-size: 9px !important;
+ font-weight: 700 !important;
+ line-height: 16px !important;
+}  /* TJS: prevent floating utility controls from overlapping */
+#tjsWhatsappFloat {
+ right: 80px !important;
+ bottom: 24px !important;
+}
+.scrollToTop {
+ right: 80px !important;
+ bottom: 88px !important;
+}
+.ea11y-widget-open-button,
+.cc-reopen-wrapper {
+ width: 52px !important;
+ height: 52px !important;
+ border-radius: 50% !important;
+}
+@media (max-width: 575px) {
+ #tjsWhatsappFloat {
+ right: 72px !important;
+ bottom: 16px !important;
+ }
+ .scrollToTop {
+ right: 72px !important;
+ bottom: 80px !important;
+ }
+}  /* TJS: floating utility collision override */
+body.elementor-page-1317 #tjsWhatsappFloat {
+ right: 88px !important;
+ bottom: 24px !important;
+}
+body.elementor-page-1317 .scrollToTop {
+ right: 88px !important;
+ bottom: 88px !important;
+}
+@media (max-width: 575px) {
+ body.elementor-page-1317 #tjsWhatsappFloat {
+ right: 80px !important;
+ bottom: 16px !important;
+ }
+ body.elementor-page-1317 .scrollToTop {
+ right: 80px !important;
+ bottom: 80px !important;
+ }
+}  /* TJS: floating utility collision specificity */
+html body.elementor-page-1317 #tjsWhatsappFloat {
+ right: 88px !important;
+}
+html body.elementor-page-1317 .scrollToTop {
+ right: 88px !important;
+}
+@media (max-width: 575px) {
+ html body.elementor-page-1317 #tjsWhatsappFloat,
+ html body.elementor-page-1317 .scrollToTop {
+ right: 80px !important;
+ }
+}  /* TJS: keep footer payment methods clear of floating controls */
+@media (min-width: 783px) {
+ body.page-id-1317 .site-footer .elementor-element-6003c0b {
+ transform: translateX(-64px) !important;
+ }
+}  /* TJS: keep product titles to two consistent lines */
+.rtsb-product h3.product-title {
+ display: -webkit-box !important;
+ min-height: 52px !important;
+ max-height: 52px !important;
+ overflow: hidden !important;
+ -webkit-box-orient: vertical !important;
+ -webkit-line-clamp: 2 !important;
+}
+@media (max-width: 575px) {
+ .rtsb-product h3.product-title {
+ min-height: 44px !important;
+ max-height: 44px !important;
+ font-size: 16px !important;
+ line-height: 22px !important;
+ }
+ .rtsb-product h3.product-title a {
+ font-size: inherit !important;
+ line-height: inherit !important;
+ }
+}  /* TJS: mobile product-title specificity */
+@media (max-width: 575px) {
+ html body.page-id-1317 .rtsb-product h3.product-title,
+ html body.page-id-1317 .rtsb-product h3.product-title a {
+ font-size: 16px !important;
+ line-height: 22px !important;
+ }
+ html body.page-id-1317 .rtsb-product h3.product-title a {
+ display: -webkit-box !important;
+ max-height: 44px !important;
+ overflow: hidden !important;
+ -webkit-box-orient: vertical !important;
+ -webkit-line-clamp: 2 !important;
+ }
+}  /* TJS: enforce 4:5 product image viewport on catalogue cards */
+.rtsb-product .rtsb-img-link {
+ height: 0 !important;
+ padding-top: 125% !important;
+}
+.rtsb-product .rtsb-img-link img.rtsb-product-image {
+ position: absolute !important;
+ inset: 0 !important;
+}  /* TJS: do not show checkout totals when the cart is empty */
+body.woocommerce-cart:has(.wc-empty-cart-message) .rtsb-cart-totals {
+ display: none !important;
+}  /* TJS: avoid double sticky-header spacing on theme pages */
+body.has-sticky-header.tjs-has-header-space {
+ padding-top: 0 !important;
+}  /* TJS: align desktop checkout content with the site grid */
+@media (min-width: 783px) {
+ body.woocommerce-checkout form.checkout {
+ width: min(1180px, calc(100% - 40px)) !important;
+ margin-right: auto !important;
+ margin-left: auto !important;
+ }
+}  /* TJS: always display variable prices minimum to maximum */
+html body .rtsb-product .price {
+ flex-direction: row !important;
+}  /* TJS: keep navigation accessible on narrow mobile screens */
+@media (max-width: 375px) {
+ #masthead.site-header .site-branding,
+ #masthead.site-header .site-title,
+ #masthead.site-header .site-title a.has-mobile-logo {
+ width: 120px !important;
+ max-width: 120px !important;
+ flex: 0 1 120px !important;
+ }
+ #masthead.site-header .site-title a.has-mobile-logo img {
+ width: 120px !important;
+ max-width: 120px !important;
+ height: auto !important;
+ object-fit: contain !important;
+ }
+}  /* TJS: use the monogram on very narrow screens */
+@media (max-width: 375px) {
+ #masthead.site-header .site-branding,
+ #masthead.site-header .site-title,
+ #masthead.site-header .site-title a.has-mobile-logo {
+ width: 58px !important;
+ max-width: 58px !important;
+ flex: 0 0 58px !important;
+ }
+ #masthead.site-header .site-title a.has-mobile-logo img {
+ width: 52px !important;
+ max-width: 52px !important;
+ height: 52px !important;
+ }
+ #masthead.site-header .site-title .tjs-wordmark {
+ display: none !important;
+ }
+}  body.page-id-326 {
+ background: #FFF9F0;
+ color: #14231F;
+}
+body.page-id-326 .elementor-element-373ef39 {
+ padding-top: 72px;
+ padding-bottom: 80px;
+ background:
+ radial-gradient(circle at 90% 0%, rgba(184,135,60,.10), transparent 26rem),
+ linear-gradient(135deg, #FFF9F0 0%, #F7EFE3 100%);
+}
+body.page-id-326 .elementor-element-dad6026,
+body.page-id-326 .elementor-element-b87419f {
+ min-height: 520px;
+}
+body.page-id-326 .elementor-element-dad6026 img,
+body.page-id-326 .elementor-element-0aa3ed2 img,
+body.page-id-326 .elementor-element-7ec6755 img {
+ width: 100% !important;
+ height: 100% !important;
+ object-fit: cover !important;
+}
+body.page-id-326 .elementor-element-dad6026 img {
+ border-radius: 18px;
+}
+body.page-id-326 .elementor-element-e55e355 .top-sub-title {
+ color: #8C6228 !important;
+ font-family: Manrope, sans-serif;
+ font-size: 13px !important;
+ font-weight: 700 !important;
+ letter-spacing: .16em;
+}
+body.page-id-326 .elementor-element-e55e355 .main-title,
+body.page-id-326 .elementor-element-ddc5051 .main-title,
+body.page-id-326 .elementor-element-67451d9 .main-title {
+ color: #043B35 !important;
+ font-family: "Cormorant Garamond", serif;
+ font-weight: 600 !important;
+ line-height: 1.02 !important;
+ text-wrap: balance;
+}
+body.page-id-326 .elementor-element-e55e355 .main-title {
+ font-size: clamp(46px, 5vw, 72px) !important;
+}
+body.page-id-326 .elementor-element-e55e355 .description,
+body.page-id-326 .elementor-element-a0b2fe4,
+body.page-id-326 .elementor-element-429f668 {
+ color: #77746F !important;
+ font-family: Manrope, sans-serif;
+ font-size: 16px;
+ line-height: 1.75;
+}
+body.page-id-326 .elementor-element-b2c0878 {
+ gap: 14px;
+}
+body.page-id-326 .elementor-element-f84f1fc,
+body.page-id-326 .elementor-element-2d30709,
+body.page-id-326 .elementor-element-e59f1c6 {
+ padding: 18px 16px !important;
+ border: 1px solid rgba(184,135,60,.22);
+ border-radius: 12px;
+ background: rgba(255,249,240,.82);
+}
+body.page-id-326 .elementor-element-cf56a9f {
+ padding-top: 54px;
+ padding-bottom: 54px;
+ background: #F7EFE3;
+}
+body.page-id-326 .elementor-element-0b79726,
+body.page-id-326 .elementor-element-21a6551,
+body.page-id-326 .elementor-element-3e086e8,
+body.page-id-326 .elementor-element-25a7fff {
+ padding: 22px !important;
+ border: 1px solid rgba(184,135,60,.25);
+ border-radius: 14px;
+ background: #FFF9F0;
+ box-shadow: 0 10px 28px rgba(4,59,53,.06);
+}
+body.page-id-326 .elementor-element-cb9daad,
+body.page-id-326 .elementor-element-ceb4cb8 {
+ padding: 72px 20px !important;
+ background: #FFF9F0;
+}
+body.page-id-326 .elementor-element-cb9daad > .e-con-inner,
+body.page-id-326 .elementor-element-ceb4cb8 > .e-con-inner {
+ overflow: hidden;
+ border: 1px solid rgba(184,135,60,.18);
+ border-radius: 20px;
+ background: #F7EFE3;
+ box-shadow: 0 18px 45px rgba(4,59,53,.08);
+}
+body.page-id-326 .elementor-element-58029a0,
+body.page-id-326 .elementor-element-6711beb {
+ padding: clamp(40px, 6vw, 84px) !important;
+}
+body.page-id-326 .elementor-element-ddc5051 .main-title,
+body.page-id-326 .elementor-element-67451d9 .main-title {
+ font-size: clamp(42px, 4.5vw, 64px) !important;
+}
+body.page-id-326 .elementor-element-fb8e05b {
+ display: none !important;
+}
+body.page-id-326 .elementor-element-fbc5930 a.btn {
+ display: inline-flex !important;
+ align-items: center;
+ justify-content: center;
+ gap: 12px;
+ min-width: 190px;
+ padding: 16px 24px !important;
+ border: 1px solid #B8873C !important;
+ border-radius: 2px;
+ background: #0B665A !important;
+ color: #FFF9F0 !important;
+ font-family: Manrope, sans-serif;
+ font-size: 13px !important;
+ font-weight: 700;
+ letter-spacing: .08em;
+ text-transform: uppercase;
+}
+body.page-id-326 .elementor-element-fbc5930 a.btn svg path {
+ fill: #FFF9F0 !important;
+}
+body.page-id-326 .elementor-element-fbc5930 a.btn:hover {
+ transform: translateY(-2px);
+ background: #075047 !important;
+}
+@media (max-width: 767px) {
+ body.page-id-326 .elementor-element-373ef39 {
+ padding: 36px 16px 48px !important;
+ }
+ body.page-id-326 .elementor-element-dad6026,
+ body.page-id-326 .elementor-element-b87419f {
+ min-height: auto;
+ }
+ body.page-id-326 .elementor-element-e55e355 .main-title {
+ font-size: 42px !important;
+ }
+ body.page-id-326 .elementor-element-b2c0878 {
+ display: grid !important;
+ grid-template-columns: 1fr !important;
+ }
+ body.page-id-326 .elementor-element-cf56a9f {
+ padding: 34px 16px !important;
+ }
+ body.page-id-326 .elementor-element-cb9daad,
+ body.page-id-326 .elementor-element-ceb4cb8 {
+ padding: 36px 16px !important;
+ }
+ body.page-id-326 .elementor-element-cb9daad > .e-con-inner,
+ body.page-id-326 .elementor-element-ceb4cb8 > .e-con-inner {
+ border-radius: 14px;
+ }
+ body.page-id-326 .elementor-element-58029a0,
+ body.page-id-326 .elementor-element-6711beb {
+ padding: 34px 24px !important;
+ }
+ body.page-id-326 .elementor-element-ddc5051 .main-title,
+ body.page-id-326 .elementor-element-67451d9 .main-title {
+ font-size: 38px !important;
+ }
+}
+/* About page refinement */
+.elementor-element-373ef39 > .e-con-inner{padding:0!important;}
+/* About page final layout refinements */
+body.page-id-326 .elementor-element-373ef39 > .e-con-inner{padding:0!important;}
+body.page-id-326 .elementor-element-cf56a9f > .e-con-inner{gap:16px!important;}
+body.page-id-326 .elementor-element-0b79726,
+body.page-id-326 .elementor-element-21a6551,
+body.page-id-326 .elementor-element-3e086e8,
+body.page-id-326 .elementor-element-25a7fff{
+ padding:0!important;
+ border:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body.page-id-326 .elementor-element-cf56a9f .rt-info-box{
+ height:100%;
+ border:1px solid rgba(184,135,60,.25)!important;
+ border-radius:14px;
+ background:#FFF9F0;
+ box-shadow:0 10px 28px rgba(4,59,53,.06);
+}
+body.page-id-326 .elementor-element-cf56a9f .info-box{
+ min-height:132px;
+ padding:24px 16px!important;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+body.page-id-326 .elementor-element-cf56a9f .info-icon-holder svg{
+ width:36px!important;
+ height:36px!important;
+}
+@media (max-width:767px){
+ body.page-id-326 .elementor-element-cf56a9f > .e-con-inner{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;
+ }
+ body.page-id-326 .elementor-element-cf56a9f > .e-con-inner > .e-con{
+ width:auto!important;
+ }
+ body.page-id-326 .elementor-element-cf56a9f .info-box{
+ min-height:126px;
+ padding:18px 10px!important;
+ }
+ body.page-id-326 .elementor-element-cf56a9f .info-title{
+ font-size:14px!important;
+ line-height:1.35!important;
+ }
+ #tjsWhatsappFloat,
+ .scrollToTop{
+ width:44px!important;
+ height:44px!important;
+ right:12px!important;
+ }
+ #tjsWhatsappFloat{bottom:64px!important;}
+ .scrollToTop{bottom:116px!important;}
+ #ea11y-root{
+ transform:scale(.84);
+ transform-origin:bottom right;
+ }
+}
+@media (max-width:767px){
+ body.page-id-326 .elementor-element-512c31e,
+ body.page-id-326 .elementor-element-58029a0,
+ body.page-id-326 .elementor-element-6711beb,
+ body.page-id-326 .elementor-element-2a44b52{
+ min-height:auto!important;
+ }
+ body.page-id-326 .elementor-element-58029a0,
+ body.page-id-326 .elementor-element-6711beb{
+ justify-content:flex-start!important;
+ }
+}  body.home .elementor-element-d8149df{
+ position:relative!important;
+ overflow:hidden!important;
+ isolation:isolate;
+}
+body.home .elementor-element-d8149df::after{
+ content:"";
+ position:absolute;
+ z-index:4;
+ width:190px;
+ height:190px;
+ right:29%;
+ bottom:62px;
+ background:url("https://thejewelsstore.com/wp-content/uploads/2025/02/banner_36-1.jpg") center 28%/cover no-repeat;
+ border:1px solid rgba(231,212,174,.72);
+ box-shadow:0 20px 48px rgba(1,32,28,.30);
+ pointer-events:none;
+}
+body.home .elementor-element-bfcf510,
+body.home .elementor-element-b2318d4,
+body.home .elementor-element-1a1cae3{
+ overflow:hidden!important;
+ border:1px solid rgba(231,212,174,.42);
+ box-shadow:0 18px 44px rgba(1,32,28,.25);
+}
+body.home .elementor-element-bfcf510 img,
+body.home .elementor-element-b2318d4 img,
+body.home .elementor-element-1a1cae3 img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+}
+body.home .elementor-element-008db4f .description{
+ max-width:42rem;
+ line-height:1.65!important;
+}
+@media (max-width:767px){
+ body.home .elementor-element-d8149df{
+ margin:0!important;
+ padding:34px 16px 28px!important;
+ }
+ body.home .elementor-element-d8149df > .e-con-inner{
+ gap:0!important;
+ }
+ body.home .elementor-element-204494e{
+ width:100%!important;
+ height:auto!important;
+ padding:0!important;
+ text-align:center;
+ }
+ body.home .elementor-element-008db4f{
+ width:100%!important;
+ padding:0!important;
+ }
+ body.home .elementor-element-008db4f .top-sub-title{
+ font-size:13px!important;
+ letter-spacing:.14em!important;
+ }
+ body.home .elementor-element-008db4f .main-title{
+ font-size:42px!important;
+ line-height:1.02!important;
+ margin-top:12px!important;
+ }
+ body.home .elementor-element-008db4f .description{
+ font-size:15px!important;
+ line-height:1.6!important;
+ margin-top:14px!important;
+ }
+ body.home .elementor-element-feb8028{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:stretch!important;
+ gap:10px!important;
+ width:100%!important;
+ height:auto!important;
+ padding:18px 0 12px!important;
+ }
+ body.home .elementor-element-40a55f5,
+ body.home .elementor-element-51813a8{
+ flex:1 1 0!important;
+ width:auto!important;
+ margin:0!important;
+ }
+ body.home .elementor-element-40a55f5 a.btn,
+ body.home .elementor-element-51813a8 a.btn{
+ display:flex!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:54px;
+ align-items:center;
+ justify-content:center;
+ padding:14px 8px!important;
+ font-size:12px!important;
+ }
+ body.home .elementor-element-9bff292{
+ width:100%!important;
+ margin:0!important;
+ padding:8px 0 0!important;
+ text-align:center;
+ font-size:13px!important;
+ line-height:1.55!important;
+ }
+ body.home .elementor-element-612febd{
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ height:430px!important;
+ min-height:430px!important;
+ margin:22px 0 0!important;
+ padding:0!important;
+ }
+ body.home .elementor-element-bfcf510{
+ left:0!important;
+ top:8px!important;
+ width:63%!important;
+ height:265px!important;
+ }
+ body.home .elementor-element-b2318d4{
+ right:0!important;
+ left:auto!important;
+ top:34px!important;
+ width:35%!important;
+ height:150px!important;
+ }
+ body.home .elementor-element-1a1cae3{
+ right:4px!important;
+ left:auto!important;
+ top:auto!important;
+ bottom:20px!important;
+ width:52%!important;
+ height:176px!important;
+ }
+ body.home .elementor-element-d8149df::after{
+ width:36%;
+ height:154px;
+ left:20px;
+ right:auto;
+ bottom:38px;
+ background-position:center 28%;
+ }
+}
+@media (max-width:767px){
+ body.home .elementor-element-d8149df > .e-con-inner{
+ padding:0!important;
+ min-height:0!important;
+ }
+ body.home .elementor-element-612febd{
+ height:430px!important;
+ min-height:430px!important;
+ }
+ body.home .elementor-element-bfcf510{
+ height:265px!important;
+ min-height:265px!important;
+ }
+ body.home .elementor-element-b2318d4{
+ height:150px!important;
+ min-height:150px!important;
+ }
+ body.home .elementor-element-1a1cae3{
+ height:176px!important;
+ min-height:176px!important;
+ }
+ body.home .elementor-element-9bff292,
+ body.home .elementor-element-9bff292 p{
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ }
+}
+body.home .elementor-element-bfcf510,
+body.home .elementor-element-b2318d4,
+body.home .elementor-element-1a1cae3{
+ overflow:visible!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+body.home .elementor-element-bfcf510 img,
+body.home .elementor-element-b2318d4 img,
+body.home .elementor-element-1a1cae3 img{
+ border:1px solid rgba(231,212,174,.52);
+ box-shadow:0 18px 44px rgba(1,32,28,.25);
+}  /* TJS no product hover 2026-09 */
+html body .rtsb-product,html body .rtsb-product:hover,html body .rtsb-product-img,html body .rtsb-product-img *,html body ul.products li.product,html body ul.products li.product:hover{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;animation:none!important;transition:none!important}
+html body .product-fade-content,html body .fade-action-button,html body .rtsb-action-buttons{display:none!important;opacity:0!important;visibility:hidden!important}
+html body .rtsb-product-img:before,html body .rtsb-product-img:after,html body .rtsb-img-link:before,html body .rtsb-img-link:after{display:none!important;content:none!important;opacity:0!important}  /* TJS buying experience additions — 2026-09 */
+:root {
+ --tjs-turquoise: #0A8F87;
+ --tjs-turquoise-deep: #066E68;
+ --tjs-turquoise-pale: #DDF4F1;
+ --tjs-sun: #F2C84B;
+ --tjs-sun-pale: #FFF6CF;
+ --tjs-warm-white: #FFFCF5;
+ --tjs-text: #173B38;
+ --tjs-soft-border: rgba(6,110,104,.18);
+}
+.tjs-delivery-promise {
+ position: relative;
+ z-index: 40;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 14px;
+ min-height: 38px;
+ padding: 8px 24px;
+ overflow: hidden;
+ border-top: 1px solid rgba(242,200,75,.38);
+ border-bottom: 1px solid rgba(6,110,104,.12);
+ background: linear-gradient(90deg, #FFF9DB 0%, #FFFDF5 48%, #DFF5F2 100%);
+ color: var(--tjs-turquoise-deep);
+ font-family: Manrope, sans-serif;
+ font-size: 10px;
+ font-weight: 800;
+ line-height: 1.3;
+ letter-spacing: .11em;
+ text-align: center;
+}
+.tjs-delivery-promise i {
+ width: 4px;
+ height: 4px;
+ flex: 0 0 4px;
+ border-radius: 50%;
+ background: var(--tjs-sun);
+}
+.tjs-product-trust {
+ margin: 22px 0 24px;
+ padding: 18px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 18px;
+ background: linear-gradient(145deg, var(--tjs-warm-white), #F2FBF9);
+ box-shadow: 0 14px 36px rgba(6,110,104,.07);
+}
+.tjs-trust-grid {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0,1fr));
+ gap: 14px 18px;
+}
+.tjs-trust-grid > div {
+ position: relative;
+ min-width: 0;
+ padding-left: 18px;
+}
+.tjs-trust-grid > div:before {
+ content: "";
+ position: absolute;
+ top: 6px;
+ left: 0;
+ width: 8px;
+ height: 8px;
+ border: 2px solid var(--tjs-turquoise);
+ border-radius: 50%;
+ background: var(--tjs-sun-pale);
+}
+.tjs-trust-grid b,
+.tjs-trust-grid span {
+ display: block;
+}
+.tjs-trust-grid b {
+ color: var(--tjs-turquoise-deep);
+ font-family: Manrope, sans-serif;
+ font-size: 10px;
+ font-weight: 800;
+ letter-spacing: .08em;
+}
+.tjs-trust-grid span {
+ margin-top: 2px;
+ color: #687773;
+ font-family: Manrope, sans-serif;
+ font-size: 11px;
+ line-height: 1.45;
+}
+.tjs-product-tools {
+ display: grid;
+ grid-template-columns: 1fr 1.25fr;
+ gap: 10px;
+ margin-top: 16px;
+ padding-top: 15px;
+ border-top: 1px solid var(--tjs-soft-border);
+}
+.tjs-tool-button {
+ display: inline-flex;
+ min-height: 44px;
+ align-items: center;
+ justify-content: center;
+ padding: 11px 17px;
+ border: 1px solid var(--tjs-turquoise) !important;
+ border-radius: 999px;
+ background: transparent;
+ color: var(--tjs-turquoise-deep) !important;
+ font-family: Manrope, sans-serif;
+ font-size: 10px;
+ font-weight: 800;
+ line-height: 1.25;
+ letter-spacing: .07em;
+ text-align: center;
+ text-decoration: none !important;
+ cursor: pointer;
+}
+.tjs-tool-button:hover,
+.tjs-tool-button:focus-visible {
+ border-color: var(--tjs-turquoise-deep) !important;
+ background: var(--tjs-turquoise-deep) !important;
+ color: #fff !important;
+}
+.tjs-whatsapp-button {
+ border-color: var(--tjs-sun) !important;
+ background: var(--tjs-sun) !important;
+ color: var(--tjs-text) !important;
+}
+.tjs-modal-open {
+ overflow: hidden;
+}
+.tjs-size-modal {
+ position: fixed;
+ inset: 0;
+ z-index: 999999;
+ display: none;
+ align-items: center;
+ justify-content: center;
+ padding: 24px;
+}
+.tjs-size-modal.is-open {
+ display: flex;
+}
+.tjs-size-backdrop {
+ position: absolute;
+ inset: 0;
+ background: rgba(2,43,41,.72);
+ backdrop-filter: blur(7px);
+}
+.tjs-size-dialog {
+ position: relative;
+ z-index: 1;
+ width: min(940px, 100%);
+ max-height: min(88vh, 760px);
+ overflow: auto;
+ padding: 44px;
+ border: 1px solid rgba(242,200,75,.42);
+ border-radius: 24px;
+ background: var(--tjs-warm-white);
+ box-shadow: 0 30px 90px rgba(0,0,0,.28);
+}
+.tjs-size-dialog h2,
+.tjs-style-finder h2,
+.tjs-recently-viewed h2,
+.tjs-wishlist-reminder h2 {
+ margin: 0;
+ color: var(--tjs-text);
+ font-family: Philosopher, "Cormorant Garamond", Georgia, serif;
+ font-weight: 400;
+}
+.tjs-size-dialog h2 {
+ font-size: clamp(32px, 4vw, 50px);
+}
+.tjs-size-close {
+ position: absolute;
+ top: 17px;
+ right: 18px;
+ width: 38px;
+ height: 38px;
+ padding: 0;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 50%;
+ background: #fff;
+ color: var(--tjs-text);
+ font-size: 26px;
+ line-height: 1;
+ cursor: pointer;
+}
+.tjs-eyebrow {
+ margin: 0 0 8px;
+ color: var(--tjs-turquoise-deep);
+ font-family: Manrope, sans-serif;
+ font-size: 10px;
+ font-weight: 800;
+ line-height: 1.3;
+ letter-spacing: .17em;
+}
+.tjs-size-grid {
+ display: grid;
+ grid-template-columns: repeat(3,minmax(0,1fr));
+ gap: 18px;
+ margin-top: 28px;
+}
+.tjs-size-grid section {
+ padding: 20px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 16px;
+ background: #fff;
+}
+.tjs-size-grid h3 {
+ margin: 0 0 8px;
+ color: var(--tjs-turquoise-deep);
+ font-family: Philosopher, Georgia, serif;
+ font-size: 25px;
+}
+.tjs-size-grid p,
+.tjs-size-help {
+ color: #667773;
+ font-family: Manrope, sans-serif;
+ font-size: 12px;
+ line-height: 1.65;
+}
+.tjs-size-table {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 0;
+ margin-top: 14px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 10px;
+ overflow: hidden;
+}
+.tjs-size-table b,
+.tjs-size-table span {
+ padding: 7px 9px;
+ border-bottom: 1px solid rgba(6,110,104,.1);
+ font-family: Manrope, sans-serif;
+ font-size: 10px;
+}
+.tjs-size-table b {
+ background: var(--tjs-sun-pale);
+ color: var(--tjs-text);
+}
+.tjs-size-table span {
+ color: #667773;
+}
+.tjs-size-help {
+ margin: 20px 0 0;
+ padding: 12px 14px;
+ border-radius: 10px;
+ background: var(--tjs-turquoise-pale);
+ color: var(--tjs-turquoise-deep);
+}
+.tjs-style-finder {
+ display: grid;
+ grid-template-columns: minmax(260px,.8fr) minmax(0,1.45fr);
+ gap: clamp(32px,6vw,84px);
+ align-items: center;
+ padding: clamp(64px,8vw,104px) max(24px,calc((100vw - 1380px)/2));
+ background:
+ radial-gradient(circle at 5% 0%, rgba(242,200,75,.25), transparent 28rem),
+ linear-gradient(130deg, #ECFAF8 0%, #FFFDF6 52%, #FFF4C7 100%);
+ border-top: 1px solid rgba(6,110,104,.1);
+ border-bottom: 1px solid rgba(6,110,104,.1);
+}
+.tjs-style-finder h2 {
+ max-width: 520px;
+ font-size: clamp(38px,5vw,66px);
+ line-height: .98;
+}
+.tjs-finder-copy > p:last-child,
+.tjs-section-heading > p:last-child {
+ max-width: 520px;
+ margin: 18px 0 0;
+ color: #64736f;
+ font-family: Manrope, sans-serif;
+ font-size: 14px;
+ line-height: 1.7;
+}
+.tjs-finder-panel {
+ padding: clamp(24px,4vw,42px);
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 24px;
+ background: rgba(255,255,255,.88);
+ box-shadow: 0 24px 60px rgba(6,110,104,.1);
+}
+.tjs-finder-panel fieldset {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin: 0 0 22px;
+ padding: 0;
+ border: 0;
+}
+.tjs-finder-panel legend {
+ width: 100%;
+ margin-bottom: 9px;
+ color: var(--tjs-text);
+ font-family: Manrope, sans-serif;
+ font-size: 12px;
+ font-weight: 800;
+}
+.tjs-finder-panel fieldset button {
+ min-height: 38px;
+ padding: 9px 14px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 999px;
+ background: #fff;
+ color: #46605c;
+ font-family: Manrope, sans-serif;
+ font-size: 11px;
+ font-weight: 700;
+ cursor: pointer;
+}
+.tjs-finder-panel fieldset button:hover,
+.tjs-finder-panel fieldset button.is-active {
+ border-color: var(--tjs-sun);
+ background: var(--tjs-sun);
+ color: var(--tjs-text);
+}
+.tjs-finder-submit {
+ width: 100%;
+ min-height: 50px;
+ border: 0;
+ border-radius: 999px;
+ background: var(--tjs-turquoise-deep);
+ color: #fff;
+ font-family: Manrope, sans-serif;
+ font-size: 11px;
+ font-weight: 800;
+ letter-spacing: .08em;
+ cursor: pointer;
+}
+.tjs-finder-submit:hover {
+ background: var(--tjs-turquoise);
+}
+.tjs-finder-status {
+ min-height: 17px;
+ margin: 9px 0 0;
+ color: #A46500;
+ font-family: Manrope, sans-serif;
+ font-size: 11px;
+ text-align: center;
+}
+.tjs-recently-viewed {
+ padding: clamp(62px,8vw,100px) max(24px,calc((100vw - 1380px)/2));
+ background: var(--tjs-warm-white);
+ border-top: 1px solid rgba(6,110,104,.1);
+}
+.tjs-section-heading {
+ margin-bottom: 30px;
+}
+.tjs-recently-viewed h2 {
+ font-size: clamp(38px,5vw,58px);
+ line-height: 1;
+}
+.tjs-recent-grid {
+ display: grid;
+ grid-template-columns: repeat(4,minmax(0,1fr));
+ gap: 20px;
+}
+.tjs-recent-card {
+ min-width: 0;
+ color: var(--tjs-text) !important;
+ text-decoration: none !important;
+}
+.tjs-recent-image {
+ display: flex;
+ aspect-ratio: 4/5;
+ align-items: center;
+ justify-content: center;
+ margin-bottom: 13px;
+ overflow: hidden;
+ border: 1px solid rgba(6,110,104,.1);
+ border-radius: 16px;
+ background: #F5F2E9;
+}
+.tjs-recent-image img {
+ display: block;
+ width: 100%;
+ height: 100%;
+ padding: 8%;
+ object-fit: contain;
+}
+.tjs-recent-card strong,
+.tjs-recent-card > span:last-child {
+ display: block;
+ font-family: Manrope, sans-serif;
+}
+.tjs-recent-card strong {
+ min-height: 42px;
+ font-size: 13px;
+ line-height: 1.55;
+}
+.tjs-recent-card > span:last-child {
+ margin-top: 5px;
+ color: var(--tjs-turquoise-deep);
+ font-size: 12px;
+ font-weight: 800;
+}
+.tjs-review-note {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 22px;
+ margin-bottom: 24px;
+ padding: 16px 18px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 14px;
+ background: var(--tjs-turquoise-pale);
+}
+.tjs-review-note b,
+.tjs-review-note span {
+ font-family: Manrope, sans-serif;
+}
+.tjs-review-note b {
+ color: var(--tjs-turquoise-deep);
+ font-size: 12px;
+}
+.tjs-review-note span {
+ color: #64736f;
+ font-size: 11px;
+}
+.tjs-wishlist-reminder {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 30px;
+ margin: 32px auto;
+ width: min(1380px,calc(100% - 40px));
+ padding: 28px 32px;
+ border: 1px solid var(--tjs-soft-border);
+ border-radius: 20px;
+ background: linear-gradient(120deg,var(--tjs-sun-pale),#fff,var(--tjs-turquoise-pale));
+}
+.tjs-wishlist-reminder h2 {
+ font-size: clamp(30px,4vw,46px);
+}
+.tjs-wishlist-reminder p:not(.tjs-eyebrow) {
+ max-width: 650px;
+ margin: 8px 0 0;
+ color: #64736f;
+ font-family: Manrope, sans-serif;
+ font-size: 13px;
+}
+.tjs-wishlist-reminder > div:last-child {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 9px;
+ justify-content: flex-end;
+}
+.tjs-wishlist-toast {
+ position: fixed;
+ right: 22px;
+ bottom: 92px;
+ z-index: 9998;
+ display: block;
+ width: min(340px,calc(100vw - 36px));
+ padding: 17px 20px;
+ border: 1px solid rgba(242,200,75,.55);
+ border-radius: 14px;
+ background: var(--tjs-turquoise-deep);
+ box-shadow: 0 18px 50px rgba(0,0,0,.18);
+ color: #fff !important;
+ font-family: Manrope, sans-serif;
+ text-decoration: none !important;
+ opacity: 0;
+ transform: translateY(14px);
+ transition: opacity .25s ease, transform .25s ease;
+}
+.tjs-wishlist-toast.is-visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+.tjs-wishlist-toast b,
+.tjs-wishlist-toast span {
+ display: block;
+}
+.tjs-wishlist-toast b {
+ font-size: 13px;
+}
+.tjs-wishlist-toast span {
+ margin-top: 4px;
+ color: var(--tjs-sun-pale);
+ font-size: 11px;
+}
+@media (max-width: 900px) {
+ .tjs-style-finder {
+ grid-template-columns: 1fr;
+ }
+ .tjs-size-grid {
+ grid-template-columns: 1fr;
+ }
+ .tjs-recent-grid {
+ grid-template-columns: repeat(2,minmax(0,1fr));
+ }
+ .tjs-wishlist-reminder {
+ display: block;
+ }
+ .tjs-wishlist-reminder > div:last-child {
+ justify-content: flex-start;
+ margin-top: 18px;
+ }
+}
+@media (max-width: 767px) {
+ .tjs-delivery-promise {
+ justify-content: flex-start;
+ gap: 8px;
+ min-height: 34px;
+ padding: 7px 16px;
+ overflow-x: auto;
+ scrollbar-width: none;
+ white-space: nowrap;
+ }
+ .tjs-delivery-promise::-webkit-scrollbar {
+ display: none;
+ }
+ .tjs-delivery-promise span:nth-of-type(n+3),
+ .tjs-delivery-promise i:nth-of-type(n+2) {
+ display: none;
+ }
+ .tjs-trust-grid {
+ grid-template-columns: 1fr;
+ }
+ .tjs-product-tools {
+ grid-template-columns: 1fr;
+ }
+ .tjs-size-modal {
+ padding: 12px;
+ }
+ .tjs-size-dialog {
+ padding: 36px 20px 24px;
+ border-radius: 18px;
+ }
+ .tjs-style-finder,
+ .tjs-recently-viewed {
+ padding: 56px 18px;
+ }
+ .tjs-finder-panel {
+ padding: 22px 16px;
+ border-radius: 18px;
+ }
+ .tjs-finder-panel fieldset button {
+ flex: 1 1 calc(50% - 8px);
+ }
+ .tjs-recent-grid {
+ gap: 16px 10px;
+ }
+ .tjs-recent-card strong {
+ min-height: 55px;
+ font-size: 12px;
+ }
+ .tjs-review-note {
+ display: block;
+ }
+ .tjs-review-note span {
+ display: block;
+ margin-top: 5px;
+ }
+ .tjs-wishlist-reminder {
+ width: calc(100% - 28px);
+ padding: 22px 18px;
+ }
+ .tjs-wishlist-reminder .tjs-tool-button {
+ width: 100%;
+ }
+}
+@media (prefers-reduced-motion: reduce) {
+ .tjs-wishlist-toast {
+ transition: none;
+ }
+}

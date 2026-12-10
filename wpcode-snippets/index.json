@@ -80,7 +80,7 @@
  {
   "id": 5078,
   "title": "Dynamic WooCommerce Product Hero",
-  "active": true,
+  "active": false,
   "type": "php",
   "location": [
    "everywhere"
@@ -164,9 +164,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-26 11:37:24",
+  "modified": "2026-12-10",
   "file": "5237-tjs-two-track-retail-funnel-2026-11-02.php",
-  "bytes": 53145
+  "bytes": 52580
  },
  {
   "id": 5243,
@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-09",
+  "modified": "2026-12-10",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 33018
+  "bytes": 33053
  },
  {
   "id": 5391,
@@ -801,9 +801,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-09",
+  "modified": "2026-12-10",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 26652
+  "bytes": 26650
  },
  {
   "id": 5676,
@@ -830,5 +830,18 @@
   "modified": "2026-12-10",
   "file": "5688-tjs-google-tag-manager-2026-12-10.html",
   "bytes": 222
+ },
+ {
+  "id": 5689,
+  "title": "TJS Checkout, account and making time — 2026-12-10",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-10",
+  "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
+  "bytes": 44702
  }
 ]

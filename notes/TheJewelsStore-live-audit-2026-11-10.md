@@ -1594,3 +1594,30 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **10 Dec: Google Tag Manager added (owner supplied the code for container GTM-P2H6SMWK).** New HTML snippet **5688 "TJS Google Tag Manager — 2026-12-10"** (site-wide header, code exactly as supplied). Guest check (`site-checks/lib/gtm39.mjs`; home, shop, product, cart and offers, fresh and cached): it loads once, starts on every page, runs after the cookie banner's "consent denied" default, sets no Google cookies before consent, and causes no errors. The container is published but empty (no tags), so it records nothing yet; it downloads about 335 KB (uncompressed) per first visit. The old Google Ads tag stays off (snippet 5537). Undo: deactivate 5688.
 - **10 Dec: smaller QA fixes (owner: "Do the smaller fixes you listed").** (1) JOB-5156 (5542) and JOB-5186 (5546) are priced, so their leftover "exact quote" / "current quotation" wording now offers sizing help or a live video on WhatsApp; prices unchanged (4,800 / 6,180 AED shown). (2) Alt text added to all 25 images without it (21 products), written from the photos; no published product image lacks alt text now. (3) NOT done: gold-weight lines on 14 listings (13 weights, 5029–5055, are estimates derived from old prices, and JOB-3857 has none) and prices for 10 silver pieces; both need figures from the owner. Also noticed: JOB-3856 and JOB-3879 are priced but still say "Please contact us for a confirmed quotation" (left, as it is pricing wording). Guest check: `site-checks/lib/small40.mjs`, desktop and phone, no errors.
 - **10 Dec: quotation wording removed from JOB-3856 (4854) and JOB-3879 (4850)** (owner request): the "Price guidance … confirmed quotation" paragraph is gone; the rest of each description is kept. Saving re-ran the gold-price formula at the current rate (stored 4,977.00 → 4,973.08 and 9,093.00 → 9,083.63 AED incl. VAT); the shown prices stay 4,740 and 8,660 AED. Checked as a guest, desktop and phone, no errors.
+
+## 10 December: making time, new checkout, terms pop-up, account pages (live)
+
+- **Snippet 5689** "TJS Checkout, account and making time" (checksum 1627659750). Undo: deactivate it; 5237's old checkout box then returns by itself.
+- **Making time:** "Every order takes 10 days to make, from order to finish." on every product page, bag, checkout, order page, order emails, FAQ page and homepage FAQ (5388, checksum 2875407500). Change the number with `TJS_MAKING_DAYS`. Read as making time only; delivery comes after. Terms and Conditions page not changed.
+- **Checkout:** step line, details and payment on the left, order with photo on the right; on phones the order folds at the top. The old "Secure checkout" box (5237, checksum 2825511241) is replaced by four short promises under Place order.
+- **Terms:** open in a pop-up; "I agree" ticks the box. Closes with Esc, the cross or a click outside.
+- **Account:** reset-password page no longer shows the blog sidebar; duplicate title gone; menu fits phones; Downloads and Payment methods removed; View/Invoice buttons readable (they were blank squares); dashboard shortcuts; customers choose their own password when registering.
+- **Checked as a guest** at 1280, 820 and 390 px: no sideways scroll, payment choices, total refresh, pop-up, login error, FAQ, no script errors (`site-checks/lib/co42.mjs`). Signed-in pages checked by eye.
+- **Not tested:** placing an order, registering, saving account forms, and whether the reset email arrives.
+
+## 10 December: custom-code audit (read-only, nothing changed)
+
+- 64 active snippets, about 1 MB, plus 110 KB of Customizer "Additional CSS" (998 `!important`) which is not in this repo.
+- Guest test, 13 pages x 1280/820/390 px, each rule switched off in turn: 2,810 of our style rules; 1,390 change something, 189 are hover/open states, 1,231 (44%, about 243 KB) showed no effect. The last group includes signed-in, collection, offer and pop-up styles the test did not reach, so check before deleting.
+- Phone homepage video: 8.3 MB on load, 14.5 MB after scrolling. Molten-gold 7.2 MB and gift-wrap 5.8 MB; the lead diamond clip is 1.0 MB.
+- Dead: 5078 (old homepage hero, its boxes are gone, still runs a product query); 5658 (one-time setup, already off).
+- Overlap: 8 or more snippets style the header; 11 snippets rewrite the finished page HTML.
+- Largest no-effect share: 4902 (about 75 of 114 KB of rules). Scripts: `site-checks/lib/audit43.mjs`, `audit43b.mjs` (local only).
+
+## 10 December: homepage videos shrunk, dead snippet off, Customizer backed up (live)
+
+- **Videos:** 8-second seamless loops, same picture size, no sound: molten gold media 5690 (0.92 MB, was 5665 at 3.78 MB), gift wrap 5691 (0.91 MB, was 5666 at 5.38 MB). Snippet 5668 points at them and now starts a tile's video only once it is on screen (checksum 2887017962 to 1018788204). Phone homepage video measured 1.2 MB on load and 2.9 MB after scrolling.
+- **Correction to the audit above:** its 8.3 / 14.5 MB came from a test with the browser cache off, which re-counted looping clips. The four phone files really totalled about 11.2 MB; they are now about 3.8 MB.
+- **5078** (old homepage hero) switched off. **5658** was already off. Old videos 5665/5666 are unused, kept.
+- **Customizer CSS** saved in this repo: `customizer/additional-css.css` (110 KB).
+- Checked as a guest (`site-checks/lib/video44.mjs`): every video plays on phone and desktop, no script errors, no sideways scroll.

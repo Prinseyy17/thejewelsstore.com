@@ -127,6 +127,7 @@ add_filter( 'woocommerce_default_gateway', function ( $gateway ) {
 }, 99 );
 
 add_action( 'woocommerce_review_order_before_payment', function () {
+    if ( function_exists( 'tjs_co2_on' ) && tjs_co2_on() ) { return; } /* 10 Dec: snippet 5689 shows this */
     ?>
     <section class="tjs-checkout-assurance" aria-label="Secure checkout information">
       <strong>Secure checkout</strong>

@@ -175,7 +175,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 		array( 'How quickly will I get a gold quote?', 'Within 24 to 48 hours. We reply by WhatsApp, email or phone with today’s price and a secure payment link.' ),
 		array( 'How do I find my ring size?', 'Use the size guide on any ring, or choose “Not sure – help me choose” and we’ll help you find it.' ),
 		array( 'Will I get an invoice?', 'Yes. A PDF invoice is attached to your order email and can be downloaded from your account. UAE VAT is charged at 5%.' ),
-		array( 'Do you deliver across the UAE?', 'Yes, delivery is free across the UAE, tracked and carefully packed.' ),
+		array( 'Do you deliver across the UAE?', 'Yes, delivery is free across the UAE, tracked and carefully packed. Every order takes 10 days to make.' ),
 	);
 	if ( empty( $silver ) ) {
 		$faq[0] = array( 'Can I buy online, or do I need a quote?', 'Pieces that show a price can be bought online. Pieces marked “Price on request” are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' );
