@@ -421,4 +421,114 @@ fold();if(window.jQuery)jQuery(d.body).on('updated_checkout',fold);
 </script>
 		<?php
 	}, 100 );
+	/* ---------- 5. Order placed page, 2026-12-11 ----------
+	 * ShopBuilder's thank-you template never prints the bank details, so a bank-transfer order shows them here
+	 * (and on the order's account page) while it waits for payment. Account comes from WooCommerce > Payments > Bank transfer. */
+	add_action( 'woocommerce_order_details_before_order_table', function ( $order ) {
+		static $done = false;
+		if ( $done || ! tjs_co2_on() || ! is_a( $order, 'WC_Order' ) || 'bacs' !== $order->get_payment_method() || ! $order->has_status( 'on-hold' ) ) {
+			return;
+		}
+		$accounts = array_filter( (array) get_option( 'woocommerce_bacs_accounts', array() ), 'is_array' );
+		if ( ! $accounts ) {
+			return;
+		}
+		$done  = true;
+		$total = number_format( (float) $order->get_total(), wc_get_price_decimals() );
+		$total = preg_replace( '/\.0+$/', '', $total ) . ' ' . $order->get_currency();
+		echo '<section class="tjs-bank" aria-label="Bank transfer details"><h2>Pay by bank transfer</h2>';
+		echo '<p>Please transfer <b translate="no">' . esc_html( $total ) . '</b> to this account, with your order number <b>' . esc_html( $order->get_order_number() ) . '</b> as the payment reference.</p>';
+		foreach ( $accounts as $a ) {
+			$rows = array(
+				'Account name'   => 'account_name',
+				'Bank'           => 'bank_name',
+				'Account number' => 'account_number',
+				'IBAN'           => 'iban',
+				'SWIFT / BIC'    => 'bic',
+			);
+			echo '<dl translate="no">';
+			foreach ( $rows as $label => $key ) {
+				$v = isset( $a[ $key ] ) ? trim( (string) $a[ $key ] ) : '';
+				if ( '' === $v ) {
+					continue;
+				}
+				if ( 'iban' === $key ) {
+					$v = trim( chunk_split( preg_replace( '/\s+/', '', $v ), 4, ' ' ) );
+				}
+				echo '<div><dt>' . esc_html( $label ) . '</dt><dd><span>' . esc_html( $v ) . '</span>';
+				if ( in_array( $key, array( 'account_number', 'iban' ), true ) ) {
+					echo '<button type="button" class="tjs-bank-copy" data-copy="' . esc_attr( preg_replace( '/\s+/', '', $v ) ) . '" aria-label="' . esc_attr( 'Copy ' . $label ) . '">Copy</button>';
+				}
+				echo '</dd></div>';
+			}
+			echo '</dl>';
+		}
+		echo '</section>';
+	}, 5 );
+	add_action( 'wp_head', function () {
+		if ( ! tjs_co2_on() || ! function_exists( 'is_wc_endpoint_url' ) || ! ( is_wc_endpoint_url( 'order-received' ) || is_wc_endpoint_url( 'view-order' ) ) ) {
+			return;
+		}
+		?>
+<style id="tjs-placed-css">
+.tjs-bank{margin:8px 0 18px;padding:22px 24px;border:1px solid #E7CF9C;border-radius:16px;background:#FFF6E3;color:#1F2F2C;box-sizing:border-box;font-size:16px;line-height:1.5}
+html body.tjs-co2:not(#x):not(#y) .tjs-bank h2{margin:0 0 6px!important;font-size:22px!important;line-height:1.2!important;color:#034D49!important;text-align:left!important}
+html body.tjs-co2:not(#x):not(#y) .tjs-bank p{margin:0 0 14px!important;font-size:16px!important;color:#1F2F2C!important;text-align:left!important}
+.tjs-bank dl{margin:0;background:#fff;border:1px solid #E4DAC6;border-radius:12px;overflow:hidden}
+.tjs-bank dl+dl{margin-top:12px}
+.tjs-bank dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:center;padding:10px 16px}
+.tjs-bank dl div+div{border-top:1px solid #EFE7D8}
+.tjs-bank dt{margin:0;font-size:14px;font-weight:500;color:#5C6B67}
+.tjs-bank dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;min-width:0}
+.tjs-bank dd span{overflow-wrap:anywhere;min-width:0}
+html body.tjs-co2:not(#x):not(#y) .tjs-bank-copy{flex:0 0 auto;min-height:44px!important;min-width:84px;width:auto!important;padding:6px 16px!important;border:1px solid #0B665A!important;border-radius:999px!important;background:#fff!important;color:#0B665A!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important}
+html body.tjs-co2:not(#x):not(#y) .tjs-bank-copy:hover{background:#0B665A!important;color:#fff!important}
+@media (max-width:600px){.tjs-bank{padding:18px 16px}.tjs-bank dl div{grid-template-columns:1fr;padding:10px 14px}}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-523>.elementor-top-section{padding-top:32px!important;padding-bottom:72px!important;margin-top:0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-523>.elementor-top-section>.elementor-container{max-width:860px!important;margin:0 auto!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-ddfd205{border:1px solid #E4DAC6!important;border-radius:22px!important;background:#fff!important;box-shadow:0 10px 30px rgba(3,77,73,.06)!important;padding:40px!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-ddfd205 .elementor-inner-section,html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-ddfd205 .elementor-widget-wrap{padding:0!important;margin-top:0!important;border:0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .woocommerce-thankyou-order-received{margin:0!important;font-family:Philosopher,Georgia,serif!important;font-weight:700!important;font-size:clamp(28px,4vw,38px)!important;line-height:1.2!important;color:#034D49!important;text-align:center!important;text-wrap:balance}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-f49aa21{margin:0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-f49aa21 p{max-width:56ch;margin:0 auto!important;font-size:16px!important;line-height:1.6!important;color:#5C6B67!important;text-align:center!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-b13803d>.elementor-container{display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:6px 32px;max-width:none!important;padding:16px 0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-b13803d .elementor-column{width:auto!important;flex:0 0 auto!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-b13803d ul{margin:0!important;padding:0!important;border:0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-b13803d li{margin:0!important;padding:0!important;border:0!important;font-size:16px!important;line-height:1.5!important;font-weight:400!important;color:#5C6B67!important;text-transform:none!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-b13803d li strong{display:inline!important;font-size:16px!important;font-weight:700!important;color:#034D49!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-517c75e .tjs-making{margin:0 0 18px!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details{width:100%!important;margin:0!important;border:1px solid #E4DAC6!important;border-radius:14px!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden;background:#fff!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details th,html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details td{padding:13px 18px!important;border:0!important;border-top:1px solid #EFE7D8!important;background:#fff!important;font-size:16px!important;line-height:1.45!important;color:#1F2F2C!important;text-align:left!important;vertical-align:middle!important;overflow-wrap:anywhere}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details tr>:last-child{width:46%!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details thead th{border-top:0!important;background:#FFFDF8!important;font-size:14px!important;font-weight:600!important;color:#5C6B67!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details tfoot th{font-weight:500!important;color:#5C6B67!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details a:not(.button){color:#034D49!important;font-weight:600}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details a.order-actions-button{display:inline-flex!important;align-items:center;margin:0!important;height:auto!important;min-height:44px;white-space:nowrap!important;line-height:1.2!important;padding:8px 22px!important;border:1px solid #0B665A!important;border-radius:999px!important;background:#fff!important;color:#0B665A!important;font-size:15px!important;font-weight:600!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details a.order-actions-button:hover{background:#0B665A!important;color:#fff!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-7bba05e{margin-top:20px!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-7bba05e>.elementor-container{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:none!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-7bba05e>.elementor-container>.elementor-column{width:100%!important;max-width:none!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-7bba05e .woocommerce-customer-details{height:100%;margin:0!important;padding:20px!important;border:1px solid #E4DAC6!important;border-radius:16px!important;background:#FFFDF8!important;box-sizing:border-box}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-7bba05e .elementor-widget-container{height:100%;margin:0!important;padding:0!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .woocommerce-customer-details h2{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font-family:Philosopher,Georgia,serif!important;font-size:20px!important;line-height:1.2!important;color:#034D49!important;text-align:left!important}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .woocommerce-customer-details address{margin:0!important;padding:0!important;border:0!important;font-size:16px!important;font-style:normal!important;line-height:1.55!important;color:#1F2F2C!important;overflow-wrap:anywhere}
+html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .woocommerce-customer-details address p{margin:4px 0 0!important}
+@media (max-width:1024px){html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-523>.elementor-top-section{padding-top:84px!important}}
+@media (max-width:600px){html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) .elementor-element-ddfd205{padding:24px 16px!important}html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details th,html body.tjs-co2.woocommerce-order-received:not(#x):not(#y) table.order_details td{padding:12px!important}}
+</style>
+		<?php
+	}, 120 );
+	add_action( 'wp_footer', function () {
+		if ( ! tjs_co2_on() || ! function_exists( 'is_wc_endpoint_url' ) || ! ( is_wc_endpoint_url( 'order-received' ) || is_wc_endpoint_url( 'view-order' ) ) ) {
+			return;
+		}
+		?>
+<script id="tjs-placed-js">
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.tjs-bank-copy');if(!b)return;
+function pick(){var r=document.createRange(),s=getSelection();r.selectNodeContents(b.previousElementSibling);s.removeAllRanges();s.addRange(r);}
+if(!navigator.clipboard){pick();return;}
+navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy';},2000);},pick);});
+</script>
+		<?php
+	}, 100 );
 }

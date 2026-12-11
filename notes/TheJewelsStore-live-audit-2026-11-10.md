@@ -1638,3 +1638,12 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **Switched off, not deleted:** 5232, 5243, 5245, 5379, 5520. Undo: switch them back on and restore 5198, 5519, 5231, 5079 and 4902 from commit f6366b0.
 - **Not removed:** the 11 old desktop-header blocks in 5231 look unused, but taking them out moves pages down 82 px.
 - **Checked:** page output of 226 pages unchanged except two CSS file names; old and new styling identical on 8 pages at 1440/1100/820/390 px (`site-checks/lib/ablate45.mjs`); cart, checkout, terms pop-up and sign-in pass (`co42.mjs`).
+
+## 2026-12-11: test order and thank-you page
+
+- **Test order #5694** (231 AED, bank transfer, owner's go-ahead): placed on the new checkout; right item and total; on hold; "New order" and "On hold" emails recorded as sent (arrival not confirmed). Still open; cancel with the owner's OK.
+- **Found:** the thank-you page (ShopBuilder template 523) never showed bank details, though checkout promises them.
+- **Fixed in 5689** (1627659750 to 528954880, new section 5): bank-transfer orders that are on hold show account name, bank, account number, IBAN, SWIFT, amount and order number as reference, with copy buttons, on the thank-you page and the account order page. Thank-you page restyled to match the store. Undo: restore 5689 from commit 3d5a804.
+- **Checked:** phone, tablet and desktop, no sideways scroll; a wrong or missing order key shows no order details; `co42.mjs` (checkout, terms, sign-in, FAQ) passes. Signed-in account pages looked right after the 10 Dec clean-up.
+- **Not tested:** card and Tabby payments; basket after signing in (it was empty once, cause unknown).
+- **Orders cancelled (owner's request):** test order #5694 and the older unpaid bank-transfer order #5640.
