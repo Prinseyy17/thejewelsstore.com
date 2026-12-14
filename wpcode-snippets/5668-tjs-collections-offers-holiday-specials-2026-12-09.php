@@ -337,7 +337,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 
 	function tjs_cx_card( $p, $tag, $price_html, $url, $cta, $badge = '' ) {
 		$img = wp_get_attachment_image_url( $p->get_image_id(), 'woocommerce_thumbnail' );
-		return '<article class="card"><a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true"><img src="' . esc_url( $img ? $img : wc_placeholder_img_src() ) . '" alt="" loading="lazy" decoding="async" width="600" height="600"></a><div class="b">'
+		return '<article class="card"><a href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true"><img src="' . esc_url( $img ? $img : wc_placeholder_img_src() ) . '" alt="' . esc_attr( $p->get_name() ) . '" loading="lazy" decoding="async" width="600" height="600"></a><div class="b">'
 			. ( $badge ? '<span class="badge">' . esc_html( $badge ) . '</span>' : '' )
 			. '<span class="t">' . esc_html( $tag ) . '</span><a class="n" href="' . esc_url( $url ) . '">' . esc_html( '22K gold' === $tag ? trim( preg_replace( '/\b(9|14|18)K\s+/i', '', $p->get_name() ) ) : $p->get_name() ) . '</a><span class="p">' . wp_kses_post( $price_html ) . '</span><a class="go" href="' . esc_url( $url ) . '">' . esc_html( $cta ) . '</a></div></article>';
 	}

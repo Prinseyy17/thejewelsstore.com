@@ -357,7 +357,7 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
 <div class="head"><div><p class="eyebrow">Shop by category</p><h2 class="serif">Find your piece</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
 <div class="catg">
 <?php foreach ( $cats as $c ) : $src = $c['img'] ? wp_get_attachment_image_url( $c['img'], 'woocommerce_single' ) : ''; ?>
-<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b><span><?php echo esc_html( sprintf( _n( '%d piece', '%d pieces', $c['count'] ), $c['count'] ) ); ?></span></span></a>
+<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b><span><?php echo esc_html( sprintf( _n( '%d piece', '%d pieces', $c['count'] ), $c['count'] ) ); ?></span></span></a>
 <?php endforeach; ?>
 </div>
 </div></section>

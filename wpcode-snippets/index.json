@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-10",
+  "modified": "2026-12-14",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 33053
+  "bytes": 33091
  },
  {
   "id": 5391,
@@ -803,7 +803,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 26592
+  "bytes": 26626
  },
  {
   "id": 5676,
@@ -843,5 +843,18 @@
   "modified": "2026-12-14",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
   "bytes": 58653
+ },
+ {
+  "id": 5890,
+  "title": "TJS SEO fixes — 2026-12-14",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-14",
+  "file": "5890-tjs-seo-fixes-2026-12-14.php",
+  "bytes": 14311
  }
 ]
