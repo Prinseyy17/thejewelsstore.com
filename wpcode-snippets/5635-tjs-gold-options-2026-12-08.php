@@ -1035,4 +1035,34 @@ if(val('tjs_go_metal',def.metal)!==def.metal||+val('tjs_go_karat',def.karat||18)
 </script>
 		<?php
 	}, 31 );
+
+	/* 14 Dec (owner: "fix the frame and description"): the metal in the product description follows the choice. */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		?>
+<script id="tjs-desc-metal-js">
+/* 14 Dec (owner: "fix the description"): the metal named in the description ("18K yellow gold") follows the chosen karat and colour; the listed choice puts the original text back. */
+(function(){
+var box=document.getElementById('tjsGo'),form=box&&box.closest('form');if(!box||!form)return;
+var D;try{D=JSON.parse(box.getAttribute('data-tjs-go'));}catch(e){return;}
+var def=D.def||{},dm=def.metal,dk=+(def.karat||18);if(!dm)return;
+var NAMES={yellow:'yellow',white:'white',rose:'rose'};
+var re=new RegExp('\\b(?:(\\d{1,2})K\\s+)?('+dm+')(\\s+gold)\\b','gi');
+var nodes=[];
+[].forEach.call(document.querySelectorAll('.woocommerce-product-details__short-description, .woocommerce-Tabs-panel--description'),function(root){
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){re.lastIndex=0;if(re.test(n.nodeValue))nodes.push({n:n,o:n.nodeValue});}});
+if(!nodes.length)return;
+var val=function(n,d){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:d;};
+function cap(src,word){return src.charAt(0)===src.charAt(0).toUpperCase()?word.charAt(0).toUpperCase()+word.slice(1):word;}
+function go(){var m=val('tjs_go_metal',dm),k=+val('tjs_go_karat',dk);
+ nodes.forEach(function(x){if(m===dm&&k===dk){x.n.nodeValue=x.o;return;}
+  x.n.nodeValue=x.o.replace(re,function(all,kk,metal,gold){return (kk?k+'K ':'')+cap(metal,NAMES[m]||m)+gold;});});}
+form.addEventListener('change',function(e){if(e.target&&(e.target.name==='tjs_go_metal'||e.target.name==='tjs_go_karat'))go();});
+go();window.addEventListener('load',go);
+})();
+</script>
+		<?php
+	}, 32 );
 }

@@ -127,6 +127,9 @@ html body.single-product:not(.tjs-x) .product_meta .sku_wrapper{margin:0!importa
 html body.single-product .elementor-element-b401d4c p{font-size:13px!important;color:#45605B!important}
 /* Shop, category, search and related cards: photo fills the card (was inset in a cream frame) */
 html body:not(.tjs-x) .rtsb-grid-item .rtsb-product-img img{padding:0!important;object-fit:contain!important;background:#F7EFE3!important} /* 2026-12-14: whole photo shows, no cropping */
+/* 14 Dec (owner: "fix the frame"): product photos are now on cream, so the gallery frame is cream too and the photo fills it (was a white glow with 26px padding, made for white-background photos). */
+html body:not(.tjs-x) .rtwpvg-container,html body:not(.tjs-x) .rtwpvg-slider-wrapper,html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-gallery-image,html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-single-image-container,html body:not(.tjs-x) .rtwpvg-slider-wrapper img.rtwpvg-post-image,html body:not(.tjs-x) .rtwpvg-thumbnail-image img{background:#F7EFE3!important}
+html body:not(.tjs-x) .rtwpvg-slider-wrapper img.rtwpvg-post-image{padding:0!important}
 /* Desktop: the filter panel's close button only makes sense on phones */
 @media (min-width:992px){html body:not(.tjs-x) .tjs-filter-drawer-head .tjs-filter-close{display:none!important}}
 /* Phone header: menu button matches the other round buttons */
