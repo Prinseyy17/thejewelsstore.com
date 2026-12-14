@@ -673,7 +673,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5519-tjs-header-layout-phones-and-tablets-2026-11-26.php",
-  "bytes": 22842
+  "bytes": 23261
  },
  {
   "id": 5520,
@@ -756,13 +756,13 @@
  {
   "id": 5662,
   "title": "TJS Header retracts on scroll — 2026-12-09",
-  "active": true,
+  "active": false,
   "type": "html",
   "location": [
    "site_wide_footer"
   ],
   "priority": "10",
-  "modified": "2026-12-09",
+  "modified": "2026-12-14",
   "file": "5662-tjs-header-retracts-on-scroll-2026-12-09.html",
   "bytes": 1532
  },

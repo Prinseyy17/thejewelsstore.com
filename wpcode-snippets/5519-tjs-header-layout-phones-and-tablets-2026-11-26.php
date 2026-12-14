@@ -128,9 +128,9 @@ html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade;animation-delay:.1s}
 /* backwards, not both: a transform left on the row after the animation made the Shop dropdown size itself to the menu column (owner: "Fix desktop menu dropdown"). */
 /* The theme hides the header while scrolling down and slides it back on scrolling up: replay the animation as it comes back (new names restart it). */
-html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content{animation-name:tjsHdrSlim2}
-html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsHdrPart2}
-html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade2}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content{animation-name:tjsHdrSlim}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsHdrPart}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade}
 html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content{animation:tjsHdrFull .45s cubic-bezier(.2,.75,.25,1) backwards}
 html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsHdrLogo .5s cubic-bezier(.2,.75,.25,1) backwards}
 }
@@ -162,12 +162,14 @@ html body header#masthead#masthead.headroom--not-top #primary-menu>li>ul{display
 }
 @media (min-width:768px) and (max-width:1279px) and (prefers-reduced-motion:no-preference){
 html body header#masthead#masthead.headroom--not-top .header-top-content>*{animation:tjsTabIn .45s cubic-bezier(.2,.75,.25,1) backwards}
-html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsTabIn2}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsTabIn}
 html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{animation-delay:.06s}
 html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsTabIn .45s cubic-bezier(.2,.75,.25,1) backwards}
 }
 @keyframes tjsTabIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes tjsTabIn2{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+/* 14 Dec: owner wants the header always visible while scrolling ("Always stay visible"). The theme hides it on scroll down with a negative margin; keep it in place at every width. The pinned rules above use the same animation names as the unpinned ones, so changing scroll direction does not replay the slide-in. */
+html body header#masthead.site-header.headroom--unpinned{margin-top:0!important;transform:none!important}
 TJSCSS
 	. '</style>';
 }, 99999 );
