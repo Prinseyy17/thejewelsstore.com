@@ -550,3 +550,19 @@ if(window.jQuery)jQuery(document.body).on("updated_checkout payment_method_selec
 		<?php
 	}, 120 );
 }
+
+/* 7. Bank transfer details at checkout, 2026-12-14. Owner: "Put this in the bank transfer segment please".
+   Shows the company and bank details from the Bank transfer "Instructions" setting (WooCommerce > Settings > Payments)
+   inside the Bank Transfer option at checkout, so customers see them before ordering. Nothing is hard-coded here:
+   edit the Instructions setting to change them. */
+add_filter( 'woocommerce_gateway_description', function ( $desc, $id ) {
+	if ( 'bacs' !== $id || is_admin() || ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+		return $desc;
+	}
+	$gws = WC()->payment_gateways()->payment_gateways();
+	$ins = isset( $gws['bacs'] ) ? trim( (string) $gws['bacs']->get_option( 'instructions' ) ) : '';
+	if ( '' === $ins ) {
+		return $desc;
+	}
+	return "Pay by bank transfer to the account below. Please use your order number as the payment reference; you will see it as soon as your order is placed.\n\n" . $ins;
+}, 20, 2 );
