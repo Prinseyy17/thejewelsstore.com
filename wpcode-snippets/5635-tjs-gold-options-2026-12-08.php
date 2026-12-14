@@ -43,9 +43,9 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 	/* 24K is too soft to hold stones: offered only on plain gold pieces. */
 	function tjs_go_karats_for( $a ) {
 		$k = tjs_go_karats();
-		if ( $a['d'] > 0 || $a['c'] > 0 ) {
-			unset( $k[24] );
-		}
+		/* 14 Dec (owner: "take off the 21K selection, its only 9K, 14K, 18K, 22K"): 21K is no longer offered. Its label stays above so older bag lines still read correctly. */
+		/* Then (owner: "Yes, remove 24K"): 24K is no longer offered on any piece either. */
+		unset( $k[21], $k[24] );
 		return $k;
 	}
 	/* Diamond colour and clarity preferences: priced on WhatsApp, so a design with one cannot go in the cart. */
@@ -922,4 +922,117 @@ window.addEventListener('load',upd);[1600,3200].forEach(function(t){setTimeout(u
 </script>
 		<?php
 	}, 30 );
+
+	/* 14 Dec (owner: "When changing the gold color ... based on the gold karat as well, the jewelry color should change"; then "Gold pieces only"):
+	 * on pieces photographed in yellow or rose gold, choosing another metal colour or karat tints the metal in the photos in the shopper's browser,
+	 * marked "Colour preview". Diamonds (busy facets), coloured stones (saturated) and bright highlights are left alone. White-gold photos are not tinted
+	 * (the tint is not convincing from white). Choosing the photographed metal and karat shows the real photos again. Undo: delete this block. */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		?>
+<script id="tjs-tint-js">
+// TJS metal tint: recolour the metal in a product photo to white, yellow or rose gold, with karat changing the depth.
+// tjsTintPrep(img) -> prep (does the slow analysis once); tjsTint(prep, metal, karat) -> canvas.
+// Metal is found as smooth (low-texture), not-background, not-too-colourful pixels; diamonds are left alone because their
+// facets make the texture busy; coloured stones are left alone because they are saturated; bright highlights stay white.
+(function () {
+  const CREAM = [247, 239, 227];
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // target metal colours (linear-ish multipliers on luminance) at 18K; karat scales how far from white the tint goes
+  const BASE = { white: [0.97, 0.98, 1.0], yellow: [1.0, 0.80, 0.42], rose: [1.0, 0.70, 0.58] };
+  const KAR = { 9: 0.55, 14: 0.78, 18: 1, 21: 1.18, 22: 1.28 };
+  window.tjsTintPrep = function (img) {
+    const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+    const cv = mk(W, H), cx = cv.getContext('2d'); cx.drawImage(img, 0, 0);
+    const id = cx.getImageData(0, 0, W, H), d = id.data, N = W * H;
+    const L = new Float32Array(N), S = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      L[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b); S[i] = mx ? (mx - mn) / mx : 0;
+    }
+    // local texture: mean absolute difference from a 2px-radius neighbourhood, then box-blurred
+    const T = new Float32Array(N);
+    for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) {
+      const i = y * W + x; let s = 0;
+      s += Math.abs(L[i] - L[i - 2]) + Math.abs(L[i] - L[i + 2]) + Math.abs(L[i] - L[i - 2 * W]) + Math.abs(L[i] - L[i + 2 * W]);
+      T[i] = s / 4;
+    }
+    const blur = (A, r) => { const B = new Float32Array(N), C = new Float32Array(N);
+      for (let y = 0; y < H; y++) { let acc = 0; for (let x = -r; x < W; x++) { if (x + r < W) acc += A[y * W + x + r]; if (x - r - 1 >= 0) acc -= A[y * W + x - r - 1]; if (x >= 0) B[y * W + x] = acc / (2 * r + 1); } }
+      for (let x = 0; x < W; x++) { let acc = 0; for (let y = -r; y < H; y++) { if (y + r < H) acc += B[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= B[(y - r - 1) * W + x]; if (y >= 0) C[y * W + x] = acc / (2 * r + 1); } }
+      return C; };
+    const Tb = blur(T, Math.max(3, Math.round(W / 160)));
+    // weight: how sure we are a pixel is metal
+    const M = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+      const bg = Math.hypot(r - CREAM[0], g - CREAM[1], b - CREAM[2]);
+      const notBg = sm(10, 30, bg);
+      // shadow on the cream: same colour balance as the cream, only darker, and very soft
+      const sum = r + g + b + 1, cr = Math.hypot(r / sum - 0.3458, g / sum - 0.3346, b / sum - 0.3178);
+      const shadow = (1 - sm(0.006, 0.016, cr)) * (1 - sm(0.006, 0.02, Tb[i]));
+      const smooth = 1 - sm(0.035, 0.075, Tb[i]);
+      // gold can be fairly saturated (yellow up to ~0.55), coloured stones are more saturated or not warm
+      const hueWarm = (r >= g && g >= b) ? 1 : (r >= b && g >= b ? 0.8 : 0.25);
+      const notStone = 1 - sm(0.5, 0.7, S[i]);
+      // coloured metal between small diamonds: busy texture, but clearly warm and tinted
+      const warmMetal = sm(0.12, 0.22, S[i]) * hueWarm;
+      M[i] = notBg * (1 - shadow) * notStone * Math.max(smooth * hueWarm, warmMetal);
+    }
+    const Mb = blur(M, 2);
+    return { W, H, d: new Uint8ClampedArray(d), L, M: Mb };
+  };
+  window.tjsTint = function (prep, metal, karat) {
+    const { W, H, d, L, M } = prep, N = W * H, k = KAR[karat] || 1, base = BASE[metal] || BASE.white;
+    const tgt = base.map(c => 1 - (1 - c) * (metal === 'white' ? 1 : k));
+    const out = new ImageData(W, H), o = out.data;
+    for (let i = 0; i < N; i++) {
+      const w = M[i] * (1 - sm(0.9, 0.99, L[i]));
+      const l = L[i];
+      // tone curve keeps metal shading: dark stays dark, mid gets the colour, top keeps a lighter tint
+      for (let c = 0; c < 3; c++) {
+        const tinted = 255 * Math.min(1, l * (tgt[c] + (1 - tgt[c]) * sm(0.6, 0.98, l) * 0.6) * 1.06);
+        o[i * 4 + c] = d[i * 4 + c] * (1 - w) + tinted * w;
+      }
+      o[i * 4 + 3] = 255;
+    }
+    const cv = mk(W, H); cv.getContext('2d').putImageData(out, 0, 0); return cv;
+  };
+})();
+
+(function(){
+var box=document.getElementById('tjsGo'),form=box&&box.closest('form');if(!box||!form||!window.tjsTint)return;
+var D;try{D=JSON.parse(box.getAttribute('data-tjs-go'));}catch(e){return;}
+var def=D.def||{};if(def.metal!=='yellow'&&def.metal!=='rose')return;
+var wrap=document.querySelector('.rtwpvg-slider-wrapper');if(!wrap)return;
+var items=[];/* one per photo: its slide and thumbnail images, originals, and the analysed photo once loaded */
+[].forEach.call(document.querySelectorAll('.rtwpvg-slider .rtwpvg-gallery-image'),function(s){var m=s.className.match(/rtwpvg-gallery-image-id-(\d+)/),im=s.querySelector('img');if(!m||!im)return;
+ var th=document.querySelector('.rtwpvg-thumbnail-image-'+m[1]+' img'),full=im.getAttribute('data-large_image')||im.getAttribute('data-src')||im.src;
+ if(items.some(function(x){return x.id===m[1];})){items.filter(function(x){return x.id===m[1];})[0].imgs.push(im);return;}
+ items.push({id:m[1],full:full,imgs:[im],thumb:th,prep:null,urls:{}});});
+if(!items.length)return;
+items.forEach(function(it){it.imgs.concat(it.thumb?[it.thumb]:[]).forEach(function(i){i._o={src:i.getAttribute('src'),srcset:i.getAttribute('srcset'),large:i.getAttribute('data-large_image')};});});
+var tag=document.createElement('span');tag.className='tjs-tint-tag';tag.textContent='Colour preview';tag.hidden=true;wrap.appendChild(tag);
+var st=document.createElement('style');st.textContent='.rtwpvg-slider-wrapper{position:relative}.tjs-tint-tag{position:absolute;left:14px;top:14px;z-index:5;padding:5px 11px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid #e3d6bf;color:#5b4a2e;font-size:12px;font-weight:600;letter-spacing:.02em;pointer-events:none}';document.head.appendChild(st);
+var val=function(n,d){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:d;};
+var load=function(it){if(it.prep)return Promise.resolve(it.prep);return new Promise(function(res,rej){var im=new Image();im.onload=function(){try{it.prep=tjsTintPrep(im);res(it.prep);}catch(e){rej(e);}};im.onerror=rej;im.src=it.full;});};
+var blob=function(cv){return new Promise(function(res){cv.toBlob(function(b){res(URL.createObjectURL(b));},'image/jpeg',.9);});};
+var set=function(it,u){it.imgs.forEach(function(i){if(u){i.removeAttribute('srcset');i.setAttribute('src',u);i.setAttribute('data-large_image',u);}else{i.setAttribute('src',i._o.src);if(i._o.srcset)i.setAttribute('srcset',i._o.srcset);if(i._o.large)i.setAttribute('data-large_image',i._o.large);}});
+ if(it.thumb){if(u){it.thumb.removeAttribute('srcset');it.thumb.setAttribute('src',u);}else{it.thumb.setAttribute('src',it.thumb._o.src);if(it.thumb._o.srcset)it.thumb.setAttribute('srcset',it.thumb._o.srcset);}}};
+var turn=0;
+function go(){var m=val('tjs_go_metal',def.metal),k=+val('tjs_go_karat',def.karat||18),me=++turn,key=m+k;
+ if(m===def.metal&&k===+(def.karat||18)){items.forEach(function(it){set(it,null);});tag.hidden=true;return;}
+ items.reduce(function(p,it){return p.then(function(){if(me!==turn)return;if(it.urls[key]){set(it,it.urls[key]);return;}
+  return load(it).then(function(pr){if(me!==turn)return;return blob(tjsTint(pr,m,k)).then(function(u){it.urls[key]=u;if(me===turn)set(it,u);});});});},Promise.resolve())
+ .then(function(){if(me===turn)tag.hidden=false;}).catch(function(){items.forEach(function(it){set(it,null);});tag.hidden=true;});}
+form.addEventListener('change',function(e){if(e.target&&(e.target.name==='tjs_go_metal'||e.target.name==='tjs_go_karat'))go();});
+if(val('tjs_go_metal',def.metal)!==def.metal||+val('tjs_go_karat',def.karat||18)!==+(def.karat||18))window.addEventListener('load',go);
+})();
+</script>
+		<?php
+	}, 31 );
 }

@@ -126,7 +126,7 @@ html body.single-product .product_meta .sku{color:#173B38!important;font-weight:
 html body.single-product:not(.tjs-x) .product_meta .sku_wrapper{margin:0!important}
 html body.single-product .elementor-element-b401d4c p{font-size:13px!important;color:#45605B!important}
 /* Shop, category, search and related cards: photo fills the card (was inset in a cream frame) */
-html body:not(.tjs-x) .rtsb-grid-item .rtsb-product-img img{padding:0!important;object-fit:cover!important;background:transparent!important}
+html body:not(.tjs-x) .rtsb-grid-item .rtsb-product-img img{padding:0!important;object-fit:contain!important;background:#F7EFE3!important} /* 2026-12-14: whole photo shows, no cropping */
 /* Desktop: the filter panel's close button only makes sense on phones */
 @media (min-width:992px){html body:not(.tjs-x) .tjs-filter-drawer-head .tjs-filter-close{display:none!important}}
 /* Phone header: menu button matches the other round buttons */

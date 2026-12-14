@@ -1647,3 +1647,22 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **Checked:** phone, tablet and desktop, no sideways scroll; a wrong or missing order key shows no order details; `co42.mjs` (checkout, terms, sign-in, FAQ) passes. Signed-in account pages looked right after the 10 Dec clean-up.
 - **Not tested:** card and Tabby payments; basket after signing in (it was empty once, cause unknown).
 - **Orders cancelled (owner's request):** test order #5694 and the older unpaid bank-transfer order #5640.
+
+## 2026-12-14: basket at sign-in, sales tracking
+
+- **Basket at sign-in:** a guest basket kept its item after signing in at wp-login.php. The empty basket on 11 Dec was not reproduced. The My account sign-in form was not re-tested.
+- **Sales tracking:** no purchase data is sent anywhere. No Meta Pixel; Google for WooCommerce has no Ads conversion set up (`ads_conversion_configured` empty); GTM (5688) loads but gets no purchase event. Not caused by the thank-you page. Needs the owner's decision.
+
+## 2026-12-14: cream product photos, whole photo in cards, card payment note
+
+- **Product photos (owner: "All product photos, cream background, square ... skip if they already have the background"):** 111 photos redone on cream #F7EFE3, square 1200 px, piece centred with even space. Skipped: 10 already on cream, 12 lifestyle (models, satin, silk). 98 products switched; originals stay in the Media Library.
+  - Undo per product: `notes/photo-switch-2026-12-14/undo-galleries.json` (old gallery ids). Old-to-new map: `map-final.json`. Processor: `tjsphoto.js`.
+  - 60 photos were redone once more (ids 5806-5865) after a dust clean-up step smudged stones; the first versions of those 60 (ids listed as superseded in the session) are unused uploads and can be deleted later with the owner's OK.
+- **Shop cards:** snippet 5391 now uses `object-fit:contain` on cream, so a photo is never cropped (was `cover`).
+- **Card payment note (owner's wording):** snippet 5689 section 6 adds, in red, "This method is under process. You are welcome to settle by bank transfer." inside the Card or Online Payment box at checkout. It shows only when that method is picked. The PayTabs plugin bypasses the description hook, so a footer script adds it. Checked as a guest at 1280 and 390.
+- **Metal colour preview (owner: "Gold pieces only"):** snippet 5635 has a new last block, script `tjs-tint-js`. On pieces photographed in yellow or rose gold, picking another metal or karat tints the metal in the gallery photos and thumbnails, with a "Colour preview" label. Picking the photographed metal and karat brings back the real photos. White-gold pieces are never tinted. Checked as a guest on JOB-4426 (tinted) and JOB-3927 (white, untouched) at 1366 and 390.
+- **21K removed (owner: "its only 9K, 14K, 18K, 22K"):** `tjs_go_karats_for()` in 5635 drops 21. The label stays so older bag lines still read. 24K is still offered on plain-gold pieces only (no stones).
+- **Not done (owner's request):** the photo does not change with the diamond shape. That needs a photo or CAD render of each design in each shape.
+- **24K removed (owner: "Yes, remove 24K"):** 5635 now offers only 9K, 14K, 18K and 22K on every piece. Checked as a guest on the plain-gold bangles JOB-3829 and on JOB-4426.
+- **Desktop header on scroll (owner: "animate it when the user is scrolling, and when it retracts check the second photo"):** in snippet **5519** (desktop part, 1280px and wider), once the page leaves the top the header becomes one row: search | menu | currency and icons, with no logo. The theme hides the header while scrolling down and slides it back on scrolling up, and the row fades and slides in each time it returns. Back at the top, the full two-row header animates back in, but not on page load. Motion is off for visitors who ask for reduced motion. Below 1440px the menu is tightened so it stays on one line. Checked as a guest at 1920, 1440, 1280 (no sideways scroll, menu on one row), and at 1100 and 390 (unchanged). Note: the CSS reaches visitors through snippet 5374's cached CSS files. 5520 is the old switched-off copy: it was edited by mistake and put back exactly (checksum 2537185110).
+- **21K wording removed (owner: "Yes, change it"):** snippet 5668 home tile is now "Your piece in 22K". The Higher Purity Gold page heading, intro and notes mention only 22K, and page 5669 is renamed "22K Gold" (address /higher-purity-gold/ unchanged). No 21K text is left on the home or purity page. Checked as a guest at 1440 and 390.

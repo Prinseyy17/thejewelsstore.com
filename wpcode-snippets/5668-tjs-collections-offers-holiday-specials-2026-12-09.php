@@ -247,7 +247,7 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 	/* ---------- Pages and homepage tiles ---------- */
 	function tjs_cx_pages() {
 		return array(
-			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '21K & 22K gold', 'tile' => 'Your piece in 21K or 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 21K or 22K, made to order.' ),
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Your piece in 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 22K, made to order.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
 			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
@@ -391,8 +391,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		$body  = '';
 		if ( 'purity' === $k ) {
 			$cards = tjs_cx_purity_cards();
-			$body  = '<p class="cx-note">21K is 87.5% gold and 22K is 91.6%, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Each piece below is shown with its 22K price; open it to choose 21K or 22K, the colour and the stones. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
-				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><p class="cx-note" style="margin:28px 0 16px">These are our newest pieces. Every gold piece with a price in the shop can be made in 21K or 22K: open it and choose the karat.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 21K or 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );
+			$body  = '<p class="cx-note">22K is 91.6% gold, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Each piece below is shown with its 22K price; open it to choose 22K, the colour and the stones. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
+				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><p class="cx-note" style="margin:28px 0 16px">These are our newest pieces. Every gold piece with a price in the shop can be made in 22K: open it and choose the karat.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );
 		} elseif ( 'offers' === $k ) {
 			$cards = tjs_cx_sale_cards();
 			$body  = $cards ? '<div class="cx-grid">' . $cards . '</div>' : '<div class="empty"><h2 class="serif">No offers right now</h2><p>New offers appear here first. Browse the full collection in the meantime, or ask us on WhatsApp about a piece you love.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>';

@@ -111,6 +111,36 @@ html body header#masthead#masthead #primary-menu>li#menu-item-5408>a::before{bac
 /* Scrolled: a slimmer top row */
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side{padding:8px 0 6px!important}
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side img{max-height:44px!important}
+/* 14 Dec (owner: "animate it when the user is scrolling, and when it retracts" -> one row: search | menu | currency and icons, no logo). */
+html body header#masthead#masthead.headroom--not-top .header-top-content{grid-template-columns:var(--tjs-sw) minmax(0,1fr) auto!important;grid-template-areas:"search nav tools"!important;column-gap:clamp(14px,1.6vw,28px)!important;min-height:70px!important}
+html body header#masthead#masthead{--tjs-sw:clamp(190px,16vw,290px)}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side{display:none!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content .menu-icon-wrapper .rt-search{top:50%!important;width:var(--tjs-sw)!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{border-top:0!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(14px,1.9vw,40px)!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{height:70px!important;font-size:13px!important;letter-spacing:.13em!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>a::after{bottom:18px}
+@media (max-width:1439px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(12px,1.4vw,22px)!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{font-size:12.5px!important;letter-spacing:.1em!important;gap:6px!important}html body header#masthead#masthead{--tjs-sw:clamp(170px,14vw,220px)}}
+@media (prefers-reduced-motion:no-preference){
+html body header#masthead#masthead.headroom--not-top .header-top-content{animation:tjsHdrSlim .42s cubic-bezier(.2,.75,.25,1) both}
+html body header#masthead#masthead.headroom--not-top .header-top-content>*{animation:tjsHdrPart .5s cubic-bezier(.2,.75,.25,1) both}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{animation-delay:.05s}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade;animation-delay:.1s}
+/* The theme hides the header while scrolling down and slides it back on scrolling up: replay the animation as it comes back (new names restart it). */
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content{animation-name:tjsHdrSlim2}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsHdrPart2}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade2}
+html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content{animation:tjsHdrFull .45s cubic-bezier(.2,.75,.25,1) both}
+html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsHdrLogo .5s cubic-bezier(.2,.75,.25,1) both}
+}
+@keyframes tjsHdrSlim{from{opacity:.35;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes tjsHdrFade{from{opacity:0}to{opacity:1}}
+@keyframes tjsHdrFade2{from{opacity:0}to{opacity:1}}
+@keyframes tjsHdrSlim2{from{opacity:.35;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes tjsHdrPart2{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes tjsHdrPart{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes tjsHdrFull{from{opacity:.35;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes tjsHdrLogo{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}
 }
 TJSCSS
 	. '</style>';
@@ -130,6 +160,8 @@ function go(){fit();[200,800,2000].forEach(function(t){setTimeout(fit,t);});}
 if(document.readyState==='complete')go();else{window.addEventListener('load',go);document.addEventListener('DOMContentLoaded',fit);}
 window.addEventListener('resize',fit);window.addEventListener('scroll',function(){if(window.scrollY<=2)fit();},{passive:true});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+/* 14 Dec: the full header only animates back in after the first scroll, so it does not animate on page load. */
+window.addEventListener('scroll',function on(){var h=document.querySelector('header#masthead');if(h&&window.scrollY>2){h.classList.add('tjs-hdr-anim');window.removeEventListener('scroll',on);}},{passive:true});
 if(window.ResizeObserver){var ro=new ResizeObserver(function(){fit();});['header#masthead','.fixed-header-space'].forEach(function(s){var e=document.querySelector(s);if(e)ro.observe(e);});}
 })();
 TJSJS

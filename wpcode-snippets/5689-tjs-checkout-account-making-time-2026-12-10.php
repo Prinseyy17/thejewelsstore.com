@@ -531,4 +531,22 @@ navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Cop
 </script>
 		<?php
 	}, 100 );
+
+	/* 6. Card payment notice, 2026-12-14. Owner: after a customer picks Card or Online Payment, show in red that the method is not ready and point to bank transfer.
+	 * The PayTabs plugin prints its own description (no WooCommerce hook), so a script adds the note to its box; WooCommerce shows that box only for the chosen method,
+	 * and redraws it when the order updates, so the script adds it again each time. Undo: delete this block. */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'tjs_co2_is_checkout' ) || ! tjs_co2_is_checkout() ) {
+			return;
+		}
+		?>
+<script id="tjs-pay-note-js">
+(function(){var T="This method is under process. You are welcome to settle by bank transfer.";
+function add(){var b=document.querySelector(".payment_box.payment_method_paytabs_all");if(!b||b.querySelector(".tjs-pay-note"))return;
+var p=document.createElement("p");p.className="tjs-pay-note";p.setAttribute("role","alert");p.textContent=T;p.style.cssText="color:#b3261e;font-weight:600;margin:10px 0 0";b.appendChild(p);}
+add();document.addEventListener("change",function(e){if(e.target&&e.target.name==="payment_method")add();});
+if(window.jQuery)jQuery(document.body).on("updated_checkout payment_method_selected",add);})();
+</script>
+		<?php
+	}, 120 );
 }
