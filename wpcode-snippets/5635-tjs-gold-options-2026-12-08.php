@@ -1052,4 +1052,35 @@ go();window.addEventListener('load',go);
 </script>
 		<?php
 	}, 32 );
+
+	/* 14 Dec (owner chose the free "shape preview drawing" after the AI photo test could not run): when a customer picks a
+	 * different diamond shape, a small panel on the main photo shows the photographed shape and the chosen one, drawn to
+	 * scale against each other by carat weight, labelled "Shape preview". The photo itself is never changed. */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		?>
+<script id="tjs-shape-js">
+(function(){
+var box=document.getElementById('tjsGo'),form=box&&box.closest('form');if(!box||!form||!form.querySelector('input[name="tjs_go_shape"]'))return;
+var D;try{D=JSON.parse(box.getAttribute('data-tjs-go'));}catch(e){return;}
+var def=D.def||{},P=D.paths||{};if(!(D.d>0)||!def.shape||!P.Round)return;
+var wrap=document.querySelector('.rtwpvg-slider-wrapper');if(!wrap)return;
+var lab=function(s){return s==='Mixed'?'As designed':s;};
+var val=function(n,d){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:d;};
+var st=document.createElement('style');st.textContent='.rtwpvg-slider-wrapper{position:relative}.tjs-shp{position:absolute;left:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:10px;max-width:calc(100% - 28px);padding:8px 12px;border-radius:12px;background:rgba(255,253,248,.94);border:1px solid #e3d6bf;color:#3d3324;font-size:12px;line-height:1.25;pointer-events:none;box-shadow:0 2px 10px rgba(60,45,20,.08)}.tjs-shp[hidden]{display:none}.tjs-shp b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7a6440;margin-bottom:2px}.tjs-shp figure{margin:0;display:grid;justify-items:center;gap:3px}.tjs-shp svg{display:block;overflow:visible}.tjs-shp svg path{fill:#fff;stroke:#7d8b87;stroke-width:4;stroke-linejoin:round}.tjs-shp svg path.t{fill:none;stroke-width:5;opacity:.45}.tjs-shp .on svg path{stroke:#0b665a;fill:#eef6f4}.tjs-shp figcaption{font-size:11px;color:#5d564a;white-space:nowrap}.tjs-shp .ar{color:#a08a63;font-size:15px}@media(max-width:767px){.tjs-shp{left:8px;bottom:8px;gap:7px;padding:6px 9px}.tjs-shp figcaption{font-size:10px}}';document.head.appendChild(st);
+var el=document.createElement('div');el.className='tjs-shp';el.hidden=true;el.setAttribute('role','note');wrap.appendChild(el);
+var svg=function(s,px){var d=P[s]||P.Round;return '<svg width="'+px.toFixed(1)+'" height="'+px.toFixed(1)+'" viewBox="0 0 100 100" aria-hidden="true"><path d="'+d+'"/><path class="t" d="'+d+'" transform="translate(50 50) scale(.5) translate(-50 -50)"/></svg>';};
+var fct=function(x){return (+x).toFixed(2).replace(/\.?0+$/,'');};
+function go(){var sh=val('tjs_go_shape',def.shape);if(sh===def.shape){el.hidden=true;return;}
+ var c0=+def.ct||1,c1=+val('tjs_go_ct',c0)||c0,mx=Math.max(c0,c1),S=window.innerWidth<768?34:44,a=S*Math.cbrt(c0/mx),b=S*Math.cbrt(c1/mx);
+ el.innerHTML='<div><b>Shape preview</b>Drawn to scale</div><figure>'+svg(def.shape,a)+'<figcaption>Photo: '+lab(def.shape)+'</figcaption></figure><span class="ar" aria-hidden="true">→</span><figure class="on">'+svg(sh,b)+'<figcaption>Yours: '+lab(sh)+', '+fct(c1)+' ct</figcaption></figure>';
+ el.setAttribute('aria-label','Shape preview: the photo shows '+lab(def.shape)+'; your piece will be made with '+lab(sh)+' diamonds, '+fct(c1)+' ct.');el.hidden=false;}
+form.addEventListener('change',function(e){if(e.target&&(e.target.name==='tjs_go_shape'||e.target.name==='tjs_go_ct'))go();});
+go();window.addEventListener('load',go);
+})();
+</script>
+		<?php
+	}, 33 );
 }
