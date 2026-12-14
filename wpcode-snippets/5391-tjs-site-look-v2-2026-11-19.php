@@ -130,6 +130,10 @@ html body:not(.tjs-x) .rtsb-grid-item .rtsb-product-img img{padding:0!important;
 /* 14 Dec (owner: "fix the frame"): product photos are now on cream, so the gallery frame is cream too and the photo fills it (was a white glow with 26px padding, made for white-background photos). */
 html body:not(.tjs-x) .rtwpvg-container,html body:not(.tjs-x) .rtwpvg-slider-wrapper,html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-gallery-image,html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-single-image-container,html body:not(.tjs-x) .rtwpvg-slider-wrapper img.rtwpvg-post-image,html body:not(.tjs-x) .rtwpvg-thumbnail-image img{background:#F7EFE3!important}
 html body:not(.tjs-x) .rtwpvg-slider-wrapper img.rtwpvg-post-image{padding:0!important}
+/* 14 Dec (owner: "make the zoom button cream, and make this consistent"): the photo zoom button matches the round header buttons, in cream. */
+html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-trigger{width:44px!important;height:44px!important;top:14px!important;right:14px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:#FFFBF4!important;border:1px solid #EADFC6!important;border-radius:50%!important;box-shadow:0 2px 8px rgba(23,59,56,.05)!important;color:#043B35!important;transition:background .2s,transform .2s}
+html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-trigger:hover{background:#F7EFE3!important;transform:scale(1.05)}
+html body:not(.tjs-x) .rtwpvg-slider-wrapper .rtwpvg-trigger svg{width:18px!important;height:18px!important}
 /* Desktop: the filter panel's close button only makes sense on phones */
 @media (min-width:992px){html body:not(.tjs-x) .tjs-filter-drawer-head .tjs-filter-close{display:none!important}}
 /* Phone header: menu button matches the other round buttons */

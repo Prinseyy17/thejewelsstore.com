@@ -122,16 +122,17 @@ html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{height:7
 html body header#masthead#masthead.headroom--not-top #primary-menu>li>a::after{bottom:18px}
 @media (max-width:1439px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(12px,1.4vw,22px)!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{font-size:12.5px!important;letter-spacing:.1em!important;gap:6px!important}html body header#masthead#masthead{--tjs-sw:clamp(170px,14vw,220px)}}
 @media (prefers-reduced-motion:no-preference){
-html body header#masthead#masthead.headroom--not-top .header-top-content{animation:tjsHdrSlim .42s cubic-bezier(.2,.75,.25,1) both}
-html body header#masthead#masthead.headroom--not-top .header-top-content>*{animation:tjsHdrPart .5s cubic-bezier(.2,.75,.25,1) both}
+html body header#masthead#masthead.headroom--not-top .header-top-content{animation:tjsHdrSlim .42s cubic-bezier(.2,.75,.25,1) backwards}
+html body header#masthead#masthead.headroom--not-top .header-top-content>*{animation:tjsHdrPart .5s cubic-bezier(.2,.75,.25,1) backwards}
 html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{animation-delay:.05s}
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade;animation-delay:.1s}
+/* backwards, not both: a transform left on the row after the animation made the Shop dropdown size itself to the menu column (owner: "Fix desktop menu dropdown"). */
 /* The theme hides the header while scrolling down and slides it back on scrolling up: replay the animation as it comes back (new names restart it). */
 html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content{animation-name:tjsHdrSlim2}
 html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsHdrPart2}
 html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>.rt-header-bottom{animation-name:tjsHdrFade2}
-html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content{animation:tjsHdrFull .45s cubic-bezier(.2,.75,.25,1) both}
-html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsHdrLogo .5s cubic-bezier(.2,.75,.25,1) both}
+html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content{animation:tjsHdrFull .45s cubic-bezier(.2,.75,.25,1) backwards}
+html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsHdrLogo .5s cubic-bezier(.2,.75,.25,1) backwards}
 }
 @keyframes tjsHdrSlim{from{opacity:.35;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes tjsHdrFade{from{opacity:0}to{opacity:1}}
@@ -142,6 +143,31 @@ html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-
 @keyframes tjsHdrFull{from{opacity:.35;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes tjsHdrLogo{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}
 }
+/* 14 Dec (owner: "Add it for tablets"): on tablets (768-1279px) the scrolled header is one row too: menu button | menu links | icons, with no logo. */
+@media (min-width:768px) and (max-width:1279px){
+html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side{display:none!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content .header-offcanvas-menu{order:-2!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{order:-1!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;justify-content:center!important;align-items:center!important;border:0!important;margin:0 14px!important;padding:0!important;position:static!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:clamp(12px,1.8vw,24px)!important;margin:0!important;padding:0!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li.menu-item-4749{display:none!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{display:flex!important;align-items:center!important;gap:4px!important;height:72px!important;padding:0!important;white-space:nowrap!important;font-size:12px!important;letter-spacing:.08em!important}
+}
+@media (min-width:768px) and (max-width:1023px){
+html body header#masthead#masthead.headroom--not-top .wcuCurrencySwitcher{display:none!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(10px,1.5vw,16px)!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{font-size:11px!important;letter-spacing:.05em!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>a .caret,html body header#masthead#masthead.headroom--not-top #primary-menu>li>a svg{display:none!important}
+/* Too narrow for the dropdowns here: the links go straight to their pages, and the full menu is under the menu button. */
+html body header#masthead#masthead.headroom--not-top #primary-menu>li>ul{display:none!important}
+}
+@media (min-width:768px) and (max-width:1279px) and (prefers-reduced-motion:no-preference){
+html body header#masthead#masthead.headroom--not-top .header-top-content>*{animation:tjsTabIn .45s cubic-bezier(.2,.75,.25,1) backwards}
+html body header#masthead#masthead.headroom--not-top.headroom--pinned .header-top-content>*{animation-name:tjsTabIn2}
+html body header#masthead#masthead.headroom--not-top .header-top-content>.velvet-navigation{animation-delay:.06s}
+html body header#masthead#masthead.tjs-hdr-anim:not(.headroom--not-top) .header-top-content>.rt-top-left-side{animation:tjsTabIn .45s cubic-bezier(.2,.75,.25,1) backwards}
+}
+@keyframes tjsTabIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes tjsTabIn2{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 TJSCSS
 	. '</style>';
 }, 99999 );
