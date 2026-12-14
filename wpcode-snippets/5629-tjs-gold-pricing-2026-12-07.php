@@ -91,10 +91,16 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		return (float) $o['rates']['gold'] * ( (float) $o['spot'] / (float) $o['ref_spot'] );
 	}
 
-	function tjs_gp_price( $g, $d, $c, $gold_rate, $o ) {
+	/* 14 Dec (owner: "Yes, fix it" - 22K pieces listed at the 18K price): the gold rate is the 18K rate; $kf = karat / 18. */
+	function tjs_gp_price( $g, $d, $c, $gold_rate, $o, $kf = 1 ) {
 		$r   = $o['rates'];
-		$usd = $g * $gold_rate + $d * (float) $r['dia'] + $c * (float) $r['col'] + $g * (float) $r['lab'];
+		$usd = $g * $gold_rate * $kf + $d * (float) $r['dia'] + $c * (float) $r['col'] + $g * (float) $r['lab'];
 		return round( $usd * (float) $r['fx'] * (float) $r['mk'] + 1e-9, 2 );
+	}
+
+	/* The karat a piece is made in, from its title (9K, 14K, 18K or 22K); 18K when the title names none. */
+	function tjs_gp_karat( $p ) {
+		return preg_match( '/\\b(9|14|18|22)\\s?K\\b/i', (string) $p->get_name(), $m ) ? (int) $m[1] : 18;
 	}
 
 	function tjs_gp_product_price( $p, $rate, $o ) {
@@ -102,7 +108,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		if ( $g <= 0 ) {
 			return 0;
 		}
-		return tjs_gp_price( $g, (float) $p->get_meta( '_tjs_dia_ct' ), (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o );
+		return tjs_gp_price( $g, (float) $p->get_meta( '_tjs_dia_ct' ), (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o, tjs_gp_karat( $p ) / 18 );
 	}
 
 	/* Products that carry a gold weight. */

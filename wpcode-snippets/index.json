@@ -723,9 +723,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-08",
+  "modified": "2026-12-14",
   "file": "5629-tjs-gold-pricing-2026-12-07.php",
-  "bytes": 23610
+  "bytes": 24016
  },
  {
   "id": 5635,
@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-14",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 86077
+  "bytes": 86365
  },
  {
   "id": 5658,

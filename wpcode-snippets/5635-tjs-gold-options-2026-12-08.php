@@ -143,6 +143,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'shape'   => $shape,
 			'ct_opts' => tjs_go_ct_options( $d ),
 			'lab'     => $d > 0 && tjs_go_is_lab( $product ),
+			/* 14 Dec: the karat the piece is made in (its listed price is for this karat), preselected in the picker. */
+			'k'       => function_exists( 'tjs_gp_karat' ) ? tjs_gp_karat( $product ) : 18,
 		);
 	}
 
@@ -191,7 +193,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 	}
 
 	function tjs_go_defaults( $a ) {
-		return array( 'metal' => $a['metal'], 'karat' => 18, 'origin' => ! empty( $a['lab'] ) ? 'lab' : 'natural', 'ct' => $a['d'] > 0 ? round( $a['d'], 2 ) : 0, 'shape' => $a['shape'], 'setting' => 'Standard', 'min' => 0, 'color' => 'std', 'clarity' => 'std' );
+		return array( 'metal' => $a['metal'], 'karat' => isset( $a['k'] ) ? (int) $a['k'] : 18, 'origin' => ! empty( $a['lab'] ) ? 'lab' : 'natural', 'ct' => $a['d'] > 0 ? round( $a['d'], 2 ) : 0, 'shape' => $a['shape'], 'setting' => 'Standard', 'min' => 0, 'color' => 'std', 'clarity' => 'std' );
 	}
 
 	/* Read and check the choices from the request; anything missing or not offered falls back to the default. */
@@ -408,13 +410,13 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		foreach ( tjs_go_metals() as $k => $l ) {
 			$in .= '<label class="tjs-go__sw tjs-go__sw--' . esc_attr( $k ) . '" title="' . esc_attr( $l ) . '"><input type="radio" name="tjs_go_metal" value="' . esc_attr( $k ) . '"' . checked( $def['metal'], $k, false ) . ' data-label="' . esc_attr( $l ) . '" data-hint="' . esc_attr( $hints['metal'][ $k ] ) . '"><span aria-hidden="true"></span><em class="screen-reader-text">' . esc_html( $l ) . '</em></label>';
 		}
-		$row( 'metal', 'Metal', tjs_go_karats()[18] . ' ' . tjs_go_metals()[ $def['metal'] ], $in . '</div>', true );
+		$row( 'metal', 'Metal', tjs_go_karats()[ $def['karat'] ] . ' ' . tjs_go_metals()[ $def['metal'] ], $in . '</div>', true );
 
 		$in = '<div class="tjs-go__pills">';
 		foreach ( tjs_go_karats_for( $a ) as $k => $l ) {
-			$in .= $pill( 'tjs_go_karat', $k, $l, 18 === $k, $hints['karat'][ $k ] );
+			$in .= $pill( 'tjs_go_karat', $k, $l, (int) $def['karat'] === $k, $hints['karat'][ $k ] );
 		}
-		$row( 'karat', 'Gold karat', '18K', $in . '</div>', true );
+		$row( 'karat', 'Gold karat', tjs_go_karats()[ $def['karat'] ], $in . '</div>', true );
 
 		if ( $a['d'] > 0 ) {
 			$in = '<div class="tjs-go__pills tjs-go__pills--wide">';
