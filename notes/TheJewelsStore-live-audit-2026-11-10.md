@@ -1741,3 +1741,37 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - **Keep in step:** 5908 repeats small parts of 5231, 5474 and 5537; change both places.
   - **Not done:** product page on a computer still moves 0.07 (header gap 80 -> 162 px), home page on a computer 0.15.
   - **Undo:** remove the last block of 5908 (from 'Yes, fix the jumping') and purge the cache; the 5519 and 5537 changes can stay.
+- **Home page no longer jumps while loading (15 Dec, owner: "Yes, fix home page"):** new last block in snippet 5908 (checksum 2943549253).
+  - **Cause (computer):** the page was pushed down by script once the two-row header had loaded, then the theme briefly doubled the space under the header (162 -> 250 -> 162 px). **Phone, now and then:** the banner text showed before its buttons had arrived and then jumped up (0.17).
+  - **Fix:** header room is kept from the start on every page at 1280 px and wider; on the home page the theme cannot double it, the page no longer fades and slides in after it is showing, and the banner text appears once complete.
+  - **Movement (CLS, slow settings, good is under 0.10):** home computer 0.16 -> 0.01 (5 runs each at 1280, 1440 and 1920, no slowdown); home phone 0.01. The same header fix helped other pages on a computer: product 0.07 -> 0.02, blog 0.06 -> 0.01, cart 0.08 -> 0.03, about 0.07 -> 0.02.
+  - **Guest checks:** banner text and film show, header works when scrolling down and back, no script errors.
+  - **Not done:** contact page on a computer 0.15 (was 0.20; its details are rearranged by script after loading) and cart on a phone 0.14.
+  - **Seen, not looked into:** contact page at tablet width showed its largest item at 9 to 15 s in slow tests; today's change does not apply at that width.
+  - **Undo:** remove the last block of 5908 (from 'Yes, fix home page') and purge the cache.
+- **Contact and cart pages no longer jump while loading (15 Dec, owner: "Yes, fix both"):** new last block in snippet 5908 (checksum 2404529522).
+  - **Cause:** the phone list, directions link, opening hours card and message buttons (contact) and the "Good places to start" tiles (empty cart) were added by older scripts after the page was showing.
+  - **Layout bug found and fixed:** at exactly 768 px wide (an iPad held upright) the cart table used the phone and desktop layouts at once and squashed the piece's name into a narrow column, one word per line.
+  - **Movement (CLS, slow settings, good is under 0.10):** contact phone 0.11 -> 0.01, tablet up to 0.17 -> 0.00, computer 0.15 -> 0.00; empty cart phone 0.14 -> 0.02, tablet 0.07 -> 0.00, computer 0.03 -> 0.00; cart with a piece, tablet 0.30 -> 0.00.
+  - **Guest checks:** every link, position, size and word in the contact page and empty cart is the same with and without the new script, on phone and computer; no script errors. No order was placed.
+  - **Contact page "9 to 15 s on tablets" was a false alarm:** the late item being measured is the cookie banner; the page text shows at about 4 s.
+  - **Keep in step:** 5908 repeats parts of 4891, 5534, 5537 and 5663; change both places.
+  - **Not done:** checkout moves 0.31 on phones and 0.30 on tablets; the Bag / Details and payment / Order placed line is added late and pushes the form down 42 px.
+  - **Undo:** remove the last block of 5908 (from 'Yes, fix both') and purge the cache.
+- **Checkout no longer jumps while loading (15 Dec, owner: "Yes, fix checkout"):** new last block in snippet 5908 (checksum 4288114343).
+  - **Cause:** the Bag / Details and payment / Order placed line and the folded Your order bar (both 5689) were added after the form was showing, and on tablets the order summary arrived above a form already on screen.
+  - **Movement (CLS, 3 live runs, slow settings):** phone 0.31 -> 0.005, tablet 0.74 (0.30 in the faster test) -> 0.002, computer 0.02 -> 0.004 to 0.006. Final page heights unchanged.
+  - **Guest checks at 390, 768 and 1440:** the order bar opens, closes and stays open after a totals refresh; the terms window, the 3 payment choices and Place order show; no script errors. Order requests were blocked and no order was placed.
+  - **Test note:** /checkout/ forwards to /my-checkout/. 5908 repeats parts of 5689; change both places.
+- **Two 22K rings posted (15 Dec, owner: "Post this please as 22k", "This also"):**
+  - **JOB-5041 (5932), 22K Yellow Gold Navratna Turtle Ring:** 10.21 g, stones 1.22 ct, 8,650 AED + VAT (9,082.50). Media 5929-5931.
+  - **JOB-4790 (5936), 22K Yellow Gold Navratna Signet Ring:** 6.76 g, stones 0.68 ct, 5,670 AED + VAT (5,953.50). Media 5933-5935. The job sheet lines add up to 0.70 ct, but its total says 0.68; 0.68 is used.
+  - Priced by the Gold pricing formula with every stone at the colour stone rate. Stones are described by colour only, because the job sheets do not name them. Photos and originals: TheJewelsStore/new-product-photos/JOB-5041 and JOB-4790. Guest check at 1440 and 390: photos, price, ring size and basket fine.
+- **New 22K bangles looked over (15 Dec, nothing changed):** 5919 (JOB-5424), 5923 (JOB-5412) and 5927 (JOB-5360) have price 0 and no saved gold weight, so they cannot be bought, and their photos are not on cream. 5923 and 5927 share two photos, and the pair's photos show one bangle. 5919 has a screw-head design very close to a well-known Cartier bracelet; owner to decide. 5910 (JOB-5384 earrings) is also not on cream.
+- **Wrong label found, not changed:** 5415 shows 'Total stone weight' as 'Total diamond weight' on 7 pieces that include colour stones (5219, 5019, 5017, 5015, 4947, 4945, 4935).
+- **Two 22K bangle listings priced and given cream photos (15 Dec, owner: "Yes, both listings"):** gold weights saved and priced by the Gold pricing formula (gold rate 107.05 USD/g).
+  - **5923 JOB-5412:** 11.45 g, 9,030 AED + VAT (9,481.50). **5927 JOB-5360 pair:** 21.67 g, 17,080 AED + VAT (17,934).
+  - **Photos:** both listings used the same three photos (the first ones, 5924 and 5928, are identical files), so both now use cream media 5937-5939. The pair still needs a photo of both bangles. Old galleries to undo: 5923 = 5924, 5925, 5926; 5927 = 5928, 5925, 5926. Files: TheJewelsStore/new-product-photos/JOB-5412-JOB-5360.
+  - **Guest check at 1440 and 390:** price, 3 photos, 22K preselected, basket totals right, no errors. No order placed.
+  - **Noticed, not changed:** bangles have no size choice, so an order arrives without a size.
+- **JOB-5424 bangle hidden (15 Dec, owner: "Yes, hide it"):** product 5919 set from published to draft because its screw-head design is very close to Cartier's Love bracelet. Nothing deleted; publish it again to bring it back.

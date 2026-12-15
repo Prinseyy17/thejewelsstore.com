@@ -163,3 +163,80 @@ window.addEventListener('load',function(){setTimeout(function(){H.classList.remo
 TJSJS
 	. '</script>';
 }, 100004 );
+
+/* 15 Dec, owner: "Yes, fix home page". All pages: room for the two-row header is kept from the start (1280px and wider; 5519 fine-tunes it).
+   Home: the theme no longer doubles that space while loading, no fade and slide after the page is already showing, and the
+   banner text appears once it is complete. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) || isset( $_GET['tjs_oldheader'] ) ) {
+		return;
+	}
+	echo '<style id="tjs-steady-all">@media (min-width:1280px){#content.site-content{margin-top:76px}html body.home .fixed-header-space{height:74px!important}}html.tjs-breakpoint-animate body.home .site-content{animation:none!important}.tjsh2 .hero-v:not(:has(>.hv-btn))>.w{visibility:hidden}</style>';
+}, 100005 );
+
+/* 15 Dec, owner: "Yes, fix both". Contact page and empty cart: the phone list, directions link, opening hours card, message
+   buttons and "Good places to start" tiles are put in place while the page is being read. The older snippets (4891, 5534,
+   5537, 5663) still hold the same parts and skip what is already there, so change both places. Cart with pieces in it,
+   screens exactly 768px wide (an iPad held upright): the table used the phone and the desktop layout at once and squashed the name. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) || ! function_exists( 'is_cart' ) || ! ( is_cart() || is_page( 'contact-us' ) ) ) {
+		return;
+	}
+	echo '<style id="tjs-steady-cc-css">' . <<<'TJSCSS'
+.tjs-contact-actions{margin-top:30px;padding:30px;border:1px solid rgba(184,135,60,.25);border-radius:18px;background:linear-gradient(145deg,#FFF9F0,#F7EFE3);box-shadow:0 14px 34px rgba(4,59,53,.08)}.tjs-contact-actions p{max-width:520px;margin:0 0 22px;color:#42635F;font:400 15px/1.7 Manrope,sans-serif}.tjs-contact-actions>div{display:flex;flex-wrap:wrap;gap:12px}.tjs-contact-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:700 12px/1.3 Manrope,sans-serif;letter-spacing:.04em;text-decoration:none!important;text-transform:uppercase;transition:transform .2s ease,box-shadow .2s ease}.tjs-contact-primary{background:#087E7A;color:#fff!important;box-shadow:0 10px 22px rgba(8,126,122,.18)}.tjs-contact-secondary{border:1px solid rgba(8,126,122,.35);background:#fff;color:#075047!important}@media(max-width:767px){.tjs-contact-actions{padding:22px}.tjs-contact-actions a{width:100%}}
+@media (min-width:768px) and (max-width:768.98px){html body.woocommerce-cart .woocommerce-cart-form table.shop_table.cart{display:table!important}html body.woocommerce-cart .woocommerce-cart-form table.cart tbody{display:table-row-group!important}html body.woocommerce-cart .woocommerce-cart-form table.cart tr{display:table-row!important;width:auto!important}html body.woocommerce-cart .woocommerce-cart-form table.cart.cart tr td{display:table-cell!important;width:auto!important}html body.woocommerce-cart .woocommerce-cart-form table.cart.cart tr :is(td,th).product-thumbnail.product-thumbnail{display:table-cell!important;width:116px!important}}
+TJSCSS
+	. '</style><script id="tjs-steady-cc-js">' . <<<'TJSJS'
+(function(d){function q(s,r){return (r||d).querySelector(s);}
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function link(c,h,x){var a=el('a',c,x);a.href=h;return a;}
+var NEW='+971 4 370 8132';function tel(n){return 'tel:'+n.replace(/[^\d+]/g,'');}
+/* Contact: one number per line (same as 5534 phones() and 5663 phones()) */
+var nums=[];
+function phones(){var w=q('.elementor-element-2842fea'),p=w&&w.nextElementSibling&&q('.content-holder p',w);if(!p||p.getAttribute('data-tjs-ph'))return;nums=(p.textContent.match(/\+?\d[\d\s]{7,}\d/g)||[]).map(function(s){return s.trim();});if(!nums.length)return;
+var l=nums.indexOf(NEW)<0?[NEW].concat(nums):nums;w.setAttribute('data-tjs-04','1');p.setAttribute('data-tjs-ph','1');p.textContent='';p.className=(p.className+' tjs-phone-list').trim();l.forEach(function(n){p.appendChild(link('',tel(n),n));});}
+/* Contact: directions link and opening hours card (same as 5537 contact()) */
+function state(){var r={};new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dubai',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){r[x.type]=x.value;});
+var n=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(r.weekday),m=(+r.hour)*60+(+r.minute),k=n>=1&&n<=5;if(k&&m>=660&&m<1200)return [true,'Open now · until 20:00'];if(k&&m<660)return [false,'Closed · opens 11:00 today'];if(n>=1&&n<=4)return [false,'Closed · opens tomorrow 11:00'];return [false,'Closed · opens Mon 11:00'];}
+function hours(){var l=q('.elementor-element-1998afa');if(!l||!q('.elementor-element-875e0d1')||l.getAttribute('data-tjs-c'))return;l.setAttribute('data-tjs-c','1');
+var c=q('.content-holder',l),h=l.cloneNode(true),s=state();if(c){var a=link('tjs-map-link','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Gold Souk, Al Ras, Deira, Dubai'),'Get directions →');a.target='_blank';a.rel='noopener';c.appendChild(a);}
+h.removeAttribute('data-id');h.classList.add('tjs-hours-card');var g=q('.icon-wrap svg',h);if(g){g.setAttribute('viewBox','0 0 512 512');g.innerHTML='<path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm57.1 350.1L224.9 294c-3.1-2.3-4.9-5.9-4.9-9.7V116c0-6.6 5.4-12 12-12h48c6.6 0 12 5.4 12 12v137.7l63.5 46.2c5.4 3.9 6.5 11.4 2.6 16.8l-28.2 38.8c-3.9 5.3-11.4 6.5-16.8 2.6z"></path>';}
+var t=q('.info-title',h);if(t)t.textContent='Opening hours';c=q('.content-holder',h);if(c){c.textContent='';c.appendChild(el('p','','Mon – Fri, 11:00 – 20:00'));c.appendChild(el('span','tjs-open-badge'+(s[0]?' is-open':''),s[1]));}l.parentNode.insertBefore(h,l.nextSibling);}
+/* Contact: message buttons (same as 4891 improveContactPage, 5537 contactCall() and 5663) */
+function actions(){var m=q('.elementor-element-875e0d1'),f=m&&q('.elementor-element-f54bf03',m);if(!f||!nums.length||!q('.description p',f)||q('.tjs-contact-actions',m))return;var mob=nums.filter(function(n){return /^\+971 50/.test(n);})[0];if(!mob)return;
+var b=el('div','tjs-contact-actions'),r=el('div');b.appendChild(el('p','','Tell us what you are looking for and our jewellery team will help you personally.'));var w=link('tjs-contact-primary','https://wa.me/'+mob.replace(/\D/g,''),'Chat on WhatsApp');w.target='_blank';w.rel='noopener';r.appendChild(w);
+[NEW,mob].concat(nums.filter(function(n){return n!==mob&&n!==NEW;})).forEach(function(n){r.appendChild(link('tjs-contact-secondary',tel(n),'Call '+n));});r.setAttribute('data-tjs-2','1');b.appendChild(r);m.appendChild(b);m.classList.add('tjs-contact-center');}
+/* Empty cart: places to start (same as 5534 emptyCart()) */
+function empty(){var r=q('body.woocommerce-cart p.return-to-shop');if(!r||q('.tjs-empty-start'))return;function href(s,f){var a=q(s);return a&&a.href?a.href:f;}var o=location.origin,b=el('div','tjs-empty-start'),g=el('div','tjs-empty-tiles');b.appendChild(el('p','','Good places to start'));
+[['s','Shop Silver','Sterling silver with coloured stones',href('#menu-item-5387>a',o+'/product-category/silver/')],['g','Shop Gold','Gold and diamond pieces',href('#menu-item-5408>a',o+'/product-category/gold/')],['n','New in','The latest pieces in the store',o+'/shop/?orderby=date']].forEach(function(t){var a=link('',t[3]),c=el('div');a.appendChild(el('i',t[0]));c.appendChild(el('b','',t[1]));c.appendChild(el('span','',t[2]));a.appendChild(c);g.appendChild(a);});
+b.appendChild(g);r.parentNode.insertBefore(b,r.nextSibling);}
+function run(){[phones,hours,actions,empty].forEach(function(f){try{f();}catch(e){}});}
+var m=new MutationObserver(function(){if(!d.body)return;run();if(q('footer.site-footer'))m.disconnect();});m.observe(d,{childList:true,subtree:true});d.addEventListener('DOMContentLoaded',function(){run();m.disconnect();});
+})(document);
+TJSJS
+	. '</script>';
+}, 100006 );
+
+/* 15 Dec, owner: "Yes, fix checkout". The steps line and the folded "Your order" bar are put in place while the page is
+   being read, and room is kept for the bar until it arrives. Snippet 5689 still holds the same parts and skips what is
+   already there, so change both places. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) || ! function_exists( 'tjs_co2_is_checkout' ) || ! tjs_co2_on() || ! tjs_co2_is_checkout() ) {
+		return;
+	}
+	echo '<style id="tjs-steady-co-css">' . <<<'TJSCSS'
+@media (max-width:1023px){html body.tjs-co2 .elementor-3570 .elementor-element-993f829>.elementor-container:not(:has(.rtsb-checkout-order-review))::before{content:"";display:block;order:-1;flex:0 0 auto;width:100%;height:104px}}
+@media (max-width:767px){html body.tjs-co2 .elementor-3570 .elementor-element-993f829>.elementor-container:not(:has(.rtsb-checkout-order-review))::before{height:68px}}
+TJSCSS
+	. '</style><script id="tjs-steady-co-js">' . str_replace( '__CART__', esc_url( wc_get_cart_url() ), <<<'TJSJS'
+(function(d){function q(s,r){return (r||d).querySelector(s);}
+function steps(){var h=q('.elementor-element-557864f');if(!h||!q('h1',h)||q('.tjs-co-steps')||(d.readyState==='loading'&&!q('.elementor-element-993f829')))return;h.insertAdjacentHTML('beforeend','<ol class="tjs-co-steps" aria-label="Checkout steps"><li><a href="__CART__">Bag</a></li><li aria-current="step">Details and payment</li><li>Order placed</li></ol>');}
+function fold(){var w=q('.rtsb-checkout-order-review');if(!w)return;var b=q('.tjs-co-fold',w);
+if(!b){b=d.createElement('button');b.type='button';b.className='tjs-co-fold';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','order_review');b.innerHTML='<span>Your order<i aria-hidden="true"></i></span><b></b>';w.insertBefore(b,w.firstChild);w.classList.add('tjs-co-folded');b.onclick=function(){var o=w.classList.toggle('tjs-co-folded');b.setAttribute('aria-expanded',o?'false':'true');};}
+var t=q('.order-total .amount',w),x=t?t.textContent.replace(/\s+/g,' ').trim().replace(/(\d)([A-Z])/,'$1 $2'):'';if(x&&b.lastChild.textContent!==x)b.lastChild.textContent=x;}
+function run(){try{steps();fold();}catch(e){}}
+var m=new MutationObserver(run);m.observe(d,{childList:true,subtree:true});d.addEventListener('DOMContentLoaded',function(){m.disconnect();run();});
+})(document);
+TJSJS
+	) . '</script>';
+}, 100007 );
