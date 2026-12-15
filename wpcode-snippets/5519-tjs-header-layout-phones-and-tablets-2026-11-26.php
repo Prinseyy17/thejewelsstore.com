@@ -178,11 +178,12 @@ add_action( 'wp_footer', function () {
 	echo '<script id="tjs-desktop-header-js">' . <<<'TJSJS'
 (function(){'use strict';
 if(window.__tjsDesktopHeader)return;window.__tjsDesktopHeader=true;
+/* 15 Dec: allows for the page zoom (z), so it settles in one go instead of overshooting. */
 /* The two-row header is taller than the space the theme reserves under it, so push the page down by the difference (1280px and wider, only while the page is at the top). */
 function fit(){var h=document.querySelector('header#masthead'),c=document.getElementById('content');if(!h||!c)return;
 if(window.innerWidth<1280){c.style.marginTop='';return;}
 if(window.scrollY>2||h.classList.contains('headroom--not-top'))return;
-var cur=parseFloat(c.style.marginTop)||0,base=c.getBoundingClientRect().top-cur,need=Math.ceil(h.getBoundingClientRect().bottom+6-base);
+var z=c.offsetWidth?c.getBoundingClientRect().width/c.offsetWidth:1,cur=parseFloat(getComputedStyle(c).marginTop)||0,base=c.getBoundingClientRect().top/z-cur,need=Math.round(h.getBoundingClientRect().bottom/z+6-base);
 c.style.setProperty('margin-top',Math.max(-80,need)+'px');}
 function go(){fit();[200,800,2000].forEach(function(t){setTimeout(fit,t);});}
 if(document.readyState==='complete')go();else{window.addEventListener('load',go);document.addEventListener('DOMContentLoaded',fit);}

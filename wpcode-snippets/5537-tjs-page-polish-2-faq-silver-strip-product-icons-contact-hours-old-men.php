@@ -12,6 +12,25 @@
  *    (text shortened to two lines with Read more; buttons and wording unchanged).
  * Test without it: ?tjs_nopolish2=1. Undo: deactivate. Local copies: wpcode-page-polish2-2026-11-27.css/.js
  */
+/* Data for the All / Silver / Gold bar (15 Dec: also used by snippet 5908, which adds the bar before the page is drawn) */
+function tjs_pp2_data() {
+	$s = get_term_by( 'slug', 'silver', 'product_cat' );
+	$g = get_term_by( 'slug', 'gold', 'product_cat' );
+	$metal = '';
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		$q = get_queried_object();
+		foreach ( array( 'silver' => $s, 'gold' => $g ) as $k => $tt ) {
+			if ( $tt && $q && ( (int) $q->term_id === (int) $tt->term_id || term_is_ancestor_of( $tt, $q, 'product_cat' ) ) ) $metal = $k;
+		}
+	}
+	$d = array(
+		'metal'  => $metal,
+		'from'   => tjs_pp2_silver_from(),
+		'silver' => ( $s && ! is_wp_error( get_term_link( $s ) ) ) ? get_term_link( $s ) : home_url( '/product-category/silver/' ),
+		'gold'   => ( $g && ! is_wp_error( get_term_link( $g ) ) ) ? get_term_link( $g ) : home_url( '/product-category/gold/' ),
+	);
+	return $d;
+}
 function tjs_pp2_silver_from() {
 	$v = get_transient( 'tjs_silver_from2' );
 	if ( false !== $v ) return (float) $v;
@@ -150,7 +169,7 @@ var b=document.createElement('button');b.type='button';b.className='tjs-cc-more'
 b.addEventListener('click',function(){var on=d.classList.toggle('tjs-cc-full');b.textContent=on?'Show less':'Read more';b.setAttribute('aria-expanded',on?'true':'false');});
 d.parentNode.insertBefore(b,d.nextSibling);return true;}catch(e){return true;}};
 var orig=Element.prototype.attachShadow;if(!orig||orig.__tjsCcSlim)return;
-var w=function(init){var root=orig.call(this,init);try{if(this.id==='cookiez-banner'){var n=0;var t=setInterval(function(){if(window.__tjsCcSlim(root)||++n>60)clearInterval(t);},100);}}catch(e){}return root;};
+var w=function(init){var root=orig.call(this,init);try{if(this.id==='cookiez-banner'){var n=0;var t=setInterval(function(){if(window.__tjsCcSlim(root)||++n>60)clearInterval(t);},100);var mo=new MutationObserver(function(){if(window.__tjsCcSlim(root))mo.disconnect();});mo.observe(root,{childList:true,subtree:true});}}catch(e){}return root;};
 w.__tjsCcSlim=true;Element.prototype.attachShadow=w;
 })();
 TJSCC
@@ -158,21 +177,7 @@ TJSCC
 }, 99999 );
 add_action( 'wp_footer', function () {
 	if ( is_admin() || isset( $_GET['elementor-preview'] ) || isset( $_GET['tjs_nopolish2'] ) ) return;
-	$s = get_term_by( 'slug', 'silver', 'product_cat' );
-	$g = get_term_by( 'slug', 'gold', 'product_cat' );
-	$metal = '';
-	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
-		$q = get_queried_object();
-		foreach ( array( 'silver' => $s, 'gold' => $g ) as $k => $tt ) {
-			if ( $tt && $q && ( (int) $q->term_id === (int) $tt->term_id || term_is_ancestor_of( $tt, $q, 'product_cat' ) ) ) $metal = $k;
-		}
-	}
-	$d = array(
-		'metal'  => $metal,
-		'from'   => tjs_pp2_silver_from(),
-		'silver' => ( $s && ! is_wp_error( get_term_link( $s ) ) ) ? get_term_link( $s ) : home_url( '/product-category/silver/' ),
-		'gold'   => ( $g && ! is_wp_error( get_term_link( $g ) ) ) ? get_term_link( $g ) : home_url( '/product-category/gold/' ),
-	);
+	$d = tjs_pp2_data();
 	echo '<script id="tjs-page-polish2-data">window.tjsPP2=' . wp_json_encode( $d ) . ';</script>';
 	echo '<script id="tjs-page-polish2-js">' . <<<'TJSJS'
 (function(){
