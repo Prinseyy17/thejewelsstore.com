@@ -1805,3 +1805,16 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **Wrong "Total diamond weight" label (owner, 16 Dec: "Yes, fix them"):** snippet 5415 now labels the weight as the description does. Changed to "Total stone weight" on JOB-4429, 3885, 3886, 3867, 3746, 3749, 3888, and on two more with the same fault, JOB-4541 and JOB-3991. All 111 live pieces compared before and after: only these 9 labels changed.
   - Open: JOB-3991 has green stones, but its whole 10.14 ct is priced as diamond (no separate green stone weight on record).
 - **JOB-3991 (5142) is now Price on request (owner, 16 Dec).** Set to 0.00, `_tjs_gold_g` removed so the daily price run skips it; old values kept in `_tjs_gold_g_before_request` and `_tjs_price_before_request`. This closes the open point on its diamond weight pricing.
+
+### 16 Dec 2026: DHL tracking on orders
+
+- **New snippet 5957 "TJS DHL tracking" (owner: "Yes, build tracking"), live.** The order screen has a "DHL tracking" box: type the number, press Update. The number shows on the customer's order page and order emails; if the box is ticked, one "Your order is on its way" email goes out with DHL's tracking link. No DHL login, API key or booking is used. Undo: deactivate it.
+  - Accepts 10 digits, or JD/JJD plus digits. A wrong number is not saved and an order note says why. A second email needs the box ticked again.
+  - "See a sample email" / "Preview email" shows the message without sending (admins only; guests are refused).
+  - **Checked:** box present on the order screen, sample email, DHL link opens with the number filled in, public pages all 200.
+  - **Not tested:** saving and sending on a real order, because the store has no orders yet.
+- **Open with DHL (owner):** written confirmation that finished jewellery is accepted, the value limit, insurance, and MyDHL API access if live prices are wanted later.
+- **DHL tracking tested with one test order (owner: "Yes, test it"), order 5960, 0 AED, now in the Trash:** a wrong number was refused, a number saved without emailing, one email was accepted for sending to the store's own address, and a second Update sent nothing more. The tracking box shows on the order page (checkout lives at /my-checkout/) for guests, and at 375 px without sideways scroll.
+  - **Fixed from the test:** "Made in 10 days" is hidden on the order page once the order has a tracking number.
+  - **Not tested:** the tracking box inside WooCommerce's "Completed" email. The owner is to confirm the test email arrived.
+  - **Test email arrived** (owner confirmed, 16 Dec).
