@@ -85,6 +85,24 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	add_action( 'woocommerce_proceed_to_checkout', function () {
 		echo tjs_sale_policy_html();
 	}, 5 );
+	/* Order emails to the customer that confirm a sale. Not on refund, cancelled or failed emails, nor orders from before the policy. */
+	add_action( 'woocommerce_email_after_order_table', function ( $order, $to_admin, $plain, $email = null ) {
+		$ids = array( 'customer_on_hold_order', 'customer_processing_order', 'customer_completed_order', 'customer_invoice' );
+		if ( $to_admin || ! is_a( $order, 'WC_Order' ) || ! is_object( $email ) || ! in_array( $email->id, $ids, true ) ) {
+			return;
+		}
+		$made = $order->get_date_created();
+		if ( $made && $made->date( 'Y-m-d' ) < '2026-12-16' ) {
+			return;
+		}
+		$link = home_url( '/products-returns/' );
+		if ( $plain ) {
+			echo "\nAll sales are final. " . esc_html( tjs_sale_policy_text() ) . "\nReturns & repairs: " . esc_url_raw( $link ) . "\n\n";
+			return;
+		}
+		echo '<div style="margin:0 0 24px;padding:14px 18px;background:#FFF9EE;border:1px solid #ECE3D2;border-radius:12px;color:#173B38"><p style="margin:0 0 6px"><strong>All sales are final</strong></p><p style="margin:0">'
+			. esc_html( tjs_sale_policy_text() ) . ' <a href="' . esc_url( $link ) . '" style="color:#0B5A4F;text-decoration:underline">Returns &amp; repairs</a></p></div>';
+	}, 15, 4 );
 	/* The old Money-back Guarantee page is a draft now; its address leads to the Returns page. */
 	add_action( 'template_redirect', function () {
 		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );

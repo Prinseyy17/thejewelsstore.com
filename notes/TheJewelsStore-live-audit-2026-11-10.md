@@ -1818,3 +1818,4 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - **Fixed from the test:** "Made in 10 days" is hidden on the order page once the order has a tracking number.
   - **Not tested:** the tracking box inside WooCommerce's "Completed" email. The owner is to confirm the test email arrived.
   - **Test email arrived** (owner confirmed, 16 Dec).
+- **Sale policy added to order emails (owner, 16 Dec):** snippet 5689 shows "All sales are final" with the policy text and a Returns link under the order table, in the on-hold, processing, completed and order details emails. Not in refund, cancelled, failed, customer note or admin emails, nor for orders placed before 16 December 2026. Checked with WooCommerce's own email previews; nothing was sent.
