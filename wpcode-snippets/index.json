@@ -842,7 +842,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
-  "bytes": 61451
+  "bytes": 60618
  },
  {
   "id": 5890,
@@ -882,5 +882,31 @@
   "modified": "2026-12-16",
   "file": "5957-tjs-dhl-tracking-2026-12-16.php",
   "bytes": 9070
+ },
+ {
+  "id": 5961,
+  "title": "TJS Instagram link — 2026-12-16",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-16",
+  "file": "5961-tjs-instagram-link-2026-12-16.php",
+  "bytes": 2334
+ },
+ {
+  "id": 5963,
+  "title": "TJS Tabby wording follows the Tabby switch — 2026-12-16",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-16",
+  "file": "5963-tjs-tabby-wording-2026-12-16.php",
+  "bytes": 2211
  }
 ]

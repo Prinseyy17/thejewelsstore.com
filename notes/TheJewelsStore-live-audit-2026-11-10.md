@@ -1819,3 +1819,16 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - **Not tested:** the tracking box inside WooCommerce's "Completed" email. The owner is to confirm the test email arrived.
   - **Test email arrived** (owner confirmed, 16 Dec).
 - **Sale policy added to order emails (owner, 16 Dec):** snippet 5689 shows "All sales are final" with the policy text and a Returns link under the order table, in the on-hold, processing, completed and order details emails. Not in refund, cancelled, failed, customer note or admin emails, nor for orders placed before 16 December 2026. Checked with WooCommerce's own email previews; nothing was sent.
+
+### 16 Dec 2026: Instagram link and card payment note
+
+- **Instagram (owner gave @TheJewelsStoreUae; page checked, right store):** new snippet 5961 "TJS Instagram link" adds "Instagram" to the footer Contact column, "Follow us on Instagram" to the Contact page buttons, and the profile to Google's Organization details (sameAs). Plain links, nothing loaded from Instagram. Guests at 390 and 1440: links show, no sideways scroll, 0 errors.
+  - Next, if wanted: products on Instagram through Meta for WooCommerce. It still shows its start screen. Check how "Price on request" pieces (saved at 0.00) are sent before connecting.
+- **Card note removed (owner: "PayTabs are fixed, please fix on the website"):** snippet 5689 section 6, "This method is under process...", is gone. Card, Tabby and Bank Transfer all show at guest checkout at 390 and 1440, 0 errors. No payment was tried.
+  - **Open: Tabby.** It is offered at checkout, but its own settings page has an empty profile ID, server key and client key, while the card method has all three. Payment by Tabby will probably fail until the owner enters them.
+- **Tabby hidden (owner: "Hide Tabby for now"):** "PayTabs - Tabby" switched off in WooCommerce > Settings > Payments; its other settings are kept. Guests at 390 and 1440 see Card and Bank Transfer only, 0 errors. The "Secure payment" line at checkout (5689, `tjs_tabby_on()`) follows that switch, so it names Tabby again when the method is on.
+  - **Still mention Tabby (194 public pages scanned, owner asked):** the footer payment strip on every page, the home page (2 lines plus its Google description), the product page "Secure checkout" tile (5537), the shop page and 9 category pages (text or Google description, some from 5355).
+  - To bring it back: enter the profile ID, server key and client key, tick Enable, save, then make a test payment.
+- **Tabby wording removed everywhere (owner: "Yes, remove them"):** new snippet 5963 prints public pages without the Tabby wording while "PayTabs - Tabby" is off, and swaps the payment strip (media 5252) for media 5962 (Visa, Mastercard, bank transfer). Nothing stored was changed: switch Tabby on and purge the cache, and the old wording and logo return.
+  - **Checked:** 194 public pages scanned, 0 mentions of Tabby in text, descriptions, photo descriptions or scripts. Home, Contact, product, cart and checkout at 390 and 1440: no sideways scroll, 0 errors.
+  - **Open:** `/llms.txt` (written by AIOSEO) still has 9 mentions until its next rewrite; 5963 also filters `aioseo_description` for that. Recheck.

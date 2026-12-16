@@ -21,6 +21,11 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	function tjs_making_text() {
 		return sprintf( 'Every order takes %d days to make, from order to finish.', TJS_MAKING_DAYS );
 	}
+	/* Tabby wording follows the switch in WooCommerce > Settings > Payments > PayTabs - Tabby. */
+	function tjs_tabby_on() {
+		$s = get_option( 'woocommerce_paytabs_tabby_settings', array() );
+		return is_array( $s ) && isset( $s['enabled'] ) && 'yes' === $s['enabled'];
+	}
 	function tjs_co2_is_checkout() {
 		return function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url( 'order-received' ) && ! is_wc_endpoint_url( 'order-pay' );
 	}
@@ -132,7 +137,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		$l = array(
 			array( 'clock', 'Made in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
 			array( 'truck', 'Free UAE delivery', 'Tracked and carefully packed.' ),
-			array( 'lock', 'Secure payment', 'Card, Tabby or bank transfer. Nothing is submitted until you press Place order.' ),
+			array( 'lock', 'Secure payment', ( tjs_tabby_on() ? 'Card, Tabby or bank transfer.' : 'Card or bank transfer.' ) . ' Nothing is submitted until you press Place order.' ),
 			array( 'return', 'All sales are final', tjs_sale_policy_text() ),
 		);
 		echo '<ul class="tjs-co-trust">';
@@ -573,23 +578,7 @@ navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Cop
 		<?php
 	}, 100 );
 
-	/* 6. Card payment notice, 2026-12-14. Owner: after a customer picks Card or Online Payment, show in red that the method is not ready and point to bank transfer.
-	 * The PayTabs plugin prints its own description (no WooCommerce hook), so a script adds the note to its box; WooCommerce shows that box only for the chosen method,
-	 * and redraws it when the order updates, so the script adds it again each time. Undo: delete this block. */
-	add_action( 'wp_footer', function () {
-		if ( ! function_exists( 'tjs_co2_is_checkout' ) || ! tjs_co2_is_checkout() ) {
-			return;
-		}
-		?>
-<script id="tjs-pay-note-js">
-(function(){var T="This method is under process. You are welcome to settle by bank transfer.";
-function add(){var b=document.querySelector(".payment_box.payment_method_paytabs_all");if(!b||b.querySelector(".tjs-pay-note"))return;
-var p=document.createElement("p");p.className="tjs-pay-note";p.setAttribute("role","alert");p.textContent=T;p.style.cssText="color:#b3261e;font-weight:600;margin:10px 0 0";b.appendChild(p);}
-add();document.addEventListener("change",function(e){if(e.target&&e.target.name==="payment_method")add();});
-if(window.jQuery)jQuery(document.body).on("updated_checkout payment_method_selected",add);})();
-</script>
-		<?php
-	}, 120 );
+	/* 6. Card payment notice: removed 2026-12-16 (owner: "PayTabs are fixed, please fix on the website"). */
 }
 
 /* 7. Bank transfer details at checkout, 2026-12-14. Owner: "Put this in the bank transfer segment please".
