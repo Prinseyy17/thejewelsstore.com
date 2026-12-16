@@ -65,12 +65,16 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		if ( $origin ) {
 			$rows['Diamond origin'] = implode( ', ', $origin );
 		}
-		$tw = $line( 'total\s+(?:diamond|stone)\s+weight' );
-		if ( ! $tw ) {
+		/* 16 Dec (owner: "Yes, fix them"): the label follows the description, so coloured stones are not shown as diamond weight. */
+		$tw = $line( 'total\s+diamond\s+weight' );
+		$sw = $tw ? '' : $line( 'total\s+stone\s+weight' );
+		if ( ! $tw && ! $sw ) {
 			$tw = $line( 'diamond\s+weight' );
 		}
 		if ( $tw ) {
 			$rows['Total diamond weight'] = $tw;
+		} elseif ( $sw ) {
+			$rows['Total stone weight'] = $sw;
 		} elseif ( preg_match( '/\b([0-9]+(?:\.[0-9]+)?)\s*ct\b/i', $product->get_name(), $nm ) && false !== stripos( $product->get_name(), 'diamond' ) ) {
 			$rows['Diamond weight'] = $nm[1] . ' ct';
 		}

@@ -1801,3 +1801,6 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - Not changed: 18K pieces that offer 22K as a choice still show a 22K price, on the product page and on /higher-purity-gold/.
 - **Owner decision (16 Dec):** "For complex designs, keep the Price On Request". Complex designs stay on request; the 22K choice on priced 18K pieces keeps its price. No prices changed.
 - **JOB-5360 (5927) was moved to the Trash at 12:36 on 16 Dec in wp-admin, not by this session.** Left there; owner asked whether to restore it. On request now: JOB-4790, JOB-5041, JOB-5412, JOB-5378, JOB-5190, JOB-4558.
+- **JOB-5041 and JOB-4790 white stones (owner, 16 Dec):** not diamonds; coloured stones for a Navratna. Both listings checked: no diamond wording, category Colour Stone Rings. Nothing changed.
+- **Wrong "Total diamond weight" label (owner, 16 Dec: "Yes, fix them"):** snippet 5415 now labels the weight as the description does. Changed to "Total stone weight" on JOB-4429, 3885, 3886, 3867, 3746, 3749, 3888, and on two more with the same fault, JOB-4541 and JOB-3991. All 111 live pieces compared before and after: only these 9 labels changed.
+  - Open: JOB-3991 has green stones, but its whole 10.14 ct is priced as diamond (no separate green stone weight on record).
