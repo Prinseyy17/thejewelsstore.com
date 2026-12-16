@@ -240,3 +240,15 @@ var m=new MutationObserver(run);m.observe(d,{childList:true,subtree:true});d.add
 TJSJS
 	) . '</script>';
 }, 100007 );
+
+/* 16 Dec (owner: "Yes, fix it"): cards with two photos showed the second one on top of the front one, because the card styles
+   force every card photo to full opacity. The front photo now shows first; the second fades in only under a mouse. */
+add_action( 'wp_head', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	echo '<style id="tjs-card-front-photo">'
+		. 'html body .rtsb-product.rtsb-double-img .rtsb-product-img img.rtsb-product-image.rtsb-img-hover.rtsb-img-hover.rtsb-img-hover{opacity:0!important;transition:opacity .35s ease!important}'
+		. '@media (hover:hover) and (pointer:fine){html body .rtsb-product.rtsb-double-img:hover .rtsb-product-img img.rtsb-product-image.rtsb-img-hover.rtsb-img-hover.rtsb-img-hover{opacity:1!important}}'
+		. '</style>';
+}, 999 );
