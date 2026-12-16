@@ -77,9 +77,11 @@ html body .site-footer .elementor-element.elementor-element-eddc989.e-con{border
 .tjsh2 .style.style{padding:24px 28px}
 .tjsh2 .step.step{padding:20px 22px;gap:8px}
 .tjsh2 .vals.vals{gap:10px}.tjsh2 .vals.vals li{padding:14px 18px}
-@media (min-width:768px){.tjsh2 .media.media{height:440px}.tjsh2 .cat.cat img{aspect-ratio:3/2}.tjsh2 .card.card>a img{aspect-ratio:5/4}}
+/* 15 Dec: category cards show the whole photo with the label under it */
+.tjsh2 .cat.cat{display:flex;flex-direction:column;background:#F7EFE3}.tjsh2 .cat.cat img{object-fit:contain;background:#F7EFE3}.tjsh2 .cat.cat .cl{position:static;flex:1 0 auto;background:#FFFDF8;border-radius:0;padding:14px 20px}
+@media (min-width:768px){.tjsh2 .media.media{height:440px}.tjsh2 .cat.cat img{aspect-ratio:4/3}.tjsh2 .card.card>a img{aspect-ratio:5/4}}
 @media (min-width:992px){.tjsh2 .faq.faq{max-width:1240px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;align-items:start}.tjsh2 .faq.faq>:not(details){grid-column:1/-1}}
-@media (max-width:767px){.tjsh2 .sec.sec{padding:28px 0}.tjsh2 .hero.hero{padding:24px 0 28px}.tjsh2 .hero.hero .w{gap:18px}.tjsh2 .media.media{height:300px}.tjsh2 .cat.cat img{aspect-ratio:4/3}.tjsh2 .card.card>a img{aspect-ratio:6/5}.tjsh2 .step.step{display:grid;grid-template-columns:40px 1fr;column-gap:14px;row-gap:4px;padding:16px}.tjsh2 .step.step .num{grid-row:1/3}.tjsh2 .grid3.grid3{gap:12px}.tjsh2 .trust.trust{padding:24px 0}.tjsh2 .trust.trust .w{gap:12px}.tjsh2 .style.style{padding:18px}.tjsh2 .vals.vals li{padding:12px 16px}}
+@media (max-width:767px){.tjsh2 .sec.sec{padding:28px 0}.tjsh2 .hero.hero{padding:24px 0 28px}.tjsh2 .hero.hero .w{gap:18px}.tjsh2 .media.media{height:300px}.tjsh2 .cat.cat img{aspect-ratio:1/1}.tjsh2 .cat.cat .cl{padding:10px 12px}.tjsh2 .card.card>a img{aspect-ratio:6/5}.tjsh2 .step.step{display:grid;grid-template-columns:40px 1fr;column-gap:14px;row-gap:4px;padding:16px}.tjsh2 .step.step .num{grid-row:1/3}.tjsh2 .grid3.grid3{gap:12px}.tjsh2 .trust.trust{padding:24px 0}.tjsh2 .trust.trust .w{gap:12px}.tjsh2 .style.style{padding:18px}.tjsh2 .vals.vals li{padding:12px 16px}}
 @media (hover:hover) and (min-width:992px){
 .tjsh2 .cat:hover,.tjsh2 .card:hover,.tjsh2 .step:hover,html body .rtsb-grid-item.rtsb-grid-item:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(23,59,56,.16),0 0 0 1px rgba(227,184,74,.8)!important}
 }

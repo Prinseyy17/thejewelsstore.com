@@ -10,7 +10,7 @@
   "priority": "10",
   "modified": "2026-11-12 11:57:43",
   "file": "4828-product-schema-json-ld-for-woocommerce-products.php",
-  "bytes": 3112
+  "bytes": 2856
  },
  {
   "id": 4891,
@@ -23,7 +23,7 @@
   "priority": "10",
   "modified": "2026-12-01 14:30:10",
   "file": "4891-tjs-polished-motion-interactions.js",
-  "bytes": 98677
+  "bytes": 96956
  },
  {
   "id": 4892,
@@ -101,7 +101,7 @@
   "priority": "10",
   "modified": "2026-11-19 16:16:06",
   "file": "5079-tjs-homepage-asset-cleanup.php",
-  "bytes": 7733
+  "bytes": 6474
  },
  {
   "id": 5144,
@@ -166,7 +166,7 @@
   "priority": "10",
   "modified": "2026-12-10",
   "file": "5237-tjs-two-track-retail-funnel-2026-11-02.php",
-  "bytes": 52580
+  "bytes": 52640
  },
  {
   "id": 5243,
@@ -296,7 +296,7 @@
   "priority": "10",
   "modified": "2026-11-26 11:37:36",
   "file": "5355-tjs-category-search-titles-2026-11-12.php",
-  "bytes": 4564
+  "bytes": 4298
  },
  {
   "id": 5356,
@@ -400,7 +400,7 @@
   "priority": "10",
   "modified": "2026-12-07",
   "file": "5378-tjs-header-strips-server-rendered-2026-11-16.php",
-  "bytes": 10740
+  "bytes": 10592
  },
  {
   "id": 5379,
@@ -608,7 +608,7 @@
   "priority": "10",
   "modified": "2026-11-25 13:40:16",
   "file": "5460-tjs-gradient-look-2026-11-25.php",
-  "bytes": 14751
+  "bytes": 15000
  },
  {
   "id": 5461,
@@ -842,7 +842,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
-  "bytes": 58653
+  "bytes": 60238
  },
  {
   "id": 5890,
@@ -855,7 +855,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 14311
+  "bytes": 14880
  },
  {
   "id": 5908,

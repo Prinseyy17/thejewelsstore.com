@@ -254,7 +254,7 @@ window.__tjsMaxW = window.__tjsMaxW || function (n) { return window.matchMedia('
     if (productCart && !document.querySelector(".tjs-product-assurance")) {
       const assurance = document.createElement("div");
       assurance.className = "tjs-product-assurance";
-      assurance.innerHTML = '<div><strong>Free UAE delivery</strong><span>Carefully packed for secure delivery.</span></div><div><strong>5% VAT added in cart</strong><span>Prices are shown before UAE VAT, which is added in the cart.</span></div><div><strong>Secure checkout</strong><span>Your payment and account details are protected.</span></div><div class="tjs-product-assurance__links"><a href="/products-returns/">Returns & exchanges</a></div>';
+      assurance.innerHTML = '<div><strong>Free UAE delivery</strong><span>Carefully packed for secure delivery.</span></div><div><strong>5% VAT added in cart</strong><span>Prices are shown before UAE VAT, which is added in the cart.</span></div><div><strong>Secure checkout</strong><span>Your payment and account details are protected.</span></div><div class="tjs-product-assurance__links"><a href="/products-returns/">Returns & repairs</a></div>';
       const whatsapp = document.querySelector('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="web.whatsapp.com"]');
       if (whatsapp) {
         const ask = document.createElement("a");

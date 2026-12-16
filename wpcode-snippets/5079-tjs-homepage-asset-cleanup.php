@@ -122,10 +122,10 @@ add_action( 'wp_head', function () {
         ],
         [
             '@type'          => 'Question',
-            'name'           => 'Can I return or exchange a piece?',
+            'name'           => 'Can I get a refund?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text'  => 'Yes, please contact us via WhatsApp within 14 days of delivery to arrange a return or exchange.',
+                'text'  => 'All sales are final. After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply.',
             ],
         ],
     ];

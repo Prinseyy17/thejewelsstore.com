@@ -75,14 +75,14 @@ add_action( 'template_redirect', function () {
 			return $html;
 		}
 		if ( false === strpos( $html, 'class="tjs-announcement"' ) ) {
-			$ann  = '<div class="tjs-announcement" aria-label="Shopping promises"><span>Free UAE delivery</span><span>Secure payments</span><span>Returns &amp; exchanges</span></div>';
+			$ann  = '<div class="tjs-announcement" aria-label="Shopping promises"><span>Free UAE delivery</span><span>Secure payments</span><span>Repair &amp; re-purpose</span></div>';
 			$html = substr_replace( $html, $ann, $start, 0 );
 			$start += strlen( $ann );
 		}
 		$checkout = (bool) preg_match( '#<body\b[^>]*\bclass="[^"]*\bwoocommerce-checkout\b#i', $html );
 		$end      = strpos( $html, '</header><!-- #masthead -->', $start );
 		if ( ! $checkout && false !== $end && false === strpos( $html, 'id="tjsDeliveryPromise"' ) ) {
-			$del  = '<div id="tjsDeliveryPromise" class="tjs-delivery-promise" role="note"><span>FREE UAE DELIVERY</span><i></i><span>SECURE PAYMENTS</span><i></i><span>RETURNS &amp; EXCHANGES</span></div>';
+			$del  = '<div id="tjsDeliveryPromise" class="tjs-delivery-promise" role="note"><span>FREE UAE DELIVERY</span><i></i><span>SECURE PAYMENTS</span><i></i><span>REPAIR &amp; RE-PURPOSE</span></div>';
 			$html = substr_replace( $html, $del, $end + strlen( '</header>' ), 0 );
 		}
 		/* v2: the Customizer gives body.has-sticky-header 72/74 px top padding and then removes it with

@@ -71,6 +71,29 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		}, $html, 1 );
 	} );
 
+	/* ---------- 1b. Sale policy (16 Dec, owner: "Yes, with faulty rule"). Same words on product pages, bag, checkout, the
+	   Returns page, FAQ, Terms and the footer: change them together. ---------- */
+	function tjs_sale_policy_text() {
+		return 'After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply.';
+	}
+	function tjs_sale_policy_html() {
+		return '<p class="tjs-making tjs-sale-policy"><b>All sales are final</b><span>' . esc_html( tjs_sale_policy_text() ) . ' <a href="' . esc_url( home_url( '/products-returns/' ) ) . '">Returns &amp; repairs</a></span></p>';
+	}
+	add_action( 'woocommerce_after_add_to_cart_form', function () {
+		echo tjs_sale_policy_html();
+	}, 21 );
+	add_action( 'woocommerce_proceed_to_checkout', function () {
+		echo tjs_sale_policy_html();
+	}, 5 );
+	/* The old Money-back Guarantee page is a draft now; its address leads to the Returns page. */
+	add_action( 'template_redirect', function () {
+		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+		if ( 'money-back-guarantee' === $path && ! is_preview() ) {
+			wp_safe_redirect( home_url( '/products-returns/' ), 301 );
+			exit;
+		}
+	}, 0 );
+
 	/* ---------- 2. Checkout ---------- */
 	add_filter( 'woocommerce_cart_item_name', function ( $name, $item ) {
 		if ( ! tjs_co2_on() || ! tjs_co2_is_checkout() || empty( $item['data'] ) || false !== strpos( $name, 'tjs-co-thumb' ) ) {
@@ -92,7 +115,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 			array( 'clock', 'Made in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
 			array( 'truck', 'Free UAE delivery', 'Tracked and carefully packed.' ),
 			array( 'lock', 'Secure payment', 'Card, Tabby or bank transfer. Nothing is submitted until you press Place order.' ),
-			array( 'return', '14-day returns', 'From delivery, on unworn, unaltered pieces (engraved, custom and bespoke pieces excluded).' ),
+			array( 'return', 'All sales are final', tjs_sale_policy_text() ),
 		);
 		echo '<ul class="tjs-co-trust">';
 		foreach ( $l as $x ) {
@@ -160,7 +183,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		if ( ! tjs_co2_on() || ! function_exists( 'is_woocommerce' ) ) {
 			return;
 		}
-		echo '<style id="tjs-making-css">.tjs-making{display:flex;flex-wrap:wrap;gap:2px 10px;margin:14px 0 0!important;padding:12px 16px;border:1px solid #E4DAC6;border-left:3px solid #B8873C;border-radius:12px;background:#FFFDF8;font-size:15px;line-height:1.45;color:#45605B}.tjs-making b{color:#034D49;font-weight:700}.tjs-making-row th,.tjs-making-row td{color:#7A5A1C!important}</style>';
+		echo '<style id="tjs-making-css">.tjs-making{display:flex;flex-wrap:wrap;gap:2px 10px;margin:14px 0 0!important;padding:12px 16px;border:1px solid #E4DAC6;border-left:3px solid #B8873C;border-radius:12px;background:#FFFDF8;font-size:15px;line-height:1.45;color:#45605B}.tjs-making b{color:#034D49;font-weight:700}.tjs-making-row th,.tjs-making-row td{color:#7A5A1C!important}.tjs-sale-policy a{color:#7A5A1C!important;text-decoration:underline!important}.wc-proceed-to-checkout .tjs-sale-policy{margin:0 0 16px!important}.tjs-footer-links+.tjs-footer-policy,.tjs-footer-policy{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(255,249,240,.22);font-size:14px!important;line-height:1.55!important}</style>';
 		if ( is_checkout() ) {
 			?>
 <style id="tjs-co2-css">

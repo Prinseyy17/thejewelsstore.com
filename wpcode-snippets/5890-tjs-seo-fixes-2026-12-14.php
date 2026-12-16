@@ -11,7 +11,7 @@
  */
 if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 	function tjs_seo14_term_map() {
-		$t = ' Free UAE delivery and 14-day returns.';
+		$t = ' Free UAE delivery.';
 		return array(
 			145 => array( '22K Gold Rings & Bangles | The Jewels Store', 'Pieces made in 22K gold, set with diamonds and coloured stones.' . $t ),
 			153 => array( 'Baguette Diamond Jewellery | The Jewels Store', 'Rings, earrings and pendants set with baguette-cut diamonds in gold.' . $t ),
@@ -59,7 +59,8 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 	}
 	function tjs_seo14_page_map() {
 		return array(
-			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Choose our rings, earrings and pendants in 22K gold, made to order: 91.6% gold for a richer yellow. Free UAE delivery and 14-day returns.' ),
+			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Choose our rings, earrings and pendants in 22K gold, made to order: 91.6% gold for a richer yellow. Free UAE delivery.' ),
+			2065 => array( 'Returns & Repairs Policy | The Jewels Store UAE', 'All sales are final. How we repair or re-purpose your piece after payment, and what to do if a piece arrives faulty.' ),
 			5671 => array( 'Holiday Jewellery Specials in the UAE | The Jewels Store', 'Special prices on chosen pieces for Christmas and New Year, Ramadan and Eid, and UAE National Day. Free delivery across the UAE.' ),
 			5670 => array( 'Jewellery Offers in the UAE | The Jewels Store', 'Selected diamond, gold and silver jewellery at special prices for a limited time. Free delivery across the UAE.' ),
 		);
@@ -117,8 +118,14 @@ add_filter( 'aioseo_description', function ( $description ) {
 	if ( $seo ) {
 		return $seo[1];
 	}
-	return tjs_seo14_trim( $description );
+	/* 16 Dec: the home and shop descriptions saved in AIOSEO still mention the old returns policy. */
+	return tjs_seo14_trim( str_replace( ', 14-day returns and Tabby', ' and Tabby', (string) $description ) );
 }, 25 );
+foreach ( array( 'aioseo_facebook_tags', 'aioseo_twitter_tags' ) as $tjs_seo14_f ) {
+	add_filter( $tjs_seo14_f, function ( $tags ) {
+		return is_array( $tags ) ? str_replace( ', 14-day returns and Tabby', ' and Tabby', $tags ) : $tags;
+	}, 30 );
+}
 
 add_filter( 'aioseo_facebook_tags', function ( $tags ) {
 	$seo = tjs_seo14_current();

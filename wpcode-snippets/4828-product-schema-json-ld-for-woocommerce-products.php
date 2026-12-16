@@ -39,8 +39,8 @@ add_action('wp_footer', function() {
                 '@type' => 'Organization',
                 'name' => get_bloginfo('name'),
             ),
-            /* 2026-11-12: free UAE delivery (checkout's only rate) and the 14-day return policy from /products-returns/,
-               so Google can show "Free delivery" and "14-day returns" in results. Delivery times are left out until confirmed. */
+            /* 2026-11-12: free UAE delivery (checkout's only rate) and the return policy from /products-returns/ (16 Dec: all sales final),
+               so Google can show "Free delivery" in results. Delivery times are left out until confirmed. */
             'shippingDetails' => array(
                 '@type' => 'OfferShippingDetails',
                 'shippingRate' => array( '@type' => 'MonetaryAmount', 'value' => 0, 'currency' => 'AED' ),
@@ -49,10 +49,7 @@ add_action('wp_footer', function() {
             'hasMerchantReturnPolicy' => array(
                 '@type' => 'MerchantReturnPolicy',
                 'applicableCountry' => 'AE',
-                'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                'merchantReturnDays' => 14,
-                'returnMethod' => 'https://schema.org/ReturnByMail',
-                'returnFees' => 'https://schema.org/FreeReturn',
+                'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted',
             ),
         ),
     );

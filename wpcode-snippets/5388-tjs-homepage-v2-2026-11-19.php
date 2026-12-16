@@ -30,7 +30,7 @@ if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
 	/* Category cards: [term id, label]. Each card uses the newest product photo in that category not used by an earlier card
 	   or by the hero / featured gold pieces ($exclude). */
 	function tjs_home_v2_categories( $exclude = array() ) {
-		$key    = 'tjs_home_v2_cats_v2_' . md5( implode( ',', $exclude ) );
+		$key    = 'tjs_home_v2_cats_v3_' . md5( implode( ',', $exclude ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;

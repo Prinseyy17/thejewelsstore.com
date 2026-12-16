@@ -1775,3 +1775,29 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - **Guest check at 1440 and 390:** price, 3 photos, 22K preselected, basket totals right, no errors. No order placed.
   - **Noticed, not changed:** bangles have no size choice, so an order arrives without a size.
 - **JOB-5424 bangle hidden (15 Dec, owner: "Yes, hide it"):** product 5919 set from published to draft at the owner's request. Nothing deleted; publish it again to bring it back.
+
+### 15 Dec 2026: home category cards ("Fix image padding")
+
+- The six category cards cropped their photos and laid the label over the piece. They now show the whole photo on cream with the label underneath (snippet 5460).
+- JOB-5384 earrings (5910): photos 1 and 2 switched to cream versions, media 5940 and 5941; photo 3 (5913) unchanged. The earlier files are kept.
+- Snippet 5388: new storage name for the card list, so the cards picked up the new photos straight away.
+- Checked as a visitor at 390, 820 and 1440: labels below the photos, no sideways scroll, no errors.
+- Owner also asked for a "no refunds after payment, only repair and re-purpose" statement everywhere. Not applied yet: the Returns, Money-back Guarantee and FAQ pages promise 14-day returns, so the wording is waiting for the owner's decision.
+
+### 15 Dec 2026: header SHOP menu
+
+- Added 22K Gold under Material (menu item 5942), and 22K Gold and Engagement Rings in the Featured card (5943, 5944). The other 52 items keep their names, links and parents; only positions moved.
+- Checked as a visitor at 390, 1280, 1440 and 1720: the new links show, every link in the menu opens, no errors.
+
+### 16 Dec 2026: no-refund wording and 22K price on request
+
+- **Sale policy (owner: "Yes, with faulty rule"), replaces the 14-day returns promise.** Text: "All sales are final. After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply." Covers orders placed from 16 December 2026; earlier orders keep the policy shown when they were placed.
+  - **Pages:** Returns (2065, now "Returns & Repairs", same address), FAQ (1776), Terms (2057, new section SALES, REPAIRS AND RE-PURPOSING), footer template 3019, product template 434 (tab "Returns & repairs"). Our refund when we cancel an order is unchanged in the Terms.
+  - **Money-back Guarantee (2070):** now a draft, nothing deleted; its address forwards (301) to the Returns page.
+  - **Code:** 5689 (text, product and bag boxes, checkout line, forward, styles), 5237, 5079, 5378, 4891, 4828 (Google return policy: not permitted), 5355, 5890. Both global script boxes: strip label now "Repair & re-purpose". 11 category descriptions, the AIOSEO descriptions of home, shop and Returns, menu items 5414 and 2091.
+  - **Mistake found and fixed:** saving through `save_builder` without page settings reset the page template to default, which showed the blog sidebar on Returns, FAQ and Terms and changed product template 434. All four are back to `elementor_header_footer`. After any such save, check the template.
+  - **Checked:** 196 public pages scanned, no 14-day, money-back or exchange wording left. Product, bag, checkout, Returns, FAQ and Terms as a visitor at 390 and 1440: no errors. No order placed.
+- **22K pieces are "Price on request" (owner: "Put every 22k gold design as Price on request"):** JOB-4790, JOB-5041, JOB-5412, JOB-5378, JOB-5190 set to 0.00 and `_tjs_gold_g` removed so the daily price run skips them. Old values kept in `_tjs_gold_g_before_request` and `_tjs_price_before_request`. JOB-5360 was already set by the owner; JOB-5424 stays hidden.
+  - Not changed: 18K pieces that offer 22K as a choice still show a 22K price, on the product page and on /higher-purity-gold/.
+- **Owner decision (16 Dec):** "For complex designs, keep the Price On Request". Complex designs stay on request; the 22K choice on priced 18K pieces keeps its price. No prices changed.
+- **JOB-5360 (5927) was moved to the Trash at 12:36 on 16 Dec in wp-admin, not by this session.** Left there; owner asked whether to restore it. On request now: JOB-4790, JOB-5041, JOB-5412, JOB-5378, JOB-5190, JOB-4558.
