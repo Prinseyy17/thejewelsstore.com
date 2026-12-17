@@ -55,10 +55,24 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			79  => array( 'Tennis Jewellery in Gold | The Jewels Store', 'Diamond tennis bracelets and necklaces in gold.' . $t ),
 			102 => array( 'Diamond Tennis Bracelets | The Jewels Store', 'Diamond tennis bracelets in gold, set with a continuous line of diamonds.' . $t ),
 			161 => array( 'Trillion-Cut Diamond Jewellery | The Jewels Store', 'Jewellery set with trillion-cut diamonds in gold.' . $t ),
+			/* Added 16 Dec. */
+			144 => array( "14K Gold Jewellery in Dubai, UAE | The Jewels Store", "Rings, earrings and pendants in 14K yellow and white gold, set with diamonds, sapphires and rubies." . $t ),
+			155 => array( "Asscher-Cut Diamond Jewellery | The Jewels Store", "Jewellery set with square, step-cut Asscher diamonds in gold." . $t ),
+			37  => array( "Gold Jewellery in Dubai, UAE | The Jewels Store", "Fine jewellery in yellow, white and rose gold, from 9K to 22K: rings, earrings, pendants, bracelets and necklaces." . $t ),
+			93  => array( "Halo Earrings in Gold | The Jewels Store", "Gold halo earrings with coloured centre stones framed by diamonds." . $t ),
+			98  => array( "Halo Pendants in Gold | The Jewels Store", "Gold halo pendants with coloured centre stones framed by diamonds." . $t ),
+			39  => array( "Gold & Diamond Necklaces in Dubai, UAE | The Jewels Store", "Diamond necklaces in white and yellow gold, from a fine pendant necklace to a marquise tennis necklace." . $t ),
+			73  => array( "Sterling Silver Jewellery in Dubai, UAE | The Jewels Store", "Sterling silver rings and earrings set with coloured gemstones, priced online." . $t ),
+			74  => array( "Men's Gold Jewellery in the UAE | The Jewels Store", "Men's gold and diamond jewellery for everyday wear and gifts." . $t ),
+			139 => array( "Women's Gold & Diamond Jewellery | The Jewels Store", "Women's rings, earrings, pendants, bracelets and necklaces in gold, with diamonds and gemstones." . $t ),
+			81  => array( "New Jewellery Arrivals in the UAE | The Jewels Store", "The latest gold, diamond and silver pieces: new rings, earrings, pendants, bracelets and necklaces." . $t ),
 		);
 	}
 	function tjs_seo14_page_map() {
 		return array(
+			5660 => array( 'Bespoke Jewellery in Dubai, UAE | The Jewels Store', 'Tell us about the piece you have in mind: a new design, a change to one of ours, or a remake of jewellery you own. We reply to talk through design and price.' ),
+			2076 => array( 'Payment Methods | The Jewels Store UAE', 'Pay by credit or debit card through our secure checkout, or by bank transfer. Prices can be viewed in AED or USD.' ),
+			326  => array( 'About Us | Custom Jewellery Dubai | The Jewels Store', 'From our home in Dubai we curate and create gold and sterling silver jewellery, with personal help on styling, gifting, sizing and custom designs.' ),
 			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Choose our rings, earrings and pendants in 22K gold, made to order: 91.6% gold for a richer yellow. Free UAE delivery.' ),
 			2065 => array( 'Returns & Repairs Policy | The Jewels Store UAE', 'All sales are final. How we repair or re-purpose your piece after payment, and what to do if a piece arrives faulty.' ),
 			5671 => array( 'Holiday Jewellery Specials in the UAE | The Jewels Store', 'Special prices on chosen pieces for Christmas and New Year, Ramadan and Eid, and UAE National Day. Free delivery across the UAE.' ),
@@ -248,3 +262,35 @@ add_filter( 'wp_content_img_tag', function ( $img, $context, $id ) {
 	$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
 	return '' === $alt ? $img : preg_replace( '/ alt=""/', ' alt="' . esc_attr( $alt ) . '"', $img, 1 );
 }, 10, 3 );
+
+/* 16 Dec: the 8 blog posts still hold the theme's "Lorem ipsum" sample text. Until they are rewritten or removed, Google is told to ignore them and the
+   blog index, and they leave the sitemap. A new post is not affected. Once a post has real text, take its ID out of this list. */
+function tjs_seo16_sample_posts() {
+	return array( 681, 683, 685, 687, 689, 691, 693, 3394 );
+}
+function tjs_seo16_only_samples() {
+	static $only = null;
+	if ( null === $only ) {
+		$only = ! get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids', 'post__not_in' => tjs_seo16_sample_posts() ) );
+	}
+	return $only;
+}
+add_filter( 'aioseo_robots_meta', function ( $attributes ) {
+	if ( is_array( $attributes ) && ! is_admin() && ( is_single( tjs_seo16_sample_posts() ) || ( is_home() && tjs_seo16_only_samples() ) ) ) {
+		$attributes['noindex'] = 'noindex';
+		$attributes['follow']  = 'follow';
+	}
+	return $attributes;
+}, 30 );
+add_filter( 'aioseo_sitemap_exclude_posts', function ( $ids ) {
+	return array_values( array_unique( array_merge( (array) $ids, tjs_seo16_sample_posts() ) ) );
+} );
+add_filter( 'aioseo_sitemap_indexes', function ( $indexes ) {
+	if ( ! is_array( $indexes ) || ! tjs_seo16_only_samples() ) {
+		return $indexes;
+	}
+	return array_values( array_filter( $indexes, function ( $i ) {
+		$loc = ( is_array( $i ) && isset( $i['loc'] ) ) ? (string) $i['loc'] : '';
+		return false === strpos( $loc, '/post-sitemap' );
+	} ) );
+}, 20 );

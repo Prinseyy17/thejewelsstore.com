@@ -252,3 +252,16 @@ add_action( 'wp_head', function () {
 		. '@media (hover:hover) and (pointer:fine){html body .rtsb-product.rtsb-double-img:hover .rtsb-product-img img.rtsb-product-image.rtsb-img-hover.rtsb-img-hover.rtsb-img-hover{opacity:1!important}}'
 		. '</style>';
 }, 999 );
+
+/* 17 Dec (owner: "New changes for all of the images, please put all of it in this", with the store's Instagram grid): product photos now have a
+   silk-and-stone scene instead of plain cream, so they fill their frames: shop cards, home tiles and the product page. */
+add_action( 'wp_head', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	echo '<style id="tjs-silk-photos">'
+		. 'html body .rtsb-product .rtsb-product-img a.rtsb-img-link img.rtsb-product-image.rtsb-product-image.rtsb-product-image{object-fit:cover!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;inset:0!important;margin:0!important;padding:0!important}'
+		. 'html body .catg.catg a.cat img.tjs-mask-img.tjs-mask-img{object-fit:cover!important}'
+		. 'html body .rtwpvg-single-image-container.rtwpvg-single-image-container img.rtwpvg-post-image.rtwpvg-post-image{object-fit:cover!important}'
+		. '</style>';
+}, 1000 );
