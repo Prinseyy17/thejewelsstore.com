@@ -956,5 +956,16 @@
   "modified": "2026-12-18",
   "file": "6463-tjs-no-loading-screen-2026-12-18.php",
   "bytes": 714
+ },
+ {
+  "id": 6465,
+  "title": "TJS inline scripts to cached files — 2026-12-18",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-18",
+  "file": "6465-tjs-inline-js-to-cached-files-2026-12-18.php",
+  "bytes": 5100
  }
 ]
