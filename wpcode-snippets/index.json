@@ -921,5 +921,18 @@
   "modified": "2026-12-16",
   "file": "5992-tjs-shop-instagram-2026-12-16.php",
   "bytes": 7393
+ },
+ {
+  "id": 6461,
+  "title": "TJS UX fixes — 2026-12-18",
+  "active": true,
+  "type": "php",
+  "location": [
+   "everywhere"
+  ],
+  "priority": "10",
+  "modified": "2026-12-18",
+  "file": "6461-tjs-ux-fixes-2026-12-18.php",
+  "bytes": 6523
  }
 ]
