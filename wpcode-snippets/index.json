@@ -945,5 +945,16 @@
   "modified": "2026-12-18",
   "file": "6462-tjs-photo-sharpness-2026-12-18.php",
   "bytes": 2292
+ },
+ {
+  "id": 6463,
+  "title": "TJS no loading screen — 2026-12-18",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-18",
+  "file": "6463-tjs-no-loading-screen-2026-12-18.php",
+  "bytes": 714
  }
 ]
