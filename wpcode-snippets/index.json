@@ -1000,5 +1000,16 @@
   "modified": "2026-12-21",
   "file": "6500-tjs-footer-guides-link-2026-12-21.php",
   "bytes": 1482
+ },
+ {
+  "id": 6514,
+  "title": "TJS product guide links (2026-12-21)",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-21",
+  "file": "6514-tjs-product-guide-links-2026-12-21.php",
+  "bytes": 3610
  }
 ]
