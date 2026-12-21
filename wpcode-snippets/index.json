@@ -978,5 +978,16 @@
   "modified": "2026-12-21",
   "file": "6481-tjs-head-js-to-deferred-file-2026-12-21.php",
   "bytes": 3774
+ },
+ {
+  "id": 6498,
+  "title": "TJS blog tidy (2026-12-21)",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-21",
+  "file": "6498-tjs-blog-tidy-2026-12-21.php",
+  "bytes": 1332
  }
 ]
