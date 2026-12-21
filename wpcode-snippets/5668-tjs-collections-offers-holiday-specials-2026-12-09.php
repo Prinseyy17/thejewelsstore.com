@@ -399,14 +399,17 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		} else {
 			$act  = tjs_cx_active_holiday();
 			$hols = tjs_cx_opts()['holidays'];
+			$cards = $act ? tjs_cx_sale_cards( $act ) : '';
+			if ( ! $cards ) {
+				$act = ''; // 2026-12-21 (owner: "Hide the Holiday Specials wording"): with no pieces on offer, no "On now" tag and no "specials are on their way" line.
+			}
 			$list = '';
 			foreach ( $hols as $hk => $h ) {
 				$list .= '<div class="' . ( $act === $hk ? 'now' : '' ) . '"><b>' . esc_html( $h['name'] ) . '</b><span>' . ( $act === $hk ? 'On now · until ' : '' ) . esc_html( $act === $hk ? wp_date( 'j M', strtotime( $h['to'] ) ) : wp_date( 'j M', strtotime( $h['from'] ) ) . ' – ' . wp_date( 'j M Y', strtotime( $h['to'] ) ) ) . '</span></div>';
 			}
-			$cards = $act ? tjs_cx_sale_cards( $act ) : '';
 			$body  = '<div class="hol">' . $list . '</div>'
 				. ( $cards ? '<h2 class="serif" style="font-size:30px;margin:0 0 18px">' . esc_html( $hols[ $act ]['name'] ) . ' specials</h2><div class="cx-grid">' . $cards . '</div>'
-					: '<div class="empty"><h2 class="serif">' . ( $act ? esc_html( $hols[ $act ]['name'] ) . ' specials are on their way' : 'Our next holiday specials are on their way' ) . '</h2><p>Special prices on chosen pieces appear here for each holiday. Until then, every piece in the shop comes with free delivery across the UAE.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>' );
+					: '<div class="empty"><p>Every piece in the shop comes with free delivery across the UAE.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>' );
 		}
 		return tjs_cx_css() . '<div class="tjscx" data-cx="' . esc_attr( $k ) . '"><section class="cx-hero" style="--vt:cx-' . esc_attr( $k ) . '"><div class="w"><div class="copy"><p class="eyebrow">' . esc_html( $pg['eyebrow'] ) . '</p><h1 class="serif">' . esc_html( $pg['title'] ) . '</h1><p class="lead">' . esc_html( $pg['lead'] ) . '</p></div><div class="frame"><video muted loop playsinline autoplay preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1" data-cx-src="' . esc_url( tjs_cx_video_url( $pg['video'] ) ) . '"></video></div></div></section><section class="cx-body"><div class="w">' . $body . '</div></section></div>' . tjs_cx_video_js();
 	} );
