@@ -202,7 +202,7 @@ box.setAttribute('data-tjs-faq','1');box.classList.add('tjs-faq');
 var sv=arts.filter(function(a){var h=a.querySelector('h3');return h&&/silver as well as gold/i.test(h.textContent);})[0];
 if(sv){var n=sv.cloneNode(true);[n].concat([].slice.call(n.querySelectorAll('*'))).forEach(function(x){x.removeAttribute('data-id');x.removeAttribute('data-interaction-id');});
 n.querySelector('h3').textContent='How are silver pieces priced?';
-n.querySelector('p').textContent='Each silver piece is priced by its weight in grams. You can see the weight on the piece’s page. Prices are shown before VAT, and 5% UAE VAT is added in the cart.';
+n.querySelector('p').textContent='Each silver piece is priced by its weight in grams. You can see the weight on the piece’s page. Prices include 5% UAE VAT.';
 sv.parentNode.insertBefore(n,sv.nextSibling);arts.splice(arts.indexOf(sv)+1,0,n);}
 arts.forEach(function(a,i){var h=a.querySelector('h3'),p=a.querySelector('p');if(!h||!p)return;
 var id='tjs-faq-a'+i;p.id=id;var b=el('button','tjs-faq-q',h.textContent.trim());b.type='button';b.setAttribute('aria-controls',id);b.setAttribute('aria-expanded','false');
@@ -238,7 +238,7 @@ var tiles=[];
 if(wt)tiles.push(['w',wt,'Weight']);
 if(mt)tiles.push(/silver/i.test(mt)&&!/gold/i.test(mt)?['m','Sterling silver','925 silver']:['m',mt.length>30?mt.slice(0,28)+'…':mt,'Metal']);
 tiles.push(['d','Free delivery','Across the UAE']);
-tiles.push(['v','5% VAT','Added in the cart']);
+tiles.push(['v','5% VAT','Included in the price']);
 if(tiles.length<4)tiles.push(['l','Secure checkout','Card, Tabby or bank transfer']);
 var g=el('div','tjs-ai-grid');tiles.forEach(function(t){var c=el('div');c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>';var d=el('div');d.appendChild(el('b','',t[1]));d.appendChild(el('span','',t[2]));c.appendChild(d);g.appendChild(c);});
 box.insertBefore(g,box.firstChild);box.classList.add('tjs-ai');

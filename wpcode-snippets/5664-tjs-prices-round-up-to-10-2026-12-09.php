@@ -13,6 +13,10 @@
  * is rounded up to the next 10 in that currency as well, by a second pass that runs after the conversion.
  * No ".00" (owner: "Hide the .00 decimals on prices"): whole amounts show without decimals (2,430 AED, $670); amounts
  * with fils or cents keep them (2,551.50 incl. VAT). Display only: the amounts charged are unchanged.
+ * 21 Dec 2026 (owner: "Do all three", Google Merchant Center "Misrepresentation"): the shop now shows prices WITH VAT
+ * (WooCommerce tax display "incl"), the same figure Google receives. The rounding still works on the price before VAT,
+ * so every amount charged stays exactly as before (2,430 before VAT → 2,551.50 shown and charged). The top bar now says
+ * VAT is included.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -30,8 +34,8 @@ if ( ! function_exists( 'tjs_ru10' ) ) {
 			$shown_excl = 'excl' === get_option( 'woocommerce_tax_display_shop' );
 			$rates      = WC_Tax::get_base_tax_rates( $product->get_tax_class( 'edit' ) );
 			$rate       = 1 + array_sum( WC_Tax::calc_tax( 100, $rates, false ) ) / 100;
-			if ( wc_prices_include_tax() && $shown_excl ) {
-				$vat = $rate;          // stored with VAT, shown without: round the shown figure
+			if ( wc_prices_include_tax() ) {
+				$vat = $rate;          // stored with VAT: round the figure before VAT (shown with or without VAT, the amount is the same)
 			} elseif ( ! wc_prices_include_tax() && ! $shown_excl ) {
 				$vat = 1 / $rate;      // stored without VAT, shown with it
 			}
@@ -61,4 +65,9 @@ if ( ! function_exists( 'tjs_ru10' ) ) {
 	unset( $tjs_ru10_hook );
 
 	add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
+
+	/* 21 Dec 2026: the theme's top bar (Customizer "rt_topbar_shiping") said "5% VAT Added at Checkout"; prices now include it. */
+	add_filter( 'theme_mod_rt_topbar_shiping', function ( $text ) {
+		return is_string( $text ) ? str_replace( '5% VAT Added at Checkout', 'Prices include 5% VAT', $text ) : $text;
+	} );
 }

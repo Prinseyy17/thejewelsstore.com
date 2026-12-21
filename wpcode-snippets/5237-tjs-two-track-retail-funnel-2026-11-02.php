@@ -309,7 +309,7 @@ add_action( 'wp_footer', function () {
                 <div class="tjs-track-product__price">
                   <?php if ( $price && (float) $product->get_price() > 0 ) : ?>
                     <?php echo wp_kses_post( $price ); ?>
-                    <small><?php echo esc_html( $is_instant ? get_woocommerce_currency() . ' · plus 5% VAT' : 'Personal quotation available' ); ?></small>
+                    <small><?php echo esc_html( $is_instant ? get_woocommerce_currency() . ' · incl. 5% VAT' : 'Personal quotation available' ); ?></small>
                   <?php else : ?>
                     Price on request<small>Personal quotation &amp; live video</small>
                   <?php endif; ?>
