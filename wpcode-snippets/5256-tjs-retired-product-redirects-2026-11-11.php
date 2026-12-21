@@ -41,6 +41,13 @@ add_action( 'template_redirect', function () {
 		'product/18k-white-gold-radiant-cut-and-pear-diamond-three-stone-ring' => '/product/18k-white-gold-radiant-pear-diamond-three-stone-ring/',
 		'product/18k-white-gold-certified-emerald-cut-diamond-ring' => '/product/18k-white-gold-9-48ct-emerald-cut-diamond-solitaire-ring/',
 		'product/18k-white-gold-marquise-pear-diamond-three-stone-ring' => '/product/18k-white-gold-marquise-and-pear-diamond-three-stone-ring/',
+		// 2026-12-21 (owner: "Fix the broken links"): addresses Google Search Console lists as "Not found (404)".
+		// Two old products no longer in the store (not in drafts or trash), a misspelt pendant category, and the old theme's
+		// Compare page (draft) go to the closest live page.
+		'product/18k-white-gold-pear-round-diamond-hand-bracelet-ring' => '/product-category/bracelets/',
+		'product/14k-white-gold-blue-marquise-diamond-ring' => '/product-category/rings/color-stone-rings/',
+		'product-category/pendants/hall-pendants' => '/product-category/pendants/halo-pendants/',
+		'compare' => '/shop/',
 		// 2026-11-11: the WooCommerce cart and checkout pages live at /shopping-cart/ and /my-checkout/. Typed /cart/ and
 		// /checkout/ used to fall through to ShopBuilder templates and then the homepage.
 		'cart'     => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '/shopping-cart/',
