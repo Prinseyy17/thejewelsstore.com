@@ -17,6 +17,8 @@
  * (WooCommerce tax display "incl"), the same figure Google receives. The rounding still works on the price before VAT,
  * so every amount charged stays exactly as before (2,430 before VAT → 2,551.50 shown and charged). The top bar now says
  * VAT is included.
+ * 21 Dec 2026, later (owner: "Round up to the nearest tenth the prices in the website"): the price as shown, now WITH VAT,
+ * rounds UP to the next 10 AED again (2,551.50 → 2,560; 5,250 stays 5,250). Some amounts charged rise by up to 9.50 AED.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -34,8 +36,8 @@ if ( ! function_exists( 'tjs_ru10' ) ) {
 			$shown_excl = 'excl' === get_option( 'woocommerce_tax_display_shop' );
 			$rates      = WC_Tax::get_base_tax_rates( $product->get_tax_class( 'edit' ) );
 			$rate       = 1 + array_sum( WC_Tax::calc_tax( 100, $rates, false ) ) / 100;
-			if ( wc_prices_include_tax() ) {
-				$vat = $rate;          // stored with VAT: round the figure before VAT (shown with or without VAT, the amount is the same)
+			if ( wc_prices_include_tax() && $shown_excl ) {
+				$vat = $rate;          // stored with VAT, shown without: round the shown figure (with VAT shown, $vat stays 1: the VAT-inclusive price is rounded)
 			} elseif ( ! wc_prices_include_tax() && ! $shown_excl ) {
 				$vat = 1 / $rate;      // stored without VAT, shown with it
 			}

@@ -363,7 +363,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		$excl  = wc_tax_enabled() && 'excl' === get_option( 'woocommerce_tax_display_shop' );
 		/* 21 Dec 2026: prices are now shown with VAT (WooCommerce display "incl"); the rounding still works before VAT, as in snippet 5664, so 'vat' is the rate whenever prices are stored with VAT and 'incl' says the page shows them with it. */
 		$incl  = wc_tax_enabled() && wc_prices_include_tax() && ! $excl;
-		$vat   = ( $excl || $incl ) ? 1 + array_sum( WC_Tax::calc_tax( 100, WC_Tax::get_base_tax_rates( $product->get_tax_class() ), false ) ) / 100 : 1;
+		/* 21 Dec 2026, later: the price WITH VAT now rounds up to the next 10 AED (snippet 5664), so 'vat' is the rate only when the page shows prices without VAT; otherwise 1, and the page rounds the VAT-inclusive figure like the cart. */
+		$vat   = $excl ? 1 + array_sum( WC_Tax::calc_tax( 100, WC_Tax::get_base_tax_rates( $product->get_tax_class() ), false ) ) / 100 : 1;
 		/* 9 Dec: the currency switcher's rate for the visitor's currency (1 in AED), read by converting 1000 with snippet 5664's rounding switched off for a moment, so the page rounds USD the same way as the cart. */
 		$fxr = 1;
 		if ( function_exists( 'tjs_ru10_fx' ) && get_woocommerce_currency() !== get_option( 'woocommerce_currency' ) ) {
