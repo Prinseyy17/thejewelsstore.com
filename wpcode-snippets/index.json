@@ -967,5 +967,16 @@
   "modified": "2026-12-18",
   "file": "6465-tjs-inline-js-to-cached-files-2026-12-18.php",
   "bytes": 5100
+ },
+ {
+  "id": 6481,
+  "title": "TJS head scripts to one deferred file (2026-12-21)",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-21",
+  "file": "6481-tjs-head-js-to-deferred-file-2026-12-21.php",
+  "bytes": 3774
  }
 ]
