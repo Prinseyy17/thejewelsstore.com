@@ -6,6 +6,13 @@ add_action('wp_footer', function() {
     if (!$product || !is_a($product, 'WC_Product')) {
         return;
     }
+    /* 2026-12-21 (owner: "Product warnings"): "Price on request" pieces have no price, so their offers are dropped and Google
+       marks the Product markup invalid ("Either offers, review, or aggregateRating should be specified"). Leave it out for
+       those pieces unless they have reviews; priced pieces are unchanged. */
+    $tjs_price = $product->get_price();
+    if (('' === $tjs_price || (is_numeric($tjs_price) && (float) $tjs_price <= 0)) && !($product->get_review_count() > 0 && $product->get_average_rating() > 0)) {
+        return;
+    }
 
     $currency = get_woocommerce_currency();
     $price = $product->get_price();
