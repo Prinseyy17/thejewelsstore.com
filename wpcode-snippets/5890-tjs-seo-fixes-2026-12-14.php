@@ -73,7 +73,7 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			5660 => array( 'Bespoke Jewellery in Dubai, UAE | The Jewels Store', 'Tell us about the piece you have in mind: a new design, a change to one of ours, or a remake of jewellery you own. We reply to talk through design and price.' ),
 			2076 => array( 'Payment Methods | The Jewels Store UAE', 'Pay by credit or debit card through our secure checkout, or by bank transfer. Prices can be viewed in AED or USD.' ),
 			326  => array( 'About Us | Custom Jewellery Dubai | The Jewels Store', 'From our home in Dubai we curate and create gold and sterling silver jewellery, with personal help on styling, gifting, sizing and custom designs.' ),
-			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Choose our rings, earrings and pendants in 22K gold, made to order: 91.6% gold for a richer yellow. Free UAE delivery.' ),
+			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Our 22K yellow gold rings and bangles, each priced on request: 91.6% gold for a richer yellow. Free UAE delivery.' ),
 			2065 => array( 'Returns & Repairs Policy | The Jewels Store UAE', 'All sales are final. How we repair or re-purpose your piece after payment, and what to do if a piece arrives faulty.' ),
 			5671 => array( 'Holiday Jewellery Specials in the UAE | The Jewels Store', 'Special prices on chosen pieces for Christmas and New Year, Ramadan and Eid, and UAE National Day. Free delivery across the UAE.' ),
 			5670 => array( 'Jewellery Offers in the UAE | The Jewels Store', 'Selected diamond, gold and silver jewellery at special prices for a limited time. Free delivery across the UAE.' ),

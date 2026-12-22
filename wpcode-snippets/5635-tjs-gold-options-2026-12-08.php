@@ -323,7 +323,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 				14 => '58.5% gold. Harder-wearing, at a lower price than 18K.',
 				18 => '75% gold. The classic choice for fine jewellery.',
 				21 => '87.5% gold. A rich, deep colour, popular in the Gulf; softer than 18K.',
-				22 => '91.6% gold. The richest colour; softer, so best for pieces worn with care.',
+				22 => '91.6% gold, yellow gold only. The richest colour; softer, so best for pieces worn with care. Priced on request on WhatsApp.',
 				24 => '99.9% gold. Pure gold with the deepest colour; very soft, so only for plain gold pieces.',
 			),
 			'origin'  => array(
@@ -486,6 +486,11 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		$a = $ok ? tjs_go_applies( wc_get_product( $product_id ) ) : null;
 		if ( $a && isset( $_REQUEST['tjs_go_karat'] ) ) {
 			$s = tjs_go_from_request( $a );
+			/* 22 Dec 2026 (owner: "For yellow gold, offer 22K only"; every 22K design is Price on request): 22K is a WhatsApp quote, never a cart line. */
+			if ( 22 === (int) $s['karat'] ) {
+				wc_add_notice( '22K is priced on request, so this design cannot be added to the cart. Please use "Ask for a price on WhatsApp".', 'error' );
+				return false;
+			}
 			if ( 'std' !== $s['color'] || 'std' !== $s['clarity'] ) {
 				wc_add_notice( 'The price for a chosen diamond colour or clarity is confirmed on WhatsApp, so this design cannot be added to the cart. Please use "Ask for a price on WhatsApp".', 'error' );
 				return false;
@@ -838,13 +843,16 @@ function rangeUI(){var p=q('[data-tjs-go-range]',box),mb=q('.tjs-go__minct',box)
  if(mb){mb.hidden=false;q('[data-tjs-go-minlabel]',box).textContent='Guarantee at least '+ct.toFixed(2)+' ct (same price)';}
  p.textContent='Actual weight: '+rangeText()+(D.solo?'':' in total')+'.';}
 /* Colour and clarity preferences: priced on WhatsApp. */
-function quote(){return D.d>0&&(val('tjs_go_color','std')!=='std'||val('tjs_go_clarity','std')!=='std');}
+function gq(){return D.d>0&&(val('tjs_go_color','std')!=='std'||val('tjs_go_clarity','std')!=='std');}
+/* 22 Dec 2026: 22K (yellow gold only) is priced on request, like a chosen diamond grade. */
+function quote(){return +val('tjs_go_karat',18)===22||gq();}
+function y22(){var m=val('tjs_go_metal',D.def.metal),p=form.querySelector('input[name="tjs_go_karat"][value="22"]');if(!p)return;var lb=p.closest('label'),on=m==='yellow';if(!on&&p.checked){var p18=form.querySelector('input[name="tjs_go_karat"][value="18"]');if(p18)p18.checked=true;}p.disabled=!on;if(lb)lb.hidden=!on;}
 function gradeText(){var L=[];if(val('tjs_go_color','std')!=='std')L.push(lab('tjs_go_color').replace(/\s*\(.*\)$/,'')+' colour');if(val('tjs_go_clarity','std')!=='std')L.push(lab('tjs_go_clarity').replace(/\s*\(.*\)$/,'')+' clarity');return L.join(', ');}
 function askBtn(){var o=form.querySelector('.tjs-order-now');if(!o||form.querySelector('.tjs-go-ask'))return;var a=document.createElement('a');a.className='tjs-go-ask';a.target='_blank';a.rel='noopener';a.textContent='Ask for a price on WhatsApp';o.insertAdjacentElement('afterend',a);}
 /* Budget: every karat, origin and weight of this piece, priced like the page; up to three suggestions. */
 function money(v){var am=topP()&&topP().querySelector('.woocommerce-Price-amount'),s=document.createElement('span');if(!am){s.textContent=fmt(v);return s;}var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d., \s]*\d/,fmt(v));s.appendChild(c);return s;}
 function combos(){var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,ex0=pit?r2(RU(D.price,pit)/D.vat):RU(D.price,pit),am=topP()&&topP().querySelector('.woocommerce-Price-amount'),base=am?+am.getAttribute('data-tjs-base'):0,F=base>0?base/(D.incl?r2(ex0*D.vat):ex0):1,nat=q('[data-tjs-go-bnat]',box);
- var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}),O=D.d>0&&!D.lab?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
+ var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}).filter(function(x){return x!==22;}),O=D.d>0&&!D.lab?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
  K.forEach(function(k){O.forEach(function(o){C.forEach(function(ct){var vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit),inc=pit?vi:r2(vi*D.vat),ex=pit?r2(vi/D.vat):vi,exs=FXR()?Math.ceil(Math.round(ex*FXR()*100)/1000-1e-9)*10:ex*F;L.push({k:k,o:o,ct:ct,p:exs*inc/ex});});});});return L;}
 function bdesc(x){return x.k+'K '+lab('tjs_go_metal')+(D.d>0?' · '+fct(x.ct)+' ct '+(x.o==='lab'?'lab-grown':'natural'):'');}
 function card(out,t,x){var d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('button'),s=document.createElement('span'),p=document.createElement('span');d.className='tjs-go__bcard';b.textContent=t;u.type='button';u.className='tjs-go__buse';u.textContent='Use this design';s.textContent=bdesc(x);p.appendChild(money(x.p));if(D.vat>1)p.appendChild(document.createTextNode(' incl. VAT'));
@@ -863,6 +871,7 @@ function budInit(){var bi=q('#tjsGoBudget',box),bn=q('[data-tjs-go-bnat]',box);i
 function trust(){qa('.tjs-ai-grid > div').forEach(function(c){var s=c.querySelector('span'),b=c.querySelector('b');if(!s||!b||s.textContent!=='Metal')return;b.textContent=val('tjs_go_karat',18)+'K '+lab('tjs_go_metal').toLowerCase();});
  qa('.tjs-specs__row').forEach(function(r){var t=r.querySelector('dt'),v=r.querySelector('dd');if(t&&v&&t.textContent.trim()==='Metal')v.textContent=val('tjs_go_karat',18)+'K '+lab('tjs_go_metal');});}
 function upd(){
+ y22();
  var k=+val('tjs_go_karat',18),o=val('tjs_go_origin','natural'),ct=+val('tjs_go_ct',D.def.ct),m=val('tjs_go_metal',D.def.metal),sh=val('tjs_go_shape',D.def.shape);
  /* Same rounding as the cart: the price with the choices is rounded up to the next 10 AED as shown (without VAT), then VAT is added back (prices are stored with VAT). */
  var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit);
@@ -872,21 +881,23 @@ function upd(){
   if(shown&&D.vat>1&&!D.incl){var s=tp.parentNode.querySelector('.tjs-go-incl');if(!s){s=document.createElement('span');s.className='tjs-go-incl';tp.insertAdjacentElement('afterend',s);}
    var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(shown*inc/ex));s.innerHTML='';s.appendChild(c);s.appendChild(document.createTextNode(' incl. '+Math.round((D.vat-1)*100)+'% VAT'));
    priceText+=' ('+s.textContent.replace(/\s+/g,' ').replace(/(\d)([A-Z$])/,'$1 $2').trim()+')';}}
+ /* 22 Dec 2026: 22K shows "Price on request" in place of a price. */
+ if(tp){var pe=tp.parentNode.querySelector('.tjs-go-por');if(k===22){if(!pe){pe=document.createElement('p');pe.className='price tjs-go-por';pe.textContent='Price on request';tp.insertAdjacentElement('afterend',pe);}tp.style.display='none';pe.style.display='';priceText='';}else{tp.style.display='';if(pe)pe.style.display='none';}}
  /* 9 Dec: on sale (snippet 5668): the sale price beside the crossed-out one follows the choices too, rounded the same way as the cart. */
  if(D.off>0&&tp){var ia=tp.querySelector('ins .woocommerce-Price-amount'),nn=ia&&numNode(ia);if(nn){var vr=r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),vs=RU(r2(vr*(1-D.off/100)),pit),es=pit?r2(vs/D.vat):vs,fr=FXR();if(fr)es=Math.ceil(Math.round(es*fr*100)/1000-1e-9)*10;nn.nodeValue=nn.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(D.incl?es*inc/ex:es));var si=tp.parentNode.querySelector('.tjs-go-incl'),sa=si&&si.querySelector('.woocommerce-Price-amount'),ni=sa&&numNode(sa);if(ni)ni.nodeValue=ni.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(es*inc/ex));}}
  rangeUI();title(k,m,ct,sh);var qt=quote();form.classList.toggle('tjs-go-quote',qt);
  var cur=q('[data-tjs-go-cur]',box);if(cur&&am)cur.textContent=am.textContent.replace(/[\d.,\s ]/g,'')||'AED';
- box.querySelectorAll('[data-tjs-go-label]').forEach(function(l){var nm=l.getAttribute('data-tjs-go-label');l.textContent=nm==='metal'?lab('tjs_go_karat')+' '+lab('tjs_go_metal'):nm==='grade'?(qt?gradeText():'As listed'):lab('tjs_go_'+nm);});
- box.querySelectorAll('[data-tjs-go-hint]').forEach(function(h){var hn=h.getAttribute('data-tjs-go-hint');if(hn==='grade'){h.textContent=qt?'The price for these grades is confirmed on WhatsApp, so Order now becomes a WhatsApp request.':'Optional. “As listed” keeps the diamonds described for this piece.';return;}var el=inp('tjs_go_'+hn);h.textContent=el&&el.getAttribute('data-hint')||'';});
+ box.querySelectorAll('[data-tjs-go-label]').forEach(function(l){var nm=l.getAttribute('data-tjs-go-label');l.textContent=nm==='metal'?lab('tjs_go_karat')+' '+lab('tjs_go_metal'):nm==='grade'?(gq()?gradeText():'As listed'):lab('tjs_go_'+nm);});
+ box.querySelectorAll('[data-tjs-go-hint]').forEach(function(h){var hn=h.getAttribute('data-tjs-go-hint');if(hn==='grade'){h.textContent=gq()?'The price for these grades is confirmed on WhatsApp, so Order now becomes a WhatsApp request.':'Optional. “As listed” keeps the diamonds described for this piece.';return;}var el=inp('tjs_go_'+hn);h.textContent=el&&el.getAttribute('data-hint')||'';});
  box.querySelectorAll('.tjs-go__sw').forEach(function(s){s.classList.toggle('is-on',s.querySelector('input').checked);});
- var sum=[lab('tjs_go_karat')+' '+lab('tjs_go_metal')];
- if(D.d>0){sum.push(fct(ct)+' ct '+(D.solo?'':'total ')+(o==='lab'?'lab-grown ':'natural ')+(sh==='Mixed'?'':sh+' ')+(D.solo?'diamond':'diamonds')+(sh==='Mixed'?', cuts as designed':''));if(minOn())sum.push('at least '+ct.toFixed(2)+' ct guaranteed');if(qt)sum.push(gradeText()+' (price on WhatsApp)');}
+ var sum=[lab('tjs_go_karat')+' '+lab('tjs_go_metal')+(k===22?' (price on request)':'')];
+ if(D.d>0){sum.push(fct(ct)+' ct '+(D.solo?'':'total ')+(o==='lab'?'lab-grown ':'natural ')+(sh==='Mixed'?'':sh+' ')+(D.solo?'diamond':'diamonds')+(sh==='Mixed'?', cuts as designed':''));if(minOn())sum.push('at least '+ct.toFixed(2)+' ct guaranteed');if(gq())sum.push(gradeText()+' (price on WhatsApp)');}
  var rs=lab('tjs_ring_size');if(rs&&!/^Not sure/i.test(rs))sum.push('Ring size '+rs);
  var sb=q('[data-tjs-go-sum]',box);if(sb)sb.textContent=sum.join(' · ');
  cmp();
- var b=bar(),bs=b.querySelector('[data-tjs-go-bar]');if(bs&&tp)bs.innerHTML=tp.innerHTML;var bl=b.querySelector('a');if(bl)bl.textContent=qt?'ASK ON WHATSAPP':'ORDER NOW';
+ var b=bar(),bs=b.querySelector('[data-tjs-go-bar]');if(bs&&tp)bs.innerHTML=k===22?'Price on request':tp.innerHTML;var bl=b.querySelector('a');if(bl)bl.textContent=qt?'ASK ON WHATSAPP':'ORDER NOW';
  var no=q('[data-tjs-go-no]',box);if(no)no.textContent='Design no. '+code();
- diff(am,shown);lastPrice=priceText;trust();
+ diff(am,k===22?null:shown);lastPrice=priceText;trust();
  wa(priceText);
 }
 function fold(){var on=phone.matches;box.classList.toggle('is-fold',on);qa('.tjs-go__row',box).forEach(function(r){if(!on)r.classList.add('is-open');else if(!r.hasAttribute('data-fold')){r.setAttribute('data-fold','1');r.classList.remove('is-open');}q('.tjs-go__head',r).setAttribute('aria-expanded',r.classList.contains('is-open')?'true':'false');});}

@@ -11,8 +11,8 @@
  *    Nothing is discounted until a rule is switched on. The sale price is the price minus the %, then rounded up to the
  *    next 10 like every price (snippet 5664), so the shop shows the usual crossed-out price. The highest % wins.
  *    Holiday dates are editable there (Ramadan and the Eids follow the moon: update them each year).
- * 2. Pages: [tjs_cx page="purity|offers|holiday"] — a video hero and the pieces: 21K–22K = every piece the gold
- *    options can make in 22K, with its 22K price and a link that opens it in 22K; Offers = pieces on sale now;
+ * 2. Pages: [tjs_cx page="purity|offers|holiday"] — a video hero and the pieces: 22K = the real 22K pieces (category
+ *    22k-gold), each Price on request (22 Dec 2026; before, 18K pieces with a calculated 22K price); Offers = pieces on sale now;
  *    Holiday specials = the holiday running now (or the next ones, with dates) and its pieces.
  * 3. Homepage: tjs_cx_home_tiles() prints the three video tiles under the hero (called from snippet 5388).
  * The page cache is purged when a holiday starts or ends, and when the settings are saved.
@@ -247,7 +247,7 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 	/* ---------- Pages and homepage tiles ---------- */
 	function tjs_cx_pages() {
 		return array(
-			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Your piece in 22K', 'lead' => 'Richer colour, more gold in every gram. Choose any of these pieces in 22K, made to order.' ),
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
 			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
@@ -346,26 +346,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		return wc_get_products( array( 'status' => 'publish', 'limit' => -1, 'visibility' => 'catalog', 'orderby' => 'date', 'order' => 'DESC' ) );
 	}
 
+	/* 22 Dec 2026 (owner: "I want right thing on right category"): the 22K page lists only the real 22K pieces (category 22k-gold),
+	   each "Price on request" like every 22K design. It no longer shows 18K pieces with a calculated 22K price. */
 	function tjs_cx_purity_cards() {
-		if ( ! function_exists( 'tjs_go_applies' ) || ! function_exists( 'tjs_go_price' ) ) {
-			return '';
-		}
 		$out = '';
-		$n   = 0;
-		foreach ( tjs_cx_products() as $p ) {
-			$a = tjs_go_applies( $p );
-			if ( ! $a || ! array_key_exists( 22, tjs_go_karats_for( $a ) ) ) {
-				continue;
-			}
-			$sel          = tjs_go_defaults( $a );
-			$sel['karat'] = 22;
-			$q            = clone $p;
-			$q->set_price( tjs_go_price( $a, $sel ) );
-			$price = wc_price( wc_get_price_to_display( $q ) );
-			$out  .= tjs_cx_card( $p, '22K gold', 'In 22K: ' . $price, add_query_arg( 'tjs_go_karat', 22, get_permalink( $p->get_id() ) ), 'See it in 22K' );
-			if ( ++$n >= 24 ) {
-				break;
-			}
+		$ps  = wc_get_products( array( 'status' => 'publish', 'limit' => 24, 'visibility' => 'catalog', 'category' => array( '22k-gold' ), 'orderby' => 'date', 'order' => 'DESC' ) );
+		foreach ( $ps as $p ) {
+			$out .= tjs_cx_card( $p, '22K gold', 'Price on request', get_permalink( $p->get_id() ), 'View piece' );
 		}
 		return $out;
 	}
@@ -391,8 +378,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		$body  = '';
 		if ( 'purity' === $k ) {
 			$cards = tjs_cx_purity_cards();
-			$body  = '<p class="cx-note">22K is 91.6% gold, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Each piece below is shown with its 22K price; open it to choose 22K, the colour and the stones. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
-				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><p class="cx-note" style="margin:28px 0 16px">These are our newest pieces. Every gold piece with a price in the shop can be made in 22K: open it and choose the karat.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );
+			$body  = '<p class="cx-note">22K is 91.6% gold, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Every 22K piece is priced on request: open a piece to ask for a personal quotation with a live video. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
+				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><a class="btn" href="' . esc_url( home_url( '/product-category/kt-gold/22k-gold/' ) ) . '" style="margin-top:28px">Shop all 22K gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );
 		} elseif ( 'offers' === $k ) {
 			$cards = tjs_cx_sale_cards();
 			$body  = $cards ? '<div class="cx-grid">' . $cards . '</div>' : '<div class="empty"><h2 class="serif">No offers right now</h2><p>New offers appear here first. Browse the full collection in the meantime, or ask us on WhatsApp about a piece you love.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>';
