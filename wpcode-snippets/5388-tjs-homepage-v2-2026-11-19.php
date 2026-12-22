@@ -30,12 +30,13 @@ if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
 	/* Category cards: [term id, label]. Each card uses the newest product photo in that category not used by an earlier card
 	   or by the hero / featured gold pieces ($exclude). */
 	function tjs_home_v2_categories( $exclude = array() ) {
-		$key    = 'tjs_home_v2_cats_v3_' . md5( implode( ',', $exclude ) );
+		$key    = 'tjs_home_v2_cats_v4_' . md5( implode( ',', $exclude ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
-		$list = array( array( 43, 'Rings' ), array( 84, 'Engagement rings' ), array( 35, 'Earrings' ), array( 52, 'Pendants' ), array( 32, 'Bracelets' ), array( 158, 'Lab-grown diamonds' ) );
+		/* 2026-12-22: owner's list. A category with no products (Chains, 264, for now) is skipped until pieces are added. */
+		$list = array( array( 43, 'Rings' ), array( 35, 'Earrings' ), array( 39, 'Necklace' ), array( 52, 'Pendant' ), array( 32, 'Bracelets' ), array( 101, 'Bangle' ), array( 264, 'Chains' ) );
 		$used = array_map( 'intval', $exclude );
 		$out  = array();
 		foreach ( $list as $c ) {

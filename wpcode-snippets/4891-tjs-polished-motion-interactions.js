@@ -1651,8 +1651,8 @@ body.home .elementor-element-0fcf290 .rtsb-faq-item,body.home .elementor-element
 
   const cleanFooter = () => {
     const copyright = document.querySelector('footer [data-id="48979ca"] p');
-    if (copyright && normalizedText(copyright.textContent) !== '© 2026 RAYD TRADING LLC. ALL RIGHTS RESERVED.') {
-      copyright.textContent = '© 2026 Rayd Trading LLC. All rights reserved.';
+    if (copyright && normalizedText(copyright.textContent) !== '© 2026 RAYD TRADING L.L.C · DUBAI TRADE LICENCE NO. 659500. ALL RIGHTS RESERVED.') {
+      copyright.textContent = '© 2026 RAYD TRADING L.L.C · Dubai trade licence no. 659500. All rights reserved.';
     }
   };
 
