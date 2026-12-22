@@ -250,7 +250,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			if ( $rg ) {
 				$rt = ! empty( $sel['min'] ) ? ' (at least ' . number_format( $sel['ct'], 2 ) . ' ct, up to ' . number_format( $rg[1], 2 ) . ' ct)' : ' (actual weight ' . number_format( $rg[0], 2 ) . '–' . number_format( $rg[1], 2 ) . ' ct)';
 			}
-			$out['Diamonds'] = rtrim( rtrim( number_format( $sel['ct'], 2, '.', '' ), '0' ), '.' ) . ' ct total' . $rt . ', ' . ( 'lab' === $sel['origin'] ? 'lab-grown' : 'natural' ) . ', ' . ( 'Mixed' === $sel['shape'] ? 'cuts as designed' : $sel['shape'] . ' shape' );
+			$out['Diamonds'] = rtrim( rtrim( number_format( $sel['ct'], 2, '.', '' ), '0' ), '.' ) . ' ct total' . $rt . ', ' . ( 'lab' === $sel['origin'] ? 'created diamond' : 'natural' ) . ', ' . ( 'Mixed' === $sel['shape'] ? 'cuts as designed' : $sel['shape'] . ' shape' );
 		}
 		return $out;
 	}
@@ -414,10 +414,10 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 
 		if ( $a['d'] > 0 ) {
 			$in = '<div class="tjs-go__pills tjs-go__pills--wide">';
-			foreach ( ! empty( $a['lab'] ) ? array( 'lab' => 'Lab-grown' ) : array( 'natural' => 'Natural', 'lab' => 'Lab-grown' ) as $k => $l ) {
+			foreach ( ! empty( $a['lab'] ) ? array( 'lab' => 'Created diamond' ) : array( 'natural' => 'Natural', 'lab' => 'Created diamond' ) as $k => $l ) {
 				$in .= $pill( 'tjs_go_origin', $k, $l, $def['origin'] === $k, $hints['origin'][ $k ] );
 			}
-			$row( 'origin', 'Diamond origin', ! empty( $a['lab'] ) ? 'Lab-grown' : 'Natural', $in . '</div>', true );
+			$row( 'origin', 'Diamond origin', ! empty( $a['lab'] ) ? 'Created diamond' : 'Natural', $in . '</div>', true );
 
 			$in = '<div class="tjs-go__shapes">';
 			$shl = array_filter( tjs_go_shapes(), function ( $s ) use ( $def ) {
@@ -771,7 +771,7 @@ function title(k,metal,ct,shape){if(!h1)return;var t=t0;
  if(h1.textContent!==t)h1.textContent=t;}
 function link(){var p=NAMES.map(function(n){var v=val(n,'');return v!==''&&v!=='std'?n+'='+encodeURIComponent(v):'';}).filter(Boolean);return D.url+(D.url.indexOf('?')<0?'?':'&')+p.join('&');}
 function lines(){var o=val('tjs_go_origin','natural'),L=['Metal: '+lab('tjs_go_karat')+' '+lab('tjs_go_metal')];
- if(D.d>0){L.push('Diamonds: '+fct(val('tjs_go_ct',D.def.ct))+' ct total, '+(o==='lab'?'lab-grown':'natural')+', '+(val('tjs_go_shape',D.def.shape)==='Mixed'?'cuts as designed':val('tjs_go_shape',D.def.shape)+' shape'));var rt=rangeText();if(rt)L.push('Diamond weight: '+rt);if(quote())L.push('Diamond preference: '+gradeText()+' (please confirm the price)');}
+ if(D.d>0){L.push('Diamonds: '+fct(val('tjs_go_ct',D.def.ct))+' ct total, '+(o==='lab'?'created diamond':'natural')+', '+(val('tjs_go_shape',D.def.shape)==='Mixed'?'cuts as designed':val('tjs_go_shape',D.def.shape)+' shape'));var rt=rangeText();if(rt)L.push('Diamond weight: '+rt);if(quote())L.push('Diamond preference: '+gradeText()+' (please confirm the price)');}
  var rs=lab('tjs_ring_size');if(rs&&!/^Not sure/i.test(rs))L.push('Ring size: '+rs);else if(rs)L.push('Ring size: not sure yet, please help me choose');return L;}
 function wa(price){var msg='Hello, I would like to order this piece as I designed it on your website:\n'+D.name+(D.sku?' (SKU '+D.sku+')':'')+'\nDesign no. '+code()+'\n'+lines().join('\n')+(price?'\nPrice shown: '+price:'')+'\nDesign link: '+link()+'\nPlease confirm availability, the final price and the delivery time. I would also like a live video.';
  qa('a[href*="wa.me/"]').forEach(function(a){a.href=a.href.split('?')[0]+'?text='+encodeURIComponent(msg);});
@@ -854,7 +854,7 @@ function money(v){var am=topP()&&topP().querySelector('.woocommerce-Price-amount
 function combos(){var r2=function(x){return Math.round(+(x*100).toPrecision(15))/100;},pit=D.pit&&D.vat>1,ex0=pit?r2(RU(D.price,pit)/D.vat):RU(D.price,pit),am=topP()&&topP().querySelector('.woocommerce-Price-amount'),base=am?+am.getAttribute('data-tjs-base'):0,F=base>0?base/(D.incl?r2(ex0*D.vat):ex0):1,nat=q('[data-tjs-go-bnat]',box);
  var K=qa('input[name="tjs_go_karat"]',form).map(function(i){return +i.value;}).filter(function(x){return x!==22;}),O=D.d>0&&!D.lab?(nat&&nat.checked?['natural']:['natural','lab']):[D.def.origin],C=D.d>0?qa('input[name="tjs_go_ct"]',form).map(function(i){return +i.value;}):[D.def.ct],L=[];
  K.forEach(function(k){O.forEach(function(o){C.forEach(function(ct){var vi=RU(r2(D.price+f(k,o,ct)-f(D.def.karat,D.def.origin,D.def.ct)+1e-9),pit),inc=pit?vi:r2(vi*D.vat),ex=pit?r2(vi/D.vat):vi,exs=FXR()?Math.ceil(Math.round(ex*FXR()*100)/1000-1e-9)*10:ex*F;L.push({k:k,o:o,ct:ct,p:exs*inc/ex});});});});return L;}
-function bdesc(x){return x.k+'K '+lab('tjs_go_metal')+(D.d>0?' · '+fct(x.ct)+' ct '+(x.o==='lab'?'lab-grown':'natural'):'');}
+function bdesc(x){return x.k+'K '+lab('tjs_go_metal')+(D.d>0?' · '+fct(x.ct)+' ct '+(x.o==='lab'?'created diamond':'natural'):'');}
 function card(out,t,x){var d=document.createElement('div'),b=document.createElement('b'),u=document.createElement('button'),s=document.createElement('span'),p=document.createElement('span');d.className='tjs-go__bcard';b.textContent=t;u.type='button';u.className='tjs-go__buse';u.textContent='Use this design';s.textContent=bdesc(x);p.appendChild(money(x.p));if(D.vat>1)p.appendChild(document.createTextNode(' incl. VAT'));
  u.addEventListener('click',function(){[['tjs_go_karat',x.k],['tjs_go_origin',x.o],['tjs_go_ct',x.ct]].forEach(function(r){var el=find(r[0],r[1]);if(el)el.checked=true;});upd();u.textContent='Selected';});
  d.appendChild(b);d.appendChild(u);d.appendChild(s);d.appendChild(p);out.appendChild(d);}
@@ -891,7 +891,7 @@ function upd(){
  box.querySelectorAll('[data-tjs-go-hint]').forEach(function(h){var hn=h.getAttribute('data-tjs-go-hint');if(hn==='grade'){h.textContent=gq()?'The price for these grades is confirmed on WhatsApp, so Order now becomes a WhatsApp request.':'Optional. “As listed” keeps the diamonds described for this piece.';return;}var el=inp('tjs_go_'+hn);h.textContent=el&&el.getAttribute('data-hint')||'';});
  box.querySelectorAll('.tjs-go__sw').forEach(function(s){s.classList.toggle('is-on',s.querySelector('input').checked);});
  var sum=[lab('tjs_go_karat')+' '+lab('tjs_go_metal')+(k===22?' (price on request)':'')];
- if(D.d>0){sum.push(fct(ct)+' ct '+(D.solo?'':'total ')+(o==='lab'?'lab-grown ':'natural ')+(sh==='Mixed'?'':sh+' ')+(D.solo?'diamond':'diamonds')+(sh==='Mixed'?', cuts as designed':''));if(minOn())sum.push('at least '+ct.toFixed(2)+' ct guaranteed');if(gq())sum.push(gradeText()+' (price on WhatsApp)');}
+ if(D.d>0){sum.push(fct(ct)+' ct '+(D.solo?'':'total ')+(o==='lab'?'created ':'natural ')+(sh==='Mixed'?'':sh+' ')+(D.solo?'diamond':'diamonds')+(sh==='Mixed'?', cuts as designed':''));if(minOn())sum.push('at least '+ct.toFixed(2)+' ct guaranteed');if(gq())sum.push(gradeText()+' (price on WhatsApp)');}
  var rs=lab('tjs_ring_size');if(rs&&!/^Not sure/i.test(rs))sum.push('Ring size '+rs);
  var sb=q('[data-tjs-go-sum]',box);if(sb)sb.textContent=sum.join(' · ');
  cmp();

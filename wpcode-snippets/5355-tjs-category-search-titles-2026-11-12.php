@@ -12,7 +12,7 @@ if ( ! function_exists( 'tjs_category_seo_map' ) ) {
 			88  => array( 'Diamond Rings in Dubai, UAE | The Jewels Store', 'Diamond rings in 9K to 18K gold: solitaire, halo, three-stone and cluster designs. Free UAE delivery and Tabby instalments.' ),
 			84  => array( 'Diamond Engagement Rings in Dubai, UAE | The Jewels Store', 'Diamond engagement rings in 14K and 18K gold: solitaire, halo and three-stone styles. Free UAE delivery.' ),
 			85  => array( 'Diamond Solitaire Rings in Dubai, UAE | The Jewels Store', 'Single-stone diamond rings in marquise, emerald, oval and round cuts, set in 14K and 18K gold. Free UAE delivery and Tabby instalments.' ),
-			158 => array( 'Lab-Grown Diamond Jewellery in Dubai, UAE | The Jewels Store', 'Lab-grown diamond rings, earrings and pendants in 9K and 18K gold. Free UAE delivery.' ),
+			158 => array( 'Diamond Jewellery in Dubai, UAE | The Jewels Store', 'Diamond rings, earrings and pendants in 9K and 18K gold. Free UAE delivery.' ),
 			35  => array( 'Diamond, Gold & Silver Earrings in Dubai, UAE | The Jewels Store', 'Diamond studs, drops, hoops and halo earrings in 9K to 18K gold, plus gemstone pairs in sterling silver. Free UAE delivery.' ),
 			94  => array( 'Diamond Earrings in Dubai, UAE | The Jewels Store', 'Diamond studs, drops and halo earrings in 9K to 18K gold. Free UAE delivery and Tabby instalments.' ),
 			90  => array( 'Gold & Silver Stud Earrings in Dubai, UAE | The Jewels Store', 'Diamond stud earrings in 18K gold in round, emerald, cushion and pear cuts, plus gemstone studs in sterling silver. Free UAE delivery.' ),

@@ -449,8 +449,8 @@ add_action( 'wp_footer', function () {
         $piece_specs[] = 'Gold weight: ' . preg_replace( '/\s*grams?$/i', ' g', trim( $match[1] ) );
     }
 
-    if ( preg_match( '/\blab[\s-]*grown\b/i', $spec_text ) ) {
-        $piece_specs[] = 'Diamond type: Lab-grown';
+    if ( preg_match( '/\blab[\s-]*grown\b|\bcreated\s+diamond/i', $spec_text ) ) {
+        $piece_specs[] = 'Diamond type: Created diamond';
     } elseif ( preg_match( '/\bnatural\s+(?:[a-z-]+\s+){0,2}diamonds?\b/i', $spec_text ) ) {
         $piece_specs[] = 'Diamond type: Natural';
     }
