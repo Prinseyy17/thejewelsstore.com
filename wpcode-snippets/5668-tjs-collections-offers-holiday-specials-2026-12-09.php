@@ -154,7 +154,7 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 		}
 	} );
 	add_action( 'tjs_cx_hourly', function () {
-		$now = tjs_cx_active_holiday();
+		$now = tjs_cx_active_holiday() . ( tjs_cx_is_new_year() ? '|ny' : '' );
 		if ( get_option( 'tjs_cx_last_holiday', '' ) !== $now ) {
 			update_option( 'tjs_cx_last_holiday', $now, false );
 			tjs_cx_purge();
@@ -245,12 +245,24 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 	}
 
 	/* ---------- Pages and homepage tiles ---------- */
+	/* 22 Dec 2026, owner: swap the holiday banner for a New Year one on 26 Dec. From 26 Dec to 2 Jan (Dubai time) the
+	   holiday tile and page read "New Year"; the hourly check below purges the cache when this starts and ends. */
+	function tjs_cx_is_new_year() {
+		$md = ( new DateTime( 'now', new DateTimeZone( 'Asia/Dubai' ) ) )->format( 'md' );
+		return $md >= '1226' || $md <= '0102';
+	}
+
 	function tjs_cx_pages() {
-		return array(
+		$pages = array(
 			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
 			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
+		if ( tjs_cx_is_new_year() ) {
+			$pages['holiday']['eyebrow'] = 'New Year';
+			$pages['holiday']['tile']    = 'Gifts for the New Year';
+		}
+		return $pages;
 	}
 
 	function tjs_cx_video_url( $id ) {
