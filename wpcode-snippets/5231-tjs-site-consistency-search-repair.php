@@ -657,7 +657,7 @@ add_filter( 'posts_clauses', function ( $clauses, $query ) {
     }
 
     $post_type = $query->get( 'post_type' );
-    $is_product_query = 'product' === $post_type || ( is_array( $post_type ) && in_array( 'product', $post_type, true ) );
+    $is_product_query = 'product' === $post_type || ( is_array( $post_type ) && in_array( 'product', $post_type, true ) ) || 'product_query' === $query->get( 'wc_query' ); /* category pages carry no post type */
     if ( ! $is_product_query ) {
         return $clauses;
     }
@@ -997,7 +997,8 @@ HTML;
  * Desktop only; mobile keeps its existing off-canvas filter behavior.
  */
 add_action( 'wp_head', function () {
-    if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() || is_product_tag() ) ) {
+    /* 24 Dec 2026: the new filter bar (6698) stays at the top of the list; owner: "put it somewhere that it doesnt cover up content" */
+    if ( ( function_exists( 'tjs_nf_on' ) && tjs_nf_on() ) || ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() || is_product_tag() ) ) {
         return;
     }
 

@@ -30,13 +30,15 @@ if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
 	/* Category cards: [term id, label]. Each card uses the newest product photo in that category not used by an earlier card
 	   or by the hero / featured gold pieces ($exclude). */
 	function tjs_home_v2_categories( $exclude = array() ) {
-		$key    = 'tjs_home_v2_cats_v6_' . md5( implode( ',', $exclude ) );
+		$key    = 'tjs_home_v2_cats_v8_' . md5( implode( ',', $exclude ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
 		}
 		/* 2026-12-22: owner's list. A category with no products (Chains, 264, for now) is skipped until pieces are added. */
 		$list = array( array( 43, 'Rings' ), array( 35, 'Earrings' ), array( 39, 'Necklaces' ), array( 52, 'Pendants' ), array( 32, 'Bracelets' ), array( 101, 'Bangles' ), array( 264, 'Chains' ) );
+		/* 2026-12-24: photos on the same teal silk, so the tiles match (owner: "consistently teal-green"). Remove a line to go back to the newest piece. */
+		$same = array( 43 => 6555, 35 => 6565, 39 => 6719, 52 => 6720, 32 => 6721, 101 => 6576 );
 		$used = array_map( 'intval', $exclude );
 		$out  = array();
 		foreach ( $list as $c ) {
@@ -66,7 +68,7 @@ if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
 				$pick = $ids[0];
 			}
 			$used[] = $pick;
-			$out[]  = array( 'label' => $c[1], 'url' => $link, 'count' => (int) $term->count, 'img' => $pick ? (int) get_post_thumbnail_id( $pick ) : 0 );
+			$out[]  = array( 'label' => $c[1], 'url' => $link, 'count' => (int) $term->count, 'img' => isset( $same[ $c[0] ] ) && wp_attachment_is_image( $same[ $c[0] ] ) ? $same[ $c[0] ] : ( $pick ? (int) get_post_thumbnail_id( $pick ) : 0 ) );
 		}
 		set_transient( $key, $out, HOUR_IN_SECONDS );
 		return $out;
@@ -338,7 +340,7 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
    Season = wrapped gifts 6538 (phone 6539), New Year (26 Dec - 2 Jan) = gift wrapping 5691. 'po' / 'pm' = still shown until the film plays. */
 $tjs_bespoke = home_url( '/bespoke/' );
 $tjs_slides  = array(
-	array( 'tab' => 'Custom design', 'k' => 'Custom design', 'h' => 'Jewellery designed around you.', 'p' => 'Bring a photo, a sketch or just an idea. We design it with you in gold, silver and diamonds, then make it.', 'b' => array( 'Start your design', $tjs_bespoke ), 'b2' => array( 'Shop jewellery', home_url( '/shop/' ) ), 'd' => $tjs_hv['d'], 'm' => $tjs_hv['m'], 'cls' => 'full', 'small' => true ),
+	array( 'tab' => 'Custom design', 'k' => 'Custom design', 'h' => 'Jewellery designed around you.', 'p' => 'Bring a photo, a sketch or just an idea. We design it with you in gold, diamonds and gemstones, then make it.', 'b' => array( 'Start your design', $tjs_bespoke ), 'b2' => array( 'Shop jewellery', home_url( '/shop/' ) ), 'd' => $tjs_hv['d'], 'm' => $tjs_hv['m'], 'cls' => 'full', 'small' => true ),
 	array( 'tab' => 'Repair & repurposing', 'k' => 'Repair & repurposing', 'h' => 'Give old jewellery a new life.', 'p' => 'We repair the pieces you love, and remake the ones you no longer wear into something you will.', 'b' => array( 'Repair or remake a piece', $tjs_bespoke ), 'b2' => array( 'Ask on WhatsApp', $wa ), 'd' => wp_get_attachment_url( 6531 ), 'm' => wp_get_attachment_url( 6540 ), 'po' => wp_get_attachment_url( 6534 ), 'pm' => wp_get_attachment_url( 6543 ), 'cls' => 'side' ),
 );
 $tjs_cxp = function_exists( 'tjs_cx_pages' ) ? tjs_cx_pages() : array();
@@ -453,7 +455,7 @@ $tjs_bl = function_exists( 'tjs_go_budget_links' ) ? tjs_go_budget_links() : arr
 if ( $tjs_bl ) : ?>
 <section class="sec" id="tjsh2-budget"><div class="w">
 <div class="head" style="margin-bottom:0"><div><h2 class="serif">Shop by budget</h2><p class="t2">Includes the 9K gold and smaller diamond versions of each design.</p></div></div>
-<nav class="xl" aria-label="Shop by budget"><?php foreach ( $tjs_bl as $bl ) : ?><a href="<?php echo esc_url( $bl[1] ); ?>"><?php echo esc_html( $bl[0] ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav>
+<?php if ( function_exists( 'tjs_nf_quick' ) ) : echo tjs_nf_quick(); /* 24 Dec 2026: the new filter (6698) */ else : ?><nav class="xl" aria-label="Shop by budget"><?php foreach ( $tjs_bl as $bl ) : ?><a href="<?php echo esc_url( $bl[1] ); ?>"><?php echo esc_html( $bl[0] ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav><?php endif; ?>
 </div></section>
 <?php endif; ?>
 

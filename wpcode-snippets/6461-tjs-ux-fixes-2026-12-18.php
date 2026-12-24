@@ -24,11 +24,10 @@ add_action( 'wp_head', function () {
 
 add_action( 'wp_head', function () {
 	echo '<style id="tjs-ux-fixes-1218">' . <<<'TJSUXCSS'
-/* 2 Bespoke: keep the form's room while Forminator loads it (form heights measured 18 Dec: 979 / 943 / 1013 / 1093 px + 30 px gap) */
-.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:1009px}
-@media (min-width:601px){.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:973px}}
-@media (min-width:901px){.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:1043px}}
-@media (min-width:1201px){.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:1123px}}
+/* 2 Bespoke: keep the form's room while Forminator loads it (form heights measured 24 Dec: 1372 / 912 / 966 px + 30 px gap) */
+.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:1402px}
+@media (min-width:640px){.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:942px}}
+@media (min-width:901px){.tjs-bespoke .forminator_ajax[data-form="forminator-module-5659"]{min-height:996px}}
 /* 3 Readable text */
 html body .tjs-bespoke>p,html body .tjs-bespoke .forminator-label,html body .tjs-bespoke .forminator-description{color:#5C564C!important}
 html body .rtsb-grid-item .price .woocommerce-Price-currencySymbol,html body .tjsh2 .b .p .woocommerce-Price-currencySymbol{font-size:12px!important}

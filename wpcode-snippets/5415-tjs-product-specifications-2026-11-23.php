@@ -68,7 +68,9 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		}
 		$origin = $names( 'pa_diamond-origin' );
 		/* 24 Dec 2026 (owner: the specifications must say lab-grown or natural). Pieces with no recorded origin are made with either, as the customer chooses. */
-		if ( $origin ) {
+		if ( count( $origin ) > 1 ) {
+			$rows['Diamonds'] = 'Natural or Lab-Grown (your choice)';
+		} elseif ( $origin ) {
 			$rows['Diamonds'] = implode( ', ', $origin );
 		} elseif ( ! has_term( 73, 'product_cat', $id ) && preg_match( '/diamond/i', $product->get_name() . ' ' . $text ) ) {
 			$rows['Diamonds'] = 'Natural or Lab-Grown (your choice)';

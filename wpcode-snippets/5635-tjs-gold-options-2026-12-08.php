@@ -158,7 +158,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 
 	function tjs_go_is_natural( $product ) {
 		$t = wc_get_product_terms( $product->get_id(), 'pa_diamond-origin', array( 'fields' => 'names' ) );
-		return ! is_wp_error( $t ) && false !== stripos( implode( ' ', $t ), 'natural' );
+		$t = is_wp_error( $t ) ? '' : strtolower( implode( ' ', $t ) );
+		return false !== strpos( $t, 'natural' ) && false === strpos( $t, 'lab' ); /* both words = made with either, as the customer chooses (so both filters find it) */
 	}
 
 	/* 24 Dec 2026, owner: natural diamonds show a price up to 1 ct in total; above that, the price is an inquiry on WhatsApp. */
@@ -418,7 +419,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		};
 		/* A row: a heading that shows the current choice (on phones it opens and closes the row), the choices, a hint. */
 		$row = function ( $key, $title, $label, $inner, $hint = false ) {
-			echo '<fieldset class="tjs-go__row' . ( in_array( $key, array( 'shape', 'ct', 'grade', 'cert' ), true ) ? ' fx' : '' ) . '" data-row="' . esc_attr( $key ) . '"><legend><button type="button" class="tjs-go__head" aria-expanded="true"><span class="tjs-go__k">' . esc_html( $title ) . ':</span> <span class="tjs-go__v" data-tjs-go-label="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</span></button></legend><div class="tjs-go__body">' . $inner . ( $hint ? '<p class="tjs-go__hint" data-tjs-go-hint="' . esc_attr( $key ) . '"></p>' : '' ) . '</div></fieldset>';
+			echo '<fieldset class="tjs-go__row' . ( in_array( $key, array( 'grade', 'cert' ), true ) ? ' fx' : '' ) . '" data-row="' . esc_attr( $key ) . '"><legend><button type="button" class="tjs-go__head" aria-expanded="true"><span class="tjs-go__k">' . esc_html( $title ) . ':</span> <span class="tjs-go__v" data-tjs-go-label="' . esc_attr( $key ) . '">' . esc_html( $label ) . '</span></button></legend><div class="tjs-go__body">' . $inner . ( $hint ? '<p class="tjs-go__hint" data-tjs-go-hint="' . esc_attr( $key ) . '"></p>' : '' ) . '</div></fieldset>';
 		};
 		$pill = function ( $name, $value, $label, $on, $hint = '' ) {
 			return '<label class="tjs-go__pill"><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '"' . ( $on ? ' checked' : '' ) . ' data-label="' . esc_attr( $label ) . '"' . ( '' !== $hint ? ' data-hint="' . esc_attr( $hint ) . '"' : '' ) . '><span>' . esc_html( $label ) . '</span></label>';
@@ -675,6 +676,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 html body .tjs-go__shape svg path{fill:#fff}
 html body .tjs-go__shape svg path.t{fill:none;stroke-width:6;opacity:.4}
 .tjs-go__shape em{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* 24 Dec 2026 (owner, with a Blue Nile screenshot): shape and size as open tiles on computers */
+@media(min-width:1025px){.tjs-go__shapes{max-width:none;gap:10px}.tjs-go__shape>span{gap:10px;padding:16px 4px 12px;border-radius:6px;background:#fff;font-size:13px}.tjs-go__shape svg{width:44px;height:44px;stroke-width:3.4}.tjs-go__row[data-row="ct"] .tjs-go__pill span{min-width:66px;min-height:50px;border-radius:6px;background:#fff;font-size:15px}}
 @media(max-width:767px){html body .tjs-go__shape em{font-size:12px;letter-spacing:-.01em}html body .tjs-go__shape>span{padding-left:0;padding-right:0}}
 /* 5237 adds its own phone bar again when ours replaces it: only ours shows */
 html body.tjs-go-page .tjs-mobile-conversion:not(.tjs-go-bar){display:none!important}
@@ -1265,6 +1268,7 @@ if ( ! function_exists( 'tjs_go_from' ) ) {
 			'0-3000'     => 'Under 3,000 AED',
 			'3000-5000'  => '3,000 to 5,000 AED',
 			'5000-10000' => '5,000 to 10,000 AED',
+			'10000-999999' => 'Over 10,000 AED',
 		);
 	}
 	/* Pieces with a version inside a budget, cheapest first. In AED, whatever currency the visitor sees. */
@@ -1351,6 +1355,6 @@ if ( ! function_exists( 'tjs_go_from' ) ) {
 		return $l ? $html . '<small class="tjs-lo">From ' . esc_html( $l['price'] ) . ' ' . esc_html( $l['with'] ) . '</small>' : $html;
 	}, PHP_INT_MAX, 2 );
 	add_action( 'wp_head', function () {
-		echo '<style id="tjs-lo-css">html body .tjs-lo{display:block;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
+		echo '<style id="tjs-lo-css">html body .tjs-lo{display:block;white-space:normal!important;flex:1 0 100%;max-width:100%;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
 	}, 60 );
 }

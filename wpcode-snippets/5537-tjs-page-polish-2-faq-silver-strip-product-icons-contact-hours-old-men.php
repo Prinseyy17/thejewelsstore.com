@@ -34,7 +34,7 @@ function tjs_pp2_data() {
 		$d['from']   = 0;
 	}
 	/* 24 Dec 2026: "Shop by budget" links on the Shop page (snippet 5635 works them out, 5908 puts them in place) */
-	if ( function_exists( 'tjs_go_budget_links' ) && function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
+	if ( function_exists( 'tjs_go_budget_links' ) && function_exists( 'is_shop' ) && is_shop() && ! is_search() && ! ( function_exists( 'tjs_nf_on' ) && tjs_nf_on() ) ) {
 		$d['budget'] = tjs_go_budget_links();
 	}
 	return $d;

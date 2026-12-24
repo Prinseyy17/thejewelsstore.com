@@ -64,7 +64,7 @@ html body :is(.elementor-element-e4ff6ce,.elementor-element-52abf93):is(.element
 html body.page-id-2065 .elementor-element-104fd8b{display:none!important}
 html body .rtsb-archive-filters li.tjs-more{display:none!important}
 html body .rtsb-archive-filters .tjs-open>li.tjs-more{display:block!important}
-html body .rtsb-archive-filters li.tjs-zero>.rtsb-filter-group{opacity:.5;pointer-events:none}
+html body .rtsb-archive-filters li.tjs-zero,html body .rtsb-archive-filters .rtsb-product-filters.tjs-gone,html body .rtsb-archive-filters .tjs-more-btn[hidden]{display:none!important}
 html body .rtsb-archive-filters button.tjs-more-btn.tjs-more-btn{display:inline-flex;align-items:center;min-height:40px;padding:0!important;border:0!important;background:none!important;color:#0A6B5F!important;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;cursor:pointer}
 html body .rtsb-archive-filters .product-filter-reset.product-filter-reset{background:#fff!important;color:#173B38!important;border:1.5px solid #173B38!important;border-radius:999px!important;min-height:46px;font-weight:700}
 html body .rtsb-active-filters-wrapper .rtsb-active-filters{background:rgba(255,255,255,.75)!important;border:1px solid rgba(217,177,84,.45)!important;border-radius:16px!important}
@@ -91,6 +91,7 @@ html body.tjs-filter-open .rtsb-filter-mobile-toggle{opacity:.22!important;filte
 }, 100003 );
 add_action( 'wp_footer', function () {
 	if ( is_admin() || ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_taxonomy() || is_search() ) ) return;
+	if ( function_exists( 'tjs_nf_on' ) && tjs_nf_on() ) return; /* 24 Dec 2026: replaced by the new filter (6698) */
 	$q = is_product_taxonomy() ? get_queried_object() : null;
 	$base = $q && isset( $q->taxonomy ) && 'product_tag' !== $q->taxonomy ? $q->taxonomy . ':' . $q->slug : '';
 	$counts = true;
@@ -106,6 +107,8 @@ add_action( 'wp_footer', function () {
 			$only = array_map( 'intval', (array) $wpdb->get_col( $sql ) );
 			$counts = count( $only ) === (int) $wp_query->found_posts;
 		}
+	} elseif ( function_exists( 'tjs_go_budget_now' ) && tjs_go_budget_now() ) {
+		$only = array_map( 'intval', tjs_go_budget_ids( tjs_go_budget_now() ) ); /* 24 Dec 2026: counts follow the chosen budget */
 	}
 	?>
 <script id="tjs-friendly-filters">
@@ -133,7 +136,13 @@ var price=usd()&&/min_price|max_price/.test(location.search);f.querySelector('.t
 var k=0;inputs().forEach(function(i){if(on(i))k++;});var t=document.querySelector('.product-filter-toggle .text');if(t){var x=k?'Filters ('+k+')':'Filter pieces';if(t.textContent!==x)t.textContent=x;}}
 function clear(){var r=document.querySelector('.rtsb-clear-filters')||document.querySelector('.product-filter-reset');if(r)r.click();[800,2500].forEach(function(t){setTimeout(all,t);});}
 function none(){var c=document.querySelector('.rtsb-products-container');var m=$$('.woocommerce-info,.woocommerce-no-products-found,.rtsb-notice').filter(function(e){return /No products were found/i.test(e.textContent);})[0];if(!m||m.querySelector('.tjs-none-btn')||!inputs().some(function(i){return on(i);}))return;m.style.flexDirection='column';var b=document.createElement('button');b.type='button';b.className='tjs-none-btn';b.textContent='Clear all filters';b.addEventListener('click',clear);m.appendChild(document.createElement('br'));m.appendChild(b);}
-function all(){layout();var n=counts();foot(n);none();}
+/* 24 Dec 2026: choices with no pieces are hidden, "Show more" counts only real ones, and a filter with nothing left goes away */
+function trim(){$$('.rtsb-archive-filters ul.product-filters[data-tjs-ff]').forEach(function(u){var lis=[].slice.call(u.children),v=lis.filter(function(l){return !l.classList.contains('tjs-zero');}),b=u.nextElementSibling,g=u.closest('.rtsb-product-filters');if(!b||!b.classList.contains('tjs-more-btn'))b=null;
+lis.forEach(function(l){l.classList.remove('tjs-more');});if(b){b.hidden=v.length<=8;if(!b.hidden)v.forEach(function(l,k){if(k>=7)l.classList.add('tjs-more');});var o=u.classList.contains('tjs-open');b.textContent=o?'Show less':'Show '+(v.length-7)+' more';}
+if(g&&!g.classList.contains('rtsb-sale-filter'))g.classList.toggle('tjs-gone',!v.length);});
+$$('.rtsb-archive-filters .rtsb-sale-filter').forEach(function(g){g.classList.toggle('tjs-gone',!document.querySelector('.rtsb-products-container .onsale,.rtsb-products-container .rtsb-tag-sale')&&!/on_sale|sale_filter/.test(location.search));});}
+function all(){layout();var n=counts();if(n!==null)trim();foot(n);none();}
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tjs-more-btn'))setTimeout(function(){if(IDX.length)trim();},0);});
 function go(){all();[700,2500].forEach(function(t){setTimeout(all,t);});document.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('input.rtsb-checkbox-filter'))setTimeout(all,30);});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.remove-filter,.rtsb-clear-filters,.product-filter-reset'))[300,1500,3500].forEach(function(t){setTimeout(all,t);});});
 if(window.jQuery)jQuery(document).on('ajaxComplete',function(){[50,500].forEach(function(t){setTimeout(all,t);});});window.addEventListener('popstate',function(){setTimeout(all,1500);});}

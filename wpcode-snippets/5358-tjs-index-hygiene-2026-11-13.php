@@ -31,6 +31,7 @@ add_action( 'template_redirect', function () {
 		$map  = array(
 			'/product-category/sets/' => '/product-category/combos/',
 			'/author/'                => '/blog/',
+			'/shop-our-instagram/'    => '/shop/', /* 24 Dec 2026: page taken off at the owner's request */
 			/* 18 Nov: product 5128 (JOB-4047) trashed at the owner's request; its address goes to 4860 (JOB-3828; was 5125 until that was trashed on 10 Dec). */
 			'/product/18k-white-gold-2-02ct-radiant-cut-and-pear-diamond-three-stone-ring/' => '/product/18k-white-gold-radiant-pear-diamond-three-stone-ring/',
 			/* 18 Nov: 5226 (JOB-4392), 5224 (JOB-4417) and 5105 (JOB-4103) trashed at the owner's request (photos on dark stands). */

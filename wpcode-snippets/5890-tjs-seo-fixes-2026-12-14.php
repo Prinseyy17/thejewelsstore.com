@@ -16,6 +16,9 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			145 => array( '22K Gold Rings & Bangles | The Jewels Store', 'Pieces made in 22K gold, set with diamonds and coloured stones.' . $t ),
 			153 => array( 'Baguette Diamond Jewellery | The Jewels Store', 'Rings, earrings and pendants set with baguette-cut diamonds in gold.' . $t ),
 			101 => array( 'Gold & Diamond Bangles in Dubai, UAE | The Jewels Store', 'Gold bangles in 18K and 22K gold, plain, engraved or set with diamonds and coloured stones.' . $t ),
+			278 => array( 'Three-Stone Diamond Rings in Gold | The Jewels Store', 'Three-stone diamond rings in 18K gold, with a centre diamond and a matching stone on each side.' . $t ),
+			279 => array( 'Statement & Cocktail Rings in Gold | The Jewels Store', 'Cocktail, cluster and statement rings in 18K and 22K gold, with diamonds and gemstones.' . $t ),
+			277 => array( 'Wedding Bands in Gold & Diamond, Dubai | The Jewels Store', 'Diamond and gold bands in 18K gold, from full rows of diamonds to half-eternity styles.' . $t ),
 			160 => array( 'Gold Brooches | The Jewels Store', 'Fine jewellery brooches and decorative pins in gold.' . $t ),
 			106 => array( 'Gemstone Bracelets in Gold | The Jewels Store', 'Gold bracelets set with coloured gemstones and diamonds.' . $t ),
 			95  => array( 'Gemstone Earrings in Gold & Silver | The Jewels Store', 'Coloured gemstone earrings in gold and 925 sterling silver, from studs to drops.' . $t ),
@@ -25,7 +28,7 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			105 => array( 'Diamond Bracelets in Gold | The Jewels Store', 'Diamond tennis, statement and cuff bracelets in gold.' . $t ),
 			108 => array( 'Diamond Necklaces in Gold | The Jewels Store', 'Diamond necklaces in gold, from fine chains to statement designs.' . $t ),
 			99  => array( 'Diamond Pendants in Gold | The Jewels Store', 'Diamond pendants in gold: solitaires, halos, hearts and statement designs.' . $t ),
-			34  => array( 'Diamond Jewellery in Dubai, UAE | The Jewels Store', 'Diamond rings, earrings, pendants and bracelets in gold, in round, oval, pear, emerald and more cuts.' . $t ),
+			34  => array( 'Diamond Rings, Earrings & Pendants, Dubai | The Jewels Store', 'Diamond rings, earrings, pendants and bracelets in gold, in round, oval, pear, emerald and more cuts.' . $t ),
 			92  => array( 'Drop Earrings in Gold & Silver | The Jewels Store', 'Diamond and gemstone drop earrings in gold and 925 sterling silver.' . $t ),
 			150 => array( 'Emerald-Cut Diamond Jewellery | The Jewels Store', 'Rings, earrings and pendants with emerald-cut diamonds, set in gold.' . $t ),
 			38  => array( 'Fashion Jewellery | The Jewels Store', 'Statement fashion jewellery from The Jewels Store in the UAE.' . $t ),
@@ -55,6 +58,22 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			79  => array( 'Tennis Jewellery in Gold | The Jewels Store', 'Diamond tennis bracelets and necklaces in gold.' . $t ),
 			102 => array( 'Diamond Tennis Bracelets | The Jewels Store', 'Diamond tennis bracelets in gold, set with a continuous line of diamonds.' . $t ),
 			161 => array( 'Trillion-Cut Diamond Jewellery | The Jewels Store', 'Jewellery set with trillion-cut diamonds in gold.' . $t ),
+			/* Added 24 Dec: design types. */
+			323 => array( 'Bypass & Wave Diamond Rings | The Jewels Store', 'Diamond rings in gold with bands that sweep, curve or wrap around the centre stone.' . $t ),
+			324 => array( 'Floral Gold & Diamond Rings | The Jewels Store', 'Gold rings shaped like flowers, petals and leaves, most set with diamonds.' . $t ),
+			325 => array( 'Pavé Diamond Rings in Gold | The Jewels Store', 'Gold rings with rows of small diamonds or gemstones along the band or design.' . $t ),
+			326 => array( 'Diamond Eternity Bands in Gold | The Jewels Store', 'Gold bands with diamonds set all the way around.' . $t ),
+			327 => array( 'Half-Eternity Diamond Bands | The Jewels Store', 'Gold bands with a row of diamonds across the front.' . $t ),
+			328 => array( 'Diamond Bands in Gold | The Jewels Store', 'Gold bands set with diamonds, to wear alone or stacked.' . $t ),
+			329 => array( 'Diamond Solitaire Pendants in Gold | The Jewels Store', 'Pendants with one diamond, set in gold.' . $t ),
+			330 => array( 'Floral Diamond Pendants in Gold | The Jewels Store', 'Flower and clover pendants with diamonds and gemstones, set in gold.' . $t ),
+			331 => array( 'Heart & Symbol Pendants in Gold | The Jewels Store', 'Heart, ribbon, infinity, Africa and teddy bear pendants in gold with diamonds.' . $t ),
+			332 => array( 'Diamond Tennis Necklaces in Gold | The Jewels Store', 'Necklaces with an unbroken line of diamonds, set in gold.' . $t ),
+			333 => array( 'Infinity Necklaces in Gold | The Jewels Store', 'Gold necklaces with a diamond infinity symbol.' . $t ),
+			334 => array( 'Gold Cuff Bracelets | The Jewels Store', 'Open gold cuffs set with diamonds and gemstones.' . $t ),
+			335 => array( 'Multi-Row Diamond Bracelets | The Jewels Store', 'Wide bracelets with several rows of diamonds, set in gold.' . $t ),
+			336 => array( '22K Gold Bangles in the UAE | The Jewels Store', 'Bangles in 22K gold: textured, engraved or set with stones.' . $t ),
+			337 => array( 'Gold Cuff Bangles | The Jewels Store', 'Open cuff bangles in 18K gold with diamonds, gemstones or mother-of-pearl.' . $t ),
 			/* Added 16 Dec. */
 			144 => array( "14K Gold Jewellery in Dubai, UAE | The Jewels Store", "Rings, earrings and pendants in 14K yellow and white gold, set with diamonds, sapphires and rubies." . $t ),
 			155 => array( "Asscher-Cut Diamond Jewellery | The Jewels Store", "Jewellery set with square, step-cut Asscher diamonds in gold." . $t ),
@@ -111,6 +130,14 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 		return $s;
 	}
 }
+
+/* 24 Dec 2026, owner: "Fix the categories as well". Investment and Fashion Jewellery held one piece each; the pieces moved to their proper categories and the old addresses lead somewhere useful. */
+add_action( 'template_redirect', function () {
+	if ( function_exists( 'is_product_category' ) && is_product_category( array( 41, 38 ) ) ) {
+		wp_safe_redirect( home_url( is_product_category( 41 ) ? '/gold-bullion/' : '/product-category/rings/statement-rings/' ), 301 );
+		exit;
+	}
+}, 0 );
 
 add_filter( 'aioseo_title', function ( $title ) {
 	$seo = tjs_seo14_current();

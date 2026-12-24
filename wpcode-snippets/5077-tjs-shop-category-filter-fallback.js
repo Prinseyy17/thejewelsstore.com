@@ -1,9 +1,10 @@
 (() => {
   const categories = [
     ['Shop All', '/shop/'], ['Rings', '/product-category/rings/'],
-    ['Necklaces', '/product-category/necklaces/'], ['Earrings', '/product-category/earrings/'],
-    ['Bracelets', '/product-category/bracelets/'], ['Pendants', '/product-category/pendants/'],
-    ['Sets', '/product-category/combos/'], ['For Her', '/product-category/womens-collection/'],
+    ['Engagement Rings', '/product-category/rings/engagement-rings/'], ['Wedding Bands', '/product-category/rings/wedding-bands/'],
+    ['Earrings', '/product-category/earrings/'], ['Pendants', '/product-category/pendants/'],
+    ['Necklaces', '/product-category/necklaces/'], ['Bracelets', '/product-category/bracelets/'],
+    ['Bangles', '/product-category/bangles/'], ['Sets', '/product-category/combos/'], ['For Her', '/product-category/womens-collection/'],
     ['For Him', '/product-category/mens-collection/']
   ];
   const addStyles = () => {

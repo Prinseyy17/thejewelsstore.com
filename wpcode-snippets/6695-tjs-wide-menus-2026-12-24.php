@@ -1,6 +1,7 @@
 /**
  * TJS Wide Menus, 2026-12-24 (owner, with Blue Nile screenshots: "Can we do something like this for the headers?").
- * Computers: the main menu becomes eight links; most open a wide panel with columns, diamond shape icons and two photos.
+ * Later that day: Wedding Bands, and "Design your own ring / earrings / pendant" under Diamonds. /bespoke/?piece=ring&start=diamond fills in the form.
+ * Computers: the main menu becomes nine links; most open a wide panel with columns, diamond shape icons and two photos.
  * The links come from the list in tjs_mm_menu() below, not from Appearance > Menus. That menu still runs the phone menu.
  * A link is left out by itself while no published piece is behind it, and comes back when there is one.
  * Link codes: 'cat:slug' category, 'cat:slug?diamond-shape=oval' category with a filter, 'shop?...' shop with a filter,
@@ -40,7 +41,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Shop all'         => array( array( 'All engagement rings', 'cat:engagement-rings' ), array( 'All rings', 'cat:rings' ) ),
 				),
 				array(
-					'Shop by style'    => array( array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Three-stone', 's:three-stone' ), array( 'Eternity', 's:eternity' ), array( 'Colour stone', 'cat:color-stone-rings' ), array( 'Diamond rings', 'cat:diamond-rings' ) ),
+					'Shop by style'    => array( array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Three-stone', 'cat:three-stone-rings' ), array( 'Bypass & wave', 'cat:bypass-wave-rings' ), array( 'Floral', 'cat:floral-rings' ), array( 'Pavé', 'cat:pave-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ), array( 'Diamond rings', 'cat:diamond-rings' ) ),
 				),
 				array(
 					'Shop by shape'    => $shape( 'cat:engagement-rings?diamond-shape=', $shapes ),
@@ -50,26 +51,41 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
 				),
 			), array( array( 'Solitaire rings', 'cat:solitaire-rings', array( 5214, 5210 ) ), array( 'Halo rings', 'cat:halo-rings', array( 5204, 5891 ) ) ) ),
+			array( 'Wedding Bands', 'cat:wedding-bands', array(
+				array(
+					'Shop by style'    => array( array( 'All wedding bands', 'cat:wedding-bands' ), array( 'Eternity bands', 'cat:eternity-bands' ), array( 'Half-eternity bands', 'cat:half-eternity-bands' ), array( 'Diamond bands', 'cat:diamond-bands' ), array( 'Bridal sets', 's:bridal' ) ),
+					'Shop by gold'     => array( array( 'White gold', 'cat:wedding-bands?metal-colour=white-gold', $w ), array( 'Yellow gold', 'cat:wedding-bands?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'cat:wedding-bands?metal-colour=rose-gold', $r ) ),
+				),
+				array(
+					'Made to order'    => array( array( "Women's bands", '/bespoke/?piece=ring&start=her-band' ), array( "Men's bands", '/bespoke/?piece=ring&start=his-band' ), array( 'Matching pairs', '/bespoke/?piece=ring&start=pair' ), array( 'Band to fit my ring', '/bespoke/?piece=ring&start=fit' ) ),
+				),
+				array(
+					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( '18K, 14K or 9K gold', '/18k-14k-9k-gold-guide/' ), array( 'Yellow, white or rose', '/yellow-white-or-rose-gold/' ) ),
+				),
+			), array( array( 'Diamond bands', 'cat:diamond-bands', array( 6474, 4921 ) ), array( 'Eternity bands', 'cat:eternity-bands', array( 6470, 4963 ) ) ) ),
 			array( 'Diamonds', 'cat:diamonds', array(
 				array(
-					'Shop by shape'    => $shape( '', $shapes ),
+					'Design your own ring'     => array( array( 'Start with a diamond', '/bespoke/?piece=ring&start=diamond' ), array( 'Start with a setting', 'cat:solitaire-rings' ) ),
+					'Design your own earrings' => array( array( 'Start with a diamond', '/bespoke/?piece=earrings&start=diamond' ), array( 'Start with a setting', 'cat:studs-earrings' ) ),
+					'Design your own pendant'  => array( array( 'Start with a diamond', '/bespoke/?piece=necklace&start=diamond' ), array( 'Start with a setting', 'cat:pendants' ) ),
 				),
 				array(
-					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ) ),
+					'Shop diamonds by shape' => $shape( '', $shapes ),
+					'Shop by type'     => array( array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
 				),
 				array(
-					'Design your own'  => array( array( 'Start your design', '/bespoke/' ) ),
+					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Eternity bands', 'cat:eternity-bands' ) ),
 					'Diamond guides'   => array( array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Reading a grading report', '/diamond-grading-report-explained/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
 				),
-			), array( array( 'Stud earrings', 'cat:studs-earrings', array( 4996, 5910 ) ), array( 'Tennis bracelets', 'cat:tennis-bracelets', array( 5053, 4925 ) ) ) ),
+			), array( array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown', array( 5053 ) ), array( 'Shop diamonds', 'cat:diamonds', array( 4996, 5910 ) ) ) ),
 			array( 'Jewellery', '/shop/', array(
 				array(
-					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
-					'Earrings'         => array( array( 'All earrings', 'cat:earrings' ), array( 'Studs', 'cat:studs-earrings' ), array( 'Drops', 'cat:drop-earrings' ), array( 'Hoops', 'cat:hoops-earrings' ) ),
+					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Wedding bands', 'cat:wedding-bands' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
+					'Earrings'         => array( array( 'All earrings', 'cat:earrings' ), array( 'Studs', 'cat:studs-earrings' ), array( 'Halo', 'cat:halo-earrings' ), array( 'Drops', 'cat:drop-earrings' ), array( 'Hoops & huggies', 'cat:hoops-earrings' ) ),
 				),
 				array(
-					'Pendants & necklaces' => array( array( 'All pendants', 'cat:pendants' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Colour stone pendants', 'cat:color-stone-pendants' ), array( 'Necklaces', 'cat:necklaces' ), array( 'Chains', 'cat:chains' ) ),
-					'Bracelets & bangles'  => array( array( 'All bracelets', 'cat:bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Bangles', 'cat:bangles' ) ),
+					'Pendants & necklaces' => array( array( 'All pendants', 'cat:pendants' ), array( 'Solitaire pendants', 'cat:solitaire-pendants' ), array( 'Floral pendants', 'cat:floral-pendants' ), array( 'Hearts & symbols', 'cat:symbol-pendants' ), array( 'Necklaces', 'cat:necklaces' ), array( 'Chains', 'cat:chains' ) ),
+					'Bracelets & bangles'  => array( array( 'All bracelets', 'cat:bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Cuffs', 'cat:cuff-bracelets' ), array( 'Bangles', 'cat:bangles' ), array( '22K gold bangles', 'cat:22k-gold-bangles' ) ),
 				),
 				array(
 					'Collections'      => array( array( 'Heart', 'cat:heart' ), array( 'Tennis', 'cat:tennis' ), array( 'Pearl', 'cat:pearl' ), array( 'Hip-Hop', 'cat:hip-hop' ), array( 'For Him', 'cat:mens-collection' ) ),
@@ -93,13 +109,13 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Gemstone jewellery' => array( array( 'Gemstone rings', 'cat:color-stone-rings' ), array( 'Gemstone earrings', 'cat:color-stone-earrings' ), array( 'Gemstone pendants', 'cat:color-stone-pendants' ), array( 'Gemstone bracelets', 'cat:color-stone-bracelets' ) ),
 				),
 				array(
-					'Shop by stone'    => array( array( 'Sapphire', 's:sapphire', 'd:radial-gradient(circle at 35% 30%,#6E8FE0,#14307F)' ), array( 'Ruby', 's:ruby', 'd:radial-gradient(circle at 35% 30%,#EE6A7C,#8E0F26)' ), array( 'Garnet', 's:garnet', 'd:radial-gradient(circle at 35% 30%,#C2465A,#5A0B1B)' ), array( 'Tanzanite', 's:tanzanite', 'd:radial-gradient(circle at 35% 30%,#9A8BE6,#3B2C92)' ), array( 'Onyx', 's:onyx', 'd:radial-gradient(circle at 35% 30%,#6A6A6A,#0E0E0E)' ), array( 'Mother-of-pearl', 's:mother-of-pearl', 'd:radial-gradient(circle at 35% 30%,#FFFFFF,#D5D9D6)' ), array( 'Navratna', 's:navratna', 'd:conic-gradient(#C0263B,#E9B949,#2E8B57,#2F5FC4,#F1F1F1,#C0263B)' ) ),
+					'Shop by stone'    => array( array( 'Sapphire', 'shop?gemstone=sapphire', 'd:radial-gradient(circle at 35% 30%,#6E8FE0,#14307F)' ), array( 'Ruby', 'shop?gemstone=ruby', 'd:radial-gradient(circle at 35% 30%,#EE6A7C,#8E0F26)' ), array( 'Garnet', 'shop?gemstone=garnet', 'd:radial-gradient(circle at 35% 30%,#C2465A,#5A0B1B)' ), array( 'Tanzanite', 'shop?gemstone=tanzanite', 'd:radial-gradient(circle at 35% 30%,#9A8BE6,#3B2C92)' ), array( 'Onyx', 'shop?gemstone=onyx', 'd:radial-gradient(circle at 35% 30%,#6A6A6A,#0E0E0E)' ), array( 'Mother-of-pearl', 'shop?gemstone=mother-of-pearl', 'd:radial-gradient(circle at 35% 30%,#FFFFFF,#D5D9D6)' ), array( 'Navratna', 'shop?gemstone=navratna', 'd:conic-gradient(#C0263B,#E9B949,#2E8B57,#2F5FC4,#F1F1F1,#C0263B)' ) ),
 				),
 				array(
 					'Design your own'  => array( array( 'Start with a gemstone', '/bespoke/' ) ),
 					'Care'             => array( array( 'Caring for your jewellery', '/caring-for-diamond-jewellery/' ) ),
 				),
-			), array( array( 'Sapphire', 's:sapphire', array( 6023, 6018 ) ), array( 'Ruby', 's:ruby', array( 5130, 6025 ) ) ) ),
+			), array( array( 'Sapphire', 'shop?gemstone=sapphire', array( 6023, 6018 ) ), array( 'Ruby', 'shop?gemstone=ruby', array( 5130, 6025 ) ) ) ),
 			array( 'Gifts', 'cat:gift-items', array(
 				array(
 					'Gifts by budget'  => array( array( 'Under 3,000 AED', 'b:0-3000' ), array( '3,000 to 5,000 AED', 'b:3000-5000' ), array( '5,000 to 10,000 AED', 'b:5000-10000' ) ),
@@ -113,7 +129,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			), array( array( 'Heart jewellery', 'cat:heart', array( 5000, 4971 ) ), array( 'Gift items', 'cat:gift-items', array( 5003 ) ) ) ),
 			array( 'About', '/about-us/', array(
 				array(
-					'About us'         => array( array( 'Our story', '/about-us/' ), array( 'Contact us', '/contact-us/' ), array( 'Shop our Instagram', '/shop-our-instagram/' ), array( 'Leave a review', '/leave-a-review/' ) ),
+					'About us'         => array( array( 'Our story', '/about-us/' ), array( 'Contact us', '/contact-us/' ), array( 'Leave a review', '/leave-a-review/' ) ),
 				),
 				array(
 					'Services'         => array( array( 'Custom design', '/bespoke/' ), array( 'Repair & repurposing', '/bespoke/' ), array( 'Returns & repairs', '/products-returns/' ), array( 'Payment methods', '/payment-methods/' ), array( 'FAQs', '/faqs/' ), array( 'Terms & conditions', '/terms-conditions/' ) ),
@@ -166,7 +182,8 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			if ( ! empty( $p[1] ) ) {
 				list( $a, $v ) = explode( '=', $p[1], 2 );
 				$tax[] = array( 'taxonomy' => 'pa_' . $a, 'field' => 'slug', 'terms' => $v );
-				$url   = add_query_arg( 'filter_' . $a, $v, $url );
+				$new   = array( 'metal-colour' => 'gold', 'gold-purity' => 'karat', 'diamond-shape' => 'shape', 'diamond-origin' => 'diamond', 'gemstone' => 'stone' );
+				$url   = add_query_arg( function_exists( 'tjs_nf_on' ) && isset( $new[ $a ] ) ? 'tjs_' . $new[ $a ] : 'filter_' . $a, $v, $url );
 			}
 			$q['tax_query'] = $tax;
 		}
@@ -192,7 +209,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 		return isset( $s[ $k ] ) ? '<svg class="tjs-mm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $s[ $k ] . '</svg>' : '';
 	}
 	function tjs_mm_html() {
-		$h = get_transient( 'tjs_mm_html1' );
+		$h = get_transient( 'tjs_mm_html3' );
 		if ( is_string( $h ) && '' !== $h ) {
 			return $h;
 		}
@@ -243,18 +260,18 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				}
 			}
 			$has = '' !== $cols;
-			$h  .= '<li' . ( isset( $top[4] ) ? ' id="' . esc_attr( $top[4] ) . '"' : '' ) . ' class="menu-item tjs-mm-i tjs-mm-' . (int) $n . ( $has ? ' tjs-mm-has' : '' ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $top[0] ) . '</a>';
+			$h  .= '<li' . ( isset( $top[4] ) ? ' id="' . esc_attr( $top[4] ) . '"' : '' ) . ' class="menu-item tjs-mm-i tjs-mm-' . esc_attr( sanitize_title( $top[0] ) ) . ( $has ? ' tjs-mm-has' : '' ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $top[0] ) . '</a>';
 			if ( $has ) {
 				$h .= '<button type="button" class="tjs-mm-b" aria-expanded="false" aria-controls="tjsMm' . (int) $n . '" aria-label="' . esc_attr( 'Open the ' . $top[0] . ' menu' ) . '"></button><div class="tjs-mm" id="tjsMm' . (int) $n . '"><div class="tjs-mm-in"><div class="tjs-mm-cs">' . $cols . '</div>' . ( $pics ? '<div class="tjs-mm-ps">' . $pics . '</div>' : '' ) . '</div></div>';
 			}
 			$h .= '</li>';
 		}
-		set_transient( 'tjs_mm_html1', $h, 6 * HOUR_IN_SECONDS );
+		set_transient( 'tjs_mm_html3', $h, 6 * HOUR_IN_SECONDS );
 		return $h;
 	}
 	foreach ( array( 'save_post_product', 'woocommerce_update_product', 'edited_product_cat', 'created_product_cat', 'delete_product_cat' ) as $tjs_mm_k ) {
 		add_action( $tjs_mm_k, function () {
-			delete_transient( 'tjs_mm_html1' );
+			delete_transient( 'tjs_mm_html3' );
 		}, 99 );
 	}
 	function tjs_mm_off() {
@@ -310,16 +327,18 @@ html body header#masthead#masthead #primary-menu a.tjs-mm-p{display:block!import
 }
 @media (min-width:1280px){html body header#masthead#masthead #primary-menu{gap:clamp(18px,2.1vw,36px)!important}html body header#masthead#masthead #primary-menu>li>a{letter-spacing:.11em!important}}
 /* Scrolled, smaller computers: the search becomes a round button so the eight links fit */
-@media (min-width:1280px) and (max-width:1599px){
+@media (min-width:1280px){
 html body header#masthead#masthead.headroom--not-top{--tjs-sw:46px!important}
 html body header#masthead#masthead.headroom--not-top .header-top-content .menu-icon-wrapper .rt-search{justify-content:center!important;padding:0!important}
 html body header#masthead#masthead.headroom--not-top .header-top-content .menu-icon-wrapper .rt-search::after{display:none!important}
 }
 @media (min-width:1024px) and (max-width:1279px){
 html body header#masthead#masthead #primary-menu .tjs-mm-ps a+a{display:none!important}
-html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-7{display:none!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about,html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-gemstones{display:none!important}
 }
-@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-3,html body header#masthead#masthead #primary-menu>li.tjs-mm-5,html body header#masthead#masthead #primary-menu>li.tjs-mm-7{display:none!important}}
+@media (min-width:1280px){html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.05em!important}html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(12px,1.3vw,26px)!important}}
+@media (min-width:1280px) and (max-width:1439px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about{display:none!important}}
+@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-jewellery,html body header#masthead#masthead #primary-menu>li.tjs-mm-gemstones,html body header#masthead#masthead #primary-menu>li.tjs-mm-gifts,html body header#masthead#masthead #primary-menu>li.tjs-mm-about{display:none!important}}
 @media (prefers-reduced-motion:no-preference){#primary-menu>li.is-open>.tjs-mm>.tjs-mm-in{animation:tjsMmIn .22s ease}}
 @keyframes tjsMmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 TJSCSS
@@ -349,5 +368,16 @@ window.addEventListener('resize',function(){if(!wide())hide();});
 })();
 TJSJS
 		. '</script>';
+		if ( is_page( 'bespoke' ) && isset( $_GET['piece'] ) ) {
+			echo '<script id="tjs-bespoke-start">' . <<<'TJSJS'
+(function(){var q=new URLSearchParams(location.search),p=q.get('piece'),n={ring:'ring',earrings:'earrings',necklace:'pendant'}[p],s=q.get('start');if(!n)return;
+var T={diamond:'I would like to start with the diamond for my '+n+'.\nShape: \nCarat: \nNatural or lab-grown: ','her-band':"I would like a women's wedding band.\nGold colour: \nRing size: ",'his-band':"I would like a men's wedding band.\nGold colour: \nRing size: ",pair:'I would like a matching pair of wedding bands.\nGold colour: \nRing sizes: ',fit:'I would like a band to fit a ring I already have.\nAbout my ring: '};
+function fill(){var f=document.getElementById('forminator-module-5659');if(!f||f.getAttribute('data-tjs-start'))return;var a=f.querySelector('[name="select-1"]'),b=f.querySelector('[name="select-2"]'),t=f.querySelector('[name="textarea-1"]');if(!b||!t)return;f.setAttribute('data-tjs-start','1');
+[[a,'new'],[b,p]].forEach(function(x){if(!x[0]||x[0].value)return;x[0].value=x[1];if(window.jQuery)jQuery(x[0]).trigger('change');else x[0].dispatchEvent(new Event('change',{bubbles:true}));});
+if(!t.value&&T[s]){t.value=T[s];t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}}
+[0,600,1800,4000].forEach(function(d){setTimeout(fill,d);});window.addEventListener('load',function(){setTimeout(fill,300);});})();
+TJSJS
+			. '</script>';
+		}
 	}, 100010 );
 }
