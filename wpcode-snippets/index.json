@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 18:30:00",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 42000
+  "bytes": 44701
  },
  {
   "id": 5391,
@@ -736,9 +736,9 @@
    "everywhere"
   ],
   "priority": "20",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 17:00:00",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 93189
+  "bytes": 100608
  },
  {
   "id": 5658,
@@ -801,9 +801,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 18:00:00",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 27515
+  "bytes": 27688
  },
  {
   "id": 5676,
@@ -931,9 +931,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 18:00:00",
   "file": "6461-tjs-ux-fixes-2026-12-18.php",
-  "bytes": 6622
+  "bytes": 10873
  },
  {
   "id": 6462,
@@ -942,9 +942,9 @@
   "type": "php",
   "location": "everywhere",
   "priority": "10",
-  "modified": "2026-12-18",
+  "modified": "2026-12-24 17:30:00",
   "file": "6462-tjs-photo-sharpness-2026-12-18.php",
-  "bytes": 2292
+  "bytes": 2335
  },
  {
   "id": 6463,
@@ -1041,9 +1041,9 @@
   "type": "php",
   "location": "everywhere",
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 18:30:00",
   "file": "6528-tjs-contact-page-2026-12-24.php",
-  "bytes": 3394
+  "bytes": 3434
  },
  {
   "id": 6529,

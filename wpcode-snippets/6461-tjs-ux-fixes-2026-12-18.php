@@ -47,6 +47,31 @@ html body .tjs-metal-bar nav a{min-height:40px!important}
 /* 5 Shop cards: only the wishlist heart over the photo */
 html body .rtsb-product-img .rtsb-action-button-item.rtsb-cart,html body .rtsb-product-img .rtsb-action-button-item.rtsb-quick-view{display:none!important}
 }
+/* 24 Dec 2026, design review. Readable gold links and button (WCAG 4.5:1), lines of about 70 characters, taps of 24 px or more */
+html body .tjs-guide-links a{color:#7A5A1C!important;text-decoration:underline;text-underline-offset:3px}
+html body .tjs-bespoke .forminator-ui .forminator-button-submit{background-color:#0B574C!important;color:#fff!important}
+html body .tjs-bespoke .forminator-ui .forminator-button-submit:hover{background-color:#073F37!important}
+html body.single-product .woocommerce-Tabs-panel--description p,html body p[id^="tjs-faq-a"],html body .tjs-bespoke>p,html body .tjs-archive-heading .tjs-archive-intro{max-width:58ch}
+html body .tjs-archive-heading .tjs-archive-intro{margin-left:auto;margin-right:auto}
+html body .rtsb-product-content .rtsb-category-list a{position:relative}
+html body .rtsb-product-content .rtsb-category-list a::before{content:"";position:absolute;inset:-8px -4px}
+html body.single-product:not(.tjs-x):not(.tjs-y):not(.tjs-z) #tjsProductTrust .tjs-tool-button{min-height:32px!important}
+html body.single-product .tjs-quote .tjs-quote__guide,html body.single-product button.tjs-quote__guide{display:inline-flex;align-items:center;min-height:32px!important}
+html body.single-product .tjs-mobile-conversion .tjs-mobile-conversion__copy small{font-size:12px!important}
+html body .tjs-metal-bar nav a{font-size:12px!important}
+/* Price and order button stay in view on tablets and computers while the real button is off screen (phones already have this bar) */
+@media (min-width:721px){
+html.tjs-dbar body.single-product .tjs-mobile-conversion{position:fixed;z-index:9990;left:0;right:0;bottom:0;display:flex!important;align-items:center;justify-content:center;gap:28px;min-height:76px;padding:10px 96px;border-top:1px solid rgba(5,100,91,.2);background:#FFFCF5;box-shadow:0 -8px 30px rgba(5,58,54,.12);color:#173B38}
+html.tjs-dbar body.single-product.tjs-go-page .tjs-mobile-conversion:not(.tjs-go-bar){display:none!important}
+html.tjs-dbar .tjs-dbar-name{flex:0 1 560px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600;color:#173B38}
+html.tjs-dbar .tjs-mobile-conversion__copy small{display:block;color:#7A5A1C;font-weight:700;letter-spacing:.08em}
+html.tjs-dbar .tjs-mobile-conversion__copy strong{display:block;font-size:18px;line-height:1.3;color:#173B38;white-space:nowrap}
+html.tjs-dbar .tjs-mobile-conversion>a{display:inline-flex;align-items:center;justify-content:center;min-width:180px;min-height:50px;padding:0 26px;border-radius:999px;background:#F2C94C;color:#173C38!important;font-size:14px;font-weight:800;letter-spacing:.04em;text-decoration:none}
+html.tjs-dbar .tjs-mobile-conversion>a:hover{background:#E5B93A}
+html.tjs-dbar{scroll-padding-bottom:96px}
+html.tjs-dbar body.single-product{padding-bottom:76px!important}
+}
+@media (max-width:720px){.tjs-dbar-name{display:none}}
 TJSUXCSS
 	. '</style>';
 	echo '<script id="tjs-ux-cc-1218">' . <<<'TJSUXCC'
@@ -82,3 +107,21 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
 TJSUXJS
 	. '</script>';
 }, 99 );
+
+/* 24 Dec 2026, design review: the order bar on tablets and computers shows only while the page's own order button (or quote form) is off screen. */
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return;
+	}
+	echo '<script id="tjs-dbar-1224">' . <<<'TJSDBAR'
+(function(){
+if(!('IntersectionObserver' in window))return;
+function name(){var b=document.querySelector('.tjs-mobile-conversion[data-tjs-go]')||document.querySelector('.tjs-mobile-conversion'),h=document.querySelector('h1');if(!b||!h)return false;var n=b.querySelector('.tjs-dbar-name');if(!n){n=document.createElement('span');n.className='tjs-dbar-name';b.insertBefore(n,b.firstChild);}if(n.textContent!==h.textContent.trim())n.textContent=h.textContent.trim();return true;}
+function go(){var t=document.querySelector('form.cart .single_add_to_cart_button')||document.querySelector('#tjsQuote');if(!t||!name())return;
+new IntersectionObserver(function(e){name();document.documentElement.classList.toggle('tjs-dbar',!e[e.length-1].isIntersecting);},{rootMargin:'-80px 0px -76px 0px'}).observe(t);
+document.addEventListener('change',function(){setTimeout(name,150);});}
+if(document.readyState==='complete')setTimeout(go,300);else window.addEventListener('load',function(){setTimeout(go,300);},{once:true});
+})();
+TJSDBAR
+	. '</script>';
+}, 60 );

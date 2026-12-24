@@ -333,22 +333,27 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
 <?php
 /* 24 Dec 2026 (owner: purity, offers and seasons in a segmented carousel/hero; highlight Custom Design and Repair & Repurposing;
    take off "Deira"): the hero is one carousel with a segment per slide. Purity, Offers and Season come from tjs_cx_pages()
-   (snippet 5668); Offers returns by itself when its page is published again. */
+   (snippet 5668); Offers returns by itself when its page is published again.
+   Films (owner: "Change videos to what it matches"): Repair = jeweller polishing a ring 6531 (phone 6540), 22K = the store's own bracelet film 6532,
+   Season = wrapped gifts 6538 (phone 6539), New Year (26 Dec - 2 Jan) = gift wrapping 5691. 'po' / 'pm' = still shown until the film plays. */
 $tjs_bespoke = home_url( '/bespoke/' );
 $tjs_slides  = array(
 	array( 'tab' => 'Custom design', 'k' => 'Custom design', 'h' => 'Jewellery designed around you.', 'p' => 'Bring a photo, a sketch or just an idea. We design it with you in gold, silver and diamonds, then make it.', 'b' => array( 'Start your design', $tjs_bespoke ), 'b2' => array( 'Shop jewellery', home_url( '/shop/' ) ), 'd' => $tjs_hv['d'], 'm' => $tjs_hv['m'], 'cls' => 'full', 'small' => true ),
-	array( 'tab' => 'Repair & repurposing', 'k' => 'Repair & repurposing', 'h' => 'Give old jewellery a new life.', 'p' => 'We repair the pieces you love, and remake the ones you no longer wear into something you will.', 'b' => array( 'Repair or remake a piece', $tjs_bespoke ), 'b2' => array( 'Ask on WhatsApp', $wa ), 'd' => wp_get_attachment_url( 5690 ), 'm' => wp_get_attachment_url( 5690 ), 'cls' => 'side' ),
+	array( 'tab' => 'Repair & repurposing', 'k' => 'Repair & repurposing', 'h' => 'Give old jewellery a new life.', 'p' => 'We repair the pieces you love, and remake the ones you no longer wear into something you will.', 'b' => array( 'Repair or remake a piece', $tjs_bespoke ), 'b2' => array( 'Ask on WhatsApp', $wa ), 'd' => wp_get_attachment_url( 6531 ), 'm' => wp_get_attachment_url( 6540 ), 'po' => wp_get_attachment_url( 6534 ), 'pm' => wp_get_attachment_url( 6543 ), 'cls' => 'side' ),
 );
 $tjs_cxp = function_exists( 'tjs_cx_pages' ) ? tjs_cx_pages() : array();
 if ( isset( $tjs_cxp['purity'] ) ) {
-	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'img' => wp_get_attachment_url( 6307 ), 'cls' => 'side' );
+	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'd' => wp_get_attachment_url( 6532 ), 'm' => wp_get_attachment_url( 6532 ), 'po' => wp_get_attachment_url( 6535 ), 'cls' => 'side' );
 }
 if ( isset( $tjs_cxp['offers'] ) ) {
 	$tjs_slides[] = array( 'tab' => 'Offers', 'k' => 'Offers', 'h' => 'Jewellery on offer.', 'p' => $tjs_cxp['offers']['lead'], 'b' => array( 'See offers', $tjs_cxp['offers']['url'] ), 'd' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'm' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'cls' => 'side' );
 }
 if ( isset( $tjs_cxp['holiday'] ) ) {
 	$tjs_ny       = function_exists( 'tjs_cx_is_new_year' ) && tjs_cx_is_new_year();
-	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => tjs_cx_video_url( $tjs_cxp['holiday']['video'] ), 'm' => tjs_cx_video_url( $tjs_cxp['holiday']['video'] ), 'cls' => 'full' );
+	/* 24 Dec (owner's colleague: one heart or cross piece, the lowest priced, not the whole range): the slide shows one pendant, JOB-3764 (product 5003, photo 6603).
+	   If that product is ever unpublished, the wrapped-gifts film and the link to all gifts come back. */
+	$tjs_gift     = 'publish' === get_post_status( 5003 ) ? wp_get_attachment_url( 6603 ) : '';
+	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'img' => $tjs_gift ? $tjs_gift : '', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => $tjs_gift ? 'A diamond ribbon pendant in 18K white gold, with a soft cross shape. Delivery is free across the UAE.' : 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => $tjs_gift ? array( 'See the pendant', get_permalink( 5003 ) ) : array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => wp_get_attachment_url( $tjs_ny ? 5691 : 6538 ), 'm' => wp_get_attachment_url( $tjs_ny ? 5691 : 6539 ), 'po' => wp_get_attachment_url( $tjs_ny ? 6537 : 6541 ), 'pm' => wp_get_attachment_url( $tjs_ny ? 6537 : 6542 ), 'cls' => 'side' );
 }
 ?>
 <style id="tjs-hero-seg-css">
@@ -359,6 +364,7 @@ if ( isset( $tjs_cxp['holiday'] ) ) {
 .tjsh2 .hs-media{position:absolute;inset:0;overflow:hidden;background:#05302B 50% 50%/cover no-repeat}
 .tjsh2 .hs-slide.side .hs-media{left:46%}
 .tjsh2 .hs-media video,.tjsh2 .hs-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.tjsh2 .hs-media img{object-position:50% 56%}
 .tjsh2 .hs-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,38,34,.9) 0%,rgba(4,38,34,.62) 42%,rgba(4,38,34,.12) 100%),linear-gradient(0deg,rgba(4,38,34,.7),rgba(4,38,34,0) 34%)}
 .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(90deg,#05302B 0%,rgba(5,48,43,.35) 30%,rgba(5,48,43,0) 60%),linear-gradient(0deg,rgba(4,38,34,.75),rgba(4,38,34,0) 34%)}
 .tjsh2 .hero.hs .hs-slide>.w{display:block;position:relative;z-index:1;width:100%}
@@ -374,28 +380,33 @@ html body .tjsh2 .hs-seg button{position:relative;flex:1 1 0;min-width:0;min-hei
 .tjsh2 .hs-seg button i{width:0;background:#F2C84B}
 html body .tjsh2 .hs-seg button[aria-selected=true]{color:#FFF9EA!important}
 .tjsh2 .hs-seg button[aria-selected=true] i{width:100%}
-.tjsh2 .hs.auto .hs-seg button[aria-selected=true] i{animation:tjsHs 8s linear both}
+.tjsh2 .hs.auto .hs-seg button[aria-selected=true] i{animation:tjsHs 4s linear both}
 .tjsh2 .hs-seg button:focus-visible{outline:2px solid #F2C84B!important;outline-offset:4px}
 @keyframes tjsHs{from{width:0}to{width:100%}}
 @media (max-width:767px){
 .tjsh2 .hs-slide{align-items:flex-end;min-height:clamp(520px,78svh,660px);padding:120px 0 104px}
 .tjsh2 .hs-slide.side .hs-media{left:0;bottom:30%}
+.tjsh2 .hs-slide.side .hs-media img{inset:-32% 0 auto;height:140%}
 .tjsh2 .hs-media::after{background:linear-gradient(0deg,rgba(4,38,34,.95) 0%,rgba(4,38,34,.74) 48%,rgba(4,38,34,.2) 100%)}
 .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(0deg,#05302B 0%,rgba(5,48,43,.75) 35%,rgba(5,48,43,.05) 80%)}
 .tjsh2 .hero.hs .side .hv-copy{max-width:none}
 .tjsh2 .hero.hs .hs-h{font-size:36px;margin-bottom:12px}
 .tjsh2 .hero.hs .lead{margin-bottom:18px}
 .tjsh2 .hs-seg .w{gap:6px;padding-bottom:14px}
-html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;font-size:11px;letter-spacing:0;min-height:48px;padding-top:10px}
+html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;font-size:12px;letter-spacing:0;min-height:48px;padding-top:10px}
 }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.tjsh2 .hero.hs h2.hs-h{background:linear-gradient(100deg,#FFFDF6 20%,#F8E29A 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}}
+.tjsh2 .xl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+html body .tjsh2 .xl a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border:1px solid #0B574C;border-radius:999px;background:#FFFDF8;color:#0B4A41!important;font-size:15px;font-weight:600;text-decoration:none}
+html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
+@media (max-width:767px){.tjsh2 .xl{gap:8px}html body .tjsh2 .xl a{flex:1 1 100%;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){.tjsh2 .hs-slide,.tjsh2 .hs-slide.on{transition:none}.tjsh2 .hs-seg button i{animation:none!important}}
 </style>
 <section class="hero hero-v hs" data-tjs-hs aria-roledescription="carousel" aria-label="Our services and collections">
 <div class="hs-track">
 <?php foreach ( $tjs_slides as $i => $s ) : $tag = 0 === $i ? 'h1' : 'h2'; ?>
 <div class="hs-slide <?php echo esc_attr( $s['cls'] . ( 0 === $i ? ' on' : '' ) ); ?>" id="tjsHs<?php echo (int) $i; ?>" role="tabpanel" aria-labelledby="tjsHsT<?php echo (int) $i; ?>"<?php echo $i ? ' inert' : ''; ?>>
-<div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"></video><?php endif; ?></div>
+<div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"<?php if ( ! empty( $s['po'] ) ) : ?> data-p="<?php echo esc_url( $s['po'] ); ?>" data-pm="<?php echo esc_url( isset( $s['pm'] ) ? $s['pm'] : $s['po'] ); ?>"<?php endif; ?>></video><?php endif; ?></div>
 <div class="w"><div class="hv-copy">
 <p class="eyebrow"><?php echo esc_html( $s['k'] ); ?></p>
 <<?php echo $tag; // phpcs:ignore ?> class="serif hs-h"><?php echo esc_html( $s['h'] ); ?></<?php echo $tag; // phpcs:ignore ?>>
@@ -412,13 +423,14 @@ html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;fon
 <style>.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pd'] ); ?>)}@media (max-width:767px){.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pm'] ); ?>)}}</style>
 <script>(function(){var s=document.querySelector('[data-tjs-hs]');if(!s)return;
 var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySelectorAll('[role=tab]')),b=s.querySelector('.hv-btn'),cur=0,timer=0,seen=true,ready=false,paused=false,auto=true;
-var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;
+var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still||window.innerWidth<768)auto=false;var hov=false;
 function vid(i){return P[i].querySelector('video');}
-function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
-function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused;s.classList.remove('auto');if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},8000);}}
+function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&!v.poster&&v.getAttribute('data-p'))v.poster=v.getAttribute(window.innerWidth<768?'data-pm':'data-p');if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
+function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!hov;s.classList.remove('auto');if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},4000);}}
 function show(i,focus){cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
 function user(i,focus){auto=false;show((i+P.length)%P.length,focus);}
 T.forEach(function(t,i){t.addEventListener('click',function(){user(i);});t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')user(i+1,true);else if(k==='ArrowLeft')user(i-1,true);else return;e.preventDefault();});});
+s.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=true;tick();}});s.addEventListener('pointerleave',function(e){if(hov){hov=false;tick();}});
 s.addEventListener('focusin',function(e){if(e.target!==b&&auto){auto=false;tick();}});
 var x0=null,y0=0;s.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
 s.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(y)*1.4)user(cur+(d<0?1:-1));},{passive:true});
@@ -434,6 +446,8 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 <a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
 <?php endforeach; ?>
 </div>
+<?php /* 24 Dec 2026 (UX): the carousel must not be the only way to these pages. */ ?>
+<nav class="xl" aria-label="More to explore"><?php foreach ( $tjs_slides as $xi => $x ) : if ( ! $xi ) { continue; } ?><a href="<?php echo esc_url( $x['b'][1] ); ?>"><?php echo esc_html( 'The season' === $x['tab'] ? 'Gifts for the season' : ( 'New Year' === $x['tab'] ? 'New Year gifts' : $x['tab'] ) ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav>
 </div></section>
 <?php endif; ?>
 

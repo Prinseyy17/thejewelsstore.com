@@ -252,14 +252,16 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 		return $md >= '1226' || $md <= '0102';
 	}
 
+	/* 24 Dec 2026: the page videos match the homepage slides: 22K bracelet 6532, wrapped gifts 6539, gift wrapping 5691 (New Year). */
 	function tjs_cx_pages() {
 		$pages = array(
-			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 6532, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
-			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Gifts for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
+			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 6539, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Gifts for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
 		if ( tjs_cx_is_new_year() ) {
 			$pages['holiday']['eyebrow'] = 'New Year';
+			$pages['holiday']['video']   = 5691;
 			$pages['holiday']['tile']    = 'Gifts for the New Year';
 		}
 		/* 24 Dec 2026 (owner: "Offers Page take off for now as we don't have any"): page 5670 is a draft. Publish it again to bring Offers back. */

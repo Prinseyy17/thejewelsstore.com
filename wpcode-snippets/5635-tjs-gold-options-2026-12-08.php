@@ -270,6 +270,20 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		return 'TJS-' . (int) $pid . '-' . strtoupper( base_convert( (string) $h, 10, 36 ) );
 	}
 
+	/* 24 Dec: the bag shows the real photo of the chosen gold colour when the design has one (alt text ", in white gold" etc.). */
+	add_filter( 'woocommerce_cart_item_thumbnail', function ( $html, $item ) {
+		if ( empty( $item['tjs_go']['metal'] ) || empty( $item['data'] ) || ! is_object( $item['data'] ) ) {
+			return $html;
+		}
+		$end = ', in ' . $item['tjs_go']['metal'] . ' gold';
+		foreach ( $item['data']->get_gallery_image_ids() as $id ) {
+			if ( false !== stripos( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ), $end ) ) {
+				return wp_get_attachment_image( $id, 'woocommerce_thumbnail' );
+			}
+		}
+		return $html;
+	}, 20, 2 );
+
 	/* Link from a bag line back to the product page with its choices; adding again replaces that line. */
 	function tjs_go_edit_url( $item ) {
 		$s    = $item['tjs_go'];
@@ -1022,30 +1036,75 @@ window.addEventListener('load',upd);[1600,3200].forEach(function(t){setTimeout(u
 (function(){
 var box=document.getElementById('tjsGo'),form=box&&box.closest('form');if(!box||!form||!window.tjsTint)return;
 var D;try{D=JSON.parse(box.getAttribute('data-tjs-go'));}catch(e){return;}
-var def=D.def||{};if(def.metal!=='yellow'&&def.metal!=='rose')return;
+var def=D.def||{},canTint=def.metal==='yellow'||def.metal==='rose';
 var wrap=document.querySelector('.rtwpvg-slider-wrapper');if(!wrap)return;
 var items=[];/* one per photo: its slide and thumbnail images, originals, and the analysed photo once loaded */
 [].forEach.call(document.querySelectorAll('.rtwpvg-slider .rtwpvg-gallery-image'),function(s){var m=s.className.match(/rtwpvg-gallery-image-id-(\d+)/),im=s.querySelector('img');if(!m||!im)return;
  var th=document.querySelector('.rtwpvg-thumbnail-image-'+m[1]+' img'),full=im.getAttribute('data-large_image')||im.getAttribute('data-src')||im.src;
  if(items.some(function(x){return x.id===m[1];})){items.filter(function(x){return x.id===m[1];})[0].imgs.push(im);return;}
- items.push({id:m[1],full:full,imgs:[im],thumb:th,prep:null,urls:{}});});
-if(!items.length)return;
+ var alt=im.getAttribute('alt')||'',c=alt.match(/, in (yellow|white|rose) gold/i),w=alt.match(/, with ([a-z ]+)/i);
+ items.push({id:m[1],full:full,imgs:[im],thumb:th,prep:null,urls:{},slide:s,col:c?c[1].toLowerCase():def.metal,stone:w?w[1].trim():'',side:/side|back/i.test(alt),scene:/, (worn|styled|camera photo)\b/i.test(alt),tinted:false});});
+/* 24 Dec (owner: "if there is a color of that design that we have ... that should be the one showing"): a photo whose alt text says ", in white gold" (or yellow / rose)
+ * is a real photo of that colour. Choosing the colour shows it, untouched; the computer tint is only for colours the design has not been photographed in.
+ * Photos described as ", worn ...", ", styled ..." or ", camera photo" are never tinted (skin, stone and brass look like gold to it): the plain studio photo shows the preview. */
+if(!items.length||(!canTint&&!items.some(function(x){return x.col!==def.metal;})))return;
 items.forEach(function(it){it.imgs.concat(it.thumb?[it.thumb]:[]).forEach(function(i){i._o={src:i.getAttribute('src'),srcset:i.getAttribute('srcset'),large:i.getAttribute('data-large_image')};});});
 var tag=document.createElement('span');tag.className='tjs-tint-tag';tag.textContent='Colour preview';tag.hidden=true;wrap.appendChild(tag);
 var st=document.createElement('style');st.textContent='.rtwpvg-slider-wrapper{position:relative}.tjs-tint-tag{position:absolute;left:14px;top:14px;z-index:5;padding:5px 11px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid #e3d6bf;color:#5b4a2e;font-size:12px;font-weight:600;letter-spacing:.02em;pointer-events:none}';document.head.appendChild(st);
 var val=function(n,d){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:d;};
 var load=function(it){if(it.prep)return Promise.resolve(it.prep);return new Promise(function(res,rej){var im=new Image();im.onload=function(){try{it.prep=tjsTintPrep(im);res(it.prep);}catch(e){rej(e);}};im.onerror=rej;im.src=it.full;});};
 var blob=function(cv){return new Promise(function(res){cv.toBlob(function(b){res(URL.createObjectURL(b));},'image/jpeg',.9);});};
-var set=function(it,u){it.imgs.forEach(function(i){if(u){i.removeAttribute('srcset');i.setAttribute('src',u);i.setAttribute('data-large_image',u);}else{i.setAttribute('src',i._o.src);if(i._o.srcset)i.setAttribute('srcset',i._o.srcset);if(i._o.large)i.setAttribute('data-large_image',i._o.large);}});
+var set=function(it,u){it.tinted=!!u;it.imgs.forEach(function(i){if(u){i.removeAttribute('srcset');i.setAttribute('src',u);i.setAttribute('data-large_image',u);}else{i.setAttribute('src',i._o.src);if(i._o.srcset)i.setAttribute('srcset',i._o.srcset);if(i._o.large)i.setAttribute('data-large_image',i._o.large);}});
  if(it.thumb){if(u){it.thumb.removeAttribute('srcset');it.thumb.setAttribute('src',u);}else{it.thumb.setAttribute('src',it.thumb._o.src);if(it.thumb._o.srcset)it.thumb.setAttribute('srcset',it.thumb._o.srcset);}}};
-var turn=0;
-function go(){var m=val('tjs_go_metal',def.metal),k=+val('tjs_go_karat',def.karat||18),me=++turn,key=m+k;
- if(m===def.metal&&k===+(def.karat||18)){items.forEach(function(it){set(it,null);});tag.hidden=true;return;}
- items.reduce(function(p,it){return p.then(function(){if(me!==turn)return;if(it.urls[key]){set(it,it.urls[key]);return;}
-  return load(it).then(function(pr){if(me!==turn)return;return blob(tjsTint(pr,m,k)).then(function(u){it.urls[key]=u;if(me===turn)set(it,u);});});});},Promise.resolve())
- .then(function(){if(me===turn)tag.hidden=false;}).catch(function(){items.forEach(function(it){set(it,null);});tag.hidden=true;});}
+var turn=0,sld=document.querySelector('.rtwpvg-slider');
+function cur(){var e=sld&&sld.querySelector('.swiper-slide-active');return items.filter(function(x){return x.slide===e;})[0]||items[0];}
+function label(){var m=val('tjs_go_metal',def.metal),it=cur(),x='';
+ if(it.tinted)x='Colour preview';else if(it.col!==m)x='Photo: '+it.col+' gold';else if(m!==def.metal)x='Real photo: '+m+' gold';
+ if(x&&it.stone&&!it.tinted)x+=', with '+it.stone;tag.textContent=x;tag.hidden=!x;}
+function show(c,fx){var now=cur();if(now.col===c&&!(fx&&now.scene))return;var L=items.filter(function(x){return x.col===c&&!(fx&&x.scene);}),to=L.filter(function(x){return x.side===now.side;})[0]||L[0];if(!to||!sld)return;
+ var n=[].indexOf.call(sld.querySelectorAll('.swiper-slide'),to.slide);if(sld.swiper&&n>-1)sld.swiper.slideTo(n);}
+function hook(){if(sld&&sld.swiper&&!sld._tjsC){sld._tjsC=1;sld.swiper.on('slideChangeTransitionEnd',label);}}
+function go(){hook();var m=val('tjs_go_metal',def.metal),k=+val('tjs_go_karat',def.karat||18),me=++turn,key=m+k,real=items.some(function(x){return x.col===m;});
+ if((m===def.metal&&k===+(def.karat||18))||(m!==def.metal&&real)||!canTint){var pv=cur().tinted;items.forEach(function(it){set(it,null);});if(pv&&m===def.metal&&items[0].scene&&sld&&sld.swiper)sld.swiper.slideTo(0);show(real?m:def.metal);label();return;}
+ var T=items.filter(function(x){return x.col===def.metal&&!x.scene;});items.forEach(function(it){if(T.indexOf(it)<0)set(it,null);});show(def.metal,T.length>0);
+ T.reduce(function(p,it){return p.then(function(){if(me!==turn)return;if(it.urls[key]){set(it,it.urls[key]);label();return;}
+  return load(it).then(function(pr){if(me!==turn)return;return blob(tjsTint(pr,m,k)).then(function(u){it.urls[key]=u;if(me===turn){set(it,u);label();}});});});},Promise.resolve())
+ .then(function(){if(me===turn)label();}).catch(function(){items.forEach(function(it){set(it,null);});label();});}
+window.addEventListener('load',function(){setTimeout(hook,600);});
 form.addEventListener('change',function(e){if(e.target&&(e.target.name==='tjs_go_metal'||e.target.name==='tjs_go_karat'))go();});
 if(val('tjs_go_metal',def.metal)!==def.metal||+val('tjs_go_karat',def.karat||18)!==+(def.karat||18))window.addEventListener('load',go);
+})();
+</script>
+		<?php
+	}, 31 );
+
+	/* 24 Dec: Price on request pieces photographed in more than one gold colour get colour buttons above the quote button; they show the real photo and fill in the quote form. */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+		?>
+<script id="tjs-real-colour-js">
+(function(){
+if(document.getElementById('tjsGo'))return;var sel=document.querySelector('select[name="colour"]'),sld=document.querySelector('.rtwpvg-slider'),h=document.querySelector('h1.product_title, .product_title, h1');if(!sel||!sld||!h)return;
+var dm=(h.textContent.match(/\b(yellow|white|rose)\b/i)||['',''])[1].toLowerCase();if(!dm)return;
+var S=[].map.call(sld.querySelectorAll('.rtwpvg-gallery-image'),function(s){var i=s.querySelector('img'),a=(i&&i.getAttribute('alt'))||'',c=a.match(/, in (yellow|white|rose) gold/i),w=a.match(/, with ([a-z ]+)/i);return {s:s,col:c?c[1].toLowerCase():dm,stone:w?w[1].trim():''};});
+var C=['yellow','white','rose'].filter(function(c){return S.some(function(x){return x.col===c;});});if(C.length<2)return;
+var st=document.createElement('style');st.textContent='.tjs-rc{margin:16px 0 18px}.tjs-rc p{margin:0 0 8px;font-size:15px;color:#3d3324}.tjs-rc div{display:flex;gap:12px;flex-wrap:wrap}.tjs-rc button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:6px 16px 6px 8px;border:1px solid #d9ccb2;border-radius:999px;background:#fffdf8;color:#1b3a37;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.tjs-rc button:hover{background:#fffdf8;color:#1b3a37;border-color:#0b665a}.tjs-rc button[aria-pressed=true]{border-color:#0b665a;box-shadow:0 0 0 1px #0b665a}.tjs-rc button:focus-visible{outline:2px solid #0b665a;outline-offset:3px}.tjs-rc i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.tjs-rc .yellow i{background:linear-gradient(135deg,#f6dc8b,#d2a63f)}.tjs-rc .white i{background:linear-gradient(135deg,#fbfbfa,#c9ccce)}.tjs-rc .rose i{background:linear-gradient(135deg,#f6cfbd,#d3917a)}.rtwpvg-slider-wrapper{position:relative}.tjs-tint-tag{position:absolute;left:14px;top:14px;z-index:5;padding:5px 11px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid #e3d6bf;color:#5b4a2e;font-size:12px;font-weight:600;letter-spacing:.02em;pointer-events:none}.tjs-tint-tag[hidden]{display:none}';document.head.appendChild(st);
+var N={yellow:'Yellow gold',white:'White gold',rose:'Rose gold'},box=document.createElement('div');box.className='tjs-rc';box.setAttribute('role','group');box.setAttribute('aria-label','Gold colour');
+box.innerHTML='<p><b>Gold colour:</b> <span aria-live="polite"></span></p><div>'+C.map(function(c){return '<button type="button" class="'+c+'" data-c="'+c+'"><i aria-hidden="true"></i>'+N[c]+'</button>';}).join('')+'</div>';
+var after=document.querySelector('.woocommerce-product-details__short-description')||document.querySelector('.summary .price, p.price')||h;after.parentNode.insertBefore(box,after.nextSibling);
+var tag=document.createElement('span');tag.className='tjs-tint-tag';tag.hidden=true;(document.querySelector('.rtwpvg-slider-wrapper')||sld).appendChild(tag);
+var pick=dm;
+function label(){var e=sld.querySelector('.swiper-slide-active'),x=S.filter(function(y){return y.s===e;})[0]||S[0],t='';if(x.col!==pick||pick!==dm)t=(x.col===pick?'Real photo: ':'Photo: ')+x.col+' gold';if(t&&x.stone)t+=', with '+x.stone;tag.textContent=t;tag.hidden=!t;}
+function mark(){box.querySelector('span').textContent=N[pick];[].forEach.call(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===pick?'true':'false');});}
+function hook(){if(sld.swiper&&!sld._tjsC){sld._tjsC=1;sld.swiper.on('slideChangeTransitionEnd',label);}}
+function go(c,fill){hook();pick=c;mark();var a=sld.querySelector('.swiper-slide-active'),cu=S.filter(function(x){return x.s===a;})[0],to=S.filter(function(x){return x.col===c;})[0];
+ if(to&&(!cu||cu.col!==c)&&sld.swiper)sld.swiper.slideTo([].indexOf.call(sld.querySelectorAll('.swiper-slide'),to.s));
+ if(fill&&[].some.call(sel.options,function(o){return o.value===N[c];}))sel.value=N[c];label();}
+box.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.getAttribute('data-c'),true);});
+sel.addEventListener('change',function(){var c=(sel.value.match(/^(yellow|white|rose)/i)||[''])[0].toLowerCase()||dm;if(C.indexOf(c)>-1)go(c,false);});
+mark();window.addEventListener('load',function(){setTimeout(hook,600);});
 })();
 </script>
 		<?php
@@ -1067,7 +1126,7 @@ var NAMES={yellow:'yellow',white:'white',rose:'rose'};
 var re=new RegExp('\\b(?:(\\d{1,2})K\\s+)?('+dm+')(\\s+gold)\\b','gi');
 var nodes=[];
 [].forEach.call(document.querySelectorAll('.woocommerce-product-details__short-description, .woocommerce-Tabs-panel--description'),function(root){
- var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){re.lastIndex=0;if(re.test(n.nodeValue))nodes.push({n:n,o:n.nodeValue});}});
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);var n;while((n=w.nextNode())){re.lastIndex=0;if(re.test(n.nodeValue)&&!/shown in/i.test(n.nodeValue))nodes.push({n:n,o:n.nodeValue});}});
 if(!nodes.length)return;
 var val=function(n,d){var i=form.querySelector('input[name="'+n+'"]:checked');return i?i.value:d;};
 function cap(src,word){return src.charAt(0)===src.charAt(0).toUpperCase()?word.charAt(0).toUpperCase()+word.slice(1):word;}

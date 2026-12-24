@@ -25,7 +25,7 @@ body.page-id-28 footer li:has(>a[href^="tel:"]),body.page-id-28 .offcanvas-info 
 </style><section class="tjs-ct"><h1>Contact us</h1><p class="ld">Call or message us about a piece, a custom design or a repair.</p>'
 			. '<a class="ph" href="tel:+' . $tel . '">' . esc_html( $n ) . '</a>'
 			. '<div class="bt"><a class="p" href="https://wa.me/' . $tel . '" target="_blank" rel="noopener">Chat on WhatsApp</a><a href="tel:+' . $tel . '">Call us</a></div>'
-			. '<dl><div><dt>Visit us</dt><dd>Gold Souq, Al Ras, Deira, Dubai<br><a href="https://www.google.com/maps/search/?api=1&amp;query=' . rawurlencode( 'Gold Souk, Al Ras, Deira, Dubai' ) . '" target="_blank" rel="noopener">Get directions</a></dd></div>'
+			. '<dl><div><dt>Visit us</dt><dd><strong>By appointment only</strong><br>Gold Souq, Al Ras, Deira, Dubai<br><a href="https://www.google.com/maps/search/?api=1&amp;query=' . rawurlencode( 'Gold Souk, Al Ras, Deira, Dubai' ) . '" target="_blank" rel="noopener">Get directions</a></dd></div>'
 			. '<div><dt>Opening hours</dt><dd>Monday to Friday<br>11:00 to 20:00</dd></div></dl>'
 			. '<p class="lic">Operated by RAYD TRADING L.L.C. Dubai trade licence no. 659500</p></section>';
 	}
