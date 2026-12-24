@@ -12,10 +12,7 @@
  *  7 Headings and labels: one main heading per page (any extra H1 is announced as a level-2 heading), the menu's
  *    "Contact Info" is no longer a heading, and the budget box on product pages has a label.
  */
-if ( is_admin() ) {
-	return;
-}
-
+/* 24 Dec 2026: no top-level return here. WPCode joins every snippet into one run, so a return stops all the snippets after it. */
 add_action( 'wp_head', function () {
 	if ( is_front_page() ) {
 		$pm = wp_get_attachment_url( 5656 );
