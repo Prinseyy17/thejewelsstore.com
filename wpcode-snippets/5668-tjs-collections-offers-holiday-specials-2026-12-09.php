@@ -256,14 +256,26 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 		$pages = array(
 			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 5690, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
-			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Special prices on chosen pieces for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
+			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 5667, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Gifts for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
 		if ( tjs_cx_is_new_year() ) {
 			$pages['holiday']['eyebrow'] = 'New Year';
 			$pages['holiday']['tile']    = 'Gifts for the New Year';
 		}
+		/* 24 Dec 2026 (owner: "Offers Page take off for now as we don't have any"): page 5670 is a draft. Publish it again to bring Offers back. */
+		if ( 'publish' !== get_post_status( 5670 ) ) {
+			unset( $pages['offers'] );
+		}
 		return $pages;
 	}
+
+	/* While Offers is off, old links to it open the shop. */
+	add_action( 'template_redirect', function () {
+		if ( is_404() && 'offers' === trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ) ) {
+			wp_safe_redirect( home_url( '/shop/' ), 302 );
+			exit;
+		}
+	}, 1 );
 
 	function tjs_cx_video_url( $id ) {
 		$u = wp_get_attachment_url( $id );

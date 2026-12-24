@@ -99,9 +99,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-19 16:16:06",
+  "modified": "2026-12-24",
   "file": "5079-tjs-homepage-asset-cleanup.php",
-  "bytes": 6474
+  "bytes": 6386
  },
  {
   "id": 5144,
@@ -164,9 +164,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-22 18:30:00",
+  "modified": "2026-12-24",
   "file": "5237-tjs-two-track-retail-funnel-2026-11-02.php",
-  "bytes": 52666
+  "bytes": 52445
  },
  {
   "id": 5243,
@@ -437,9 +437,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-08",
+  "modified": "2026-12-24",
   "file": "5384-tjs-gold-quote-2026-11-18.php",
-  "bytes": 19090
+  "bytes": 20491
  },
  {
   "id": 5386,
@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-22 19:00:00",
+  "modified": "2026-12-24",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 33216
+  "bytes": 42000
  },
  {
   "id": 5391,
@@ -502,9 +502,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-23 10:39:55",
+  "modified": "2026-12-24",
   "file": "5415-tjs-product-specifications-2026-11-23.php",
-  "bytes": 7505
+  "bytes": 8106
  },
  {
   "id": 5437,
@@ -736,9 +736,9 @@
    "everywhere"
   ],
   "priority": "20",
-  "modified": "2026-12-22 18:30:00",
+  "modified": "2026-12-24",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 91454
+  "bytes": 93189
  },
  {
   "id": 5658,
@@ -801,9 +801,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-22",
+  "modified": "2026-12-24",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 26970
+  "bytes": 27515
  },
  {
   "id": 5676,
@@ -840,9 +840,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-14",
+  "modified": "2026-12-24",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
-  "bytes": 60618
+  "bytes": 60337
  },
  {
   "id": 5890,
@@ -1033,5 +1033,27 @@
   "modified": "2026-12-22",
   "file": "6516-tjs-customer-reviews-2026-12-22.php",
   "bytes": 12799
+ },
+ {
+  "id": 6528,
+  "title": "TJS Contact page — 2026-12-24",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-24",
+  "file": "6528-tjs-contact-page-2026-12-24.php",
+  "bytes": 3394
+ },
+ {
+  "id": 6529,
+  "title": "TJS Photo zoom — 2026-12-24",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-24",
+  "file": "6529-tjs-photo-zoom-2026-12-24.php",
+  "bytes": 7755
  }
 ]

@@ -76,38 +76,34 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		}, $html, 1 );
 	} );
 
-	/* ---------- 1b. Sale policy (16 Dec, owner: "Yes, with faulty rule"). Same words on product pages, bag, checkout, the
-	   Returns page, FAQ, Terms and the footer: change them together. ---------- */
+	/* ---------- 1b. Sale policy (16 Dec; 24 Dec, owner: "Put this in T's&C's Page only"). The box shows on the Terms page only, which
+	   checkout asks customers to agree to. The Returns page keeps the policy because Merchant Center links to it. ---------- */
 	function tjs_sale_policy_text() {
 		return 'After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply.';
 	}
 	function tjs_sale_policy_html() {
 		return '<p class="tjs-making tjs-sale-policy"><b>All sales are final</b><span>' . esc_html( tjs_sale_policy_text() ) . ' <a href="' . esc_url( home_url( '/products-returns/' ) ) . '">Returns &amp; repairs</a></span></p>';
 	}
-	add_action( 'woocommerce_after_add_to_cart_form', function () {
-		echo tjs_sale_policy_html();
-	}, 21 );
-	add_action( 'woocommerce_proceed_to_checkout', function () {
-		echo tjs_sale_policy_html();
-	}, 5 );
-	/* Order emails to the customer that confirm a sale. Not on refund, cancelled or failed emails, nor orders from before the policy. */
-	add_action( 'woocommerce_email_after_order_table', function ( $order, $to_admin, $plain, $email = null ) {
-		$ids = array( 'customer_on_hold_order', 'customer_processing_order', 'customer_completed_order', 'customer_invoice' );
-		if ( $to_admin || ! is_a( $order, 'WC_Order' ) || ! is_object( $email ) || ! in_array( $email->id, $ids, true ) ) {
-			return;
+	add_filter( 'elementor/frontend/the_content', function ( $html ) {
+		$say = 'All sales are final. ' . tjs_sale_policy_text();
+		if ( is_page( 2057 ) ) {
+			return preg_replace_callback( '#(<h2\b[^>]*>\s*SALES, REPAIRS AND RE-PURPOSING\s*</h2>\s*)(<p\b[^>]*>)\s*•\s*' . preg_quote( $say, '#' ) . '\s*(?:<br\s*/?>\s*)*#u', function ( $m ) {
+				return $m[1] . tjs_sale_policy_html() . $m[2];
+			}, $html, 1 ) ?? $html;
 		}
-		$made = $order->get_date_created();
-		if ( $made && $made->date( 'Y-m-d' ) < '2026-12-16' ) {
-			return;
+		if ( is_page( 'faqs' ) ) {
+			return preg_replace( '#' . preg_quote( $say, '#' ) . '\s*See our Returns (?:&amp;|&) Repairs page for the next steps\.#u', 'Please see our <a href="' . esc_url( home_url( '/terms-conditions/' ) ) . '">Terms &amp; Conditions</a>.', $html ) ?? $html;
 		}
-		$link = home_url( '/products-returns/' );
-		if ( $plain ) {
-			echo "\nAll sales are final. " . esc_html( tjs_sale_policy_text() ) . "\nReturns & repairs: " . esc_url_raw( $link ) . "\n\n";
-			return;
-		}
-		echo '<div style="margin:0 0 24px;padding:14px 18px;background:#FFF9EE;border:1px solid #ECE3D2;border-radius:12px;color:#173B38"><p style="margin:0 0 6px"><strong>All sales are final</strong></p><p style="margin:0">'
-			. esc_html( tjs_sale_policy_text() ) . ' <a href="' . esc_url( $link ) . '" style="color:#0B5A4F;text-decoration:underline">Returns &amp; repairs</a></p></div>';
-	}, 15, 4 );
+		return $html;
+	}, 40 );
+	/* The footer line and the product tab hold only this notice. */
+	add_filter( 'elementor/widget/render_content', function ( $html ) {
+		return false === strpos( $html, 'tjs-footer-policy' ) ? $html : ( preg_replace( '#<p class="tjs-footer-policy">.*?</p>#s', '', $html ) ?? $html );
+	}, 20 );
+	add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
+		unset( $tabs['custom_tab_1'] );
+		return $tabs;
+	}, 9999 );
 	/* The old Money-back Guarantee page is a draft now; its address leads to the Returns page. */
 	add_action( 'template_redirect', function () {
 		$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
@@ -138,7 +134,6 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 			array( 'clock', 'Made in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
 			array( 'truck', 'Free UAE delivery', 'Tracked and carefully packed.' ),
 			array( 'lock', 'Secure payment', ( tjs_tabby_on() ? 'Card, Tabby or bank transfer.' : 'Card or bank transfer.' ) . ' Nothing is submitted until you press Place order.' ),
-			array( 'return', 'All sales are final', tjs_sale_policy_text() ),
 		);
 		echo '<ul class="tjs-co-trust">';
 		foreach ( $l as $x ) {

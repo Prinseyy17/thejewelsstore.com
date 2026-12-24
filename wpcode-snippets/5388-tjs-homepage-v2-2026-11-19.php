@@ -168,6 +168,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 	);
 	$trust = array(
 		array( 'DEIRA, DUBAI', '210, Al Ahmadiya Building, Al Ras, Deira.' ),
+		array( 'CERTIFIED DIAMONDS', 'Natural or lab-grown, with a grading certificate if you choose one.' ), /* 24 Dec 2026, owner */
 		array( 'FREE UAE DELIVERY', 'Tracked and carefully packed.' ),
 		array( 'SECURE PAYMENT', 'Card, Tabby instalments or bank transfer.' ),
 	);
@@ -238,7 +239,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 .tjsh2 .step h3{font-size:22px}
 .tjsh2 .step p{margin:0;color:#45605B;line-height:1.6;font-size:15px}
 .tjsh2 .trust{background:#173B38;color:#FFF9EE;padding:56px 0}
-.tjsh2 .trust .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.tjsh2 .trust .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .tjsh2 .trust b{display:block;font-size:13px;letter-spacing:.12em;color:#F2C84B;margin-bottom:8px}
 .tjsh2 .trust span{font-size:15px;line-height:1.6;color:#E4EDEA}
 .tjsh2 .style{background:#fff;border:1px solid #ECE3D2;border-radius:22px;padding:32px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
@@ -264,7 +265,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 .tjsh2 .vals span{font-size:15px;line-height:1.6;color:#45605B}
 .tjsh2 .bar,.tjsh2 .pad{display:none}
 .tjsh2 .media .gd{display:block}
-@media (max-width:1024px){.tjsh2 .storyg{gap:32px}.tjsh2 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.tjsh2 .trust .w{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.tjsh2 .storyg{gap:32px}.tjsh2 .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.tjsh2 .trust .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){
 .tjsh2 .w{padding:0 18px}
 .tjsh2 .hero{padding:32px 0 40px}
@@ -329,36 +330,108 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
 @media (prefers-reduced-motion:reduce){.tjsh2 .hero.hero-v>.hv{display:none}}
 </style>
 <div class="tjsh2">
-<section class="hero hero-v" data-tjs-hv>
-<video class="hv" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $tjs_hv['d'] ); ?>" data-m="<?php echo esc_url( $tjs_hv['m'] ); ?>"></video>
-<span class="hv-shade" aria-hidden="true"></span>
-<div class="w">
-<div class="hv-copy">
-<p class="eyebrow">Fine jewellery · Deira, Dubai</p>
-<?php if ( $has_silver ) : ?>
-<h1 class="serif">Gold &amp; silver jewellery,<br>made for you.</h1>
-<p class="lead">Explore fine gold and sterling silver. Buy pieces priced online, or request a personal quotation.</p>
-<div class="btns"><a class="btn btn-gold" href="<?php echo esc_url( $gold_url ); ?>">Shop Gold</a><a class="btn btn-dark" href="<?php echo esc_url( $silver_url ); ?>">Shop Silver</a></div>
-<p class="small" style="margin-top:14px"><a href="#tjsh2-gold" style="color:#FBE9B4;font-weight:700">Request a gold quote →</a></p>
-<?php else : ?>
-<h1 class="serif">Gold &amp; diamond jewellery,<br>made for you.</h1>
-<p class="lead">Shop pieces priced online, or request a personal quotation for gold, sized and priced for you.</p>
-<div class="btns"><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop Jewellery</a><a class="btn btn-gold" href="#tjsh2-gold">Request a Gold Quote</a></div>
-<?php endif; ?>
-<p class="small">Free UAE delivery · Card, Tabby or bank transfer · WhatsApp live video</p>
+<?php
+/* 24 Dec 2026 (owner: purity, offers and seasons in a segmented carousel/hero; highlight Custom Design and Repair & Repurposing;
+   take off "Deira"): the hero is one carousel with a segment per slide. Purity, Offers and Season come from tjs_cx_pages()
+   (snippet 5668); Offers returns by itself when its page is published again. */
+$tjs_bespoke = home_url( '/bespoke/' );
+$tjs_slides  = array(
+	array( 'tab' => 'Custom design', 'k' => 'Custom design', 'h' => 'Jewellery designed around you.', 'p' => 'Bring a photo, a sketch or just an idea. We design it with you in gold, silver and diamonds, then make it.', 'b' => array( 'Start your design', $tjs_bespoke ), 'b2' => array( 'Shop jewellery', home_url( '/shop/' ) ), 'd' => $tjs_hv['d'], 'm' => $tjs_hv['m'], 'cls' => 'full', 'small' => true ),
+	array( 'tab' => 'Repair & repurposing', 'k' => 'Repair & repurposing', 'h' => 'Give old jewellery a new life.', 'p' => 'We repair the pieces you love, and remake the ones you no longer wear into something you will.', 'b' => array( 'Repair or remake a piece', $tjs_bespoke ), 'b2' => array( 'Ask on WhatsApp', $wa ), 'd' => wp_get_attachment_url( 5690 ), 'm' => wp_get_attachment_url( 5690 ), 'cls' => 'side' ),
+);
+$tjs_cxp = function_exists( 'tjs_cx_pages' ) ? tjs_cx_pages() : array();
+if ( isset( $tjs_cxp['purity'] ) ) {
+	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'img' => wp_get_attachment_url( 6307 ), 'cls' => 'side' );
+}
+if ( isset( $tjs_cxp['offers'] ) ) {
+	$tjs_slides[] = array( 'tab' => 'Offers', 'k' => 'Offers', 'h' => 'Jewellery on offer.', 'p' => $tjs_cxp['offers']['lead'], 'b' => array( 'See offers', $tjs_cxp['offers']['url'] ), 'd' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'm' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'cls' => 'side' );
+}
+if ( isset( $tjs_cxp['holiday'] ) ) {
+	$tjs_ny       = function_exists( 'tjs_cx_is_new_year' ) && tjs_cx_is_new_year();
+	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => tjs_cx_video_url( $tjs_cxp['holiday']['video'] ), 'm' => tjs_cx_video_url( $tjs_cxp['holiday']['video'] ), 'cls' => 'full' );
+}
+?>
+<style id="tjs-hero-seg-css">
+.tjsh2 .hero.hero-v.hs{display:block;min-height:0;padding:0!important;background-image:none!important;background:#05302B!important}
+.tjsh2 .hs-track{position:relative;z-index:1;display:grid}
+.tjsh2 .hs-slide{grid-area:1/1;position:relative;display:flex;align-items:center;min-height:clamp(540px,76vh,720px);padding:72px 0 132px;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.tjsh2 .hs-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.tjsh2 .hs-media{position:absolute;inset:0;overflow:hidden;background:#05302B 50% 50%/cover no-repeat}
+.tjsh2 .hs-slide.side .hs-media{left:46%}
+.tjsh2 .hs-media video,.tjsh2 .hs-media img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.tjsh2 .hs-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,38,34,.9) 0%,rgba(4,38,34,.62) 42%,rgba(4,38,34,.12) 100%),linear-gradient(0deg,rgba(4,38,34,.7),rgba(4,38,34,0) 34%)}
+.tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(90deg,#05302B 0%,rgba(5,48,43,.35) 30%,rgba(5,48,43,0) 60%),linear-gradient(0deg,rgba(4,38,34,.75),rgba(4,38,34,0) 34%)}
+.tjsh2 .hero.hs .hs-slide>.w{display:block;position:relative;z-index:1;width:100%}
+.tjsh2 .hero.hs .hv-copy{max-width:600px}
+.tjsh2 .hero.hs .side .hv-copy{max-width:min(520px,44vw)}
+.tjsh2 .hero.hs .hs-h{margin:0 0 20px;font-size:clamp(42px,5.2vw,74px);line-height:1.04;letter-spacing:-.01em;color:#FFF9EA!important;text-wrap:balance}
+.tjsh2 .hero.hs h2.hs-h::after{display:none!important}
+.tjsh2 .hero.hs .hs-links a{color:#FBE9B4;font-weight:700}
+.tjsh2 .hs-seg{position:absolute!important;left:0;right:0;bottom:0;z-index:3!important}
+.tjsh2 .hs-seg .w{display:flex!important;gap:8px;padding-top:0;padding-bottom:26px}
+html body .tjsh2 .hs-seg button{position:relative;flex:1 1 0;min-width:0;min-height:52px;margin:0;padding:12px 4px 0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:rgba(255,249,234,.72)!important;font:700 13px/1.3 'DM Sans',system-ui,sans-serif;letter-spacing:.04em;text-align:left;text-transform:none;cursor:pointer}
+.tjsh2 .hs-seg button::before,.tjsh2 .hs-seg button i{content:"";position:absolute;left:0;top:0;height:3px;width:100%;border-radius:3px;background:rgba(255,249,234,.28)}
+.tjsh2 .hs-seg button i{width:0;background:#F2C84B}
+html body .tjsh2 .hs-seg button[aria-selected=true]{color:#FFF9EA!important}
+.tjsh2 .hs-seg button[aria-selected=true] i{width:100%}
+.tjsh2 .hs.auto .hs-seg button[aria-selected=true] i{animation:tjsHs 8s linear both}
+.tjsh2 .hs-seg button:focus-visible{outline:2px solid #F2C84B!important;outline-offset:4px}
+@keyframes tjsHs{from{width:0}to{width:100%}}
+@media (max-width:767px){
+.tjsh2 .hs-slide{align-items:flex-end;min-height:clamp(520px,78svh,660px);padding:120px 0 104px}
+.tjsh2 .hs-slide.side .hs-media{left:0;bottom:30%}
+.tjsh2 .hs-media::after{background:linear-gradient(0deg,rgba(4,38,34,.95) 0%,rgba(4,38,34,.74) 48%,rgba(4,38,34,.2) 100%)}
+.tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(0deg,#05302B 0%,rgba(5,48,43,.75) 35%,rgba(5,48,43,.05) 80%)}
+.tjsh2 .hero.hs .side .hv-copy{max-width:none}
+.tjsh2 .hero.hs .hs-h{font-size:36px;margin-bottom:12px}
+.tjsh2 .hero.hs .lead{margin-bottom:18px}
+.tjsh2 .hs-seg .w{gap:6px;padding-bottom:14px}
+html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;font-size:11px;letter-spacing:0;min-height:48px;padding-top:10px}
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.tjsh2 .hero.hs h2.hs-h{background:linear-gradient(100deg,#FFFDF6 20%,#F8E29A 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}}
+@media (prefers-reduced-motion:reduce){.tjsh2 .hs-slide,.tjsh2 .hs-slide.on{transition:none}.tjsh2 .hs-seg button i{animation:none!important}}
+</style>
+<section class="hero hero-v hs" data-tjs-hs aria-roledescription="carousel" aria-label="Our services and collections">
+<div class="hs-track">
+<?php foreach ( $tjs_slides as $i => $s ) : $tag = 0 === $i ? 'h1' : 'h2'; ?>
+<div class="hs-slide <?php echo esc_attr( $s['cls'] . ( 0 === $i ? ' on' : '' ) ); ?>" id="tjsHs<?php echo (int) $i; ?>" role="tabpanel" aria-labelledby="tjsHsT<?php echo (int) $i; ?>"<?php echo $i ? ' inert' : ''; ?>>
+<div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"></video><?php endif; ?></div>
+<div class="w"><div class="hv-copy">
+<p class="eyebrow"><?php echo esc_html( $s['k'] ); ?></p>
+<<?php echo $tag; // phpcs:ignore ?> class="serif hs-h"><?php echo esc_html( $s['h'] ); ?></<?php echo $tag; // phpcs:ignore ?>>
+<p class="lead"><?php echo esc_html( $s['p'] ); ?></p>
+<div class="btns"><a class="btn btn-gold" href="<?php echo esc_url( $s['b'][1] ); ?>"><?php echo esc_html( $s['b'][0] ); ?></a><?php if ( ! empty( $s['b2'] ) ) : ?><a class="btn btn-dark" href="<?php echo esc_url( $s['b2'][1] ); ?>"><?php echo esc_html( $s['b2'][0] ); ?></a><?php endif; ?></div>
+<?php if ( ! empty( $s['small'] ) ) : ?><p class="small hs-links"><a href="<?php echo esc_url( $gold_url ); ?>">Gold</a> · <a href="<?php echo esc_url( $silver_url ); ?>">Silver</a> · <a href="#tjsh2-gold">Request a gold quote</a></p><?php endif; ?>
+</div></div>
 </div>
+<?php endforeach; ?>
 </div>
-<button type="button" class="hv-btn" aria-label="Pause background video" aria-pressed="false" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></button>
+<div class="hs-seg"><div class="w" role="tablist" aria-label="Choose a slide"><?php foreach ( $tjs_slides as $i => $s ) : ?><button type="button" role="tab" id="tjsHsT<?php echo (int) $i; ?>" aria-controls="tjsHs<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>"<?php echo $i ? ' tabindex="-1"' : ''; ?>><i aria-hidden="true"></i><?php echo esc_html( $s['tab'] ); ?></button><?php endforeach; ?></div></div>
+<button type="button" class="hv-btn" aria-label="Pause slides and video" aria-pressed="false" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
 </section>
-<script>(function(){var s=document.querySelector('[data-tjs-hv]');if(!s)return;var v=s.querySelector('.hv'),b=s.querySelector('.hv-btn'),on=true;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=navigator.connection;if(c&&c.saveData)return;function play(){var p=v.play();if(p&&p.catch)p.catch(function(){});}function go(){v.src=window.innerWidth<768?v.getAttribute('data-m'):v.getAttribute('data-d');v.addEventListener('playing',function(){s.classList.add('is-playing');b.hidden=false;},{once:true});play();if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(on){e[0].isIntersecting?play():v.pause();}}).observe(s);}}b.addEventListener('click',function(){on=!on;on?play():v.pause();s.classList.toggle('is-paused',!on);b.setAttribute('aria-pressed',on?'false':'true');b.setAttribute('aria-label',on?'Pause background video':'Play background video');});if(document.readyState==='complete'){go();}else{window.addEventListener('load',go,{once:true});}})();</script>
+<style>.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pd'] ); ?>)}@media (max-width:767px){.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pm'] ); ?>)}}</style>
+<script>(function(){var s=document.querySelector('[data-tjs-hs]');if(!s)return;
+var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySelectorAll('[role=tab]')),b=s.querySelector('.hv-btn'),cur=0,timer=0,seen=true,ready=false,paused=false,auto=true;
+var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;
+function vid(i){return P[i].querySelector('video');}
+function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
+function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused;s.classList.remove('auto');if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},8000);}}
+function show(i,focus){cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
+function user(i,focus){auto=false;show((i+P.length)%P.length,focus);}
+T.forEach(function(t,i){t.addEventListener('click',function(){user(i);});t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')user(i+1,true);else if(k==='ArrowLeft')user(i-1,true);else return;e.preventDefault();});});
+s.addEventListener('focusin',function(e){if(e.target!==b&&auto){auto=false;tick();}});
+var x0=null,y0=0;s.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
+s.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(y)*1.4)user(cur+(d<0?1:-1));},{passive:true});
+b.addEventListener('click',function(){paused=!paused;s.classList.toggle('is-paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Play slides and video':'Pause slides and video');media();tick();});
+function go(){ready=true;if(!still)b.hidden=false;media();tick();if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v===seen)return;seen=v;media();tick();},{threshold:.25}).observe(s);}
+if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
 
-<?php /* 9 Dec: collection tiles (21K–22K, Offers, Holiday specials) from snippet 5668. */ if ( function_exists( 'tjs_cx_home_tiles' ) ) { echo tjs_cx_home_tiles(); } // phpcs:ignore ?>
 <?php if ( $cats ) : ?>
 <section class="sec" id="tjsh2-cats"><div class="w">
-<div class="head"><div><p class="eyebrow">Shop by category</p><h2 class="serif">Find your piece</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
+<div class="head"><div><h2 class="serif">Explore</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
 <div class="catg">
 <?php foreach ( $cats as $c ) : $src = $c['img'] ? wp_get_attachment_image_url( $c['img'], 'woocommerce_single' ) : ''; ?>
-<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b><span><?php echo esc_html( sprintf( _n( '%d piece', '%d pieces', $c['count'] ), $c['count'] ) ); ?></span></span></a>
+<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
 <?php endforeach; ?>
 </div>
 </div></section>
@@ -424,7 +497,7 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
 </div></section>
 
 <section class="sec" id="tjsh2-bespoke"><div class="w">
-<div class="head"><div><p class="eyebrow">Custom requests</p><h2 class="serif">Designed around you</h2><p class="t2">Bring us a reference, a favourite stone or simply the feeling you want the piece to hold. We'll guide you through the design, material and budget choices.</p></div><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Start a custom request</a></div>
+<div class="head"><div><p class="eyebrow">Custom requests</p><h2 class="serif">Designed around you</h2><p class="t2">Bring us a reference, a favourite stone or simply the feeling you want the piece to hold. We'll guide you through the design, material and budget choices.</p></div><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/bespoke/' ) ); ?>">Start a custom request</a></div>
 <div class="grid3">
 <div class="step"><span class="num">1</span><h3 class="serif">Share your inspiration</h3><p>Tell us the occasion, style or story behind the piece.</p></div>
 <div class="step"><span class="num">2</span><h3 class="serif">Refine the details</h3><p>Explore gold or silver, stones, proportions and a direction that suits your budget.</p></div>

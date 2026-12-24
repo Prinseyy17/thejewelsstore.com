@@ -87,7 +87,14 @@ if ( ! function_exists( 'tjs_quote_mode' ) ) {
 			'colour' => array( 'As shown', 'Yellow gold', 'White gold', 'Rose gold' ),
 			'karat'  => array( 'As shown', '9K', '14K', '18K', '22K' ),
 			'reply'  => array( 'WhatsApp', 'Email', 'Phone call' ),
+			/* 24 Dec 2026, owner */
+			'diamond' => array( 'Lab-Grown', 'Natural', 'Not sure, please advise' ),
+			'cert'    => array( 'No certificate needed', 'Certified diamond' ),
 		);
+	}
+
+	function tjs_quote_has_diamond( $product ) {
+		return (bool) preg_match( '/diamond/i', $product->get_name() . ' ' . wp_strip_all_tags( $product->get_short_description() . ' ' . $product->get_description() ) );
 	}
 
 	function tjs_quote_form_html( $product ) {
@@ -112,6 +119,10 @@ if ( ! function_exists( 'tjs_quote_mode' ) ) {
 		}
 		$h .= '<label class="tjs-quote__field"><span>Gold colour</span><select name="colour">' . $opts( $choices['colour'] ) . '</select></label>';
 		$h .= '<label class="tjs-quote__field"><span>Karat</span><select name="karat">' . $opts( $choices['karat'] ) . '</select></label>';
+		if ( tjs_quote_has_diamond( $product ) ) {
+			$h .= '<label class="tjs-quote__field"><span>Diamond *</span><select name="diamond" required>' . $opts( $choices['diamond'], 'Lab-Grown or Natural' ) . '</select></label>';
+			$h .= '<label class="tjs-quote__field"><span>Certified diamond</span><select name="cert">' . $opts( $choices['cert'] ) . '</select></label>';
+		}
 		$h .= '<label class="tjs-quote__field"><span>Quantity</span><input type="number" name="qty" value="1" min="1" max="20" inputmode="numeric"></label>';
 		$h .= '<label class="tjs-quote__field"><span>Full name *</span><input type="text" name="name" required autocomplete="name"></label>';
 		$h .= '<label class="tjs-quote__field"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>';
@@ -238,6 +249,15 @@ $tjs_quote_handler = function () {
 	$reply   = in_array( $get( 'reply' ), $choices['reply'], true ) ? $get( 'reply' ) : 'WhatsApp';
 	$qty     = max( 1, min( 20, absint( $get( 'qty', 4 ) ) ) );
 	$message = isset( $_POST['message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['message'] ) ), 0, 1000 ) : '';
+	$diamond = '';
+	$cert    = '';
+	if ( tjs_quote_has_diamond( $product ) ) {
+		$diamond = in_array( $get( 'diamond' ), $choices['diamond'], true ) ? $get( 'diamond' ) : '';
+		$cert    = in_array( $get( 'cert' ), $choices['cert'], true ) ? $get( 'cert' ) : $choices['cert'][0];
+		if ( '' === $diamond ) {
+			$fail( 'Please choose lab-grown or natural diamonds.' );
+		}
+	}
 	$size    = '';
 	if ( tjs_quote_is_ring( $pid ) ) {
 		$size = in_array( $get( 'ring_size' ), tjs_quote_ring_sizes(), true ) ? $get( 'ring_size' ) : '';
@@ -262,6 +282,10 @@ $tjs_quote_handler = function () {
 		}
 		$item->add_meta_data( 'Gold colour', $colour, true );
 		$item->add_meta_data( 'Karat', $karat, true );
+		if ( '' !== $diamond ) {
+			$item->add_meta_data( 'Diamond', $diamond, true );
+			$item->add_meta_data( 'Certificate', $cert, true );
+		}
 		$item->save();
 	}
 	$parts = preg_split( '/\s+/', $name, 2 );
@@ -281,7 +305,8 @@ $tjs_quote_handler = function () {
 	$num     = $order->get_order_number();
 	$summary = '<p><strong>' . esc_html( $product->get_name() ) . '</strong> × ' . (int) $qty . '</p><ul>'
 		. ( '' !== $size ? '<li>Ring size: ' . esc_html( $size ) . '</li>' : '' )
-		. '<li>Gold colour: ' . esc_html( $colour ) . '</li><li>Karat: ' . esc_html( $karat ) . '</li></ul>';
+		. '<li>Gold colour: ' . esc_html( $colour ) . '</li><li>Karat: ' . esc_html( $karat ) . '</li>'
+		. ( '' !== $diamond ? '<li>Diamond: ' . esc_html( $diamond ) . '</li><li>Certificate: ' . esc_html( $cert ) . '</li>' : '' ) . '</ul>';
 	$store_to = get_option( 'woocommerce_new_order_settings', array() );
 	$store_to = ! empty( $store_to['recipient'] ) ? $store_to['recipient'] : get_option( 'admin_email' );
 	$store_body = $summary

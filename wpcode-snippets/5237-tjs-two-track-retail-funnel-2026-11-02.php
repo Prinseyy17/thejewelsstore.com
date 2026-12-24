@@ -132,7 +132,6 @@ add_action( 'woocommerce_review_order_before_payment', function () {
     <section class="tjs-checkout-assurance" aria-label="Secure checkout information">
       <strong>Secure checkout</strong>
       <span>Pay online by card, choose Tabby when available, or use bank transfer. Your order is only submitted after you review it and press Place Order.</span>
-      <span class="tjs-checkout-returns">All sales are final. After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply.</span>
     </section>
     <?php
 }, 5 );
@@ -450,7 +449,7 @@ add_action( 'wp_footer', function () {
     }
 
     if ( preg_match( '/\blab[\s-]*grown\b|\bcreated\s+diamond/i', $spec_text ) ) {
-        $piece_specs[] = 'Diamond type: Created diamond';
+        $piece_specs[] = 'Diamond type: Lab-Grown';
     } elseif ( preg_match( '/\bnatural\s+(?:[a-z-]+\s+){0,2}diamonds?\b/i', $spec_text ) ) {
         $piece_specs[] = 'Diamond type: Natural';
     }

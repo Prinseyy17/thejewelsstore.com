@@ -125,7 +125,7 @@ add_action( 'wp_head', function () {
             'name'           => 'Can I get a refund?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text'  => 'All sales are final. After payment, we do not offer refunds. We can repair or re-purpose your piece. If a piece arrives faulty, your rights under UAE law still apply.',
+                'text'  => 'Please see our Terms & Conditions: https://thejewelsstore.com/terms-conditions/',
             ],
         ],
     ];

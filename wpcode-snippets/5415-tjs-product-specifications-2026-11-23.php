@@ -62,8 +62,11 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 			$rows['Diamond shape'] = implode( ', ', $shape );
 		}
 		$origin = $names( 'pa_diamond-origin' );
+		/* 24 Dec 2026 (owner: the specifications must say lab-grown or natural). Pieces with no recorded origin are made with either, as the customer chooses. */
 		if ( $origin ) {
-			$rows['Diamond origin'] = implode( ', ', $origin );
+			$rows['Diamonds'] = implode( ', ', $origin );
+		} elseif ( ! has_term( 73, 'product_cat', $id ) && preg_match( '/diamond/i', $product->get_name() . ' ' . $text ) ) {
+			$rows['Diamonds'] = 'Natural or Lab-Grown (your choice)';
 		}
 		/* 16 Dec (owner: "Yes, fix them"): the label follows the description, so coloured stones are not shown as diamond weight. */
 		$tw = $line( 'total\s+diamond\s+weight' );
@@ -89,6 +92,9 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		$cert = $line( '(?:certification|certificates?(?:\s+(?:nos?\.?|numbers?|references?))?)' );
 		if ( $cert && preg_match( '/\d{5,}/', $cert ) ) {
 			$rows[ preg_match_all( '/\d{5,}/', $cert ) > 1 ? 'Certificate nos.' : 'Certificate no.' ] = $cert;
+		} elseif ( isset( $rows['Diamonds'] ) ) {
+			/* 24 Dec 2026 (owner: always mention certified diamonds, never in the title). Worded as available, because the customer chooses with or without a certificate. */
+			$rows['Certification'] = 'Certified diamonds available';
 		}
 		if ( $product->get_sku() ) {
 			$rows['SKU'] = $product->get_sku();
