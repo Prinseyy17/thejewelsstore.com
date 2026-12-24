@@ -252,13 +252,14 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 		return $md >= '1226' || $md <= '0102';
 	}
 
-	/* 24 Dec 2026: the page videos match the homepage slides: 22K bracelet 6532, wrapped gifts 6539, gift wrapping 5691 (New Year). */
+	/* 24 Dec 2026: the page videos match the homepage slides: 22K necklace 6686, wrapped gifts 6539, gift wrapping 5691 (New Year). */
 	function tjs_cx_pages() {
 		$pages = array(
-			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 6532, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
+			'purity'  => array( 'url' => home_url( '/higher-purity-gold/' ), 'video' => 6686, 'eyebrow' => 'Higher purity gold', 'title' => '22K gold', 'tile' => 'Our 22K pieces', 'lead' => 'Richer colour, more gold in every gram. Our 22K pieces, each priced on request.' ),
 			'offers'  => array( 'url' => home_url( '/offers/' ), 'video' => 5691, 'eyebrow' => 'Offers', 'title' => 'Jewellery on offer', 'tile' => 'Pieces on offer', 'lead' => 'Selected pieces at a special price, for a limited time.' ),
 			'holiday' => array( 'url' => home_url( '/holiday-specials/' ), 'video' => 6539, 'eyebrow' => 'Holiday specials', 'title' => 'Holiday specials', 'tile' => 'Gifts for the season', 'lead' => 'Gifts for Christmas & New Year, Ramadan & Eid, Eid al-Adha and UAE National Day.' ),
 		);
+		$pages['bullion'] = array( 'url' => home_url( '/gold-bullion/' ), 'video' => 5690, 'eyebrow' => 'PAMP · RG Refinery · Rizan', 'title' => 'Gold Bullion', 'tile' => 'Gold Bullion', 'lead' => 'Buy or sell PAMP, RG Refinery and Rizan gold bullion in Dubai. Choose a brand and size, and we reply with a price based on the day\'s gold rate.' );
 		if ( tjs_cx_is_new_year() ) {
 			$pages['holiday']['eyebrow'] = 'New Year';
 			$pages['holiday']['video']   = 5691;
@@ -325,6 +326,28 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 .tjscx .hol span{font-size:13px;color:#4A5F5C}
 .tjscx .hol .now{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,200,75,.45)}
 .tjscx .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:#fff!important}
+.tjscx .bu{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+.tjscx .bu form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px}
+.tjscx .bu h2{margin:0 0 18px;font-size:30px;line-height:1.15;color:var(--ink)}
+.tjscx .bu fieldset{border:0;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tjscx .bu fieldset.b3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tjscx .bu legend,.tjscx .bu .f>label{display:block;margin:0 0 8px;padding:0;font-size:15px;font-weight:700;color:var(--ink)}
+.tjscx .bu .o{position:relative;display:block;margin:0;cursor:pointer}
+.tjscx .bu .o input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tjscx .bu .o span{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 12px;border:1.5px solid #B9C4C1;border-radius:14px;font-size:16px;font-weight:700;text-align:center;color:var(--ink)}
+.tjscx .bu .o input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.tjscx .bu .o input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.tjscx .bu .f{margin:0 0 20px}
+.tjscx .bu .r{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px}
+html body .tjscx .bu .f input,html body .tjscx .bu .f select{width:100%;height:52px;margin:0;padding:0 14px;border:1.5px solid #B9C4C1!important;border-radius:14px!important;background-color:#fff;color:var(--ink);font:500 16px/1.2 "DM Sans",system-ui,sans-serif;box-shadow:none}
+html body .tjscx .bu .f input:focus-visible,html body .tjscx .bu .f select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+html body .tjscx .bu button{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--ink)!important;color:#fff!important;font:700 16px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.tjscx .bu .s{margin:12px 0 0;font-size:14px;line-height:1.5;color:#4A5F5C}
+.tjscx .bu dl{margin:0}
+.tjscx .bu dt{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--ink)}
+.tjscx .bu dd{margin:0 0 24px;max-width:48ch;font-size:16px;line-height:1.6;color:#45605B}
+.tjscx .bu dd a{color:#1F6F63!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.tjscx .bu{grid-template-columns:minmax(0,1fr);gap:36px}.tjscx .bu form{padding:22px 18px}}
 @media (max-width:1024px){.tjscx .cx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tjscx .hol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.tjscx .cx-hero .w{display:block;padding-top:220px;padding-bottom:36px}.tjscx .cx-hero .frame{position:absolute;inset:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}.tjscx .cx-hero .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,38,34,.95) 0%,rgba(4,38,34,.55) 50%,rgba(4,38,34,.1) 100%)}.tjscx .w{padding:0 18px}.tjscx .cx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tjscx .card .b{padding:12px}.tjscx .card .n{font-size:14px}.tjscx .cx-hero{min-height:min(72vh,560px)}.tjscx .cx-hero p.lead{font-size:16px}.tjscx .cx-body{padding:36px 0 56px}}
 .tjsh2 .cx-tiles{display:flex;gap:16px;height:clamp(280px,34vw,400px)}
@@ -402,7 +425,33 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		$pg    = $pages[ $k ];
 		$wa    = 'https://wa.me/971506513677';
 		$body  = '';
-		if ( 'purity' === $k ) {
+		if ( 'bullion' === $k ) {
+			/* 24 Dec 2026 (owner: "Add Gold Bullions", then "Take off gold bars and just do Gold Bullions, do PAMP", then RG Refinery and Rizan too): an enquiry
+			   page, no prices and no stock list. The form opens WhatsApp with the answers written out; nothing is stored. The licence lists
+			   "Trading of raw Gold and Precious Metals". Don't call the store an official dealer of a brand, or use a brand's logo or photos,
+			   unless the owner has that agreement. */
+			$brands = '';
+			foreach ( array( 'PAMP', 'RG Refinery', 'Rizan' ) as $bi => $bn ) {
+				$brands .= '<label class="o"><input type="radio" name="brand" value="' . esc_attr( $bn ) . '"' . ( 0 === $bi ? ' checked' : '' ) . '><span>' . esc_html( $bn ) . '</span></label>';
+			}
+			$sizes = '';
+			foreach ( array( '1 g', '2.5 g', '5 g', '10 g', '20 g', '1 oz (31.1 g)', '50 g', '100 g', 'Another size' ) as $bs ) {
+				$sizes .= '<option' . ( '10 g' === $bs ? ' selected' : '' ) . '>' . esc_html( $bs ) . '</option>';
+			}
+			$body = '<div class="bu"><form action="' . esc_url( $wa ) . '" method="get" target="_blank" id="tjsBullion"><h2 class="serif">Ask for a price</h2>'
+				. '<input type="hidden" name="text" value="Hello, I would like to ask about gold bullion.">'
+				. '<fieldset><legend>I want to</legend><label class="o"><input type="radio" name="deal" value="buy" checked><span>Buy</span></label><label class="o"><input type="radio" name="deal" value="sell"><span>Sell</span></label></fieldset>'
+				. '<fieldset class="b3"><legend>Brand</legend>' . $brands . '</fieldset>'
+				. '<div class="f"><label for="tjsBuS">Size of each piece</label><select id="tjsBuS">' . $sizes . '</select></div>'
+				. '<div class="f"><label for="tjsBuQ">How many</label><input id="tjsBuQ" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="1"></div>'
+				. '<button type="submit">Ask on WhatsApp</button><p class="s">Opens WhatsApp with your answers filled in. You can edit the message before sending.</p></form>'
+				. '<dl><dt>Buying from us</dt><dd>Choose the brand and size you want. We confirm what is available and the price before you decide.</dd>'
+				. '<dt>Selling to us</dt><dd>Send photos of the front, the back and the sealed certificate card, if you have it. We check the bullion in person before we agree a price.</dd>'
+				. '<dt>How it is priced</dt><dd>Gold bullion follows the day\'s gold rate, so every price is a personal quote and is confirmed on the day.</dd>'
+				. '<dt>Visiting us</dt><dd>By appointment only, at Gold Souq, Al Ras, Deira, Dubai. Please bring your Emirates ID or passport, as UAE rules for gold dealers can require it. <a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Contact us</a></dd>'
+				. '<dt>Licensed in Dubai</dt><dd style="margin-bottom:0">RAYD TRADING L.L.C, trade licence no. 659500, licensed for trading raw gold and precious metals.</dd></dl></div>'
+				. '<script id="tjs-bullion-js">(function(){var f=document.getElementById("tjsBullion");if(!f)return;function g(i){return document.getElementById(i).value.trim();}f.addEventListener("submit",function(){var d=f.querySelector("[name=deal]:checked").value,s=g("tjsBuS"),n=parseInt(g("tjsBuQ"),10),b=f.querySelector("[name=brand]:checked").value;f.elements.text.value="Hello, I would like to "+d+" "+b+" gold bullion. Size: "+s.toLowerCase()+". Quantity: "+(n>0?n:1)+". Could you send me a price?";var r=f.querySelectorAll("[name=deal],[name=brand]");r.forEach(function(x){x.disabled=true;});setTimeout(function(){r.forEach(function(x){x.disabled=false;});},0);});})();</script>';
+		} elseif ( 'purity' === $k ) {
 			$cards = tjs_cx_purity_cards();
 			$body  = '<p class="cx-note">22K is 91.6% gold, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Every 22K piece is priced on request: open a piece to ask for a personal quotation with a live video. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
 				. ( $cards ? '<div class="cx-grid">' . $cards . '</div><a class="btn" href="' . esc_url( home_url( '/product-category/kt-gold/22k-gold/' ) ) . '" style="margin-top:28px">Shop all 22K gold</a>' : '<div class="empty"><h2 class="serif">Coming soon</h2><p>Message us on WhatsApp and we will quote any piece in 22K.</p><a class="btn" href="' . esc_url( $wa ) . '">WhatsApp us</a></div>' );

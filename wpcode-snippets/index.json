@@ -21,9 +21,9 @@
    "site_wide_header"
   ],
   "priority": "10",
-  "modified": "2026-12-22",
+  "modified": "2026-12-24 14:19:55",
   "file": "4891-tjs-polished-motion-interactions.js",
-  "bytes": 96995
+  "bytes": 97159
  },
  {
   "id": 4892,
@@ -138,9 +138,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-07",
+  "modified": "2026-12-24 14:19:55",
   "file": "5231-tjs-site-consistency-search-repair.php",
-  "bytes": 77882
+  "bytes": 75687
  },
  {
   "id": 5232,
@@ -294,9 +294,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-22 18:00:00",
+  "modified": "2026-12-24 14:19:55",
   "file": "5355-tjs-category-search-titles-2026-11-12.php",
-  "bytes": 4158
+  "bytes": 4153
  },
  {
   "id": 5356,
@@ -437,9 +437,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 23:55:00",
   "file": "5384-tjs-gold-quote-2026-11-18.php",
-  "bytes": 20491
+  "bytes": 20259
  },
  {
   "id": 5386,
@@ -450,9 +450,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-25 14:07:41",
+  "modified": "2026-12-24 23:30:00",
   "file": "5386-tjs-silver-section-2026-11-18.php",
-  "bytes": 3942
+  "bytes": 6765
  },
  {
   "id": 5388,
@@ -463,9 +463,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24 18:30:00",
+  "modified": "2026-12-24 14:19:55",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 44701
+  "bytes": 46172
  },
  {
   "id": 5391,
@@ -476,9 +476,9 @@
    "site_wide_header"
   ],
   "priority": "10",
-  "modified": "2026-12-14",
+  "modified": "2026-12-24 14:19:55",
   "file": "5391-tjs-site-look-v2-2026-11-19.php",
-  "bytes": 31151
+  "bytes": 35767
  },
  {
   "id": 5392,
@@ -502,9 +502,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 23:55:00",
   "file": "5415-tjs-product-specifications-2026-11-23.php",
-  "bytes": 8106
+  "bytes": 9832
  },
  {
   "id": 5437,
@@ -619,9 +619,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-25 14:07:14",
+  "modified": "2026-12-24 23:30:00",
   "file": "5461-tjs-offline-page-and-silver-2026-11-25.php",
-  "bytes": 4004
+  "bytes": 4050
  },
  {
   "id": 5462,
@@ -645,9 +645,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-25 15:40:42",
+  "modified": "2026-12-24 14:19:55",
   "file": "5474-tjs-friendly-filters-2026-11-25.php",
-  "bytes": 16249
+  "bytes": 16399
  },
  {
   "id": 5518,
@@ -658,9 +658,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-08",
+  "modified": "2026-12-24 23:30:00",
   "file": "5518-tjs-mobile-menu-redesign-2026-11-26.php",
-  "bytes": 19469
+  "bytes": 19637
  },
  {
   "id": 5519,
@@ -671,9 +671,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-15",
+  "modified": "2026-12-24 14:19:55",
   "file": "5519-tjs-header-layout-phones-and-tablets-2026-11-26.php",
-  "bytes": 23435
+  "bytes": 23432
  },
  {
   "id": 5520,
@@ -684,9 +684,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-26 13:36:03",
+  "modified": "2026-12-24 14:19:55",
   "file": "5520-tjs-desktop-header-2026-11-26.php",
-  "bytes": 8551
+  "bytes": 8481
  },
  {
   "id": 5534,
@@ -697,9 +697,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-11-27 09:39:00",
+  "modified": "2026-12-24 23:30:00",
   "file": "5534-tjs-page-polish-about-product-tabs-contact-empty-cart.php",
-  "bytes": 10935
+  "bytes": 10905
  },
  {
   "id": 5537,
@@ -710,9 +710,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-21 18:02:38",
+  "modified": "2026-12-25 00:40:00",
   "file": "5537-tjs-page-polish-2-faq-silver-strip-product-icons-contact-hours-old-men.php",
-  "bytes": 69970
+  "bytes": 70460
  },
  {
   "id": 5629,
@@ -736,9 +736,9 @@
    "everywhere"
   ],
   "priority": "20",
-  "modified": "2026-12-24 17:00:00",
+  "modified": "2026-12-24 14:19:55",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 100608
+  "bytes": 109440
  },
  {
   "id": 5658,
@@ -801,9 +801,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24 18:00:00",
+  "modified": "2026-12-24 23:58:00",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 27688
+  "bytes": 34053
  },
  {
   "id": 5676,
@@ -840,9 +840,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-24",
+  "modified": "2026-12-24 22:30:00",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
-  "bytes": 60337
+  "bytes": 60939
  },
  {
   "id": 5890,
@@ -853,9 +853,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-22 12:34:16",
+  "modified": "2026-12-24 14:19:55",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 18679
+  "bytes": 18959
  },
  {
   "id": 5908,
@@ -866,9 +866,9 @@
    "everywhere"
   ],
   "priority": "10",
-  "modified": "2026-12-15",
+  "modified": "2026-12-24 14:19:55",
   "file": "5908-tjs-shop-photos-faster-2026-12-15.php",
-  "bytes": 23647
+  "bytes": 24911
  },
  {
   "id": 5957,
@@ -1055,5 +1055,16 @@
   "modified": "2026-12-24",
   "file": "6529-tjs-photo-zoom-2026-12-24.php",
   "bytes": 7755
+ },
+ {
+  "id": 6695,
+  "title": "TJS Wide menus — 2026-12-24",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-24 14:26:27",
+  "file": "6695-tjs-wide-menus-2026-12-24.php",
+  "bytes": 26021
  }
 ]

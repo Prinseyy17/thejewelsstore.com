@@ -343,8 +343,9 @@ window.__tjsMaxW = window.__tjsMaxW || function (n) { return window.matchMedia('
 
 (() => {
   const fitTjsLogo = () => {
-    const width = window.__tjsMaxW(767) ? 152 : (window.__tjsMaxW(1024) ? 170 : 180);
-    const maxHeight = window.__tjsMaxW(767) ? 50 : (window.__tjsMaxW(1024) ? 56 : 60);
+    /* 24 Dec 2026, owner: "Enlarge logo". Same sizes in 5231, 5519 and 5520. Phones: as wide as the space between the buttons allows. */
+    const width = window.__tjsMaxW(767) ? Math.max(152, Math.min(184, Math.round((window.innerWidth - 232) / 0.8))) : (window.__tjsMaxW(1024) ? 190 : 240);
+    const maxHeight = Math.ceil(width / 3);
     const brandingWidth = width + 10;
     const branding = document.querySelector(".site-header .site-branding");
     const title = document.querySelector(".site-header .site-title");

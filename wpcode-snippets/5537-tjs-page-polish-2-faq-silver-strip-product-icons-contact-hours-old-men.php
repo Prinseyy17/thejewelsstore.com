@@ -29,6 +29,14 @@ function tjs_pp2_data() {
 		'silver' => ( $s && ! is_wp_error( get_term_link( $s ) ) ) ? get_term_link( $s ) : home_url( '/product-category/silver/' ),
 		'gold'   => ( $g && ! is_wp_error( get_term_link( $g ) ) ) ? get_term_link( $g ) : home_url( '/product-category/gold/' ),
 	);
+	if ( function_exists( 'tjs_silver_has_products' ) && ! tjs_silver_has_products() ) {
+		$d['silver'] = ''; /* 24 Dec 2026: no silver on sale, so no All / Silver / Gold bar */
+		$d['from']   = 0;
+	}
+	/* 24 Dec 2026: "Shop by budget" links on the Shop page (snippet 5635 works them out, 5908 puts them in place) */
+	if ( function_exists( 'tjs_go_budget_links' ) && function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
+		$d['budget'] = tjs_go_budget_links();
+	}
 	return $d;
 }
 function tjs_pp2_silver_from() {
@@ -214,6 +222,7 @@ function fromText(lead){var f=el('span');f.appendChild(document.createTextNode(l
 if(D.from>0){var pr=el('span','tjs-from-price');pr.appendChild(document.createTextNode(', from '));pr.appendChild(el('b','',money(D.from)));/* 9 Dec: no "+ VAT" after the price (owner: "Hide the \"+ VAT\" text next to prices"). */f.appendChild(pr);}
 return f;}
 function silverStrip(){
+if(!D.silver)return;
 /* shown on Shop and on the Silver and Gold category pages (and their sub-categories) */
 var M=document.body.classList.contains('woocommerce-shop')?'all':(D.metal||'');
 var col=M&&document.querySelector('.elementor-element-a59823d>.elementor-widget-wrap');

@@ -16,7 +16,7 @@ html body header#masthead#masthead .header-container{padding-left:clamp(28px,3.2
 html body header#masthead#masthead .header-top-content{display:grid!important;grid-template-columns:1fr auto 1fr!important;grid-template-areas:"search logo tools" "nav nav nav"!important;align-items:center!important;column-gap:24px!important;row-gap:0!important;position:relative!important;max-width:1440px;margin:0 auto!important;min-height:0!important;height:auto!important}
 /* Logo in the middle */
 html body header#masthead#masthead .header-top-content>.rt-top-left-side{grid-area:logo!important;justify-self:center!important;margin:0!important;padding:14px 0 10px!important}
-html body header#masthead#masthead .header-top-content>.rt-top-left-side img{width:auto!important;max-height:58px!important;max-width:230px!important;height:auto!important}
+html body header#masthead#masthead .header-top-content>.rt-top-left-side img{width:auto!important;max-height:80px!important;max-width:240px!important;height:auto!important}
 /* Right: currency and icons */
 html body header#masthead#masthead .header-top-content>.rt-header-bottom{grid-area:tools!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:14px!important;margin:0!important;position:static!important}
 html body header#masthead#masthead .header-top-content .rt-shop-icons,html body header#masthead#masthead .header-top-content .rt-shop-icons>.menu-icon-wrapper,html body header#masthead#masthead .header-top-content .rt-shop-icons>.menu-icon-wrapper>div{position:static!important}

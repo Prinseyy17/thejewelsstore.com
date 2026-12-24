@@ -122,7 +122,9 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	echo '<style id="tjs-steady-css">' . <<<'TJSCSS'
-@media (min-width:1280px){#content.site-content{margin-top:76px}}
+.tjs-budget{box-sizing:border-box;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px}.tjs-budget span{margin-right:6px;font:700 15px/1.3 "DM Sans",sans-serif;color:#173B38}html body .tjs-budget a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid #0B574C;border-radius:999px;background:#fff;font:600 14px/1.2 "DM Sans",sans-serif;color:#0B4A41!important;text-decoration:none!important}html body .tjs-budget a:hover,html body .tjs-budget a.on{background:#173B38;border-color:#173B38;color:#fff!important}
+@media (max-width:767px){.tjs-budget span{flex:1 1 100%;margin:0}html body .tjs-budget a{padding:0 13px}}
+@media (min-width:1280px){#content.site-content{margin-top:96px}}
 @media (min-width:1024px){html.tjs-early .rtsb-archive-filters-wrapper:not(.tjs-mobile-filter-panel)::before{content:"";display:block;height:71px}
 html.tjs-early .rtsb-archive-filters-wrapper.expand-all .rtsb-product-filters:not(.active)>.filter-content{max-height:none!important;height:auto!important;overflow:visible!important;opacity:1!important;transition:none!important}}
 @media (min-width:1024px){.tjs-filter-drawer-head strong{white-space:nowrap}}
@@ -136,12 +138,16 @@ function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.text
 function search(){var s=q('#masthead .rt-shop-icons'),m=s&&q('.header-offcanvas-menu',s);if(!m||!m.nextElementSibling||q('.tjs-mobile-search-button',s))return;
 var b=el('button','tjs-mobile-search-button');b.type='button';b.setAttribute('aria-label','Search jewellery');b.innerHTML='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"></circle><path d="m16.3 16.3 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>';s.insertBefore(b,m.nextSibling);}
 /* All pieces / Silver / Gold bar (same as 5537 silverStrip) */
-function bar(){var M=d.body&&d.body.classList.contains('woocommerce-shop')?'all':D.metal,c=M&&q('.elementor-element-a59823d>.elementor-widget-wrap');if(!c||q('.tjs-metal-bar'))return;
+function bar(){var M=d.body&&d.body.classList.contains('woocommerce-shop')?'all':D.metal,c=M&&q('.elementor-element-a59823d>.elementor-widget-wrap');if(!c||!D.silver||q('.tjs-metal-bar'))return;
 var b=el('div','tjs-metal-bar tjs-metal-'+M),n=el('nav');n.setAttribute('aria-label','Shop by metal');
 [['all','All pieces','',location.origin+'/shop/'],['silver','Silver','s',D.silver],['gold','Gold','g',D.gold]].forEach(function(t){var a=el('a',t[0]===M?'on':'');a.href=t[3];if(t[2])a.appendChild(el('i',t[2]));a.appendChild(d.createTextNode(t[1]));if(t[0]===M)a.setAttribute('aria-current','page');n.appendChild(a);});
 b.appendChild(n);var p=el('p','tjs-from'),f=el('span','',M==='gold'?'Gold and diamonds, with a price or a personal quote':M==='silver'?'925 sterling silver, priced by weight':'Silver is priced by weight');
 if(M!=='gold'&&D.from>0){var r=el('span','tjs-from-price',', from ');r.appendChild(el('b','','AED '+(+D.from).toLocaleString('en-US',{minimumFractionDigits:D.from%1?2:0,maximumFractionDigits:2})));f.appendChild(r);}
 p.appendChild(f);b.appendChild(p);c.insertBefore(b,c.firstChild);}
+/* 24 Dec 2026: Shop by budget (only here; links come from 5635 through tjsEarly) */
+function budget(){var L=D.budget||[],c=L.length&&q('.elementor-element-a59823d>.elementor-widget-wrap');if(!c||q('.tjs-budget'))return;
+var n=el('nav','tjs-budget');n.setAttribute('aria-label','Shop by budget');n.appendChild(el('span','','Shop by budget'));
+L.forEach(function(x){var a=el('a',x[2]?'on':'',x[0]);a.href=x[1];if(x[2])a.setAttribute('aria-current','page');n.appendChild(a);});c.insertBefore(n,c.firstChild);}
 /* "Search results for" heading (same as 5231 repairSearchPresentation) */
 function heading(){var t=(new URLSearchParams(location.search).get('s')||'').trim(),r=t&&q('.rtsb-archive-result-count'),s=r&&r.closest('.elementor-section');if(!s||q('.tjs-search-heading'))return;
 var h=el('header','tjs-search-heading');h.appendChild(el('p','','THE JEWELS STORE'));h.appendChild(el('h1','','Search results for "'+t+'"'));s.parentNode.insertBefore(h,s);}
@@ -155,7 +161,7 @@ if(l.length<=MAX+1)return;l.forEach(function(x,i){if(i>=MAX)x.classList.add('tjs
 var b=el('button','tjs-more-btn');b.type='button';function set(){var o=u.classList.contains('tjs-open');b.textContent=o?'Show less':'Show '+(l.length-MAX)+' more';b.setAttribute('aria-expanded',o);}
 b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();u.classList.toggle('tjs-open');set();});
 if(l.some(function(x,i){return i>=MAX&&q('input.checked',x);}))u.classList.add('tjs-open');set();u.after(b);});}
-function run(){[search,bar,heading,lists].forEach(function(f){try{f();}catch(e){}});}
+function run(){[search,bar,budget,heading,lists].forEach(function(f){try{f();}catch(e){}});}
 var m=new MutationObserver(function(){if(!d.body)return;run();if(q('.rtsb-products-container .rtsb-grid-item'))m.disconnect();});m.observe(d,{childList:true,subtree:true});
 d.addEventListener('DOMContentLoaded',function(){run();m.disconnect();});
 window.addEventListener('load',function(){setTimeout(function(){H.classList.remove('tjs-early');},1500);});
@@ -171,7 +177,7 @@ add_action( 'wp_head', function () {
 	if ( is_admin() || isset( $_GET['elementor-preview'] ) || isset( $_GET['tjs_oldheader'] ) ) {
 		return;
 	}
-	echo '<style id="tjs-steady-all">@media (min-width:1280px){#content.site-content{margin-top:76px}html body.home .fixed-header-space{height:74px!important}}html.tjs-breakpoint-animate body.home .site-content{animation:none!important}.tjsh2 .hero-v:not(:has(>.hv-btn))>.w{visibility:hidden}</style>';
+	echo '<style id="tjs-steady-all">@media (min-width:1280px){#content.site-content{margin-top:96px}html body.home .fixed-header-space{height:74px!important}}html.tjs-breakpoint-animate body.home .site-content{animation:none!important}.tjsh2 .hero-v:not(:has(>.hv-btn))>.w{visibility:hidden}</style>';
 }, 100005 );
 
 /* 15 Dec, owner: "Yes, fix both". Contact page and empty cart: the phone list, directions link, opening hours card, message
@@ -208,7 +214,7 @@ var b=el('div','tjs-contact-actions'),r=el('div');b.appendChild(el('p','','Tell 
 [NEW,mob].concat(nums.filter(function(n){return n!==mob&&n!==NEW;})).forEach(function(n){r.appendChild(link('tjs-contact-secondary',tel(n),'Call '+n));});r.setAttribute('data-tjs-2','1');b.appendChild(r);m.appendChild(b);m.classList.add('tjs-contact-center');}
 /* Empty cart: places to start (same as 5534 emptyCart()) */
 function empty(){var r=q('body.woocommerce-cart p.return-to-shop');if(!r||q('.tjs-empty-start'))return;function href(s,f){var a=q(s);return a&&a.href?a.href:f;}var o=location.origin,b=el('div','tjs-empty-start'),g=el('div','tjs-empty-tiles');b.appendChild(el('p','','Good places to start'));
-[['s','Shop Silver','Sterling silver with coloured stones',href('#menu-item-5387>a',o+'/product-category/silver/')],['g','Shop Gold','Gold and diamond pieces',href('#menu-item-5408>a',o+'/product-category/gold/')],['n','New in','The latest pieces in the store',o+'/shop/?orderby=date']].forEach(function(t){var a=link('',t[3]),c=el('div');a.appendChild(el('i',t[0]));c.appendChild(el('b','',t[1]));c.appendChild(el('span','',t[2]));a.appendChild(c);g.appendChild(a);});
+[['s','Shop Silver','Sterling silver with coloured stones',href('#menu-item-5387>a',o+'/product-category/silver/')],['g','Shop Gold','Gold and diamond pieces',href('#menu-item-5408>a',o+'/product-category/gold/')],['n','New in','The latest pieces in the store',o+'/shop/?orderby=date']].filter(function(t){return t[0]!=='s'||q('#menu-item-5387');}).forEach(function(t){var a=link('',t[3]),c=el('div');a.appendChild(el('i',t[0]));c.appendChild(el('b','',t[1]));c.appendChild(el('span','',t[2]));a.appendChild(c);g.appendChild(a);});
 b.appendChild(g);r.parentNode.insertBefore(b,r.nextSibling);}
 function run(){[phones,hours,actions,empty].forEach(function(f){try{f();}catch(e){}});}
 var m=new MutationObserver(function(){if(!d.body)return;run();if(q('footer.site-footer'))m.disconnect();});m.observe(d,{childList:true,subtree:true});d.addEventListener('DOMContentLoaded',function(){run();m.disconnect();});

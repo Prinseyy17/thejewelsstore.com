@@ -16,7 +16,7 @@ add_action( 'template_redirect', function () {
 	exit;
 }, 1 );
 add_filter( 'elementor/widget/render_content', function ( $html ) {
-	if ( is_admin() || false === strpos( $html, '/product-category/sets/' ) || false === strpos( $html, '/product-category/rings/' ) || false !== strpos( $html, '/product-category/silver/' ) ) return $html;
+	if ( is_admin() || ( function_exists( 'tjs_silver_has_products' ) && ! tjs_silver_has_products() ) || false === strpos( $html, '/product-category/sets/' ) || false === strpos( $html, '/product-category/rings/' ) || false !== strpos( $html, '/product-category/silver/' ) ) return $html;
 	return preg_replace_callback( '#<li\b(?:(?!</li>).)*/product-category/rings/(?:(?!</li>).)*</li>#s', function ( $m ) {
 		return str_replace( array( '/product-category/rings/', 'Rings' ), array( '/product-category/silver/', 'Silver' ), $m[0] ) . $m[0];
 	}, $html, 1 );

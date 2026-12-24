@@ -17,7 +17,7 @@ if ( ! function_exists( 'tjs_category_seo_map' ) ) {
 			94  => array( 'Diamond Earrings in Dubai, UAE | The Jewels Store', 'Diamond studs, drops and halo earrings in 9K to 18K gold. Free UAE delivery and Tabby instalments.' ),
 			90  => array( 'Gold & Silver Stud Earrings in Dubai, UAE | The Jewels Store', 'Diamond stud earrings in 18K gold in round, emerald, cushion and pear cuts, plus gemstone studs in sterling silver. Free UAE delivery.' ),
 			52  => array( 'Diamond & Gold Pendants in Dubai, UAE | The Jewels Store', 'Diamond and coloured-stone pendants in 9K to 18K gold, from solitaires to statement designs. Free UAE delivery and Tabby instalments.' ),
-			32  => array( 'Diamond & Gold Bracelets in Dubai, UAE | The Jewels Store', 'Diamond tennis bracelets, cuffs and gold bangles in 14K to 22K gold. Free UAE delivery and Tabby instalments.' ),
+			32  => array( 'Diamond & Gold Bracelets in Dubai, UAE | The Jewels Store', 'Diamond tennis, statement and cuff bracelets in 18K white gold. Free UAE delivery and Tabby instalments.' ),
 			141 => array( '18K Gold Jewellery in Dubai, UAE | The Jewels Store', '18K gold rings, earrings, pendants and bracelets set with diamonds and coloured stones. Free UAE delivery and Tabby instalments.' ),
 			83  => array( 'Diamond Jewellery Gifts in Dubai, UAE | The Jewels Store', 'Diamond and gold jewellery gifts for birthdays, anniversaries and proposals. Free UAE delivery and Tabby instalments.' ),
 		);

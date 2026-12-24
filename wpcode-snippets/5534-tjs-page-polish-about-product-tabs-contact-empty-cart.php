@@ -94,7 +94,7 @@ var o=location.origin;
 var tiles=[
 ['s','Shop Silver','Sterling silver with coloured stones',href('#menu-item-5387>a',o+'/product-category/silver/')],
 ['g','Shop Gold','Gold and diamond pieces',href('#menu-item-5408>a',o+'/product-category/gold/')],
-['n','New in','The latest pieces in the store',o+'/shop/?orderby=date']];
+['n','New in','The latest pieces in the store',o+'/shop/?orderby=date']].filter(function(t){return t[0]!=='s'||document.querySelector('#menu-item-5387');});
 var box=document.createElement('div');box.className='tjs-empty-start';
 var h=document.createElement('p');h.textContent='Good places to start';box.appendChild(h);
 var g=document.createElement('div');g.className='tjs-empty-tiles';

@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 if ( ! function_exists( 'tjs_silver_has_products' ) ) {
 	function tjs_silver_has_products() {
-		return true; /* 2026-11-25 (owner: "add silver everywhere"): shown even while empty. Delete this line to hide it until a silver product is published. */
+		/* 24 Dec 2026, owner: "There must be no more silver items". Silver shows only while a silver product is published. */
 		if ( isset( $_GET['tjs_silver_preview'] ) && current_user_can( 'manage_options' ) ) {
 			return true;
 		}
@@ -98,3 +98,55 @@ add_filter( 'wp_nav_menu_objects', function ( $items ) {
 	return $out;
 }, 20 );
 
+/* 24 Dec 2026, owner: "There must be no more silver items". The silver products are drafts. While none is published: their
+   pages and the silver categories lead to the shop, and public pages are printed without the silver wording. Nothing stored is
+   changed: publish a silver product, purge the cache, and silver is back. */
+if ( ! function_exists( 'tjs_no_silver' ) ) {
+	function tjs_no_silver( $html ) {
+		if ( ! is_string( $html ) || false === stripos( $html, 'silver' ) ) {
+			return $html;
+		}
+		$and = '(?:&amp;|&\x230?38;|&)';
+		$map = array(
+			'#<article\b[^>]*>\s*<h3[^>]*>\s*Do you sell silver as well as gold\?.*?</article>#s' => '',
+			'#<div\b[^>]*>\s*<h3[^>]*>\s*Sterling silver\s*</h3>\s*<p[^>]*>[^<]*</p>\s*</div>#' => '',
+			'#, (<a\b[^>]*>diamond rings</a>) or <a\b[^>]*>silver rings</a>#'                  => ' or $1',
+			'#\s*Silver can darken with time[^.<]*\.#'                                         => '',
+			'#(gold) and sterling silver#i'                                                    => '$1',
+			'#gold, sterling silver, diamonds#i'                                               => 'gold, diamonds',
+			'#Explore gold(?:,| or) silver, stones#'                                           => 'Explore gold, stones',
+			'#gold, silver and diamonds#'                                                      => 'gold and diamonds',
+			'#Diamond, Gold (' . $and . ') Silver#'                                            => 'Diamond $1 Gold',
+			'#Gold, Silver (' . $and . ') Diamond#'                                            => 'Gold $1 Diamond',
+			'#Gold ' . $and . ' Silver#'                                                       => 'Gold',
+			'#(?:, plus|,? and)(?: a)? gemstone (?:rings|pairs?|studs) in sterling silver#'      => '',
+			'# and 925 sterling silver#'                                                       => '',
+			'#gold, diamond and silver#'                                                       => 'gold and diamond',
+			'#diamond, gold and silver#'                                                       => 'diamond and gold',
+		);
+		foreach ( $map as $find => $put ) {
+			$new = preg_replace( $find, $put, $html );
+			if ( is_string( $new ) ) {
+				$html = $new;
+			}
+		}
+		return $html;
+	}
+}
+
+add_action( 'template_redirect', function () {
+	if ( is_admin() || tjs_silver_has_products() ) {
+		return;
+	}
+	$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ) : '';
+	if ( is_product_category( array( 73, 225, 226, 227, 228, 229 ) ) || ( is_404() && preg_match( '#^/product/(?:925-)?silver-#', $path ) ) ) {
+		wp_safe_redirect( home_url( '/shop/' ), 302 );
+		exit;
+	}
+	ob_start( 'tjs_no_silver' );
+}, 0 );
+
+/* Descriptions AIOSEO writes to files such as /llms.txt, which are not printed through a page. */
+add_filter( 'aioseo_description', function ( $text ) {
+	return tjs_silver_has_products() ? $text : tjs_no_silver( $text );
+}, 999 );

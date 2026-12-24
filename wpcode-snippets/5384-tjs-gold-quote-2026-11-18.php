@@ -89,7 +89,6 @@ if ( ! function_exists( 'tjs_quote_mode' ) ) {
 			'reply'  => array( 'WhatsApp', 'Email', 'Phone call' ),
 			/* 24 Dec 2026, owner */
 			'diamond' => array( 'Lab-Grown', 'Natural', 'Not sure, please advise' ),
-			'cert'    => array( 'No certificate needed', 'Certified diamond' ),
 		);
 	}
 
@@ -121,7 +120,6 @@ if ( ! function_exists( 'tjs_quote_mode' ) ) {
 		$h .= '<label class="tjs-quote__field"><span>Karat</span><select name="karat">' . $opts( $choices['karat'] ) . '</select></label>';
 		if ( tjs_quote_has_diamond( $product ) ) {
 			$h .= '<label class="tjs-quote__field"><span>Diamond *</span><select name="diamond" required>' . $opts( $choices['diamond'], 'Lab-Grown or Natural' ) . '</select></label>';
-			$h .= '<label class="tjs-quote__field"><span>Certified diamond</span><select name="cert">' . $opts( $choices['cert'] ) . '</select></label>';
 		}
 		$h .= '<label class="tjs-quote__field"><span>Quantity</span><input type="number" name="qty" value="1" min="1" max="20" inputmode="numeric"></label>';
 		$h .= '<label class="tjs-quote__field"><span>Full name *</span><input type="text" name="name" required autocomplete="name"></label>';
@@ -253,7 +251,7 @@ $tjs_quote_handler = function () {
 	$cert    = '';
 	if ( tjs_quote_has_diamond( $product ) ) {
 		$diamond = in_array( $get( 'diamond' ), $choices['diamond'], true ) ? $get( 'diamond' ) : '';
-		$cert    = in_array( $get( 'cert' ), $choices['cert'], true ) ? $get( 'cert' ) : $choices['cert'][0];
+		$cert    = 'Included'; /* 24 Dec 2026, owner: every piece comes with a certificate */
 		if ( '' === $diamond ) {
 			$fail( 'Please choose lab-grown or natural diamonds.' );
 		}

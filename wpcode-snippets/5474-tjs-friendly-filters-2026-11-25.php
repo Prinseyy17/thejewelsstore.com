@@ -36,6 +36,10 @@ function tjs_ff_index() {
 	return $out;
 }
 add_action( 'save_post_product', function () { delete_transient( 'tjs_ff_index3' ); delete_transient( 'tjs_ring_ids' ); } );
+/* 24 Dec 2026: also after categories or filter details change, so the counts are never old */
+foreach ( array( 'woocommerce_update_product', 'edited_product_cat', 'delete_product_cat' ) as $tjs_ff_h ) {
+	add_action( $tjs_ff_h, function () { delete_transient( 'tjs_ff_index3' ); }, 99 );
+}
 add_filter( 'woocommerce_catalog_orderby', function ( $o ) {
 	unset( $o['rating'], $o['popularity'] );
 	$n = array( 'menu_order' => 'Recommended', 'date' => 'Newest first', 'price' => 'Price: low to high', 'price-desc' => 'Price: high to low' );

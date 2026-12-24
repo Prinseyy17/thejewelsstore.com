@@ -1,0 +1,353 @@
+/**
+ * TJS Wide Menus, 2026-12-24 (owner, with Blue Nile screenshots: "Can we do something like this for the headers?").
+ * Computers: the main menu becomes eight links; most open a wide panel with columns, diamond shape icons and two photos.
+ * The links come from the list in tjs_mm_menu() below, not from Appearance > Menus. That menu still runs the phone menu.
+ * A link is left out by itself while no published piece is behind it, and comes back when there is one.
+ * Link codes: 'cat:slug' category, 'cat:slug?diamond-shape=oval' category with a filter, 'shop?...' shop with a filter,
+ * 's:word' search in titles, 'b:0-3000' budget, '/page/' any page.
+ * Test without it: ?tjs_oldmenu=1. Undo: deactivate.
+ */
+if ( ! function_exists( 'tjs_mm_menu' ) ) {
+	function tjs_mm_menu() {
+		$shape = function ( $base, $list ) {
+			$o = array();
+			foreach ( $list as $slug => $l ) {
+				$o[] = array( $l[0], $base ? $base . $slug : 'cat:' . $l[1], 'i:' . $l[2] );
+			}
+			return $o;
+		};
+		$shapes = array(
+			'round'       => array( 'Round', 'round-diamonds', 'round' ),
+			'oval'        => array( 'Oval', 'oval-diamonds', 'oval' ),
+			'pear'        => array( 'Pear', 'pear-diamonds', 'pear' ),
+			'marquise'    => array( 'Marquise', 'marquise-diamonds', 'marquise' ),
+			'emerald-cut' => array( 'Emerald', 'emerald-cut-diamonds', 'emerald' ),
+			'cushion-cut' => array( 'Cushion', 'cushion-cut-diamonds', 'cushion' ),
+			'radiant-cut' => array( 'Radiant', 'radiant-cut-diamonds', 'radiant' ),
+			'asscher-cut' => array( 'Asscher', 'asscher-cut-diamonds', 'asscher' ),
+			'heart-cut'   => array( 'Heart', 'heart-cut-diamonds', 'heart' ),
+			'baguette'    => array( 'Baguette', 'baguette-diamonds', 'baguette' ),
+		);
+		$y = 'd:linear-gradient(135deg,#F7DE8A,#C9922E)';
+		$w = 'd:linear-gradient(135deg,#F7F8F8,#A9B3B2)';
+		$r = 'd:linear-gradient(135deg,#F6CDB9,#C9826B)';
+		/* label, link, columns (each column: group title => links), photos (label, link, product ids: the first one on sale is used) */
+		return array(
+			array( 'New In', '/shop/?orderby=date' ),
+			array( 'Engagement Rings', 'cat:engagement-rings', array(
+				array(
+					'Design your own'  => array( array( 'Start your design', '/bespoke/' ), array( 'Repair or remake a ring', '/bespoke/' ) ),
+					'Shop all'         => array( array( 'All engagement rings', 'cat:engagement-rings' ), array( 'All rings', 'cat:rings' ) ),
+				),
+				array(
+					'Shop by style'    => array( array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Three-stone', 's:three-stone' ), array( 'Eternity', 's:eternity' ), array( 'Colour stone', 'cat:color-stone-rings' ), array( 'Diamond rings', 'cat:diamond-rings' ) ),
+				),
+				array(
+					'Shop by shape'    => $shape( 'cat:engagement-rings?diamond-shape=', $shapes ),
+				),
+				array(
+					'Shop by gold'     => array( array( 'White gold', 'cat:engagement-rings?metal-colour=white-gold', $w ), array( 'Yellow gold', 'cat:engagement-rings?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'cat:engagement-rings?metal-colour=rose-gold', $r ) ),
+					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
+				),
+			), array( array( 'Solitaire rings', 'cat:solitaire-rings', array( 5214, 5210 ) ), array( 'Halo rings', 'cat:halo-rings', array( 5204, 5891 ) ) ) ),
+			array( 'Diamonds', 'cat:diamonds', array(
+				array(
+					'Shop by shape'    => $shape( '', $shapes ),
+				),
+				array(
+					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ) ),
+				),
+				array(
+					'Design your own'  => array( array( 'Start your design', '/bespoke/' ) ),
+					'Diamond guides'   => array( array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Reading a grading report', '/diamond-grading-report-explained/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
+				),
+			), array( array( 'Stud earrings', 'cat:studs-earrings', array( 4996, 5910 ) ), array( 'Tennis bracelets', 'cat:tennis-bracelets', array( 5053, 4925 ) ) ) ),
+			array( 'Jewellery', '/shop/', array(
+				array(
+					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
+					'Earrings'         => array( array( 'All earrings', 'cat:earrings' ), array( 'Studs', 'cat:studs-earrings' ), array( 'Drops', 'cat:drop-earrings' ), array( 'Hoops', 'cat:hoops-earrings' ) ),
+				),
+				array(
+					'Pendants & necklaces' => array( array( 'All pendants', 'cat:pendants' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Colour stone pendants', 'cat:color-stone-pendants' ), array( 'Necklaces', 'cat:necklaces' ), array( 'Chains', 'cat:chains' ) ),
+					'Bracelets & bangles'  => array( array( 'All bracelets', 'cat:bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Bangles', 'cat:bangles' ) ),
+				),
+				array(
+					'Collections'      => array( array( 'Heart', 'cat:heart' ), array( 'Tennis', 'cat:tennis' ), array( 'Pearl', 'cat:pearl' ), array( 'Hip-Hop', 'cat:hip-hop' ), array( 'For Him', 'cat:mens-collection' ) ),
+					'Shop by gold'     => array( array( 'White gold', 'shop?metal-colour=white-gold', $w ), array( 'Yellow gold', 'shop?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'shop?metal-colour=rose-gold', $r ), array( 'Shop all', '/shop/' ) ),
+				),
+			), array( array( 'Drop earrings', 'cat:drop-earrings', array() ), array( 'Pendants', 'cat:pendants', array( 5117, 5000 ) ) ) ),
+			array( 'Gold', 'cat:gold', array(
+				array(
+					'Shop by purity'   => array( array( '22K gold', 'cat:22k-gold' ), array( '18K gold', 'cat:18k-gold' ), array( 'All gold jewellery', 'cat:gold' ) ),
+					'Gold bullion'     => array( array( 'Buy bullion', '/gold-bullion/' ), array( 'Sell bullion', '/gold-bullion/' ) ),
+				),
+				array(
+					'Shop by colour'   => array( array( 'Yellow gold', 'shop?metal-colour=yellow-gold', $y ), array( 'White gold', 'shop?metal-colour=white-gold', $w ), array( 'Rose gold', 'shop?metal-colour=rose-gold', $r ) ),
+				),
+				array(
+					'Gold guides'      => array( array( '18K, 14K or 9K gold', '/18k-14k-9k-gold-guide/' ), array( 'Yellow, white or rose', '/yellow-white-or-rose-gold/' ) ),
+				),
+			), array( array( '22K gold', 'cat:22k-gold', array( 5923, 4937 ) ), array( 'Bangles', 'cat:bangles', array( 5684, 4842 ) ) ), 'menu-item-5408' ),
+			array( 'Gemstones', 'cat:color-stone-rings', array(
+				array(
+					'Gemstone jewellery' => array( array( 'Gemstone rings', 'cat:color-stone-rings' ), array( 'Gemstone earrings', 'cat:color-stone-earrings' ), array( 'Gemstone pendants', 'cat:color-stone-pendants' ), array( 'Gemstone bracelets', 'cat:color-stone-bracelets' ) ),
+				),
+				array(
+					'Shop by stone'    => array( array( 'Sapphire', 's:sapphire', 'd:radial-gradient(circle at 35% 30%,#6E8FE0,#14307F)' ), array( 'Ruby', 's:ruby', 'd:radial-gradient(circle at 35% 30%,#EE6A7C,#8E0F26)' ), array( 'Garnet', 's:garnet', 'd:radial-gradient(circle at 35% 30%,#C2465A,#5A0B1B)' ), array( 'Tanzanite', 's:tanzanite', 'd:radial-gradient(circle at 35% 30%,#9A8BE6,#3B2C92)' ), array( 'Onyx', 's:onyx', 'd:radial-gradient(circle at 35% 30%,#6A6A6A,#0E0E0E)' ), array( 'Mother-of-pearl', 's:mother-of-pearl', 'd:radial-gradient(circle at 35% 30%,#FFFFFF,#D5D9D6)' ), array( 'Navratna', 's:navratna', 'd:conic-gradient(#C0263B,#E9B949,#2E8B57,#2F5FC4,#F1F1F1,#C0263B)' ) ),
+				),
+				array(
+					'Design your own'  => array( array( 'Start with a gemstone', '/bespoke/' ) ),
+					'Care'             => array( array( 'Caring for your jewellery', '/caring-for-diamond-jewellery/' ) ),
+				),
+			), array( array( 'Sapphire', 's:sapphire', array( 6023, 6018 ) ), array( 'Ruby', 's:ruby', array( 5130, 6025 ) ) ) ),
+			array( 'Gifts', 'cat:gift-items', array(
+				array(
+					'Gifts by budget'  => array( array( 'Under 3,000 AED', 'b:0-3000' ), array( '3,000 to 5,000 AED', 'b:3000-5000' ), array( '5,000 to 10,000 AED', 'b:5000-10000' ) ),
+				),
+				array(
+					'Gift ideas'       => array( array( 'All gift items', 'cat:gift-items' ), array( 'Heart jewellery', 'cat:heart' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Pendants', 'cat:pendants' ), array( 'For Him', 'cat:mens-collection' ) ),
+				),
+				array(
+					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( 'Holiday specials', '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),
+				),
+			), array( array( 'Heart jewellery', 'cat:heart', array( 5000, 4971 ) ), array( 'Gift items', 'cat:gift-items', array( 5003 ) ) ) ),
+			array( 'About', '/about-us/', array(
+				array(
+					'About us'         => array( array( 'Our story', '/about-us/' ), array( 'Contact us', '/contact-us/' ), array( 'Shop our Instagram', '/shop-our-instagram/' ), array( 'Leave a review', '/leave-a-review/' ) ),
+				),
+				array(
+					'Services'         => array( array( 'Custom design', '/bespoke/' ), array( 'Repair & repurposing', '/bespoke/' ), array( 'Returns & repairs', '/products-returns/' ), array( 'Payment methods', '/payment-methods/' ), array( 'FAQs', '/faqs/' ), array( 'Terms & conditions', '/terms-conditions/' ) ),
+				),
+				array(
+					'Guides'           => array( array( 'All jewellery guides', '/blog/' ), array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( 'Caring for your jewellery', '/caring-for-diamond-jewellery/' ) ),
+				),
+			), array( array( 'Custom design', '/bespoke/', array( 6029, 5214 ) ), array( 'New in', '/shop/?orderby=date', array( 6468, 5923 ) ) ) ),
+		);
+	}
+	/* The real address behind a link code, or '' when no published piece is behind it. */
+	function tjs_mm_url( $c ) {
+		static $seen = array();
+		if ( isset( $seen[ $c ] ) ) {
+			return $seen[ $c ];
+		}
+		$seen[ $c ] = '';
+		if ( '/' === $c[0] ) {
+			return $seen[ $c ] = home_url( $c );
+		}
+		if ( 0 === strpos( $c, 'b:' ) ) {
+			$k   = substr( $c, 2 );
+			$shop = wc_get_page_permalink( 'shop' );
+			if ( function_exists( 'tjs_go_budget_links' ) ) {
+				foreach ( (array) tjs_go_budget_links() as $b ) {
+					if ( false !== strpos( wp_json_encode( $b, JSON_UNESCAPED_SLASHES ), 'tjs_budget=' . $k ) ) {
+						$seen[ $c ] = add_query_arg( 'tjs_budget', $k, $shop );
+					}
+				}
+			}
+			return $seen[ $c ];
+		}
+		$q = array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids', 'no_found_rows' => true, 'suppress_filters' => true );
+		if ( 0 === strpos( $c, 's:' ) ) {
+			$q['s']              = substr( $c, 2 );
+			$q['search_columns'] = array( 'post_title' );
+			$url                 = add_query_arg( array( 's' => rawurlencode( substr( $c, 2 ) ), 'post_type' => 'product' ), home_url( '/' ) );
+		} else {
+			$p    = explode( '?', $c, 2 );
+			$tax  = array( 'relation' => 'AND' );
+			$url  = wc_get_page_permalink( 'shop' );
+			if ( 0 === strpos( $p[0], 'cat:' ) ) {
+				$slug = substr( $p[0], 4 );
+				$url  = get_term_link( $slug, 'product_cat' );
+				if ( is_wp_error( $url ) ) {
+					return '';
+				}
+				$tax[] = array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $slug );
+			}
+			if ( ! empty( $p[1] ) ) {
+				list( $a, $v ) = explode( '=', $p[1], 2 );
+				$tax[] = array( 'taxonomy' => 'pa_' . $a, 'field' => 'slug', 'terms' => $v );
+				$url   = add_query_arg( 'filter_' . $a, $v, $url );
+			}
+			$q['tax_query'] = $tax;
+		}
+		return $seen[ $c ] = get_posts( $q ) ? $url : '';
+	}
+	function tjs_mm_mark( $m ) {
+		if ( 0 === strpos( $m, 'd:' ) ) {
+			return '<i class="tjs-mm-dot" style="background:' . esc_attr( substr( $m, 2 ) ) . '"></i>';
+		}
+		$s = array(
+			'round'    => '<circle cx="12" cy="12" r="9"/><path d="M9 6.8h6l2.2 3.7L12 17l-5.2-6.5zM6.8 10.5h10.4"/>',
+			'oval'     => '<ellipse cx="12" cy="12" rx="6.6" ry="9.2"/><path d="M10 7h4l1.8 3.8L12 17l-3.800-6.200zM8.200 10.800h7.600"/>',
+			'pear'     => '<path d="M12 2.800C14 7 18.200 10.400 18.200 15a6.200 6.200 0 0 1-12.400 0C5.800 10.400 10 7 12 2.800zM9.600 12h4.800l1.500 2.500L12 18.600l-3.900-4.100zM8.100 14.500h7.800"/>',
+			'marquise' => '<path d="M12 2.300c5 4.900 5 14.500 0 19.400-5-4.900-5-14.500 0-19.400zM10.300 8.500h3.400l1.300 3-3 5.300-3-5.300zM9 11.500h6"/>',
+			'emerald'  => '<path d="M9 3h6l2.600 2.600v12.800L15 21H9l-2.600-2.600V5.600zM10.300 6.800h3.400l.8.8v8.800l-.8.8h-3.400l-.8-.8V7.600z"/>',
+			'cushion'  => '<rect x="3.600" y="3.600" width="16.800" height="16.800" rx="5.400"/><path d="M9 7.300h6l2 3.400-5 6-5-6zM7 10.700h10"/>',
+			'radiant'  => '<path d="M7.500 3.800h9l3.700 3.700v9l-3.700 3.700h-9l-3.700-3.700v-9zM8.500 8.500h7v7h-7zM5.600 5.600l2.900 2.900M18.400 5.600l-2.900 2.900M5.600 18.400l2.900-2.900M18.400 18.400l-2.900-2.900"/>',
+			'asscher'  => '<path d="M8 3.800h8L20.200 8v8L16 20.200H8L3.800 16V8zM9.600 7.700h4.800l1.900 1.900v4.800l-1.900 1.900H9.600l-1.900-1.900V9.600z"/>',
+			'heart'    => '<path d="M12 20.500C5.200 15.600 3.300 12 3.300 8.900A4.500 4.500 0 0 1 12 7.200a4.500 4.500 0 0 1 8.700 1.700c0 3.100-1.900 6.700-8.700 11.600zM8.500 10h7L12 15.500z"/>',
+			'baguette' => '<rect x="8" y="2.800" width="8" height="18.400"/><rect x="10.200" y="6" width="3.600" height="12"/>',
+		);
+		$k = substr( $m, 2 );
+		return isset( $s[ $k ] ) ? '<svg class="tjs-mm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $s[ $k ] . '</svg>' : '';
+	}
+	function tjs_mm_html() {
+		$h = get_transient( 'tjs_mm_html1' );
+		if ( is_string( $h ) && '' !== $h ) {
+			return $h;
+		}
+		$h = '';
+		foreach ( tjs_mm_menu() as $n => $top ) {
+			$url = tjs_mm_url( $top[1] );
+			if ( ! $url ) {
+				continue;
+			}
+			$cols = '';
+			foreach ( isset( $top[2] ) ? $top[2] : array() as $col ) {
+				$c = '';
+				foreach ( $col as $title => $links ) {
+					$li = '';
+					$ic = false;
+					foreach ( $links as $l ) {
+						$u = tjs_mm_url( $l[1] );
+						if ( ! $u ) {
+							continue;
+						}
+						$mark = isset( $l[2] ) ? tjs_mm_mark( $l[2] ) : '';
+						$ic   = $ic || ( isset( $l[2] ) && 0 === strpos( $l[2], 'i:' ) );
+						$li  .= '<li><a href="' . esc_url( $u ) . '">' . $mark . '<span>' . esc_html( $l[0] ) . '</span></a></li>';
+					}
+					if ( $li ) {
+						$c .= '<div class="tjs-mm-g' . ( $ic ? ' is-shapes' : '' ) . '"><p class="tjs-mm-h">' . esc_html( $title ) . '</p><ul>' . $li . '</ul></div>';
+					}
+				}
+				if ( $c ) {
+					$cols .= '<div class="tjs-mm-c">' . $c . '</div>';
+				}
+			}
+			$pics = '';
+			$used = array();
+			foreach ( isset( $top[3] ) ? $top[3] : array() as $f ) {
+				$u   = tjs_mm_url( $f[1] );
+				$ids = $f[2];
+				if ( ! $ids && 0 === strpos( $f[1], 'cat:' ) ) {
+					$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 4, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => substr( $f[1], 4 ) ) ) ) );
+				}
+				foreach ( $u ? $ids : array() as $id ) {
+					$img = 'publish' === get_post_status( $id ) && ! in_array( $id, $used, true ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $id ), array( 600, 750 ) ) : '';
+					if ( $img ) {
+						$used[] = $id;
+						$pics  .= '<a class="tjs-mm-p" href="' . esc_url( $u ) . '"><img data-src="' . esc_url( $img ) . '" alt="" width="240" height="288" decoding="async"><span>' . esc_html( $f[0] ) . '</span></a>';
+						break;
+					}
+				}
+			}
+			$has = '' !== $cols;
+			$h  .= '<li' . ( isset( $top[4] ) ? ' id="' . esc_attr( $top[4] ) . '"' : '' ) . ' class="menu-item tjs-mm-i tjs-mm-' . (int) $n . ( $has ? ' tjs-mm-has' : '' ) . '"><a href="' . esc_url( $url ) . '">' . esc_html( $top[0] ) . '</a>';
+			if ( $has ) {
+				$h .= '<button type="button" class="tjs-mm-b" aria-expanded="false" aria-controls="tjsMm' . (int) $n . '" aria-label="' . esc_attr( 'Open the ' . $top[0] . ' menu' ) . '"></button><div class="tjs-mm" id="tjsMm' . (int) $n . '"><div class="tjs-mm-in"><div class="tjs-mm-cs">' . $cols . '</div>' . ( $pics ? '<div class="tjs-mm-ps">' . $pics . '</div>' : '' ) . '</div></div>';
+			}
+			$h .= '</li>';
+		}
+		set_transient( 'tjs_mm_html1', $h, 6 * HOUR_IN_SECONDS );
+		return $h;
+	}
+	foreach ( array( 'save_post_product', 'woocommerce_update_product', 'edited_product_cat', 'created_product_cat', 'delete_product_cat' ) as $tjs_mm_k ) {
+		add_action( $tjs_mm_k, function () {
+			delete_transient( 'tjs_mm_html1' );
+		}, 99 );
+	}
+	function tjs_mm_off() {
+		return is_admin() || isset( $_GET['elementor-preview'] ) || isset( $_GET['tjs_oldmenu'] ) || ! function_exists( 'wc_get_page_permalink' );
+	}
+	add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
+		if ( tjs_mm_off() || ! is_object( $args ) || empty( $args->menu_id ) || 'primary-menu' !== $args->menu_id ) {
+			return $items;
+		}
+		$h = tjs_mm_html();
+		if ( ! $h ) {
+			return $items;
+		}
+		$path = trailingslashit( strtok( home_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/' ), '?' ) );
+		return preg_replace_callback( '#class="(menu-item tjs-mm-i[^"]*)"><a href="([^"?]*)"#', function ( $m ) use ( $path ) {
+			return trailingslashit( $m[2] ) === $path ? 'class="' . $m[1] . ' current-menu-item"><a aria-current="page" href="' . $m[2] . '"' : $m[0];
+		}, $h );
+	}, 999, 2 );
+	add_action( 'wp_head', function () {
+		if ( tjs_mm_off() ) {
+			return;
+		}
+		echo '<style id="tjs-wide-menu-css">' . <<<'TJSCSS'
+#primary-menu .tjs-mm,#primary-menu .tjs-mm-b{display:none}
+@media (min-width:1024px){
+html body header#masthead#masthead #primary-menu>li.tjs-mm-i{position:static!important}
+html body header#masthead#masthead #primary-menu>li.tjs-mm-i>a{white-space:nowrap!important}
+html body header#masthead#masthead #primary-menu>li.tjs-mm-i.is-open>a{color:#9A6B1F!important}
+html body header#masthead#masthead #primary-menu>li.tjs-mm-i.is-open>a::after{left:0;right:0}
+html body header#masthead#masthead #primary-menu .tjs-mm-b{display:block;position:absolute;width:26px;height:26px;margin:-38px 0 0 100%;padding:0;border:0;border-radius:50%;background:#0A554C;opacity:0;pointer-events:none}
+html body header#masthead#masthead #primary-menu>li.tjs-mm-has{display:flex!important;align-items:center}
+html body header#masthead#masthead #primary-menu .tjs-mm-b{position:relative;margin:0 -26px 0 0}
+html body header#masthead#masthead #primary-menu .tjs-mm-b::before{content:"";position:absolute;left:9px;top:8px;width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+html body header#masthead#masthead #primary-menu .tjs-mm-b:focus-visible{opacity:1;z-index:2;outline:2px solid #B8873C;outline-offset:2px}
+html body header#masthead#masthead #primary-menu>li.is-open>.tjs-mm{display:block;position:absolute;left:0;right:0;top:100%;z-index:60;background:#FFFDF8;border:1px solid #EADFC6;border-top:2px solid #D9B768;border-radius:0 0 18px 18px;box-shadow:0 26px 50px rgba(23,59,56,.16);max-height:calc(100vh - 150px);overflow:auto;overscroll-behavior:contain;text-align:left;cursor:default}
+#primary-menu .tjs-mm-in{display:flex;gap:clamp(24px,3vw,48px);justify-content:space-between;padding:28px clamp(24px,2.6vw,40px) 30px}
+#primary-menu .tjs-mm-cs{display:flex;flex:1 1 auto;gap:clamp(22px,2.6vw,44px);justify-content:space-between;padding-right:clamp(0px,2.4vw,44px);min-width:0}
+#primary-menu .tjs-mm-c{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:24px}
+html body header#masthead#masthead #primary-menu .tjs-mm-h{margin:0 0 8px!important;font:700 12.5px/1.4 "DM Sans",sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#7A5418!important;white-space:nowrap}
+html body header#masthead#masthead #primary-menu .tjs-mm-g ul{display:block!important;position:static!important;list-style:none!important;margin:0!important;padding:0!important;width:auto!important;min-width:0!important;background:none!important;box-shadow:none!important;border:0!important;opacity:1!important;visibility:visible!important;transform:none!important}
+html body header#masthead#masthead #primary-menu .tjs-mm-g.is-shapes ul{display:grid!important;grid-template-columns:auto auto;column-gap:22px}
+html body header#masthead#masthead #primary-menu .tjs-mm-g li{display:block!important;margin:0!important;padding:0!important;border:0!important;width:auto!important}
+html body header#masthead#masthead #primary-menu .tjs-mm-g li>a{display:inline-flex!important;align-items:center!important;gap:9px!important;min-height:32px!important;height:auto!important;padding:3px 0!important;margin:0!important;border:0!important;background:none!important;font:500 15px/1.35 "DM Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#173B38!important;white-space:nowrap!important}
+html body header#masthead#masthead #primary-menu .tjs-mm-g li>a::before,html body header#masthead#masthead #primary-menu .tjs-mm-g li>a::after{display:none!important}
+html body header#masthead#masthead #primary-menu .tjs-mm-g li>a:hover span,html body header#masthead#masthead #primary-menu .tjs-mm-g li>a:focus-visible span{color:#8A5F1B;text-decoration:underline;text-underline-offset:4px}
+#primary-menu .tjs-mm-ic{width:21px;height:21px;flex:0 0 21px;color:#0A554C}
+#primary-menu .tjs-mm-dot{width:15px;height:15px;flex:0 0 15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(23,59,56,.18)}
+#primary-menu .tjs-mm-ps{display:flex;gap:16px;flex:0 0 auto}
+html body header#masthead#masthead #primary-menu a.tjs-mm-p{display:block!important;width:clamp(150px,14.5vw,225px);height:auto!important;padding:0!important;color:#173B38!important;text-decoration:none!important}
+#primary-menu a.tjs-mm-p img{display:block;width:100%!important;height:auto!important;aspect-ratio:5/6;object-fit:cover;border-radius:12px;background:#EFE6D3}
+#primary-menu a.tjs-mm-p span{display:block;margin-top:10px;font:700 12.5px/1.4 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#primary-menu a.tjs-mm-p:hover span{color:#8A5F1B;text-decoration:underline;text-underline-offset:4px}
+}
+@media (min-width:1280px){html body header#masthead#masthead #primary-menu{gap:clamp(18px,2.1vw,36px)!important}html body header#masthead#masthead #primary-menu>li>a{letter-spacing:.11em!important}}
+/* Scrolled, smaller computers: the search becomes a round button so the eight links fit */
+@media (min-width:1280px) and (max-width:1599px){
+html body header#masthead#masthead.headroom--not-top{--tjs-sw:46px!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content .menu-icon-wrapper .rt-search{justify-content:center!important;padding:0!important}
+html body header#masthead#masthead.headroom--not-top .header-top-content .menu-icon-wrapper .rt-search::after{display:none!important}
+}
+@media (min-width:1024px) and (max-width:1279px){
+html body header#masthead#masthead #primary-menu .tjs-mm-ps a+a{display:none!important}
+html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-7{display:none!important}
+}
+@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-3,html body header#masthead#masthead #primary-menu>li.tjs-mm-5,html body header#masthead#masthead #primary-menu>li.tjs-mm-7{display:none!important}}
+@media (prefers-reduced-motion:no-preference){#primary-menu>li.is-open>.tjs-mm>.tjs-mm-in{animation:tjsMmIn .22s ease}}
+@keyframes tjsMmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+TJSCSS
+		. '</style>';
+	}, 100010 );
+	add_action( 'wp_footer', function () {
+		if ( tjs_mm_off() ) {
+			return;
+		}
+		echo '<script id="tjs-wide-menu-js">' . <<<'TJSJS'
+(function(){'use strict';
+var m=document.getElementById('primary-menu');if(!m||window.__tjsMm)return;window.__tjsMm=true;
+var L=[].slice.call(m.querySelectorAll(':scope>li.tjs-mm-i')),cur=null,t=0,touch=false;
+function wide(){return window.innerWidth>=1024;}
+function show(li){clearTimeout(t);if(cur===li)return;hide();if(!li||!li.classList.contains('tjs-mm-has')||!wide())return;cur=li;li.classList.add('is-open');li.querySelector('.tjs-mm-b').setAttribute('aria-expanded','true');[].forEach.call(li.querySelectorAll('img[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});}
+function hide(){clearTimeout(t);if(!cur)return;cur.classList.remove('is-open');cur.querySelector('.tjs-mm-b').setAttribute('aria-expanded','false');cur=null;}
+L.forEach(function(li){var a=li.querySelector(':scope>a'),b=li.querySelector(':scope>.tjs-mm-b');
+li.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;clearTimeout(t);t=setTimeout(function(){show(li);},cur?70:130);});
+li.addEventListener('pointerleave',function(e){if(e.pointerType==='touch')return;clearTimeout(t);t=setTimeout(hide,260);});
+a.addEventListener('pointerdown',function(e){touch=e.pointerType==='touch';});
+a.addEventListener('click',function(e){if(touch&&b&&wide()&&cur!==li){e.preventDefault();show(li);}touch=false;});
+if(b)b.addEventListener('click',function(e){e.preventDefault();if(cur===li)hide();else show(li);});});
+m.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var b=cur.querySelector('.tjs-mm-b');hide();b.focus();}});
+m.addEventListener('focusout',function(e){if(cur&&e.relatedTarget&&!cur.contains(e.relatedTarget))hide();});
+document.addEventListener('pointerdown',function(e){if(cur&&!cur.contains(e.target))hide();});
+window.addEventListener('resize',function(){if(!wide())hide();});
+})();
+TJSJS
+		. '</script>';
+	}, 100010 );
+}

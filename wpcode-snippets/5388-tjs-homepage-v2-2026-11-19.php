@@ -30,7 +30,7 @@ if ( ! function_exists( 'tjs_home_v2_categories' ) ) {
 	/* Category cards: [term id, label]. Each card uses the newest product photo in that category not used by an earlier card
 	   or by the hero / featured gold pieces ($exclude). */
 	function tjs_home_v2_categories( $exclude = array() ) {
-		$key    = 'tjs_home_v2_cats_v5_' . md5( implode( ',', $exclude ) );
+		$key    = 'tjs_home_v2_cats_v6_' . md5( implode( ',', $exclude ) );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -135,7 +135,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 	   piece that is priced online (not one of the featured pieces), the empty silver section and silver buttons are hidden,
 	   and the first FAQ answer drops the silver wording. All of it switches back by itself once Silver has products. */
 	$gold_lead  = TJS_HOME_GOLD_LEAD_LIVE || ( isset( $_GET['tjs_gold_lead'] ) && current_user_can( 'manage_options' ) );
-	$has_silver = true; /* 2026-11-25 (owner: "add silver everywhere"); was: ! empty( $silver ) || ! $gold_lead */
+	$has_silver = ! empty( $silver ); /* 24 Dec 2026, owner: "There must be no more silver items" */
 	$exclude    = array_merge( array( absint( $a['hero_id'] ) ), array_map( 'absint', explode( ',', $a['gold_ids'] ) ) );
 	$lead_piece = null;
 	if ( empty( $silver ) ) {
@@ -168,7 +168,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 	);
 	$trust = array(
 		array( 'DEIRA, DUBAI', '210, Al Ahmadiya Building, Al Ras, Deira.' ),
-		array( 'CERTIFIED DIAMONDS', 'Natural or lab-grown, with a grading certificate if you choose one.' ), /* 24 Dec 2026, owner */
+		array( 'CERTIFIED DIAMONDS', 'Natural or lab-grown. Every piece comes with a certificate.' ), /* 24 Dec 2026, owner */
 		array( 'FREE UAE DELIVERY', 'Tracked and carefully packed.' ),
 		array( 'SECURE PAYMENT', 'Card, Tabby instalments or bank transfer.' ),
 	);
@@ -334,7 +334,7 @@ html body .tjsh2 .hero.hero-v .btn-dark:hover{background:rgba(255,249,234,.1)!im
 /* 24 Dec 2026 (owner: purity, offers and seasons in a segmented carousel/hero; highlight Custom Design and Repair & Repurposing;
    take off "Deira"): the hero is one carousel with a segment per slide. Purity, Offers and Season come from tjs_cx_pages()
    (snippet 5668); Offers returns by itself when its page is published again.
-   Films (owner: "Change videos to what it matches"): Repair = jeweller polishing a ring 6531 (phone 6540), 22K = the store's own bracelet film 6532,
+   Films (owner: "Change videos to what it matches"): Repair = jeweller polishing a ring 6531 (phone 6540), 22K = gold link necklace 6685 (phone 6686), cut so the clasp never shows (before: bracelet film 6532),
    Season = wrapped gifts 6538 (phone 6539), New Year (26 Dec - 2 Jan) = gift wrapping 5691. 'po' / 'pm' = still shown until the film plays. */
 $tjs_bespoke = home_url( '/bespoke/' );
 $tjs_slides  = array(
@@ -343,17 +343,17 @@ $tjs_slides  = array(
 );
 $tjs_cxp = function_exists( 'tjs_cx_pages' ) ? tjs_cx_pages() : array();
 if ( isset( $tjs_cxp['purity'] ) ) {
-	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'd' => wp_get_attachment_url( 6532 ), 'm' => wp_get_attachment_url( 6532 ), 'po' => wp_get_attachment_url( 6535 ), 'cls' => 'side' );
+	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'd' => wp_get_attachment_url( 6685 ), 'm' => wp_get_attachment_url( 6686 ), 'po' => wp_get_attachment_url( 6687 ), 'pm' => wp_get_attachment_url( 6688 ), 'cls' => 'side' );
 }
 if ( isset( $tjs_cxp['offers'] ) ) {
 	$tjs_slides[] = array( 'tab' => 'Offers', 'k' => 'Offers', 'h' => 'Jewellery on offer.', 'p' => $tjs_cxp['offers']['lead'], 'b' => array( 'See offers', $tjs_cxp['offers']['url'] ), 'd' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'm' => tjs_cx_video_url( $tjs_cxp['offers']['video'] ), 'cls' => 'side' );
 }
 if ( isset( $tjs_cxp['holiday'] ) ) {
 	$tjs_ny       = function_exists( 'tjs_cx_is_new_year' ) && tjs_cx_is_new_year();
-	/* 24 Dec (owner's colleague: one heart or cross piece, the lowest priced, not the whole range): the slide shows one pendant, JOB-3764 (product 5003, photo 6603).
+	/* 24 Dec (owner's colleague: one heart or cross piece, the lowest priced, not the whole range): the slide shows one pendant, JOB-3764 (product 5003): a film made from its own photos, 6689 wide and 6690 phone.
 	   If that product is ever unpublished, the wrapped-gifts film and the link to all gifts come back. */
 	$tjs_gift     = 'publish' === get_post_status( 5003 ) ? wp_get_attachment_url( 6603 ) : '';
-	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'img' => $tjs_gift ? $tjs_gift : '', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => $tjs_gift ? 'A diamond ribbon pendant in 18K white gold, with a soft cross shape. Delivery is free across the UAE.' : 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => $tjs_gift ? array( 'See the pendant', get_permalink( 5003 ) ) : array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => wp_get_attachment_url( $tjs_ny ? 5691 : 6538 ), 'm' => wp_get_attachment_url( $tjs_ny ? 5691 : 6539 ), 'po' => wp_get_attachment_url( $tjs_ny ? 6537 : 6541 ), 'pm' => wp_get_attachment_url( $tjs_ny ? 6537 : 6542 ), 'cls' => 'side' );
+	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => $tjs_gift ? 'A diamond ribbon pendant in 18K white gold, with a soft cross shape. Delivery is free across the UAE.' : 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => $tjs_gift ? array( 'See the pendant', get_permalink( 5003 ) ) : array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => wp_get_attachment_url( $tjs_gift ? 6689 : ( $tjs_ny ? 5691 : 6538 ) ), 'm' => wp_get_attachment_url( $tjs_gift ? 6690 : ( $tjs_ny ? 5691 : 6539 ) ), 'po' => wp_get_attachment_url( $tjs_gift ? 6691 : ( $tjs_ny ? 6537 : 6541 ) ), 'pm' => wp_get_attachment_url( $tjs_gift ? 6692 : ( $tjs_ny ? 6537 : 6542 ) ), 'cls' => 'side' );
 }
 ?>
 <style id="tjs-hero-seg-css">
@@ -396,7 +396,7 @@ html body .tjsh2 .hs-seg button[aria-selected=true]{color:#FFF9EA!important}
 html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;font-size:12px;letter-spacing:0;min-height:48px;padding-top:10px}
 }
 @supports ((-webkit-background-clip:text) or (background-clip:text)){.tjsh2 .hero.hs h2.hs-h{background:linear-gradient(100deg,#FFFDF6 20%,#F8E29A 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.06em}}
-.tjsh2 .xl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tjsh2 .xl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 html body .tjsh2 .xl a{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 20px;border:1px solid #0B574C;border-radius:999px;background:#FFFDF8;color:#0B4A41!important;font-size:15px;font-weight:600;text-decoration:none}
 html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 @media (max-width:767px){.tjsh2 .xl{gap:8px}html body .tjsh2 .xl a{flex:1 1 100%;justify-content:space-between}}
@@ -412,7 +412,7 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 <<?php echo $tag; // phpcs:ignore ?> class="serif hs-h"><?php echo esc_html( $s['h'] ); ?></<?php echo $tag; // phpcs:ignore ?>>
 <p class="lead"><?php echo esc_html( $s['p'] ); ?></p>
 <div class="btns"><a class="btn btn-gold" href="<?php echo esc_url( $s['b'][1] ); ?>"><?php echo esc_html( $s['b'][0] ); ?></a><?php if ( ! empty( $s['b2'] ) ) : ?><a class="btn btn-dark" href="<?php echo esc_url( $s['b2'][1] ); ?>"><?php echo esc_html( $s['b2'][0] ); ?></a><?php endif; ?></div>
-<?php if ( ! empty( $s['small'] ) ) : ?><p class="small hs-links"><a href="<?php echo esc_url( $gold_url ); ?>">Gold</a> · <a href="<?php echo esc_url( $silver_url ); ?>">Silver</a> · <a href="#tjsh2-gold">Request a gold quote</a></p><?php endif; ?>
+<?php if ( ! empty( $s['small'] ) ) : ?><p class="small hs-links"><a href="<?php echo esc_url( $gold_url ); ?>">Gold</a> · <?php if ( $has_silver ) : ?><a href="<?php echo esc_url( $silver_url ); ?>">Silver</a> · <?php endif; ?><a href="#tjsh2-gold">Request a gold quote</a></p><?php endif; ?>
 </div></div>
 </div>
 <?php endforeach; ?>
@@ -423,15 +423,14 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 <style>.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pd'] ); ?>)}@media (max-width:767px){.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pm'] ); ?>)}}</style>
 <script>(function(){var s=document.querySelector('[data-tjs-hs]');if(!s)return;
 var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySelectorAll('[role=tab]')),b=s.querySelector('.hv-btn'),cur=0,timer=0,seen=true,ready=false,paused=false,auto=true;
-var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still||window.innerWidth<768)auto=false;var hov=false;
+var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;var kb=false,hold=false;/* 24 Dec 2026, owner: the slides must move by themselves, also on phones and under the mouse. The pause button stays. */
 function vid(i){return P[i].querySelector('video');}
 function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&!v.poster&&v.getAttribute('data-p'))v.poster=v.getAttribute(window.innerWidth<768?'data-pm':'data-p');if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
-function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!hov;s.classList.remove('auto');if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},4000);}}
+function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!kb;s.classList.remove('auto');if(go&&hold){timer=setTimeout(function(){hold=false;tick();},5000);}else if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},4000);}}
 function show(i,focus){cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
-function user(i,focus){auto=false;show((i+P.length)%P.length,focus);}
+function user(i,focus){hold=true;show((i+P.length)%P.length,focus);}
 T.forEach(function(t,i){t.addEventListener('click',function(){user(i);});t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')user(i+1,true);else if(k==='ArrowLeft')user(i-1,true);else return;e.preventDefault();});});
-s.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hov=true;tick();}});s.addEventListener('pointerleave',function(e){if(hov){hov=false;tick();}});
-s.addEventListener('focusin',function(e){if(e.target!==b&&auto){auto=false;tick();}});
+s.addEventListener('focusin',function(e){var k=false;try{k=e.target!==b&&e.target.matches(':focus-visible');}catch(x){}if(k!==kb){kb=k;tick();}});s.addEventListener('focusout',function(e){if(kb&&!s.contains(e.relatedTarget)){kb=false;tick();}});
 var x0=null,y0=0;s.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
 s.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(y)*1.4)user(cur+(d<0?1:-1));},{passive:true});
 b.addEventListener('click',function(){paused=!paused;s.classList.toggle('is-paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Play slides and video':'Pause slides and video');media();tick();});
@@ -446,32 +445,15 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 <a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
 <?php endforeach; ?>
 </div>
-<?php /* 24 Dec 2026 (UX): the carousel must not be the only way to these pages. */ ?>
-<nav class="xl" aria-label="More to explore"><?php foreach ( $tjs_slides as $xi => $x ) : if ( ! $xi ) { continue; } ?><a href="<?php echo esc_url( $x['b'][1] ); ?>"><?php echo esc_html( 'The season' === $x['tab'] ? 'Gifts for the season' : ( 'New Year' === $x['tab'] ? 'New Year gifts' : $x['tab'] ) ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav>
 </div></section>
 <?php endif; ?>
 
-<?php if ( $has_silver ) : ?>
-<section class="sec silver" id="tjsh2-silver"><div class="w">
-<div class="head"><div><p class="eyebrow" style="color:#3E5566">Silver items</p><h2 class="serif">New in silver</h2></div><a class="more" href="<?php echo esc_url( $silver_url ); ?>">View all silver →</a></div>
-<?php if ( $silver ) : ?>
-<div class="grid4">
-<?php foreach ( $silver as $p ) : $ring = function_exists( 'tjs_ring_size_applies' ) && tjs_ring_size_applies( $p->get_id() ); ?>
-<article class="card">
-<a href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><img src="<?php echo esc_url( $img( $p ) ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" loading="lazy"></a>
-<div class="b">
-<span class="t">STERLING SILVER</span>
-<a class="n" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
-<span class="p"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
-<a class="go o" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo $ring ? 'Choose size' : 'View piece'; ?></a>
-</div>
-</article>
-<?php endforeach; ?>
-</div>
-<?php else : ?>
-<div class="agrid"><?php foreach ( array( 225 => 'Silver rings', 226 => 'Silver pendants', 227 => 'Silver earrings', 228 => 'Silver bracelets', 229 => 'Silver necklaces' ) as $sid => $sl ) : $su = get_term_link( $sid, 'product_cat' ); if ( is_wp_error( $su ) ) continue; ?><a href="<?php echo esc_url( $su ); ?>"><?php echo esc_html( $sl ); ?></a><?php endforeach; ?></div>
-<p class="note">Our silver collection is being added. Message us on <a href="<?php echo esc_url( $wa ); ?>">WhatsApp</a> to hear when it arrives.</p>
-<?php endif; ?>
+<?php /* 24 Dec 2026 (owner: "Yes, add both"): shop by budget, worked out in snippet 5635 */
+$tjs_bl = function_exists( 'tjs_go_budget_links' ) ? tjs_go_budget_links() : array();
+if ( $tjs_bl ) : ?>
+<section class="sec" id="tjsh2-budget"><div class="w">
+<div class="head" style="margin-bottom:0"><div><h2 class="serif">Shop by budget</h2><p class="t2">Includes the 9K gold and smaller diamond versions of each design.</p></div></div>
+<nav class="xl" aria-label="Shop by budget"><?php foreach ( $tjs_bl as $bl ) : ?><a href="<?php echo esc_url( $bl[1] ); ?>"><?php echo esc_html( $bl[0] ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav>
 </div></section>
 <?php endif; ?>
 
@@ -500,6 +482,30 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 </div>
 </div></section>
 
+<?php if ( $has_silver ) : ?>
+<section class="sec silver" id="tjsh2-silver"><div class="w">
+<div class="head"><div><p class="eyebrow" style="color:#3E5566">Silver items</p><h2 class="serif">New in silver</h2></div><a class="more" href="<?php echo esc_url( $silver_url ); ?>">View all silver →</a></div>
+<?php if ( $silver ) : ?>
+<div class="grid4">
+<?php foreach ( $silver as $p ) : $ring = function_exists( 'tjs_ring_size_applies' ) && tjs_ring_size_applies( $p->get_id() ); ?>
+<article class="card">
+<a href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><img src="<?php echo esc_url( $img( $p ) ); ?>" alt="<?php echo esc_attr( $p->get_name() ); ?>" loading="lazy"></a>
+<div class="b">
+<span class="t">STERLING SILVER</span>
+<a class="n" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
+<span class="p"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
+<a class="go o" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo $ring ? 'Choose size' : 'View piece'; ?></a>
+</div>
+</article>
+<?php endforeach; ?>
+</div>
+<?php else : ?>
+<div class="agrid"><?php foreach ( array( 225 => 'Silver rings', 226 => 'Silver pendants', 227 => 'Silver earrings', 228 => 'Silver bracelets', 229 => 'Silver necklaces' ) as $sid => $sl ) : $su = get_term_link( $sid, 'product_cat' ); if ( is_wp_error( $su ) ) continue; ?><a href="<?php echo esc_url( $su ); ?>"><?php echo esc_html( $sl ); ?></a><?php endforeach; ?></div>
+<p class="note">Our silver collection is being added. Message us on <a href="<?php echo esc_url( $wa ); ?>">WhatsApp</a> to hear when it arrives.</p>
+<?php endif; ?>
+</div></section>
+<?php endif; ?>
+
 <?php if ( $adds ) : ?>
 <section class="sec story" id="tjsh2-story"><div class="w storyg">
 <div><p class="eyebrow">Our story</p><h2 class="serif">Fine jewellery, made personal.</h2><p class="t">From our home in Dubai, we curate and create gold and sterling silver jewellery designed to be worn, celebrated and kept close. Every piece is chosen for its character, craftsmanship and ability to feel distinctly yours.</p><a class="more" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">Read our story →</a></div>
@@ -522,6 +528,12 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 
 <section class="trust"><div class="w">
 <?php foreach ( $trust as $t ) : ?><div><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><?php endforeach; ?>
+</div></section>
+
+<?php /* 24 Dec 2026 (owner): these links moved here, out of Explore. The carousel must not be the only way to these pages. */ ?>
+<section class="sec xls" style="padding-bottom:0"><div class="w">
+<p class="eyebrow">More from the store</p>
+<nav class="xl" aria-label="More to explore"><?php foreach ( $tjs_slides as $xi => $x ) : if ( ! $xi ) { continue; } ?><a href="<?php echo esc_url( $x['b'][1] ); ?>"><?php echo esc_html( 'The season' === $x['tab'] ? 'Gifts for the season' : ( 'New Year' === $x['tab'] ? 'New Year gifts' : $x['tab'] ) ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?><?php if ( isset( $tjs_cxp['bullion'] ) && 'publish' === get_post_status( 6682 ) ) : ?><a href="<?php echo esc_url( $tjs_cxp['bullion']['url'] ); ?>">Gold bullion<span aria-hidden="true"> →</span></a><?php endif; ?></nav>
 </div></section>
 
 <section class="sec" style="padding-bottom:24px"><div class="w">

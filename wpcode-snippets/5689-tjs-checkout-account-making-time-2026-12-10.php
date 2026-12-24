@@ -38,11 +38,13 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	} );
 
 	/* ---------- 1. Making time ---------- */
-	add_action( 'woocommerce_after_add_to_cart_form', function () {
+	/* 24 Dec 2026: a ready-by date above the options. The date is worked out in the browser (Dubai time) because pages are cached. */
+	add_action( 'woocommerce_before_add_to_cart_form', function () {
 		if ( tjs_co2_on() ) {
-			echo '<p class="tjs-making"><b>Made in ' . (int) TJS_MAKING_DAYS . ' days</b><span>' . esc_html( tjs_making_text() ) . '</span></p>';
+			echo '<p class="tjs-making tjs-ready" data-days="' . (int) TJS_MAKING_DAYS . '"><b>Order today, ready in ' . (int) TJS_MAKING_DAYS . ' days</b><span>Then free delivery across the UAE.</span></p>';
+			echo "<script>(function(){var p=document.querySelector('.tjs-ready[data-days]');if(!p)return;try{var d=new Date(Date.now()+p.getAttribute('data-days')*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dubai'}).replace(',','');p.querySelector('b').textContent='Order today, ready by '+d;}catch(e){}})();</script>";
 		}
-	}, 20 );
+	}, 5 );
 	$tjs_making_row = function () {
 		if ( tjs_co2_on() ) {
 			echo '<tr class="tjs-making-row"><th>Making time</th><td data-title="Making time">' . (int) TJS_MAKING_DAYS . ' days</td></tr>';
@@ -201,7 +203,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		if ( ! tjs_co2_on() || ! function_exists( 'is_woocommerce' ) ) {
 			return;
 		}
-		echo '<style id="tjs-making-css">.tjs-making{display:flex;flex-wrap:wrap;gap:2px 10px;margin:14px 0 0!important;padding:12px 16px;border:1px solid #E4DAC6;border-left:3px solid #B8873C;border-radius:12px;background:#FFFDF8;font-size:15px;line-height:1.45;color:#45605B}.tjs-making b{color:#034D49;font-weight:700}.tjs-making-row th,.tjs-making-row td{color:#7A5A1C!important}.tjs-sale-policy a{color:#7A5A1C!important;text-decoration:underline!important}.wc-proceed-to-checkout .tjs-sale-policy{margin:0 0 16px!important}.tjs-footer-links+.tjs-footer-policy,.tjs-footer-policy{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(255,249,240,.22);font-size:14px!important;line-height:1.55!important}</style>';
+		echo '<style id="tjs-making-css">.tjs-making{display:flex;flex-wrap:wrap;gap:2px 10px;margin:14px 0 0!important;padding:12px 16px;border:1px solid #E4DAC6;border-left:3px solid #B8873C;border-radius:12px;background:#FFFDF8;font-size:15px;line-height:1.45;color:#45605B}.tjs-making.tjs-ready{margin:0 0 18px!important}.tjs-making b{color:#034D49;font-weight:700}.tjs-making-row th,.tjs-making-row td{color:#7A5A1C!important}.tjs-sale-policy a{color:#7A5A1C!important;text-decoration:underline!important}.wc-proceed-to-checkout .tjs-sale-policy{margin:0 0 16px!important}.tjs-footer-links+.tjs-footer-policy,.tjs-footer-policy{margin:14px 0 0!important;padding:12px 0 0!important;border-top:1px solid rgba(255,249,240,.22);font-size:14px!important;line-height:1.55!important}</style>';
 		if ( is_checkout() ) {
 			?>
 <style id="tjs-co2-css">

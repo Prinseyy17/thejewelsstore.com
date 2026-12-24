@@ -242,6 +242,34 @@ html body .velvet-offcanvas-drawer #rt-offcanvas-menu > li.mega-menu > ul.dropdo
 html body .velvet-offcanvas-drawer #rt-offcanvas-menu > li.mega-menu > ul.dropdown-menu > li > ul.sub-menu > li > a{display:flex!important;align-items:center!important;min-height:40px!important;padding:6px 0!important;font-size:15px!important;color:#173B38!important;text-transform:none!important;letter-spacing:normal!important}
 /* Checkout note: the returns line (snippet 5237) on its own line with a little space */
 html body .tjs-checkout-assurance .tjs-checkout-returns{margin-top:8px!important}
+/* 24 Dec 2026, owner: "Make the images a little smaller", then "enlarge it a little bit". The whole product photo fits between the header and the order bar;
+   on computers the small photos stand beside it. --tjsz repeats the page zoom steps in snippet 5378: change both together. */
+:root{--tjsz:1}
+@media (min-width:1280px){:root{--tjsz:1.04}}@media (min-width:1366px){:root{--tjsz:1.06}}@media (min-width:1440px){:root{--tjsz:1.08}}@media (min-width:1536px){:root{--tjsz:1.11}}@media (min-width:1600px){:root{--tjsz:1.13}}@media (min-width:1760px){:root{--tjsz:1.18}}@media (min-width:1920px){:root{--tjsz:1.25}}@media (min-width:2240px){:root{--tjsz:1.35}}@media (min-width:2560px){:root{--tjsz:1.45}}
+@media (min-width:1025px){
+html body.single-product .elementor-434 .elementor-element-11c5887{--tjsph:clamp(350px,calc((100vh / var(--tjsz) - 176px) * .8),680px)}
+html body.single-product .elementor-434 .rtwpvg-images.rtwpvg-images,html body.single-product .elementor-434 .rtwpvg-wrapper.rtwpvg-wrapper{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html body.single-product .elementor-434 .rtwpvg-container.rtwpvg-container{display:flex!important;flex-direction:row!important;justify-content:center;background:transparent!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important;align-items:flex-start;gap:12px}
+html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper{flex:0 1 var(--tjsph);width:var(--tjsph)!important;max-width:var(--tjsph)!important;min-width:0;margin:0!important;border-radius:22px}
+html body.single-product .elementor-434 .rtwpvg-slider-wrapper .rtwpvg-slider{height:auto!important}
+html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-thumbnail-wrapper{order:-1;flex:0 0 84px;width:84px!important;margin:0!important;padding:0!important;max-height:calc(var(--tjsph) * 1.25);overflow:hidden auto;scrollbar-width:thin}
+html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-slider{height:auto!important;overflow:visible!important}
+html body.single-product .elementor-434 .elementor-element.elementor-element-11c5887{width:47%!important;flex:0 0 47%!important}
+html body.single-product .elementor-434 .elementor-element.elementor-element-5d184aa{width:53%!important;flex:1 1 0!important;min-width:0}
+html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .swiper-wrapper{flex-direction:column!important;transform:none!important;gap:10px;height:auto!important}
+html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .swiper-slide{width:84px!important;height:84px!important;margin:0!important}
+html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .swiper-slide .rtwpvg-thumbnail-image-inner,html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .swiper-slide img{width:100%!important;height:100%!important;object-fit:cover}
+html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-prev-arrow,html body.single-product .elementor-434 .rtwpvg-thumbnail-wrapper .rtwpvg-thumbnail-next-arrow{display:none!important}
+html body.single-product.single-product #tjsWhatsappFloat#tjsWhatsappFloat{bottom:124px!important}
+}
+@media (min-width:768px) and (max-width:1024px){html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper{width:clamp(330px,calc((100vh - 240px) * .8),560px)!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}}
+@media (max-width:767px){html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper{width:clamp(230px,34vh,320px)!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+html body.single-product .elementor-434 .rtwpvg-slider-wrapper .rtwpvg-gallery-image img.rtwpvg-post-image.rtwpvg-post-image{max-height:none!important}}
+@media (max-width:1199px){html body .tjs-go__copy{display:inline-flex!important;align-items:center;min-height:44px}html body .tjs-go__head,html body .tjs-faq .tjs-faq-q{min-height:44px}html body a.tjs-cookie-settings-link{display:inline-flex!important;align-items:center;min-height:44px}}
+html body li.wcuCurrent,html body li[data-currency]{font-size:12px!important}
+html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper{background:transparent!important}
+@media (min-width:1025px){html body.single-product .elementor.elementor-434{margin-top:-74px!important}}
+html body .tjs-empty-start .tjs-empty-tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
 </style>
 	<?php
 }, 1000 );
