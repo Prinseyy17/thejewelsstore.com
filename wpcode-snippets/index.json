@@ -855,7 +855,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 22105
+  "bytes": 22332
  },
  {
   "id": 5908,
@@ -1065,7 +1065,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "6695-tjs-wide-menus-2026-12-24.php",
-  "bytes": 30812
+  "bytes": 31061
  },
  {
   "id": 6696,
@@ -1099,5 +1099,16 @@
   "modified": "2026-12-24 15:16:07",
   "file": "6707-tjs-goldsmith-bench-2026-12-24.php",
   "bytes": 18898
+ },
+ {
+  "id": 6723,
+  "title": "TJS Certified stones — 2026-12-24",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-24 19:30:00",
+  "file": "6723-tjs-certified-stones-2026-12-24.php",
+  "bytes": 7463
  }
 ]

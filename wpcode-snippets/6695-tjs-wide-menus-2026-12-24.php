@@ -9,6 +9,10 @@
  * Test without it: ?tjs_oldmenu=1. Undo: deactivate.
  */
 if ( ! function_exists( 'tjs_mm_menu' ) ) {
+	/* The stored menu is named after the links below, so a changed link shows at once. */
+	function tjs_mm_key() {
+		return 'tjs_mm_' . substr( md5( wp_json_encode( tjs_mm_menu() ) ), 0, 12 );
+	}
 	function tjs_mm_menu() {
 		$shape = function ( $base, $list ) {
 			$o = array();
@@ -71,7 +75,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				),
 				array(
 					'Shop diamonds by shape' => $shape( '', $shapes ),
-					'Shop by type'     => array( array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
+					'Shop by type'     => array( array( 'Certified loose diamonds', '/certified-diamonds/' ), array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
 				),
 				array(
 					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Eternity bands', 'cat:eternity-bands' ) ),
@@ -209,7 +213,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 		return isset( $s[ $k ] ) ? '<svg class="tjs-mm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $s[ $k ] . '</svg>' : '';
 	}
 	function tjs_mm_html() {
-		$h = get_transient( 'tjs_mm_html3' );
+		$h = get_transient( tjs_mm_key() );
 		if ( is_string( $h ) && '' !== $h ) {
 			return $h;
 		}
@@ -266,12 +270,12 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			}
 			$h .= '</li>';
 		}
-		set_transient( 'tjs_mm_html3', $h, 6 * HOUR_IN_SECONDS );
+		set_transient( tjs_mm_key(), $h, 6 * HOUR_IN_SECONDS );
 		return $h;
 	}
 	foreach ( array( 'save_post_product', 'woocommerce_update_product', 'edited_product_cat', 'created_product_cat', 'delete_product_cat' ) as $tjs_mm_k ) {
 		add_action( $tjs_mm_k, function () {
-			delete_transient( 'tjs_mm_html3' );
+			delete_transient( tjs_mm_key() );
 		}, 99 );
 	}
 	function tjs_mm_off() {

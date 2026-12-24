@@ -92,6 +92,7 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			5660 => array( 'Bespoke Jewellery in Dubai, UAE | The Jewels Store', 'Tell us about the piece you have in mind: a new design, a change to one of ours, or a remake of jewellery you own. We reply to talk through design and price.' ),
 			2076 => array( 'Payment Methods | The Jewels Store UAE', 'Pay by credit or debit card through our secure checkout, or by bank transfer. Prices can be viewed in AED or USD.' ),
 			326  => array( 'About Us | Custom Jewellery Dubai | The Jewels Store', 'From our home in Dubai we curate and create gold and sterling silver jewellery, with personal help on styling, gifting, sizing and custom designs.' ),
+			6724 => array( 'Loose IGI Certified Diamonds in Dubai | The Jewels Store', 'Loose lab-grown diamonds with IGI reports: round, oval, pear, emerald and more, from 1.10 to 2.02 ct. Ask for a price, or have one set in gold.' ),
 			6682 => array( 'Gold Bullion in Dubai: PAMP, RG & Rizan | The Jewels Store', 'Buy or sell PAMP, RG Refinery and Rizan gold bullion in Dubai. Choose a size and ask on WhatsApp for a price based on the day\'s gold rate. Visits by appointment in Deira.' ),
 			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Our 22K yellow gold rings and bangles, each priced on request: 91.6% gold for a richer yellow. Free UAE delivery.' ),
 			2065 => array( 'Returns & Repairs Policy | The Jewels Store UAE', 'All sales are final. How we repair or re-purpose your piece after payment, and what to do if a piece arrives faulty.' ),
