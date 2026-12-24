@@ -1997,3 +1997,7 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
   - **Undo:** delete categories 323-337 and restore 5890, 6695 and 6698 from git.
 
 - **Gold prices recalculated (24 Dec, owner: "Apply this calculation instead, then apply it to the pieces that we have"):** the rates in WooCommerce > Gold pricing were changed and all 97 formula-priced pieces repriced (settings only, no code change). The old prices and settings are saved privately. The gold part still follows the daily gold price. Checked as a guest: 96 published pieces show the right price on the page and in the data Google reads, and cart = page on three choices. Price on request pieces unchanged.
+
+- **All natural diamonds are price on request (24 Dec, owner: "Yes, on request"), until the owner sends the natural rate.** 5635: tjs_go_natural_ask and nat1 no longer have the 1 ct limit; pieces with no recorded diamond type open on Lab-Grown at the same listed price (22 more pieces, besides the 35 above 1 ct). JOB-4084 (id 5132, the only piece recorded as natural) has price 0.00 and no gold weight, with the old values kept in _tjs_gold_g_before_request and _tjs_price_before_request.
+  - **Checked as a guest:** choosing Natural on JOB-3764, JOB-3900 and JOB-3913 shows Price on request and the cart refuses it; Lab-Grown goes in at the page price. No page still mentions the 1 ct limit. Not tested: a natural diamond already waiting in a cart from before.
+  - **Undo:** restore 5635 from git, and put the gold weight back on 5132.

@@ -142,8 +142,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'metal'   => $metal,
 			'shape'   => $shape,
 			'ct_opts' => tjs_go_ct_options( $d ),
-			/* 24 Dec 2026: also true for a piece above 1 ct with no recorded origin, so it opens on lab-grown at its listed price; natural above 1 ct is an inquiry. */
-			'lab'     => $d > 0 && ( tjs_go_is_lab( $product ) || ( $d > 1.001 && ! tjs_go_is_natural( $product ) ) ),
+			/* 24 Dec 2026: also true for a piece with no recorded origin, so it opens on lab-grown at its listed price; natural is always an inquiry. */
+			'lab'     => $d > 0 && ! tjs_go_is_natural( $product ),
 			/* 14 Dec: the karat the piece is made in (its listed price is for this karat), preselected in the picker. */
 			'k'       => function_exists( 'tjs_gp_karat' ) ? tjs_gp_karat( $product ) : 18,
 		);
@@ -162,9 +162,9 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		return false !== strpos( $t, 'natural' ) && false === strpos( $t, 'lab' ); /* both words = made with either, as the customer chooses (so both filters find it) */
 	}
 
-	/* 24 Dec 2026, owner: natural diamonds show a price up to 1 ct in total; above that, the price is an inquiry on WhatsApp. */
+	/* 24 Dec 2026, owner (evening): every natural diamond is price on request, until the owner sends the natural rate. Before: only above 1 ct in total. */
 	function tjs_go_natural_ask( $s ) {
-		return is_array( $s ) && isset( $s['origin'], $s['ct'] ) && 'natural' === $s['origin'] && (float) $s['ct'] > 1.001;
+		return is_array( $s ) && isset( $s['origin'], $s['ct'] ) && 'natural' === $s['origin'] && (float) $s['ct'] > 0;
 	}
 
 	/* Total diamond weights offered: the piece's own weight plus standard steps around it. */
@@ -385,7 +385,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			$r['labdia']            = $r['dia'];
 			$hints['origin']['lab'] = 'Grown in a laboratory with the same crystal structure as a mined diamond.';
 		}
-		$hints['origin']['natural'] = 'Mined from the earth. Priced online up to 1 ct in total; above 1 ct, please ask us for the price on WhatsApp.';
+		$hints['origin']['natural'] = 'Mined from the earth. Price on request: please ask us on WhatsApp.';
 		$paths = tjs_go_shape_paths();
 		$excl  = wc_tax_enabled() && 'excl' === get_option( 'woocommerce_tax_display_shop' );
 		/* 21 Dec 2026: prices are now shown with VAT (WooCommerce display "incl"); the rounding still works before VAT, as in snippet 5664, so 'vat' is the rate whenever prices are stored with VAT and 'incl' says the page shows them with it. */
@@ -445,7 +445,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 
 		if ( $a['d'] > 0 ) {
 			$in = '<div class="tjs-go__pills tjs-go__pills--wide">';
-			/* 24 Dec 2026 (owner): every diamond piece offers Natural and Lab-Grown. Natural above 1 ct in total is priced on WhatsApp (tjs_go_natural_ask). */
+			/* 24 Dec 2026 (owner): every diamond piece offers Natural and Lab-Grown. Natural is priced on WhatsApp (tjs_go_natural_ask). */
 			foreach ( array( 'natural' => 'Natural', 'lab' => 'Lab-Grown' ) as $k => $l ) {
 				$in .= $pill( 'tjs_go_origin', $k, $l, $def['origin'] === $k, $hints['origin'][ $k ] );
 			}
@@ -526,7 +526,7 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 				return false;
 			}
 			if ( $a['d'] > 0 && tjs_go_natural_ask( $s ) ) {
-				wc_add_notice( 'Natural diamonds above 1 ct are priced on request, so this design cannot be added to the cart. Please use "Ask for a price on WhatsApp".', 'error' );
+				wc_add_notice( 'Natural diamonds are priced on request, so this design cannot be added to the cart. Please use "Ask for a price on WhatsApp".', 'error' );
 				return false;
 			}
 			if ( 'std' !== $s['color'] || 'std' !== $s['clarity'] ) {
@@ -563,10 +563,10 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		}
 		return tjs_go_apply_price( $item );
 	}, 20, 2 );
-	/* 24 Dec 2026: a bag filled before today can hold natural diamonds above 1 ct at a price; it is now an inquiry, so that line leaves the bag with a note. */
+	/* 24 Dec 2026: a bag filled before today can hold natural diamonds at a price; it is now an inquiry, so that line leaves the bag with a note. */
 	add_filter( 'woocommerce_pre_remove_cart_item_from_session', function ( $remove, $key, $values ) {
 		if ( ! $remove && ! empty( $values['tjs_go'] ) && tjs_go_natural_ask( $values['tjs_go'] ) ) {
-			wc_add_notice( 'Natural diamonds above 1 ct are now priced on request, so that piece was taken out of your cart. Please ask us for the price on WhatsApp.', 'notice' );
+			wc_add_notice( 'Natural diamonds are now priced on request, so that piece was taken out of your cart. Please ask us for the price on WhatsApp.', 'notice' );
 			return true;
 		}
 		return $remove;
@@ -899,15 +899,15 @@ function rangeUI(){var p=q('[data-tjs-go-range]',box),mb=q('.tjs-go__minct',box)
  if(mb){mb.hidden=false;q('[data-tjs-go-minlabel]',box).textContent='Guarantee at least '+ct.toFixed(2)+' ct (same price)';}
  p.textContent='Actual weight: '+rangeText()+(D.solo?'':' in total')+'.';}
 /* Colour and clarity preferences: priced on WhatsApp. */
-/* 24 Dec 2026: natural diamonds above 1 ct in total are an inquiry (same rule as tjs_go_natural_ask). */
-function nat1(o,ct){return D.d>0&&o==='natural'&&+ct>1.001;}
+/* 24 Dec 2026: natural diamonds are an inquiry (same rule as tjs_go_natural_ask). */
+function nat1(o,ct){return D.d>0&&o==='natural'&&+ct>0;}
 function natQ(){return nat1(val('tjs_go_origin',D.def.origin),val('tjs_go_ct',D.def.ct));}
 function gq(){return g0()||natQ();}
 function g0(){return D.d>0&&(val('tjs_go_color','std')!=='std'||val('tjs_go_clarity','std')!=='std');}
 /* 22 Dec 2026: 22K (yellow gold only) is priced on request, like a chosen diamond grade. */
 function quote(){return +val('tjs_go_karat',18)===22||gq();}
 function y22(){var m=val('tjs_go_metal',D.def.metal),p=form.querySelector('input[name="tjs_go_karat"][value="22"]');if(!p)return;var lb=p.closest('label'),on=m==='yellow';if(!on&&p.checked){var p18=form.querySelector('input[name="tjs_go_karat"][value="18"]');if(p18)p18.checked=true;}p.disabled=!on;if(lb)lb.hidden=!on;}
-function gradeText(){var L=[];if(natQ())L.push('natural diamonds above 1 ct');if(g0())L.push(g0t());return L.join(', ');}
+function gradeText(){var L=[];if(natQ())L.push('natural diamonds');if(g0())L.push(g0t());return L.join(', ');}
 function g0t(){var L=[];if(val('tjs_go_color','std')!=='std')L.push(lab('tjs_go_color').replace(/\s*\(.*\)$/,'')+' colour');if(val('tjs_go_clarity','std')!=='std')L.push(lab('tjs_go_clarity').replace(/\s*\(.*\)$/,'')+' clarity');return L.join(', ');}
 function askBtn(){var o=form.querySelector('.tjs-order-now');if(!o||form.querySelector('.tjs-go-ask'))return;var a=document.createElement('a');a.className='tjs-go-ask';a.target='_blank';a.rel='noopener';a.textContent='Ask for a price on WhatsApp';o.insertAdjacentElement('afterend',a);}
 /* Budget: every karat, origin and weight of this piece, priced like the page; up to three suggestions. */
@@ -942,7 +942,7 @@ function upd(){
   if(shown&&D.vat>1&&!D.incl){var s=tp.parentNode.querySelector('.tjs-go-incl');if(!s){s=document.createElement('span');s.className='tjs-go-incl';tp.insertAdjacentElement('afterend',s);}
    var c=am.cloneNode(true);c.removeAttribute('data-tjs-base');var n=numNode(c);if(n)n.nodeValue=n.nodeValue.replace(/[\d.,\u00a0\s]*\d/,fmt(shown*inc/ex));s.innerHTML='';s.appendChild(c);s.appendChild(document.createTextNode(' incl. '+Math.round((D.vat-1)*100)+'% VAT'));
    priceText+=' ('+s.textContent.replace(/\s+/g,' ').replace(/(\d)([A-Z$])/,'$1 $2').trim()+')';}}
- /* 22 Dec 2026: 22K shows "Price on request" in place of a price. 24 Dec: so do natural diamonds above 1 ct in total. */
+ /* 22 Dec 2026: 22K shows "Price on request" in place of a price. 24 Dec: so do natural diamonds. */
  var por=k===22||natQ();
  if(tp){var pe=tp.parentNode.querySelector('.tjs-go-por');if(por){if(!pe){pe=document.createElement('p');pe.className='price tjs-go-por';pe.textContent='Price on request';tp.insertAdjacentElement('afterend',pe);}tp.style.setProperty('display','none','important');pe.style.removeProperty('display');priceText='';}else{tp.style.removeProperty('display');if(pe)pe.style.setProperty('display','none','important');}}
  /* 9 Dec: on sale (snippet 5668): the sale price beside the crossed-out one follows the choices too, rounded the same way as the cart. */
