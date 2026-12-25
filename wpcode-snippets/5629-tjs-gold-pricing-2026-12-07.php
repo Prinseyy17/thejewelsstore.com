@@ -29,7 +29,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 
 	function tjs_gp_defaults() {
 		return array(
-			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4, 'mk2' => 0, 'mk_at' => 0, 'labdia' => 75 ),
+			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4, 'mk2' => 0, 'mk_at' => 0, 'labdia' => 75, 'nat' => 0, 'nat_max' => 1 ),
 			'ref_spot' => 0,     // USD per troy ounce on the reference day; set by the first accepted fetch
 			'spot'     => 0,     // last accepted world gold price, USD per troy ounce
 			'spot_at'  => '',
@@ -115,7 +115,15 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		if ( $g <= 0 ) {
 			return 0;
 		}
-		return tjs_gp_price( $g, (float) $p->get_meta( '_tjs_dia_ct' ), (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o, tjs_gp_karat( $p ) / 18 );
+		/* A piece recorded as natural uses the natural rate, up to the weight limit; otherwise its price is left alone (price on request). */
+		$d = (float) $p->get_meta( '_tjs_dia_ct' );
+		if ( $d > 0 && function_exists( 'tjs_go_is_natural' ) && tjs_go_is_natural( $p ) ) {
+			if ( (float) $o['rates']['nat'] <= 0 || $d > (float) $o['rates']['nat_max'] + 1e-9 ) {
+				return 0;
+			}
+			$o['rates']['dia'] = (float) $o['rates']['nat'];
+		}
+		return tjs_gp_price( $g, $d, (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o, tjs_gp_karat( $p ) / 18 );
 	}
 
 	/* Products that carry a gold weight. */
@@ -303,6 +311,10 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 				$o['rates'][ $k ] = (float) wc_format_decimal( wp_unslash( $_POST['rate_' . $k ] ) );
 			}
 		}
+		/* An empty natural rate is a choice too: natural diamonds go back to price on request. */
+		if ( isset( $_POST['rate_nat'] ) && (float) $_POST['rate_nat'] <= 0 ) {
+			$o['rates']['nat'] = 0;
+		}
 		if ( isset( $_POST['ref_spot'] ) && (float) $_POST['ref_spot'] > 0 ) {
 			$o['ref_spot'] = (float) wc_format_decimal( wp_unslash( $_POST['ref_spot'] ) );
 		}
@@ -349,6 +361,39 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		return array( 'at' => current_time( 'mysql' ), 'failed' => 1, 'msg' => 'Gold price feed unreachable: example error.' );
 	}
 
+	/* 25 Dec 2026 (owner: "Make the calculator conditional please"): the rules in plain words, and a box to try a piece against them. Nothing here changes a price on the site. */
+	function tjs_gp_calc_box( $o, $rate ) {
+		$r   = $o['rates'];
+		$n   = function ( $x ) { return rtrim( rtrim( number_format( (float) $x, 2 ), '0' ), '.' ); };
+		$two = ! empty( $r['mk2'] ) && ! empty( $r['mk_at'] );
+		$nat = (float) $r['nat'] > 0;
+		$l   = array();
+		if ( $two ) {
+			$l[] = array( 'Cost before markup is under ' . number_format( (float) $r['mk_at'] ) . ' AED', '× ' . $n( $r['mk'] ) );
+			$l[] = array( 'Cost before markup is ' . number_format( (float) $r['mk_at'] ) . ' AED or more', '× ' . $n( $r['mk2'] ) );
+		} else {
+			$l[] = array( 'Every piece', '× ' . $n( $r['mk'] ) );
+		}
+		$l[] = array( 'Lab-grown diamonds', $n( $r['dia'] ) . ' USD per carat' );
+		if ( $nat ) {
+			$l[] = array( 'Natural diamonds, up to ' . $n( $r['nat_max'] ) . ' ct in total', $n( $r['nat'] ) . ' USD per carat' );
+			$l[] = array( 'Natural diamonds, above ' . $n( $r['nat_max'] ) . ' ct in total', 'Price on request' );
+		} else {
+			$l[] = array( 'Natural diamonds, any weight', 'Price on request, until a natural rate is filled in under Settings' );
+		}
+		$l[] = array( '22K gold', 'Price on request' );
+		$h = '<h2>Conditions</h2><table class="widefat striped" style="max-width:780px"><thead><tr><th>If</th><th>Then</th></tr></thead><tbody>';
+		foreach ( $l as $x ) {
+			$h .= '<tr><td>' . esc_html( $x[0] ) . '</td><td><b>' . esc_html( $x[1] ) . '</b></td></tr>';
+		}
+		$h .= '</tbody></table><h2>Try a piece</h2><p class="description">Works out the price only. It does not change the website.</p><div id="tjs-gp-calc" style="max-width:748px;background:#fff;border:1px solid #c3c4c7;padding:16px"><div style="display:flex;flex-wrap:wrap;gap:14px">';
+		$h .= '<label>Gold weight (g)<br><input id="gpc-g" type="number" min="0" step="0.01" style="width:120px"></label><label>Karat<br><select id="gpc-k"><option value="18">18K</option><option value="14">14K</option><option value="9">9K</option><option value="22">22K</option></select></label>';
+		$h .= '<label>Diamond type<br><select id="gpc-o"><option value="lab">Lab-Grown</option><option value="natural">Natural</option></select></label><label>Diamonds (ct total)<br><input id="gpc-d" type="number" min="0" step="0.01" style="width:120px"></label><label>Colour stones (ct)<br><input id="gpc-c" type="number" min="0" step="0.01" style="width:120px"></label></div>';
+		$h .= '<div id="gpc-out" aria-live="polite" style="margin-top:14px"></div></div>';
+		$j = array( 'gold' => $rate, 'dia' => (float) $r['dia'], 'nat' => (float) $r['nat'], 'max' => (float) $r['nat_max'], 'col' => (float) $r['col'], 'lab' => (float) $r['lab'], 'fx' => (float) $r['fx'], 'mk' => (float) $r['mk'], 'mk2' => (float) $r['mk2'], 'at' => (float) $r['mk_at'] );
+		return $h . '<script>(function(){var R=' . wp_json_encode( $j ) . ',q=function(i){return document.getElementById("gpc-"+i);},F=function(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});};function go(){var g=+q("g").value||0,k=+q("k").value,o=q("o").value,d=+q("d").value||0,c=+q("c").value||0,out=q("out"),why="";if(!(g>0)){out.textContent="Enter the gold weight to see the price.";return;}if(k===22)why="22K gold is priced on request.";else if(d>0&&o==="natural"&&!(R.nat>0))why="Natural diamonds are priced on request until a natural rate is filled in.";else if(d>0&&o==="natural"&&d>R.max+1e-9)why="Natural diamonds above "+R.max+" ct are priced on request.";if(why){out.innerHTML="<p style=\"font-size:20px;margin:0\"><b>Price on request</b></p><p style=\"margin:6px 0 0\"></p>";out.lastChild.textContent=why;return;}var dr=o==="natural"?R.nat:R.dia,L=[["Gold with making: "+g+" g × "+F(R.gold*k/18+R.lab,2),g*(R.gold*k/18+R.lab)]];if(d)L.push(["Diamonds: "+d+" ct × "+dr,d*dr]);if(c)L.push(["Colour stones: "+c+" ct × "+R.col,c*R.col]);var u=L.reduce(function(s,x){return s+x[1];},0),a=u*R.fx,t=R.mk2>0&&R.at>0,m=t&&a>=R.at?R.mk2:R.mk,p=Math.ceil(Math.round(a*m*100)/1000-1e-9)*10,T=document.createElement("table"),row=function(x,y,b){var r=T.insertRow();r.insertCell().textContent=x;var z=r.insertCell();z.textContent=y;z.style.cssText="text-align:right;padding-left:28px"+(b?";font-size:20px;font-weight:700":"");};L.forEach(function(x){row(x[0],F(x[1],2)+" USD");});row("Cost before markup",F(a,2)+" AED");row("Markup"+(t?" (cost is "+(a>=R.at?"at or above ":"under ")+F(R.at,0)+" AED)":""),"× "+m);row("Price, VAT included",F(p,0)+" AED",1);out.textContent="";out.appendChild(T);}["g","k","o","d","c"].forEach(function(i){q(i).addEventListener("input",go);});go();})();</script>';
+	}
+
 	function tjs_gp_page() {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return;
@@ -370,6 +415,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		echo '<tr><th>Last run</th><td>' . ( $lr ? esc_html( $lr['at'] . ' · ' . $lr['source'] . ' · ' . $lr['msg'] ) : '—' ) . '</td></tr>';
 		echo '</tbody></table>';
 
+		echo tjs_gp_calc_box( $o, $rate ); // phpcs:ignore WordPress.Security.EscapeOutput -- built and escaped above
 		echo '<h2>Run now</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'tjs_gp_run' );
 		echo '<input type="hidden" name="action" value="tjs_gp_run"><label><input type="checkbox" name="write" value="1"> Save the new prices (otherwise preview only)</label> &nbsp; <label><input type="checkbox" name="force" value="1"> Accept a big move (over the ' . esc_html( $o['max_move'] ) . '% limit)</label> &nbsp; ';
@@ -393,9 +439,9 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'tjs_gp_settings' );
 		echo '<input type="hidden" name="action" value="tjs_gp_settings"><table class="form-table" style="max-width:780px"><tbody>';
-		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)', 'mk2' => 'Markup for pieces at or above the cost below (×)', 'mk_at' => 'Cost before markup, in AED, from which that markup is used', 'labdia' => 'Lab-grown diamonds, USD per carat (gold options picker)' );
+		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)', 'mk2' => 'Markup for pieces at or above the cost below (×)', 'mk_at' => 'Cost before markup, in AED, from which that markup is used', 'labdia' => 'Lab-grown diamonds, USD per carat (gold options picker)', 'nat' => 'Natural diamonds, USD per carat (empty = price on request)', 'nat_max' => 'Natural diamonds: show a price up to this total weight, in ct' );
 		foreach ( $labels as $k => $l ) {
-			echo '<tr><th>' . esc_html( $l ) . '</th><td><input name="rate_' . esc_attr( $k ) . '" value="' . esc_attr( $o['rates'][ $k ] ) . '" size="8"></td></tr>';
+			echo '<tr><th>' . esc_html( $l ) . '</th><td><input name="rate_' . esc_attr( $k ) . '" value="' . esc_attr( 'nat' === $k && (float) $o['rates'][ $k ] <= 0 ? '' : $o['rates'][ $k ] ) . '" size="8"></td></tr>';
 		}
 		echo '<tr><th>Reference gold price, USD/oz</th><td><input name="ref_spot" value="' . esc_attr( $o['ref_spot'] ) . '" size="10"> <span class="description">the world price at which the gold rate above applies</span></td></tr>';
 		echo '<tr><th>Hold the day if gold moves more than (%)</th><td><input name="max_move" value="' . esc_attr( $o['max_move'] ) . '" size="4"></td></tr>';

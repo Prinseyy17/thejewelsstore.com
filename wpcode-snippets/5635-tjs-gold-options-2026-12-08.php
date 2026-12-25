@@ -162,9 +162,14 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		return false !== strpos( $t, 'natural' ) && false === strpos( $t, 'lab' ); /* both words = made with either, as the customer chooses (so both filters find it) */
 	}
 
-	/* 24 Dec 2026, owner (evening): every natural diamond is price on request, until the owner sends the natural rate. Before: only above 1 ct in total. */
+	/* 24 Dec 2026, owner (evening): every natural diamond is price on request, until the owner sends the natural rate. 25 Dec: once WooCommerce > Gold pricing
+	   has a natural rate, natural shows a price up to the weight limit set there, and stays on request above it. */
 	function tjs_go_natural_ask( $s ) {
-		return is_array( $s ) && isset( $s['origin'], $s['ct'] ) && 'natural' === $s['origin'] && (float) $s['ct'] > 0;
+		if ( ! is_array( $s ) || ! isset( $s['origin'], $s['ct'] ) || 'natural' !== $s['origin'] || (float) $s['ct'] <= 0 ) {
+			return false;
+		}
+		$r = tjs_go_rates();
+		return $r['nat'] <= 0 || (float) $s['ct'] > $r['natmax'] + 1e-9;
 	}
 
 	/* Total diamond weights offered: the piece's own weight plus standard steps around it. */
@@ -197,19 +202,25 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'mk'     => (float) $o['rates']['mk'],
 			'mk2'    => isset( $o['rates']['mk2'] ) ? (float) $o['rates']['mk2'] : 0.0,
 			'mk_at'  => isset( $o['rates']['mk_at'] ) ? (float) $o['rates']['mk_at'] : 0.0,
+			'nat'    => isset( $o['rates']['nat'] ) ? (float) $o['rates']['nat'] : 0.0,
+			'natmax' => isset( $o['rates']['nat_max'] ) ? (float) $o['rates']['nat_max'] : 1.0,
 		);
 	}
 
 	/* The markup of a piece: set by its cost as listed (see tjs_gp_mk) and kept for all its versions, so a smaller or 9K version never costs more. */
-	function tjs_go_mk( $a, $r ) {
+	function tjs_go_mk( $a, $r, $natural = false ) {
 		$k = isset( $a['k'] ) ? (int) $a['k'] : 18;
+		if ( $natural && $r['nat'] > 0 ) {
+			$r['dia'] = $r['nat']; /* the natural versions of a piece have their own, higher cost */
+		}
 		return function_exists( 'tjs_gp_mk' ) ? tjs_gp_mk( ( $a['g'] * $r['gold18'] * $k / 18 + $a['d'] * $r['dia'] + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'], $r ) : $r['mk'];
 	}
 
 	/* Formula value (AED incl. VAT, unrounded) for given choices. */
 	function tjs_go_formula( $a, $karat, $origin, $ct, $r ) {
-		$drate = 'lab' === $origin && empty( $a['lab'] ) ? $r['labdia'] : $r['dia']; /* 10 Dec: lab-grown pieces keep the diamond rate their listed price was worked out with */
-		return ( $a['g'] * $r['gold18'] * $karat / 18 + $ct * $drate + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'] * tjs_go_mk( $a, $r );
+		$nat   = 'natural' === $origin && $r['nat'] > 0;
+		$drate = $nat ? $r['nat'] : ( 'lab' === $origin && empty( $a['lab'] ) ? $r['labdia'] : $r['dia'] ); /* 10 Dec: lab-grown pieces keep the diamond rate their listed price was worked out with */
+		return ( $a['g'] * $r['gold18'] * $karat / 18 + $ct * $drate + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'] * tjs_go_mk( $a, $r, $nat );
 	}
 
 	function tjs_go_defaults( $a ) {
@@ -388,14 +399,21 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		}
 		$def   = tjs_go_defaults( $a );
 		$r     = tjs_go_rates();
+		$mkn   = tjs_go_mk( $a, $r, true );
 		$r['mk'] = tjs_go_mk( $a, $r );
+		$natup = $r['nat'] > 0 ? $r['natmax'] : 0;
+		if ( $natup > 0 ) {
+			$r['mkn'] = $mkn;
+		} else {
+			unset( $r['nat'], $r['natmax'] );
+		}
 		unset( $r['mk2'], $r['mk_at'] );
 		$hints = tjs_go_hints();
 		if ( ! empty( $a['lab'] ) ) {
 			$r['labdia']            = $r['dia'];
 			$hints['origin']['lab'] = 'Grown in a laboratory with the same crystal structure as a mined diamond.';
 		}
-		$hints['origin']['natural'] = 'Mined from the earth. Price on request: please ask us on WhatsApp.';
+		$hints['origin']['natural'] = $natup > 0 ? 'Mined from the earth. Above ' . tjs_go_fct( $natup ) . ' ct in total, the price is on request.' : 'Mined from the earth. Price on request: please ask us on WhatsApp.';
 		$paths = tjs_go_shape_paths();
 		$excl  = wc_tax_enabled() && 'excl' === get_option( 'woocommerce_tax_display_shop' );
 		/* 21 Dec 2026: prices are now shown with VAT (WooCommerce display "incl"); the rounding still works before VAT, as in snippet 5664, so 'vat' is the rate whenever prices are stored with VAT and 'incl' says the page shows them with it. */
@@ -811,7 +829,7 @@ var METAL={yellow:'Yellow',white:'White',rose:'Rose'};
 var phone=window.matchMedia('(max-width:767px)');
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function f(k,o,ct){var r=D.r,dr=o==='lab'?r.labdia:r.dia;return (D.g*r.gold18*k/18+ct*dr+D.c*r.col+D.g*r.lab)*r.fx*r.mk;}
+function f(k,o,ct){var r=D.r,n=o==='natural'&&r.nat>0,dr=n?r.nat:o==='lab'?r.labdia:r.dia;return (D.g*r.gold18*k/18+ct*dr+D.c*r.col+D.g*r.lab)*r.fx*(n?r.mkn:r.mk);}
 function inp(nm){return form.querySelector('[name="'+nm+'"]:checked')||form.querySelector('select[name="'+nm+'"]');}
 function val(nm,def){var el=inp(nm);return el&&el.value!==''?el.value:def;}
 function lab(nm){var el=inp(nm);if(!el)return '';if(el.tagName==='SELECT')return el.value?el.options[el.selectedIndex].text:'';return el.getAttribute('data-label')||el.value;}
@@ -910,7 +928,7 @@ function rangeUI(){var p=q('[data-tjs-go-range]',box),mb=q('.tjs-go__minct',box)
  p.textContent='Actual weight: '+rangeText()+(D.solo?'':' in total')+'.';}
 /* Colour and clarity preferences: priced on WhatsApp. */
 /* 24 Dec 2026: natural diamonds are an inquiry (same rule as tjs_go_natural_ask). */
-function nat1(o,ct){return D.d>0&&o==='natural'&&+ct>0;}
+function nat1(o,ct){return D.d>0&&o==='natural'&&+ct>0&&!(D.r.nat>0&&+ct<=D.r.natmax+1e-9);}
 function natQ(){return nat1(val('tjs_go_origin',D.def.origin),val('tjs_go_ct',D.def.ct));}
 function gq(){return g0()||natQ();}
 function g0(){return D.d>0&&(val('tjs_go_color','std')!=='std'||val('tjs_go_clarity','std')!=='std');}
