@@ -2029,3 +2029,4 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 
 - **Gold weights added (25 Dec, from the job sheets):** gold weight, total diamond weight and diamond count are now on JOB-3211, 3440, 3585, 3586, 3634, 3654, 3668, 3670, 3673 and 3718, so all 113 published pieces show a gold weight. JOB-3440 diamonds corrected from 12.32 to 11.58 ct (the sum of its stones). JOB-3673: the weight (about 5.0 g) is an estimate until the workshop confirms it. JOB-3634 stays a cushion diamond ring: the photo sent on 25 Dec shows a cushion centre stone. Old texts and values: product meta _tjs_desc_backup_20261225. Set directly in the store, no code changed.
 - JOB-3654 is no longer listed under Pear diamonds: its stones are baguette and round, the pear shape is the gold loop.
+- JOB-3673: owner confirmed 18K at 5 g on 25 Dec; no longer an estimate. The page already showed it.
