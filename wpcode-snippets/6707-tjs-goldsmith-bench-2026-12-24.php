@@ -24,7 +24,8 @@ if ( ! function_exists( 'tjs_wb_clip' ) ) {
 			return '<div class="wb-bench"><div class="wb-film">' . str_replace( '<video ', '<video data-m="https://thejewelsstore.com/wp-content/uploads/2026/12/tjs-about-film-phone.mp4" data-mp="https://thejewelsstore.com/wp-content/uploads/2026/12/tjs-about-film-phone-still.jpg" ', tjs_wb_clip( 'film', 'A jeweller setting diamonds in a flower-shaped piece' ) ) . '</div></div>';
 		}
 		if ( in_array( $w->get_name(), array( 'image', 'e-image' ), true ) && false !== strpos( $h, 'colaboration_img2-1' ) ) {
-			return tjs_wb_photo( 'wb-ph' );
+			/* 25 Dec: a stock clip instead of the workshop photo, smaller and with the same vignette as the film above (owner). */
+			return '<div class="wb-phw">' . tjs_wb_clip( 'pro-filing', 'A jeweller shaping a gold ring by hand' ) . '</div>';
 		}
 		if ( false !== strpos( $h, 'START A CUSTOM REQUEST' ) ) {
 			$h = str_replace( '/contact-us/', '/bespoke/', $h );
@@ -74,8 +75,10 @@ if ( ! function_exists( 'tjs_wb_clip' ) ) {
 .wb-film{position:relative;overflow:hidden;border-radius:20px;background:#04110F;box-shadow:0 30px 70px rgba(0,12,10,.5)}.wb-film .wb-v{height:auto!important;aspect-ratio:16/9;border-radius:0;background:#04110F;filter:contrast(1.1) saturate(.8) brightness(.96) sepia(.07)}
 .wb-film::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 72% 76% at 50% 48%,rgba(3,14,12,0) 42%,rgba(3,14,12,.46) 74%,rgba(3,14,12,.9) 100%),linear-gradient(180deg,rgba(3,14,12,.34),rgba(3,14,12,0) 24%,rgba(3,14,12,0) 74%,rgba(3,14,12,.5));box-shadow:inset 0 0 0 1px rgba(233,205,140,.18)}
 html body .wb-cap{margin:14px 4px 0!important;font-size:15px!important;line-height:1.5;color:#D8E8E2!important}
-.wb-ph{height:auto;aspect-ratio:4/5;border-radius:22px}
-.elementor-widget:has(>.elementor-widget-container>.wb-ph),.elementor-widget:has(>.wb-ph),.elementor-widget:has(.wb-trio),.elementor-widget:has(.wb-film){opacity:1!important;visibility:visible!important;width:100%}
+.wb-phw{position:relative;overflow:hidden;width:100%;max-width:400px;margin:0 auto;align-self:center;border-radius:20px;background:#04110F;box-shadow:0 18px 44px rgba(5,47,42,.22)}.wb-phw .wb-v{height:auto!important;aspect-ratio:4/5;border-radius:0;filter:contrast(1.08) saturate(.92) brightness(1.12) sepia(.05)}
+.wb-phw::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 78% 74% at 50% 50%,rgba(3,14,12,0) 44%,rgba(3,14,12,.4) 76%,rgba(3,14,12,.84) 100%);box-shadow:inset 0 0 0 1px rgba(233,205,140,.18)}
+@media (max-width:767px){.wb-phw{max-width:290px}}
+.elementor-widget:has(>.elementor-widget-container>.wb-ph),.elementor-widget:has(.wb-phw),.elementor-widget:has(.wb-trio),.elementor-widget:has(.wb-film){opacity:1!important;visibility:visible!important;width:100%}
 @media (max-width:767px){.wb-film .wb-v{aspect-ratio:4/5}.wb-trio{grid-template-columns:1fr}.wb-trio .b{aspect-ratio:1}}
 .wb{box-sizing:border-box;max-width:1270px;margin:0 auto;padding:40px 20px 0;color:#173B38;font-family:"DM Sans",system-ui,sans-serif}.wb *{box-sizing:border-box}
 .wb-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:stretch;overflow:hidden;border-radius:28px;background:linear-gradient(140deg,#052F2A,#0B5A4E)}
