@@ -350,6 +350,10 @@ html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-abo
 @media (min-width:1024px) and (max-width:1140px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-new-in{display:none!important}}
 @media (min-width:1280px) and (max-width:1535px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about,html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-gemstones{display:none!important}}
 @media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-jewellery,html body header#masthead#masthead #primary-menu>li.tjs-mm-gemstones,html body header#masthead#masthead #primary-menu>li.tjs-mm-gifts,html body header#masthead#masthead #primary-menu>li.tjs-mm-budget,html body header#masthead#masthead #primary-menu>li.tjs-mm-about{display:none!important}}
+/* 25 Dec (owner: "Fix header please"): all ten links show from 1536px, but 1536 to about 1600 was too narrow and New In went under the search button. Tighter links there; the heart and the bag also sat 2px off the line. */
+@media (min-width:1536px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(14px,1.05vw,26px)!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.03em!important}}
+@media (min-width:1536px) and (max-width:1719px){html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{font-size:12px!important}}
+html body header#masthead#masthead .header-top-content .menu-icon-wrapper .header-wishlist-icon,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .rt-cart-float-inner{top:0!important}
 @media (prefers-reduced-motion:no-preference){#primary-menu>li.is-open>.tjs-mm>.tjs-mm-in{animation:tjsMmIn .22s ease}}
 @keyframes tjsMmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 TJSCSS
