@@ -356,6 +356,18 @@ if ( isset( $tjs_cxp['holiday'] ) ) {
 	   If that product is ever unpublished, the wrapped-gifts film and the link to all gifts come back. */
 	$tjs_gift     = 'publish' === get_post_status( 5003 ) ? wp_get_attachment_url( 6603 ) : '';
 	$tjs_slides[] = array( 'tab' => $tjs_ny ? 'New Year' : 'The season', 'k' => $tjs_cxp['holiday']['eyebrow'], 'h' => $tjs_cxp['holiday']['tile'] . '.', 'p' => $tjs_gift ? 'A diamond ribbon pendant in 18K white gold, with a soft cross shape. Delivery is free across the UAE.' : 'Something to unwrap, keep and wear for years. Delivery is free across the UAE.', 'b' => $tjs_gift ? array( 'See the pendant', get_permalink( 5003 ) ) : array( 'Explore the season', $tjs_cxp['holiday']['url'] ), 'd' => wp_get_attachment_url( $tjs_gift ? 6689 : ( $tjs_ny ? 5691 : 6538 ) ), 'm' => wp_get_attachment_url( $tjs_gift ? 6690 : ( $tjs_ny ? 5691 : 6539 ) ), 'po' => wp_get_attachment_url( $tjs_gift ? 6691 : ( $tjs_ny ? 6537 : 6541 ) ), 'pm' => wp_get_attachment_url( $tjs_gift ? 6692 : ( $tjs_ny ? 6537 : 6542 ) ), 'cls' => 'side' );
+	/* 24 Dec 2026 (owner: "Make everything festive"): while the Christmas and New Year promotion runs, this slide opens the page. */
+	if ( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ) {
+		$tjs_s        = array_pop( $tjs_slides );
+		$tjs_s['tab'] = tjs_xm_ny() ? 'New Year' : 'Christmas';
+		$tjs_s['h']   = tjs_xm_ny() ? 'Gifts for the New Year.' : 'Christmas & New Year.';
+		$tjs_s['p']   = 'We gift wrap every order for free until 2 January, with a note written by hand in your own words.';
+		if ( $tjs_gift ) {
+			$tjs_s['b2'] = $tjs_s['b'];
+		}
+		$tjs_s['b'] = array( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts', tjs_xm_url() );
+		array_unshift( $tjs_slides, $tjs_s );
+	}
 }
 ?>
 <style id="tjs-hero-seg-css">
@@ -422,7 +434,7 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 <div class="hs-seg"><div class="w" role="tablist" aria-label="Choose a slide"><?php foreach ( $tjs_slides as $i => $s ) : ?><button type="button" role="tab" id="tjsHsT<?php echo (int) $i; ?>" aria-controls="tjsHs<?php echo (int) $i; ?>" aria-selected="<?php echo $i ? 'false' : 'true'; ?>"<?php echo $i ? ' tabindex="-1"' : ''; ?>><i aria-hidden="true"></i><?php echo esc_html( $s['tab'] ); ?></button><?php endforeach; ?></div></div>
 <button type="button" class="hv-btn" aria-label="Pause slides and video" aria-pressed="false" hidden><svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
 </section>
-<style>.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pd'] ); ?>)}@media (max-width:767px){.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( $tjs_hv['pm'] ); ?>)}}</style>
+<?php /* The still behind the first slide is that slide's own (24 Dec: the first slide changes with the season). */ $tjs_s0 = $tjs_slides[0]; ?><style>.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( ! empty( $tjs_s0['po'] ) ? $tjs_s0['po'] : $tjs_hv['pd'] ); ?>)}@media (max-width:767px){.tjsh2 .hs-media[data-first]{background-image:url(<?php echo esc_url( ! empty( $tjs_s0['pm'] ) ? $tjs_s0['pm'] : $tjs_hv['pm'] ); ?>)}}</style>
 <script>(function(){var s=document.querySelector('[data-tjs-hs]');if(!s)return;
 var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySelectorAll('[role=tab]')),b=s.querySelector('.hv-btn'),cur=0,timer=0,seen=true,ready=false,paused=false,auto=true;
 var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;var kb=false,hold=false;/* 24 Dec 2026, owner: the slides must move by themselves, also on phones and under the mouse. The pause button stays. */
@@ -450,14 +462,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 </div></section>
 <?php endif; ?>
 
-<?php /* 24 Dec 2026 (owner: "Yes, add both"): shop by budget, worked out in snippet 5635 */
-$tjs_bl = function_exists( 'tjs_go_budget_links' ) ? tjs_go_budget_links() : array();
-if ( $tjs_bl ) : ?>
-<section class="sec" id="tjsh2-budget"><div class="w">
-<div class="head" style="margin-bottom:0"><div><h2 class="serif">Shop by budget</h2><p class="t2">Includes the 9K gold and smaller diamond versions of each design.</p></div></div>
-<?php if ( function_exists( 'tjs_nf_quick' ) ) : echo tjs_nf_quick(); /* 24 Dec 2026: the new filter (6698) */ else : ?><nav class="xl" aria-label="Shop by budget"><?php foreach ( $tjs_bl as $bl ) : ?><a href="<?php echo esc_url( $bl[1] ); ?>"><?php echo esc_html( $bl[0] ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?></nav><?php endif; ?>
-</div></section>
-<?php endif; ?>
+<?php /* 25 Dec 2026 (owner: "put this in a header instead"): Shop by budget moved to the header menu, snippet 6695. */ ?>
 
 <section class="sec" id="tjsh2-gold"><div class="w">
 <?php /* 2026-11-19: the three gold-quote step cards were removed at the owner's request ($steps is no longer printed). */ ?>

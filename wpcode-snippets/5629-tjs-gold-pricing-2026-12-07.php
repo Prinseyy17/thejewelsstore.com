@@ -29,7 +29,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 
 	function tjs_gp_defaults() {
 		return array(
-			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4, 'labdia' => 75 ),
+			'rates'    => array( 'gold' => 110, 'dia' => 150, 'col' => 100, 'lab' => 30, 'fx' => 3.675, 'mk' => 1.4, 'mk2' => 0, 'mk_at' => 0, 'labdia' => 75 ),
 			'ref_spot' => 0,     // USD per troy ounce on the reference day; set by the first accepted fetch
 			'spot'     => 0,     // last accepted world gold price, USD per troy ounce
 			'spot_at'  => '',
@@ -95,7 +95,14 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 	function tjs_gp_price( $g, $d, $c, $gold_rate, $o, $kf = 1 ) {
 		$r   = $o['rates'];
 		$usd = $g * $gold_rate * $kf + $d * (float) $r['dia'] + $c * (float) $r['col'] + $g * (float) $r['lab'];
-		return round( $usd * (float) $r['fx'] * (float) $r['mk'] + 1e-9, 2 );
+		$aed = $usd * (float) $r['fx'];
+		return round( $aed * tjs_gp_mk( $aed, $r ) + 1e-9, 2 );
+	}
+
+	/* 24 Dec 2026 (owner): two markups. A piece whose cost in AED reaches 'mk_at' uses 'mk2'; the rest use 'mk'. The figures are kept in the
+	   settings page only (this code is public). mk2 or mk_at empty = one markup for all. */
+	function tjs_gp_mk( $aed, $r ) {
+		return ! empty( $r['mk2'] ) && ! empty( $r['mk_at'] ) && $aed >= (float) $r['mk_at'] ? (float) $r['mk2'] : (float) $r['mk'];
 	}
 
 	/* The karat a piece is made in, from its title (9K, 14K, 18K or 22K); 18K when the title names none. */
@@ -351,7 +358,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		$next = wp_next_scheduled( 'tjs_gp_daily' );
 		$lr   = $o['last_run'];
 		echo '<div class="wrap"><h1>Gold pricing</h1>';
-		echo '<p>Price (AED, VAT included) = ( gold g × <b>gold rate</b> + diamond ct × ' . esc_html( $o['rates']['dia'] ) . ' + colour stone ct × ' . esc_html( $o['rates']['col'] ) . ' + gold g × ' . esc_html( $o['rates']['lab'] ) . ' ) × ' . esc_html( $o['rates']['fx'] ) . ' × ' . esc_html( $o['rates']['mk'] ) . '<br>Gold rate = ' . esc_html( $o['rates']['gold'] ) . ' USD/g × ( today’s gold price ÷ reference gold price ).</p>';
+		echo '<p>Price (AED, VAT included) = ( gold g × <b>gold rate</b> + diamond ct × ' . esc_html( $o['rates']['dia'] ) . ' + colour stone ct × ' . esc_html( $o['rates']['col'] ) . ' + gold g × ' . esc_html( $o['rates']['lab'] ) . ' ) × ' . esc_html( $o['rates']['fx'] ) . ' × ' . esc_html( $o['rates']['mk'] ) . ( ! empty( $o['rates']['mk2'] ) && ! empty( $o['rates']['mk_at'] ) ? ' (× ' . esc_html( $o['rates']['mk2'] ) . ' when the cost before markup is ' . esc_html( number_format( (float) $o['rates']['mk_at'] ) ) . ' AED or more)' : '' ) . '<br>Gold rate = ' . esc_html( $o['rates']['gold'] ) . ' USD/g × ( today’s gold price ÷ reference gold price ).</p>';
 		echo '<table class="widefat striped" style="max-width:780px"><tbody>';
 		echo '<tr><th>Mode</th><td><b>' . ( 'live' === $o['mode'] ? 'Live — prices update daily' : 'Dry run — preview only, nothing is saved' ) . '</b></td></tr>';
 		echo '<tr><th>Today’s gold price (last accepted)</th><td>' . ( $o['spot'] ? esc_html( number_format( $o['spot'], 2 ) ) . ' USD/oz (' . esc_html( number_format( $o['spot'] / 31.1034768, 2 ) ) . ' USD/g pure gold), feed time ' . esc_html( $o['spot_at'] ) : '—' ) . '</td></tr>';
@@ -386,7 +393,7 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 		echo '<h2>Settings</h2><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		wp_nonce_field( 'tjs_gp_settings' );
 		echo '<input type="hidden" name="action" value="tjs_gp_settings"><table class="form-table" style="max-width:780px"><tbody>';
-		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)', 'labdia' => 'Lab-grown diamonds, USD per carat (gold options picker)' );
+		$labels = array( 'gold' => 'Gold, USD per gram at the reference price', 'dia' => 'Diamonds, USD per carat', 'col' => 'Colour stones, USD per carat', 'lab' => 'Labour, USD per gram', 'fx' => 'USD → AED', 'mk' => 'Markup (×)', 'mk2' => 'Markup for pieces at or above the cost below (×)', 'mk_at' => 'Cost before markup, in AED, from which that markup is used', 'labdia' => 'Lab-grown diamonds, USD per carat (gold options picker)' );
 		foreach ( $labels as $k => $l ) {
 			echo '<tr><th>' . esc_html( $l ) . '</th><td><input name="rate_' . esc_attr( $k ) . '" value="' . esc_attr( $o['rates'][ $k ] ) . '" size="8"></td></tr>';
 		}

@@ -63,9 +63,7 @@ html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li>a .care
 html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li>a .caret svg{width:11px!important;height:11px!important}
 html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.tjs-mm-open>a .caret{transform:rotate(180deg)!important;background:#173B38!important}
 html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.tjs-mm-open>a .caret svg path{fill:#FFF8E6!important;stroke:#FFF8E6!important}
-html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.tjs-mm-dot>a::before{content:"";flex:0 0 12px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.tjs-mm-gold-li>a::before{background:linear-gradient(135deg,#F7DE8A,#C9922E)}
-html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.tjs-mm-silver-li>a::before{background:linear-gradient(135deg,#F4F6F6,#A9B3B2)}
+/* 25 Dec 2026 (owner): the gold dot is off */
 /* Sub-menus */
 html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li>ul.dropdown-menu{margin:0 0 12px 6px!important;padding:2px 0 2px 16px!important;border:0!important;border-left:2px solid #E5D3A6!important;background:transparent!important;box-shadow:none!important}
 html body header#masthead .velvet-offcanvas-drawer #rt-offcanvas-menu>li.mega-menu>ul.dropdown-menu>li>a{font-family:"DM Sans",sans-serif!important;font-size:11px!important;font-weight:700!important;letter-spacing:.16em!important;color:#9A6B1F!important;padding:16px 0 4px!important;min-height:0!important}

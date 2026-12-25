@@ -128,9 +128,15 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Gift ideas'       => array( array( 'All gift items', 'cat:gift-items' ), array( 'Heart jewellery', 'cat:heart' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Pendants', 'cat:pendants' ), array( 'For Him', 'cat:mens-collection' ) ),
 				),
 				array(
-					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( 'Holiday specials', '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),
+					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ? tjs_xm_words()['title'] : 'Holiday specials', '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),
 				),
 			), array( array( 'Heart jewellery', 'cat:heart', array( 5000, 4971 ) ), array( 'Gift items', 'cat:gift-items', array( 5003 ) ) ) ),
+			/* 25 Dec 2026 (owner): Shop by budget, moved here from the homepage */
+			array( 'Budget', '/shop/#budget', array(
+				array(
+					'Shop by budget'   => array( array( 'Under 3,000 AED', 'b:0-3000' ), array( '3,000 to 5,000 AED', 'b:3000-5000' ), array( '5,000 to 10,000 AED', 'b:5000-10000' ), array( 'Over 10,000 AED', 'b:10000-999999' ) ),
+				),
+			), array( array( 'Under 3,000 AED', 'b:0-3000', array( 5003 ) ), array( '3,000 to 5,000 AED', 'b:3000-5000', array( 5000 ) ), array( '5,000 to 10,000 AED', 'b:5000-10000', array( 4923, 4996 ) ), array( 'Over 10,000 AED', 'b:10000-999999', array( 5053, 4992 ) ) ) ),
 			array( 'About', '/about-us/', array(
 				array(
 					'About us'         => array( array( 'Our story', '/about-us/' ), array( 'Contact us', '/contact-us/' ), array( 'Leave a review', '/leave-a-review/' ) ),
@@ -341,8 +347,9 @@ html body header#masthead#masthead #primary-menu .tjs-mm-ps a+a{display:none!imp
 html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about,html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-gemstones{display:none!important}
 }
 @media (min-width:1280px){html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.05em!important}html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(12px,1.3vw,26px)!important}}
-@media (min-width:1280px) and (max-width:1439px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about{display:none!important}}
-@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-jewellery,html body header#masthead#masthead #primary-menu>li.tjs-mm-gemstones,html body header#masthead#masthead #primary-menu>li.tjs-mm-gifts,html body header#masthead#masthead #primary-menu>li.tjs-mm-about{display:none!important}}
+@media (min-width:1024px) and (max-width:1140px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-new-in{display:none!important}}
+@media (min-width:1280px) and (max-width:1535px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about,html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-gemstones{display:none!important}}
+@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-jewellery,html body header#masthead#masthead #primary-menu>li.tjs-mm-gemstones,html body header#masthead#masthead #primary-menu>li.tjs-mm-gifts,html body header#masthead#masthead #primary-menu>li.tjs-mm-budget,html body header#masthead#masthead #primary-menu>li.tjs-mm-about{display:none!important}}
 @media (prefers-reduced-motion:no-preference){#primary-menu>li.is-open>.tjs-mm>.tjs-mm-in{animation:tjsMmIn .22s ease}}
 @keyframes tjsMmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 TJSCSS
@@ -369,6 +376,9 @@ m.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var b=cur.que
 m.addEventListener('focusout',function(e){if(cur&&e.relatedTarget&&!cur.contains(e.relatedTarget))hide();});
 document.addEventListener('pointerdown',function(e){if(cur&&!cur.contains(e.target))hide();});
 window.addEventListener('resize',function(){if(!wide())hide();});
+/* /shop/#budget opens the budget filter */
+function bud(){if(location.hash!=='#budget'||!wide())return;var g=document.querySelector('.tjs-nf .g[data-k=budget]'),b=g&&g.querySelector('.gh');if(b&&!g.classList.contains('is-open')){hide();b.click();}}
+window.addEventListener('hashchange',bud);window.addEventListener('load',function(){setTimeout(bud,300);});
 })();
 TJSJS
 		. '</script>';

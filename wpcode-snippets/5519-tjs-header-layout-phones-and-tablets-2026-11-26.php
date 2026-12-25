@@ -69,7 +69,7 @@ TJSJS
 /**
  * TJS Desktop Header, 2026-11-26 (owner: "Rearrange the header for pc as well please. Make it pretty.").
  * 1280px and wider: two rows. Top: search pill | logo in the middle | AED/USD, account, wishlist, bag.
- * Bottom: the menu centred, with silver and gold dots and a gold underline on hover. Slimmer top row after scrolling.
+ * Bottom: the menu centred, with a gold underline on hover (the gold dot was taken off on 25 Dec 2026, owner). Slimmer top row after scrolling.
  * The script pushes the page down by the extra header height. Phones/tablets: snippets 5518 and 5519.
  * Test the old header: ?tjs_oldheader=1. Undo: deactivate. Local copies: wpcode-desktop-header-2026-11-26.css/.js
  */
@@ -105,9 +105,6 @@ html body header#masthead#masthead #primary-menu>li>a{position:relative!importan
 html body header#masthead#masthead #primary-menu>li>a::after{content:"";position:absolute;left:50%;right:50%;bottom:10px;height:2px;border-radius:2px;background:linear-gradient(90deg,#E9B949,#B8873C);transition:left .25s ease,right .25s ease}
 html body header#masthead#masthead #primary-menu>li:hover>a::after,html body header#masthead#masthead #primary-menu>li.current-menu-item>a::after,html body header#masthead#masthead #primary-menu>li.current-menu-ancestor>a::after{left:0;right:0}
 html body header#masthead#masthead #primary-menu>li:hover>a{color:#9A6B1F!important}
-html body header#masthead#masthead #primary-menu>li#menu-item-5387>a::before,html body header#masthead#masthead #primary-menu>li#menu-item-5408>a::before{content:"";width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);flex:0 0 10px}
-html body header#masthead#masthead #primary-menu>li#menu-item-5387>a::before{background:linear-gradient(135deg,#F4F6F6,#A9B3B2)}
-html body header#masthead#masthead #primary-menu>li#menu-item-5408>a::before{background:linear-gradient(135deg,#F7DE8A,#C9922E)}
 /* Scrolled: a slimmer top row */
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side{padding:8px 0 6px!important}
 html body header#masthead#masthead.headroom--not-top .header-top-content>.rt-top-left-side img{max-height:44px!important}

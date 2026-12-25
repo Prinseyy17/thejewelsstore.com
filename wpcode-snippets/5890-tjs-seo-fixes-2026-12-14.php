@@ -96,7 +96,7 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			6682 => array( 'Gold Bullion in Dubai: PAMP, RG & Rizan | The Jewels Store', 'Buy or sell PAMP, RG Refinery and Rizan gold bullion in Dubai. Choose a size and ask on WhatsApp for a price based on the day\'s gold rate. Visits by appointment in Deira.' ),
 			5669 => array( '22K Gold Jewellery in Dubai, UAE | The Jewels Store', 'Our 22K yellow gold rings and bangles, each priced on request: 91.6% gold for a richer yellow. Free UAE delivery.' ),
 			2065 => array( 'Returns & Repairs Policy | The Jewels Store UAE', 'All sales are final. How we repair or re-purpose your piece after payment, and what to do if a piece arrives faulty.' ),
-			5671 => array( 'Holiday Jewellery Specials in the UAE | The Jewels Store', 'Special prices on chosen pieces for Christmas and New Year, Ramadan and Eid, and UAE National Day. Free delivery across the UAE.' ),
+			5671 => function_exists( 'tjs_xm_on' ) && tjs_xm_on() ? array( tjs_xm_words()['seo'], tjs_xm_words()['desc'] ) : array( 'Holiday Jewellery Specials in the UAE | The Jewels Store', 'Special prices on chosen pieces for Christmas and New Year, Ramadan and Eid, and UAE National Day. Free delivery across the UAE.' ),
 			5670 => array( 'Jewellery Offers in the UAE | The Jewels Store', 'Selected diamond, gold and silver jewellery at special prices for a limited time. Free delivery across the UAE.' ),
 		);
 	}

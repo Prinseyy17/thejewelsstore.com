@@ -265,6 +265,13 @@ if ( ! function_exists( 'tjs_cx_opts' ) ) {
 			$pages['holiday']['video']   = 5691;
 			$pages['holiday']['tile']    = 'Gifts for the New Year';
 		}
+		/* 24 Dec 2026: the Christmas and New Year promotion (its own snippet, tjs_xm_*) fills this page until 2 January. */
+		if ( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ) {
+			$xm                          = tjs_xm_words();
+			$pages['holiday']['eyebrow'] = $xm['eyebrow'];
+			$pages['holiday']['title']   = $xm['title'];
+			$pages['holiday']['lead']    = $xm['lead'];
+		}
 		/* 24 Dec 2026 (owner: "Offers Page take off for now as we don't have any"): page 5670 is a draft. Publish it again to bring Offers back. */
 		if ( 'publish' !== get_post_status( 5670 ) ) {
 			unset( $pages['offers'] );
@@ -458,6 +465,8 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		} elseif ( 'offers' === $k ) {
 			$cards = tjs_cx_sale_cards();
 			$body  = $cards ? '<div class="cx-grid">' . $cards . '</div>' : '<div class="empty"><h2 class="serif">No offers right now</h2><p>New offers appear here first. Browse the full collection in the meantime, or ask us on WhatsApp about a piece you love.</p><a class="btn" href="' . esc_url( home_url( '/shop/' ) ) . '">Shop all jewellery</a></div>';
+		} elseif ( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ) {
+			$body = tjs_xm_body();
 		} else {
 			$act  = tjs_cx_active_holiday();
 			$hols = tjs_cx_opts()['holidays'];

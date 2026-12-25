@@ -2005,3 +2005,27 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **Certified Diamonds page (24 Dec, owner: "Price on request"):** new page 6724, /certified-diamonds/, shown by new snippet **6723** ([tjs_stones]): 10 loose lab-grown stones in stock, one per shape, with carat, colour, clarity, size and IGI number, no prices, and a WhatsApp button with the message written. Shape drawings until there are photos (add a media id in tjs_stones_list). To remove a sold stone, delete its line. Google title in **5890**; links in the Diamonds menu (**6695**) and the phone menu (item 6725).
   - **6695:** the stored menu is now named after its links, so a changed link shows at once. Before this, the design type links added earlier the same day were not in the computer menu.
   - **Checked as a guest:** 1366, 820 and 390 wide, no sideways scroll, no errors; every stone matches the stock list; 74 menu category links work. Not checked: the numbers on IGI's own website (it blocks automated visits).
+
+
+## 24 Dec 2026 (night): two-step pricing, Christmas and New Year page, festive look
+
+- **Pricing (5629, 5635):** the formula can now use a second multiplier for pieces above a set cost. Both are set in WooCommerce > Gold pricing, not in the code. The step is decided by the piece as listed and kept for its 9K and 14K versions, so a lower karat never costs more. Checked: all 95 priced pages match the formula and the data Google reads; three cart totals match.
+- **New snippet 6726 "TJS Christmas and New Year":** runs 24 Dec 2026 to 2 Jan 2027 (Dubai time) and stops by itself. Undo: deactivate it.
+  - /holiday-specials/ became the Christmas & New Year gifts page: free gift wrapping, handwritten note, free UAE delivery, a card to print (gift ready after the usual making time), eight gifts, budget links, old-gold section. Short links /christmas/ and /new-year/.
+  - Site-wide look: lights bar under the header and on the footer, snowflakes on page headings, light snow on the homepage and gift page pictures. Not on cart or checkout. Still for visitors who switch motion off.
+  - Product pages: one line about gift wrapping. Checkout: the order notes box is now "Order notes and gift message". Each new order gets a private staff note to wrap it.
+  - From 26 Dec: New Year wording, gold lights, stars. Preview early with ?tjs_ny=1; see a page without the look with ?tjs_plain=1.
+- **Other snippets:** 5388 (the season slide is first and opens the gift page; first-slide still follows the slide), 5668 (page content from 6726), 5890 (Google title), 6695 (menu link name).
+- **No percentage discount:** Dubai asks for a permit for sales promotions and "before" prices must be genuine.
+- **Causes found on the way:** the homepage output rewrites any "<svg" text, so pictures inside CSS must be percent-encoded; the delivery strip sits between </header> and its comment, so the bar is anchored to #content.
+- **Not tested:** a real order (the staff note).
+
+## 25 Dec 2026: header changes
+
+- **Gold dot off (owner):** removed beside "Gold" in the computer header (5519) and the phone menu (5518).
+- **Shop by budget moved to the header (owner):** the homepage section is gone (5388). Computers: "Budget" menu with four links and a photo for each (6695); the link itself opens /shop/#budget with the budget filter open. Phones: "Shop by budget" in the menu (menu items 6727 to 6731 in menu 48). When the header shrinks on scrolling, Gemstones and About step aside below 1536 px, and New In below 1141 px.
+- **Checked as a guest:** eight sizes from 1024 to 1920, plus phone; no overlap, no sideways scroll, no errors.
+- **Gold weight check:** 113 published pieces read; 103 show a gold weight and 10 do not: JOB-3211, 3440, 3585, 3586, 3634, 3654, 3668, 3670, 3673, 3718.
+
+- **Gold weights added (25 Dec, from the job sheets):** gold weight, total diamond weight and diamond count are now on JOB-3211, 3440, 3585, 3586, 3634, 3654, 3668, 3670, 3673 and 3718, so all 113 published pieces show a gold weight. JOB-3440 diamonds corrected from 12.32 to 11.58 ct (the sum of its stones). JOB-3673: the weight (about 5.0 g) is an estimate until the workshop confirms it. JOB-3634 stays a cushion diamond ring: the photo sent on 25 Dec shows a cushion centre stone. Old texts and values: product meta _tjs_desc_backup_20261225. Set directly in the store, no code changed.
+- JOB-3654 is no longer listed under Pear diamonds: its stones are baguette and round, the pear shape is the gold loop.

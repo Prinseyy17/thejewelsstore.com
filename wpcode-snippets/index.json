@@ -465,7 +465,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 46644
+  "bytes": 46862
  },
  {
   "id": 5391,
@@ -660,7 +660,7 @@
   "priority": "10",
   "modified": "2026-12-24 23:30:00",
   "file": "5518-tjs-mobile-menu-redesign-2026-11-26.php",
-  "bytes": 19637
+  "bytes": 19178
  },
  {
   "id": 5519,
@@ -673,7 +673,7 @@
   "priority": "10",
   "modified": "2026-12-24 14:19:55",
   "file": "5519-tjs-header-layout-phones-and-tablets-2026-11-26.php",
-  "bytes": 23432
+  "bytes": 22936
  },
  {
   "id": 5520,
@@ -725,7 +725,7 @@
   "priority": "10",
   "modified": "2026-12-14",
   "file": "5629-tjs-gold-pricing-2026-12-07.php",
-  "bytes": 24016
+  "bytes": 24824
  },
  {
   "id": 5635,
@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-24 15:00:50",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 109926
+  "bytes": 110583
  },
  {
   "id": 5658,
@@ -803,7 +803,7 @@
   "priority": "10",
   "modified": "2026-12-24 23:58:00",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 34053
+  "bytes": 34517
  },
  {
   "id": 5676,
@@ -855,7 +855,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 22332
+  "bytes": 22437
  },
  {
   "id": 5908,
@@ -1065,7 +1065,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "6695-tjs-wide-menus-2026-12-24.php",
-  "bytes": 31061
+  "bytes": 32426
  },
  {
   "id": 6696,
@@ -1110,5 +1110,16 @@
   "modified": "2026-12-24 19:30:00",
   "file": "6723-tjs-certified-stones-2026-12-24.php",
   "bytes": 7463
+ },
+ {
+  "id": 6726,
+  "title": "TJS Christmas and New Year — 2026-12-24",
+  "active": true,
+  "type": "php",
+  "location": "everywhere",
+  "priority": "10",
+  "modified": "2026-12-24 21:00:00",
+  "file": "6726-tjs-christmas-new-year-2026-12-24.php",
+  "bytes": 23402
  }
 ]

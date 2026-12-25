@@ -195,13 +195,21 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 			'lab'    => (float) $o['rates']['lab'],
 			'fx'     => (float) $o['rates']['fx'],
 			'mk'     => (float) $o['rates']['mk'],
+			'mk2'    => isset( $o['rates']['mk2'] ) ? (float) $o['rates']['mk2'] : 0.0,
+			'mk_at'  => isset( $o['rates']['mk_at'] ) ? (float) $o['rates']['mk_at'] : 0.0,
 		);
+	}
+
+	/* The markup of a piece: set by its cost as listed (see tjs_gp_mk) and kept for all its versions, so a smaller or 9K version never costs more. */
+	function tjs_go_mk( $a, $r ) {
+		$k = isset( $a['k'] ) ? (int) $a['k'] : 18;
+		return function_exists( 'tjs_gp_mk' ) ? tjs_gp_mk( ( $a['g'] * $r['gold18'] * $k / 18 + $a['d'] * $r['dia'] + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'], $r ) : $r['mk'];
 	}
 
 	/* Formula value (AED incl. VAT, unrounded) for given choices. */
 	function tjs_go_formula( $a, $karat, $origin, $ct, $r ) {
 		$drate = 'lab' === $origin && empty( $a['lab'] ) ? $r['labdia'] : $r['dia']; /* 10 Dec: lab-grown pieces keep the diamond rate their listed price was worked out with */
-		return ( $a['g'] * $r['gold18'] * $karat / 18 + $ct * $drate + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'] * $r['mk'];
+		return ( $a['g'] * $r['gold18'] * $karat / 18 + $ct * $drate + $a['c'] * $r['col'] + $a['g'] * $r['lab'] ) * $r['fx'] * tjs_go_mk( $a, $r );
 	}
 
 	function tjs_go_defaults( $a ) {
@@ -380,6 +388,8 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		}
 		$def   = tjs_go_defaults( $a );
 		$r     = tjs_go_rates();
+		$r['mk'] = tjs_go_mk( $a, $r );
+		unset( $r['mk2'], $r['mk_at'] );
 		$hints = tjs_go_hints();
 		if ( ! empty( $a['lab'] ) ) {
 			$r['labdia']            = $r['dia'];
