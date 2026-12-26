@@ -2063,3 +2063,5 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - **26 Dec 2026:** the New Year look (gold lights and dots, "See New Year gifts") seen on the About page after midnight.
 
 - **26 Dec 2026, New Year greeting (owner: "should be happy new year now").** The switch from Christmas had worked by itself: none of the 14 pages checked says Christmas, and /christmas/ opens the New Year gifts. Added the greeting itself: the homepage banner says "Happy New Year." and the bar on every page starts with "Happy New Year!". Both go by themselves after 2 January. Snippets 5388 and 6726.
+
+- **26 Dec 2026, fireworks (owner: "Can you put fireworks on that New Year?").** Gold, ivory and a few mint bursts behind the words of the New Year slide on the homepage, and for the first few seconds on the New Year gifts page. They stop with the pause button, on the other slides and off screen, never run when motion is switched off, take no clicks, and end by themselves after 2 January. Nothing extra is downloaded. Snippet 6726 (script tjs-xm-fw).

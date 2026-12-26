@@ -118,7 +118,8 @@ html body .tjs-page-heading>*{position:relative;z-index:1}
 .tjsh2 .hs-media{isolation:isolate}.tjsh2 .hs-media::after{z-index:2}@media (max-width:767px){.tjscx .cx-hero .frame::before{opacity:.3}}@media (min-width:1280px){html body .tjsh2 .hs-slide{min-height:clamp(500px,calc(100vh - 264px),720px)}}@keyframes xmSn{to{transform:translateY(400px)}}
 @media (max-width:767px){html body .xm-bar a{font-size:15px;min-height:88px;padding:36px 14px 12px}}
 @media (prefers-reduced-motion:reduce){.xm-bar::after,.tjsh2 .hs-media::before,.tjscx .cx-hero .frame::before{animation:none!important}}
-@media print{.xm-bar{display:none}}
+.xm-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media print{.xm-bar,.xm-fw{display:none}}
 TJSCSS
 		. '</style>';
 	}, 100040 );
@@ -138,6 +139,32 @@ TJSCSS
 			return substr_replace( $html, $bar, $at, 0 );
 		} );
 	}, 2 );
+
+	/* Fireworks behind the words of the New Year banner on the homepage, and for a few seconds on the gifts page (owner, 26 Dec: "put fireworks on that New Year").
+	   They take no clicks, stop with the banner's pause button, on other slides and off screen, and never run for visitors who switch motion off. */
+	add_action( 'wp_footer', function () {
+		if ( ! tjs_xm_dress() || ! tjs_xm_ny() || ! ( is_front_page() || is_page( 'holiday-specials' ) ) ) {
+			return;
+		}
+		echo '<script id="tjs-xm-fw">' . <<<'TJSJS'
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var K=[[242,200,75],[255,232,168],[255,253,246],[242,200,75],[127,224,196]];
+/* box: where the canvas goes; before: it is put in front of this element's layer; live(): show now?; secs: stop after this long (0 = as long as live) */
+function fire(box,before,live,secs){var c=document.createElement('canvas'),x=c.getContext('2d'),P=[],Q=[],on=false,seen=true,next=0,last=0,t0=0,side=0,W=0,H=0;c.className='xm-fw';c.setAttribute('aria-hidden','true');box.insertBefore(c,before);
+function size(){var d=Math.min(window.devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.lineCap='round';}
+function launch(){var m=W<768,u=[.44,.35,.5,.4,.47][side++%5],k=K[Math.floor(Math.random()*K.length)];Q.push({x:W*(m?.18+.64*Math.random():u+(Math.random()-.5)*.05),y:H*(m?.1+.2*Math.random():.17+.24*Math.random()),t:0,T:.55+Math.random()*.2,k:k});}
+function burst(q){var m=W<768,n=m?66:108,s=(m?200:330)*(.78+Math.random()*.44),k2=K[Math.floor(Math.random()*K.length)],i,a,v;for(i=0;i<n;i++){a=6.2832*i/n+Math.random()*.09;v=s*[1,.8,.52][i%3]*(.92+Math.random()*.16);P.push({x:q.x,y:q.y,u:Math.cos(a)*v,v:Math.sin(a)*v,t:0,T:1.35+Math.random()*.75,o:[],k:i%3<2?q.k:k2,w:Math.random()*6});}}
+function frame(n){if(!on)return;var d=Math.min((n-last)/1000,.05),i,p,a,f,e;last=n;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';if(n>next&&(!secs||n-t0<secs*1000)){launch();next=n+620+Math.random()*420;}
+for(i=Q.length;i--;){p=Q[i];p.t+=d;f=Math.min(p.t/p.T,1);e=1-Math.pow(1-f,2.4);a=H-(H-p.y)*e;x.strokeStyle='rgba(255,232,168,'+(.55*(1-f)+.12)+')';x.lineWidth=1.6;x.beginPath();x.moveTo(p.x,Math.min(H,a+26*(1-f)+4));x.lineTo(p.x,a);x.stroke();if(f>=1){Q.splice(i,1);burst(p);}}
+f=Math.exp(-1.9*d);for(i=P.length;i--;){p=P[i];p.t+=d;if(p.t>=p.T){P.splice(i,1);continue;}p.u*=f;p.v=p.v*f+62*d;p.x+=p.u*d;p.y+=p.v*d;p.o.push(p.x,p.y);if(p.o.length>18)p.o.splice(0,2);a=1-Math.pow(p.t/p.T,2.2);if(p.t/p.T>.55)a*=.65+.35*Math.sin(p.t*24+p.w);x.strokeStyle='rgba('+p.k+','+(a*.42).toFixed(3)+')';x.lineWidth=1.5;x.beginPath();x.moveTo(p.o[0],p.o[1]);for(e=2;e<p.o.length;e+=2)x.lineTo(p.o[e],p.o[e+1]);x.stroke();x.fillStyle='rgba('+p.k+','+a.toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,.7+1.1*a,0,6.2832);x.fill();}
+if(secs&&n-t0>secs*1000&&!P.length&&!Q.length){x.clearRect(0,0,W,H);secs=-1;on=false;return;}requestAnimationFrame(frame);}
+function look(){var w=seen&&!document.hidden&&secs>=0&&live();if(w===on)return;on=w;if(on){size();last=performance.now();if(!t0)t0=last;next=0;requestAnimationFrame(frame);}else{P=[];Q=[];x.clearRect(0,0,W,H);}}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;look();}).observe(box);window.addEventListener('resize',function(){if(on)size();});document.addEventListener('visibilitychange',look);return look;}
+function start(){var h=document.querySelector('[data-tjs-hs]'),s=h&&h.querySelector('.hs-slide'),g=document.querySelector('.tjscx .cx-hero'),l;if(s){l=fire(s,s.querySelector('.w'),function(){return s.classList.contains('on')&&!h.classList.contains('is-paused');},0);new MutationObserver(l).observe(h,{attributes:true,subtree:true,attributeFilter:['class']});l();}
+if(g)fire(g,null,function(){return true;},4)();}
+if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});})();
+TJSJS
+		. '</script>';
+	}, 45 );
 
 	/* Product pages: one line under the ready-by date */
 	add_action( 'woocommerce_before_add_to_cart_form', function () {
