@@ -360,7 +360,7 @@ if ( isset( $tjs_cxp['holiday'] ) ) {
 	if ( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ) {
 		$tjs_s        = array_pop( $tjs_slides );
 		$tjs_s['tab'] = tjs_xm_ny() ? 'New Year' : 'Christmas';
-		$tjs_s['h']   = tjs_xm_ny() ? 'Gifts for the New Year.' : 'Christmas & New Year.';
+		$tjs_s['h']   = tjs_xm_ny() ? 'Happy New Year.' : 'Christmas & New Year.';
 		$tjs_s['p']   = 'We gift wrap every order for free until 2 January, with a note written by hand in your own words.';
 		if ( $tjs_gift ) {
 			$tjs_s['b2'] = $tjs_s['b'];

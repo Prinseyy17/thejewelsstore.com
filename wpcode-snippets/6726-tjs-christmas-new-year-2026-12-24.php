@@ -133,7 +133,7 @@ TJSCSS
 				return $html;
 			}
 			$here = 0 === strpos( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/holiday-specials' );
-			$text = 'Free gift wrapping and a handwritten note until 2 January';
+			$text = ( tjs_xm_ny() ? 'Happy New Year! ' : '' ) . 'Free gift wrapping and a handwritten note until 2 January';
 			$bar  = '<div class="xm-bar"><a href="' . esc_url( $here ? home_url( '/product-category/gift-items/' ) : tjs_xm_url() ) . '"><span>' . $text . '</span><b>' . ( $here ? 'Shop all gifts' : ( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts' ) ) . '</b></a></div>';
 			return substr_replace( $html, $bar, $at, 0 );
 		} );
