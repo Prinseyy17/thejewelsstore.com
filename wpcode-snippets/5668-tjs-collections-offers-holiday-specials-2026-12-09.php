@@ -452,7 +452,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 			}
 			/* 28 Dec 2026 (owner: "provide images for it, and show it when picking"): our own pictures of plain, unbranded bullion, one per size
 			   (made with site-checks/lib/bullion.mjs). To show a brand's real photo, add its media id to $bown, e.g. 'PAMP' => array( '10 g' => 1234 ). */
-			$bpic = array( '1 g' => 7330, '2.5 g' => 7332, '5 g' => 7335, '10 g' => 7329, '20 g' => 7333, '1 oz (31.1 g)' => 7331, '50 g' => 7334, '100 g' => 7328, 'Another size' => 7336 );
+			$bpic = array( '1 g' => 7330, '2.5 g' => 7332, '5 g' => 7335, '10 g' => 7329, '½ oz (15.6 g)' => 7338, '20 g' => 7333, '2 tola (23.3 g)' => 7337, '1 oz (31.1 g)' => 7331, '50 g' => 7334, '100 g' => 7328, 'Another size' => 7336 );
 			$bown = array( 'PAMP' => array(), 'RG Refinery' => array(), 'Rizan' => array() );
 			$burl = array();
 			foreach ( array( '' => $bpic ) + $bown as $bn => $set ) {
@@ -464,7 +464,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 				}
 			}
 			$sizes = '';
-			foreach ( array( '1 g', '2.5 g', '5 g', '10 g', '20 g', '1 oz (31.1 g)', '50 g', '100 g', 'Another size' ) as $bs ) {
+			foreach ( array( '1 g', '2.5 g', '5 g', '10 g', '½ oz (15.6 g)', '20 g', '2 tola (23.3 g)', '1 oz (31.1 g)', '50 g', '100 g', 'Another size' ) as $bs ) {
 				$sizes .= '<option' . ( '10 g' === $bs ? ' selected' : '' ) . '>' . esc_html( $bs ) . '</option>';
 			}
 			$bnow = isset( $burl['PAMP|10 g'] ) ? $burl['PAMP|10 g'] : ( isset( $burl['|10 g'] ) ? $burl['|10 g'] : '' );
