@@ -119,6 +119,13 @@ html body .tjs-page-heading>*{position:relative;z-index:1}
 @media (max-width:767px){html body .xm-bar a{font-size:15px;min-height:88px;padding:36px 14px 12px}}
 @media (prefers-reduced-motion:reduce){.xm-bar::after,.tjsh2 .hs-media::before,.tjscx .cx-hero .frame::before{animation:none!important}}
 .xm-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.xm-snow{position:fixed;inset:0;z-index:9500;width:100%;height:100%;pointer-events:none}
+html.tjs-snow .tjsh2 .hs-media::before,html.tjs-snow .tjscx .cx-hero .frame::before{display:none}
+html body .xm-bar .xm-sn{position:absolute;right:12px;bottom:10px;z-index:2;display:flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:0;min-height:0;margin:0;padding:0;border:1px solid rgba(242,200,75,.55);border-radius:50%;background:transparent;color:#FFF9EA;cursor:pointer;box-shadow:none}
+html body .xm-bar .xm-sn:hover{background:rgba(242,200,75,.16);color:#FFF9EA}html body .xm-bar .xm-sn:focus-visible{outline:3px solid #F2C84B;outline-offset:2px}
+.xm-bar .xm-sn svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.xm-bar .xm-sn .b,.xm-bar .xm-sn.is-off .a{display:none}.xm-bar .xm-sn.is-off .b{display:block}
+@media (max-width:767px){html body .xm-bar a{padding-left:50px;padding-right:50px}html body .xm-bar .xm-sn{right:8px;width:36px;height:36px}}
+@media print{.xm-snow,.xm-sn{display:none}}
 @media print{.xm-bar,.xm-fw{display:none}}
 TJSCSS
 		. '</style>';
@@ -135,7 +142,7 @@ TJSCSS
 			}
 			$here = 0 === strpos( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/holiday-specials' );
 			$text = ( tjs_xm_ny() ? 'Happy New Year! ' : '' ) . 'Free gift wrapping and a handwritten note until 2 January';
-			$bar  = '<div class="xm-bar"><a href="' . esc_url( $here ? home_url( '/product-category/gift-items/' ) : tjs_xm_url() ) . '"><span>' . $text . '</span><b>' . ( $here ? 'Shop all gifts' : ( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts' ) ) . '</b></a></div>';
+			$bar  = '<div class="xm-bar"><a href="' . esc_url( $here ? home_url( '/product-category/gift-items/' ) : tjs_xm_url() ) . '"><span>' . $text . '</span><b>' . ( $here ? 'Shop all gifts' : ( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts' ) ) . '</b></a><button type="button" class="xm-sn" hidden><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2.3L14.5 4M9.5 20l2.5-2.3 2.5 2.3"/></svg></button></div>';
 			return substr_replace( $html, $bar, $at, 0 );
 		} );
 	}, 2 );
@@ -165,6 +172,58 @@ if(document.readyState==='complete')start();else window.addEventListener('load',
 TJSJS
 		. '</script>';
 	}, 45 );
+
+	/* Snow over every festive page, swirling like a snow globe (owner, 28 Dec: "make the snow global and interactive", "put more snow, make it like a
+	   snow-globe"). The mouse sweeps the flakes along and scrolling shakes the globe. On the homepage only, a click or a tap sends up a firework. It takes no clicks itself, can be paused in the New Year bar (remembered), thins out on
+	   slow computers, and never runs for visitors who switch motion off or save data. */
+	add_action( 'wp_footer', function () {
+		if ( ! tjs_xm_dress() ) {
+			return;
+		}
+		echo '<script id="tjs-xm-snow">' . <<<'TJSJS'
+(function(){if(window.__tjsSnow||matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;window.__tjsSnow=1;
+var root=document.documentElement,btn=document.querySelector('.xm-sn'),off=false,c,x,W=0,H=0,D=1,k=1,F=[],R=[],P=[],m={x:-1e4,y:-1e4,u:0,v:0,t:0},gust=0,sy=0,last=0,run=false,slow=0,cap=1,sw=1,home=document.body.classList.contains('home'),S=[],phone=matchMedia('(pointer:coarse)').matches;
+try{off=localStorage.getItem('tjsSnow')==='off';}catch(e){}
+/* soft white flakes with a faint green-grey shade under them, so they show on cream as well as on dark photos */
+function sprite(n){var s=document.createElement('canvas'),q=s.getContext('2d'),g,i,a;s.width=s.height=64;if(n<2){a=n?.3:.52;g=q.createRadialGradient(33,36,0,33,36,28);g.addColorStop(0,'rgba(74,116,110,'+a+')');g.addColorStop(.62,'rgba(74,116,110,'+a*.62+')');g.addColorStop(1,'rgba(74,116,110,0)');q.fillStyle=g;q.fillRect(0,0,64,64);g=q.createRadialGradient(31,29,0,31,29,27);g.addColorStop(0,'rgba(255,255,255,'+(n?.85:1)+')');g.addColorStop(n?.35:.6,'rgba(255,255,255,'+(n?.62:.97)+')');g.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=g;q.fillRect(0,0,64,64);return s;}
+q.translate(32,32);q.lineCap='round';for(a=0;a<2;a++){q.strokeStyle=a?'#fff':'rgba(96,134,128,.5)';q.lineWidth=a?4:7.5;for(i=0;i<6;i++){q.beginPath();q.moveTo(0,0);q.lineTo(0,-26);q.moveTo(-7,-22);q.lineTo(0,-15);q.lineTo(7,-22);q.stroke();q.rotate(Math.PI/3);}}return s;}
+function flake(top){var z=Math.pow(Math.random(),2.1),n=z>.78?1:(Math.random()<.16&&z>.25?2:0);return{x:Math.random()*W,y:top?-20-Math.random()*60:Math.random()*H,z:z,r:(n===1?5+z*5:n===2?5+z*4:2+z*4.6),n:n,a:n===1?.62:.72+Math.random()*.25,q:n===2?1:.68+Math.random()*.32,p:Math.random()*6.28,o:Math.random()*6.28,s:(Math.random()-.5)*1.1,u:0,v:0};}
+function size(){var b=c.getBoundingClientRect();W=b.width;H=b.height;D=Math.min(window.devicePixelRatio||1,phone?1.5:1.25);c.width=Math.round(W*D);c.height=Math.round(H*D);var n=Math.round(Math.max(130,Math.min(520,W*H/(phone?2100:2500)))*cap);while(F.length<n)F.push(flake(false));F.length=n;}
+function shoot(px,py){if(R.length+P.length>520)return;var C=[[214,150,24],[12,138,112],[226,170,52],[200,48,78],[232,186,84]],i=Math.floor(Math.random()*C.length);R.push({x:px,y:py,x0:px+(Math.random()-.5)*90,t:0,T:Math.min(.52,.26+(H-py)/H*.3),k:C[i],j:C[(i+1+Math.floor(Math.random()*3))%C.length]});go();}
+function burst(q){var n=phone?46:78,s=phone?170:255,i,a,v,f,d,e;for(i=0;i<n;i++){a=6.2832*i/n+Math.random()*.1;v=s*[1,.76,.48][i%3]*(.9+Math.random()*.2);P.push({x:q.x,y:q.y,u:Math.cos(a)*v,v:Math.sin(a)*v,t:0,T:.95+Math.random()*.6,o:[],k:i%3<2?q.k:q.j,w:Math.random()*6});}
+for(i=0;i<F.length;i++){f=F[i];a=f.x-q.x;v=f.y-q.y;d=Math.sqrt(a*a+v*v)||1;if(d<260){e=(1-d/260)*330;f.u+=a/d*e;f.v+=v/d*e;}}}
+function frame(now){if(!run)return;var dt=Math.min((now-last)/1000,.05),raw=now-last,t=now/1000,i,f,p,a,b,d,e,g,h,w;last=now;
+/* slow computer: fewer flakes, then none */
+slow=raw>34&&raw<400?slow+1:Math.max(0,slow-.5);if(slow>70){slow=0;cap*=.5;if(cap<.2){stop(true);return;}size();}
+x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);w=Math.sin(t*.23)*9+Math.sin(t*.071+1)*8;e=Math.exp(-3.2*dt);m.u*=e;m.v*=e;gust*=Math.exp(-2.4*dt);h=Math.sqrt(m.u*m.u+m.v*m.v);g=Math.exp(-1.6*dt);sw=Math.min(1,Math.max(.14,sw*Math.exp(-.3*dt)+h*dt*.0011));
+if(!off)for(i=0;i<F.length;i++){f=F[i];if(h>12){a=f.x-m.x;b=f.y-m.y;d=Math.sqrt(a*a+b*b)||1;if(d<250){e=Math.pow(1-d/250,1.5)*dt*5.5;p=(m.u*b-m.v*a)>0?1:-1;f.u+=(m.u+p*-b/d*h*-.45)*e;f.v+=(m.v+p*a/d*h*-.45)*e;}}
+/* snow globe: the whole screen turns and curls, hard after a shake (page opened, quick mouse, scrolling), gently when it settles */
+p=(f.x/W-.5)*2;d=(f.y/H-.5)*2;e=sw*(.55+f.z*.8);a=e*(-d*170+Math.cos(f.y*.0075+t*.9+f.p*.4)*95+Math.cos(f.y*.017-t*1.4)*45);b=e*(p*150-sw*70+Math.sin(f.x*.0068-t*.8+f.p*.4)*105+Math.sin(f.x*.016+t*1.2)*45);f.u=a+(f.u-a)*g;f.v=b+(f.v-b)*g;b=Math.sqrt(f.u*f.u+f.v*f.v);if(b>560){f.u*=560/b;f.v*=560/b;}f.x+=(f.u+(w+Math.sin(t*.8+f.p)*13)*(.45+f.z))*dt;f.y+=(f.v+(26+58*f.z)+gust*(.3+f.z))*dt;f.o+=(f.s+b*.006)*dt;
+if(f.y>H+24)F[i]=f=flake(true);else if(f.y<-40){f.y=H+20;f.x=Math.random()*W;}if(f.x<-24)f.x=W+20;else if(f.x>W+24)f.x=-20;
+a=Math.cos(f.o)*f.r/32;b=Math.sin(f.o)*f.r/32;x.globalAlpha=f.a;x.setTransform(D*a,D*b,-D*b*f.q,D*a*f.q,D*f.x,D*f.y);x.drawImage(S[f.n],-32,-32);}
+x.setTransform(D,0,0,D,0,0);x.globalAlpha=1;x.lineCap='round';
+for(i=R.length;i--;){p=R[i];p.t+=dt;a=Math.min(p.t/p.T,1);b=1-Math.pow(1-a,2);d=p.x0+(p.x-p.x0)*b;e=H-(H-p.y)*b;x.strokeStyle='rgba('+p.k+','+(.75-.4*a)+')';x.lineWidth=2;x.beginPath();x.moveTo(d+(p.x0-p.x)*.05,Math.min(H,e+34*(1-a)+6));x.lineTo(d,e);x.stroke();if(a>=1){R.splice(i,1);burst(p);}}
+g=Math.exp(-2.1*dt);for(i=P.length;i--;){p=P[i];p.t+=dt;if(p.t>=p.T){P.splice(i,1);continue;}p.u*=g;p.v=p.v*g+78*dt;p.x+=p.u*dt;p.y+=p.v*dt;p.o.push(p.x,p.y);if(p.o.length>16)p.o.splice(0,2);a=1-Math.pow(p.t/p.T,2.2);if(p.t/p.T>.55)a*=.65+.35*Math.sin(p.t*24+p.w);x.strokeStyle='rgba('+p.k+','+(a*.5).toFixed(3)+')';x.lineWidth=1.7;x.beginPath();x.moveTo(p.o[0],p.o[1]);for(b=2;b<p.o.length;b+=2)x.lineTo(p.o[b],p.o[b+1]);x.stroke();x.fillStyle='rgba('+p.k+','+a.toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,1.1+1.3*a,0,6.2832);x.fill();x.fillStyle='rgba(255,250,232,'+(a*.9).toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,.5+.5*a,0,6.2832);x.fill();}
+if(off&&!P.length&&!R.length){stop();return;}requestAnimationFrame(frame);}
+function go(){if(run||document.hidden)return;run=true;last=performance.now();requestAnimationFrame(frame);}
+function stop(gone){run=false;if(x){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);}if(gone){off=true;root.classList.remove('tjs-snow');if(btn)btn.hidden=true;}}
+function label(){if(!btn)return;btn.hidden=false;btn.setAttribute('aria-label',(off?'Start':'Pause')+' the snow'+(home?' and fireworks':''));btn.title=btn.getAttribute('aria-label');btn.classList.toggle('is-off',off);}
+function start(){c=document.createElement('canvas');c.className='xm-snow';c.setAttribute('aria-hidden','true');document.body.appendChild(c);x=c.getContext('2d');if(!x){c.remove();return;}S=[sprite(0),sprite(1),sprite(2)];root.classList.add('tjs-snow');size();label();if(!off)go();
+if(btn)btn.addEventListener('click',function(){off=!off;try{localStorage.setItem('tjsSnow',off?'off':'on');}catch(e){}label();sw=1;if(off){R=[];P=[];}else go();});
+window.addEventListener('resize',size);document.addEventListener('visibilitychange',function(){if(document.hidden)run=false;else if(!off)go();});
+var hx=0,hy=0,ht=0,dn=null;function at(e){var b=c.getBoundingClientRect(),z=W/(b.width||W);return[(e.clientX-b.left)*z,(e.clientY-b.top)*z];}
+window.addEventListener('pointermove',function(e){if(off)return;var q=at(e),n=performance.now(),d=(n-ht)/1000;if(d>.004&&d<.15){m.u+=(Math.max(-1500,Math.min(1500,(q[0]-hx)/d))-m.u)*.35;m.v+=(Math.max(-1500,Math.min(1500,(q[1]-hy)/d))-m.v)*.35;}if(d>.004){hx=q[0];hy=q[1];ht=n;}m.x=q[0];m.y=q[1];},{passive:true});
+sy=window.scrollY;window.addEventListener('scroll',function(){var n=window.scrollY,d=n-sy;sy=n;sw=Math.min(1,sw+Math.min(Math.abs(d),160)*.0016);if(Math.abs(d)<400)gust=Math.max(-260,Math.min(260,gust-d*1.1));},{passive:true});
+if(!home)return;
+/* homepage only: a click or a tap (not a scroll) sends up a firework; not while filling in a form, choosing options, or in the menu, search, basket or photo viewer */
+window.addEventListener('pointerdown',function(e){dn=e.isPrimary&&e.button===0?{x:e.clientX,y:e.clientY,t:performance.now()}:null;},{passive:true});window.addEventListener('pointercancel',function(){dn=null;},{passive:true});
+window.addEventListener('pointerup',function(e){var d=dn,g=e.target;dn=null;if(off||!d||!g||!g.closest||Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>12||performance.now()-d.t>600)return;if(g.closest('form,input,select,textarea,label,iframe,video,[role=dialog],[aria-modal],.xm-sn,.tjs-nf,.pswp,.velvet-offcanvas-drawer,.rtsb-drawer-container,#masthead,#tjs-product-search-overlay,.tjs-size-modal,[class*=cookiez],[id*=cookiez],#wpadminbar'))return;var q=at(e);shoot(q[0],q[1]);},{passive:true});
+}
+function wait(){(window.requestIdleCallback||function(f){setTimeout(f,300);})(start,{timeout:1500});}
+if(document.readyState==='complete')wait();else window.addEventListener('load',wait,{once:true});})();
+TJSJS
+		. '</script>';
+	}, 46 );
 
 	/* Product pages: one line under the ready-by date */
 	add_action( 'woocommerce_before_add_to_cart_form', function () {
