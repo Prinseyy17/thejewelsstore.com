@@ -27,6 +27,8 @@ html body header#masthead#masthead .header-top-content{gap:4px!important}
 html body header#masthead#masthead .header-top-content .tjs-mobile-search-button,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .rt-search{order:1!important}
 html body header#masthead#masthead .header-top-content>.rt-top-left-side{flex:1 1 auto;justify-content:center!important;margin:0!important}
 html body header#masthead#masthead .header-top-content>.rt-top-left-side .site-branding,html body header#masthead#masthead .header-top-content>.rt-top-left-side .site-title{justify-content:center!important;margin:0 auto!important}
+/* Articles have no .site-title around the logo, so the usual phone size missed them. */
+@media (max-width:480px){html body header#masthead .header-top-content .site-branding>a.has-mobile-logo #rt-site-logo{zoom:.8}}
 html body header#masthead#masthead .header-top-content>.rt-top-left-side img{max-width:132px!important;height:auto!important}
 html body header#masthead#masthead .header-top-content .wcuCurrencySwitcher{display:none!important}
 html body header#masthead#masthead .header-top-content .header-offcanvas-menu,html body header#masthead#masthead .header-top-content .tjs-mobile-search-button,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .header-wishlist-icon,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .rt-cart-float-inner{width:40px!important;height:40px!important;min-width:40px!important}

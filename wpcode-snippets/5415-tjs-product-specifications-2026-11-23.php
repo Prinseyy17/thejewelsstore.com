@@ -198,6 +198,7 @@ add_action( 'wp_head', function () {
 	echo '<style id="tjs-specs-css">'
 		. 'html body .tjs-specs{margin:18px 0 6px;padding:18px 20px 8px;background:#fff;border:1px solid #ECE3D2;border-radius:16px}'
 		. 'html body .tjs-specs__title{margin:0 0 8px!important;font-family:"DM Sans",system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase;color:#7A5A1C!important}'
+		. '@media (max-width:1023px){body.single-product .elementor-434 .elementor-element-5d184aa>.tjs-tc{order:5}}'
 		. 'html body .tjs-tc{margin:14px 0 6px!important;font-size:14px;line-height:1.5;color:#45605B}html body .tjs-tc a{color:#0B574C!important;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}'
 		. 'html body .tjs-specs__list{margin:0;padding:0}'
 		. 'html body .tjs-specs__row{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:12px;padding:10px 0;border-top:1px solid #F1EADB}'
