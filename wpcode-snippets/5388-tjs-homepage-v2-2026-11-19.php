@@ -360,6 +360,7 @@ if ( isset( $tjs_cxp['holiday'] ) ) {
 	if ( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ) {
 		$tjs_s        = array_pop( $tjs_slides );
 		$tjs_s['tab'] = tjs_xm_ny() ? 'New Year' : 'Christmas';
+		$tjs_s['ms']  = tjs_xm_ny() ? 8000 : 4000; /* 27 Dec, owner: longer fireworks; the other slides stay at 4 seconds */
 		$tjs_s['h']   = tjs_xm_ny() ? 'Happy New Year.' : 'Christmas & New Year.';
 		$tjs_s['p']   = 'We gift wrap every order for free until 2 January, with a note written by hand in your own words.';
 		if ( $tjs_gift ) {
@@ -394,7 +395,7 @@ html body .tjsh2 .hs-seg button{position:relative;flex:1 1 0;min-width:0;min-hei
 .tjsh2 .hs-seg button i{width:0;background:#F2C84B}
 html body .tjsh2 .hs-seg button[aria-selected=true]{color:#FFF9EA!important}
 .tjsh2 .hs-seg button[aria-selected=true] i{width:100%}
-.tjsh2 .hs.auto .hs-seg button[aria-selected=true] i{animation:tjsHs 4s linear both}
+.tjsh2 .hs.auto .hs-seg button[aria-selected=true] i{animation:tjsHs var(--hs-t,4s) linear both}
 .tjsh2 .hs-seg button:focus-visible{outline:2px solid #F2C84B!important;outline-offset:4px}
 @keyframes tjsHs{from{width:0}to{width:100%}}
 @media (max-width:767px){
@@ -419,7 +420,7 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 <section class="hero hero-v hs" data-tjs-hs aria-roledescription="carousel" aria-label="Our services and collections">
 <div class="hs-track">
 <?php foreach ( $tjs_slides as $i => $s ) : $tag = 0 === $i ? 'h1' : 'h2'; ?>
-<div class="hs-slide <?php echo esc_attr( $s['cls'] . ( 0 === $i ? ' on' : '' ) ); ?>" id="tjsHs<?php echo (int) $i; ?>" role="tabpanel" aria-labelledby="tjsHsT<?php echo (int) $i; ?>"<?php echo $i ? ' inert' : ''; ?>>
+<div class="hs-slide <?php echo esc_attr( $s['cls'] . ( 0 === $i ? ' on' : '' ) ); ?>" id="tjsHs<?php echo (int) $i; ?>" role="tabpanel"<?php echo empty( $s['ms'] ) ? '' : ' data-ms="' . (int) $s['ms'] . '"'; ?> aria-labelledby="tjsHsT<?php echo (int) $i; ?>"<?php echo $i ? ' inert' : ''; ?>>
 <div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"<?php if ( ! empty( $s['po'] ) ) : ?> data-p="<?php echo esc_url( $s['po'] ); ?>" data-pm="<?php echo esc_url( isset( $s['pm'] ) ? $s['pm'] : $s['po'] ); ?>"<?php endif; ?>></video><?php endif; ?></div>
 <div class="w"><div class="hv-copy">
 <p class="eyebrow"><?php echo esc_html( $s['k'] ); ?></p>
@@ -440,7 +441,7 @@ var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySele
 var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;var kb=false,hold=false;/* 24 Dec 2026, owner: the slides must move by themselves, also on phones and under the mouse. The pause button stays. */
 function vid(i){return P[i].querySelector('video');}
 function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&!v.poster&&v.getAttribute('data-p'))v.poster=v.getAttribute(window.innerWidth<768?'data-pm':'data-p');if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
-function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!kb;s.classList.remove('auto');if(go&&hold){timer=setTimeout(function(){hold=false;tick();},5000);}else if(go){void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},4000);}}
+function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!kb;s.classList.remove('auto');if(go&&hold){timer=setTimeout(function(){hold=false;tick();},5000);}else if(go){var ms=+P[cur].getAttribute('data-ms')||4000;s.style.setProperty('--hs-t',ms+'ms');void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},ms);}}
 function show(i,focus){cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
 function user(i,focus){hold=true;show((i+P.length)%P.length,focus);}
 T.forEach(function(t,i){t.addEventListener('click',function(){user(i);});t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')user(i+1,true);else if(k==='ArrowLeft')user(i-1,true);else return;e.preventDefault();});});
