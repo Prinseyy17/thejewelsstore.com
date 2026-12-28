@@ -67,13 +67,12 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 			$rows['Diamond shape'] = implode( ', ', $shape );
 		}
 		$origin = $names( 'pa_diamond-origin' );
-		/* 24 Dec 2026 (owner: the specifications must say lab-grown or natural). Pieces with no recorded origin are made with either, as the customer chooses. */
-		if ( count( $origin ) > 1 ) {
-			$rows['Diamonds'] = 'Natural or Lab-Grown (your choice)';
-		} elseif ( $origin ) {
-			$rows['Diamonds'] = implode( ', ', $origin );
+		/* 28 Dec 2026 (owner: "put all of it as Lab-Grown, put Natural Diamonds Per Request"). Only a piece recorded as natural alone says so. */
+		$lab = 'Lab-Grown (Natural Diamonds Per Request)';
+		if ( $origin ) {
+			$rows['Diamonds'] = preg_grep( '/lab/i', $origin ) ? $lab : implode( ', ', $origin );
 		} elseif ( ! has_term( 73, 'product_cat', $id ) && preg_match( '/diamond/i', $product->get_name() . ' ' . $text ) ) {
-			$rows['Diamonds'] = 'Natural or Lab-Grown (your choice)';
+			$rows['Diamonds'] = $lab;
 		}
 		/* 16 Dec (owner: "Yes, fix them"): the label follows the description, so coloured stones are not shown as diamond weight. */
 		$tw = $line( 'total\s+diamond\s+weight' );

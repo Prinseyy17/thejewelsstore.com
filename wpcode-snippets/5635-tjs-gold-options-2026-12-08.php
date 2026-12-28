@@ -1382,7 +1382,21 @@ if ( ! function_exists( 'tjs_go_from' ) ) {
 		$l = tjs_go_from( $product );
 		return $l ? $html . '<small class="tjs-lo">From ' . esc_html( $l['price'] ) . ' ' . esc_html( $l['with'] ) . '</small>' : $html;
 	}, PHP_INT_MAX, 2 );
+	/* 28 Dec 2026 (owner: "Add the 18K line"): a 22K design stays 22K and on request; its own page also shows what it costs in 18K, from the same calculator, so it follows the daily gold price. */
+	add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
+		if ( is_admin() || ! $product instanceof WC_Product || ! function_exists( 'tjs_gp_karat' ) || ! function_exists( 'is_product' ) || ! is_product() || (int) get_queried_object_id() !== $product->get_id() || false === strpos( $html, 'on request' ) || 22 !== tjs_gp_karat( $product ) ) {
+			return $html;
+		}
+		$g = (float) $product->get_meta( '_tjs_gold_g_before_request' );
+		if ( $g <= 0 || tjs_go_is_natural( $product ) ) {
+			return $html;
+		}
+		$o = tjs_gp_opts();
+		$v = tjs_gp_price( $g, (float) $product->get_meta( '_tjs_dia_ct' ), (float) $product->get_meta( '_tjs_col_ct' ), tjs_gp_gold_rate( $o ), $o );
+		$v = (float) apply_filters( 'woocommerce_product_get_price', (string) $v, $product );
+		return $v > 0 ? $html . '<span class="tjs-in18">Also available in 18K: <b>' . esc_html( number_format( $v, 0 ) . ' ' . get_woocommerce_currency() ) . '</b></span>' : $html;
+	}, PHP_INT_MAX, 2 );
 	add_action( 'wp_head', function () {
-		echo '<style id="tjs-lo-css">html body .tjs-lo{display:block;white-space:normal!important;flex:1 0 100%;max-width:100%;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
+		echo '<style id="tjs-lo-css">html body .tjs-in18{display:block;margin:10px 0 0;font:500 16px/1.5 "DM Sans",system-ui,sans-serif;letter-spacing:0;color:#45605B}html body .tjs-in18 b{color:#034D49;font-weight:700}html body .tjs-lo{display:block;white-space:normal!important;flex:1 0 100%;max-width:100%;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
 	}, 60 );
 }
