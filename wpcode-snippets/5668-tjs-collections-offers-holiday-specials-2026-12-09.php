@@ -354,7 +354,16 @@ html body .tjscx .bu button{width:100%;min-height:54px;border:0;border-radius:99
 .tjscx .bu dt{margin:0 0 6px;font-size:18px;font-weight:700;color:var(--ink)}
 .tjscx .bu dd{margin:0 0 24px;max-width:48ch;font-size:16px;line-height:1.6;color:#45605B}
 .tjscx .bu dd a{color:#1F6F63!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:900px){.tjscx .bu{grid-template-columns:minmax(0,1fr);gap:36px}.tjscx .bu form{padding:22px 18px}}
+.tjscx .bu.has-pic{grid-template-rows:auto 1fr;row-gap:32px}
+.tjscx .bu.has-pic .pic{grid-column:2;grid-row:1}.tjscx .bu.has-pic form{grid-column:1;grid-row:1/3}.tjscx .bu.has-pic dl{grid-column:2;grid-row:2}
+.tjscx .bu .pic{margin:0}
+.tjscx .bu .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:22px;background:#12453D;transition:opacity .14s ease-out}
+.tjscx .bu .pic img.sw{opacity:.25}
+.tjscx .bu .pic figcaption{margin:14px 0 0}
+.tjscx .bu .pic b{display:block;font-size:18px;line-height:1.35;color:var(--ink)}
+.tjscx .bu .pic span{display:block;margin:4px 0 0;font-size:14px;line-height:1.5;color:#4A5F5C}
+@media (prefers-reduced-motion:reduce){.tjscx .bu .pic img{transition:none}}
+@media (max-width:900px){.tjscx .bu.has-pic>*{grid-column:1!important;grid-row:auto!important}.tjscx .bu.has-pic{row-gap:22px}.tjscx .bu .pic img{aspect-ratio:16/10}.tjscx .bu.has-pic dl{margin-top:14px}.tjscx .bu{grid-template-columns:minmax(0,1fr);gap:36px}.tjscx .bu form{padding:22px 18px}}
 @media (max-width:1024px){.tjscx .cx-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tjscx .hol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:767px){.tjscx .cx-hero .w{display:block;padding-top:220px;padding-bottom:36px}.tjscx .cx-hero .frame{position:absolute;inset:0;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;box-shadow:none}.tjscx .cx-hero .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,38,34,.95) 0%,rgba(4,38,34,.55) 50%,rgba(4,38,34,.1) 100%)}.tjscx .w{padding:0 18px}.tjscx .cx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tjscx .card .b{padding:12px}.tjscx .card .n{font-size:14px}.tjscx .cx-hero{min-height:min(72vh,560px)}.tjscx .cx-hero p.lead{font-size:16px}.tjscx .cx-body{padding:36px 0 56px}}
 .tjsh2 .cx-tiles{display:flex;gap:16px;height:clamp(280px,34vw,400px)}
@@ -441,11 +450,26 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 			foreach ( array( 'PAMP', 'RG Refinery', 'Rizan' ) as $bi => $bn ) {
 				$brands .= '<label class="o"><input type="radio" name="brand" value="' . esc_attr( $bn ) . '"' . ( 0 === $bi ? ' checked' : '' ) . '><span>' . esc_html( $bn ) . '</span></label>';
 			}
+			/* 28 Dec 2026 (owner: "provide images for it, and show it when picking"): our own pictures of plain, unbranded bullion, one per size
+			   (made with site-checks/lib/bullion.mjs). To show a brand's real photo, add its media id to $bown, e.g. 'PAMP' => array( '10 g' => 1234 ). */
+			$bpic = array( '1 g' => 7330, '2.5 g' => 7332, '5 g' => 7335, '10 g' => 7329, '20 g' => 7333, '1 oz (31.1 g)' => 7331, '50 g' => 7334, '100 g' => 7328, 'Another size' => 7336 );
+			$bown = array( 'PAMP' => array(), 'RG Refinery' => array(), 'Rizan' => array() );
+			$burl = array();
+			foreach ( array( '' => $bpic ) + $bown as $bn => $set ) {
+				foreach ( $set as $bs => $bid ) {
+					$bu = wp_get_attachment_image_url( $bid, 'full' );
+					if ( $bu ) {
+						$burl[ $bn . '|' . $bs ] = $bu;
+					}
+				}
+			}
 			$sizes = '';
 			foreach ( array( '1 g', '2.5 g', '5 g', '10 g', '20 g', '1 oz (31.1 g)', '50 g', '100 g', 'Another size' ) as $bs ) {
 				$sizes .= '<option' . ( '10 g' === $bs ? ' selected' : '' ) . '>' . esc_html( $bs ) . '</option>';
 			}
-			$body = '<div class="bu"><form action="' . esc_url( $wa ) . '" method="get" target="_blank" id="tjsBullion"><h2 class="serif">Ask for a price</h2>'
+			$bnow = isset( $burl['PAMP|10 g'] ) ? $burl['PAMP|10 g'] : ( isset( $burl['|10 g'] ) ? $burl['|10 g'] : '' );
+			$fig  = $bnow ? '<figure class="pic" id="tjsBuPic" data-pics="' . esc_attr( wp_json_encode( $burl ) ) . '"><img src="' . esc_url( $bnow ) . '" width="1200" height="900" alt="PAMP gold bullion, 10 g, illustration" decoding="async"><figcaption><b aria-live="polite">PAMP, 10 g</b><span>An illustration of the size, not the brand\'s own design. Ask us for photos of the actual piece.</span></figcaption></figure>' : '';
+			$body = '<div class="bu' . ( $fig ? ' has-pic' : '' ) . '">' . $fig . '<form action="' . esc_url( $wa ) . '" method="get" target="_blank" id="tjsBullion"><h2 class="serif">Ask for a price</h2>'
 				. '<input type="hidden" name="text" value="Hello, I would like to ask about gold bullion.">'
 				. '<fieldset><legend>I want to</legend><label class="o"><input type="radio" name="deal" value="buy" checked><span>Buy</span></label><label class="o"><input type="radio" name="deal" value="sell"><span>Sell</span></label></fieldset>'
 				. '<fieldset class="b3"><legend>Brand</legend>' . $brands . '</fieldset>'
@@ -457,7 +481,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 				. '<dt>How it is priced</dt><dd>Gold bullion follows the day\'s gold rate, so every price is a personal quote and is confirmed on the day.</dd>'
 				. '<dt>Visiting us</dt><dd>By appointment only, at Gold Souq, Al Ras, Deira, Dubai. Please bring your Emirates ID or passport, as UAE rules for gold dealers can require it. <a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Contact us</a></dd>'
 				. '<dt>Licensed in Dubai</dt><dd style="margin-bottom:0">RAYD TRADING L.L.C, trade licence no. 659500, licensed for trading raw gold and precious metals.</dd></dl></div>'
-				. '<script id="tjs-bullion-js">(function(){var f=document.getElementById("tjsBullion");if(!f)return;function g(i){return document.getElementById(i).value.trim();}f.addEventListener("submit",function(){var d=f.querySelector("[name=deal]:checked").value,s=g("tjsBuS"),n=parseInt(g("tjsBuQ"),10),b=f.querySelector("[name=brand]:checked").value;f.elements.text.value="Hello, I would like to "+d+" "+b+" gold bullion. Size: "+s.toLowerCase()+". Quantity: "+(n>0?n:1)+". Could you send me a price?";var r=f.querySelectorAll("[name=deal],[name=brand]");r.forEach(function(x){x.disabled=true;});setTimeout(function(){r.forEach(function(x){x.disabled=false;});},0);});})();</script>';
+				. '<script id="tjs-bullion-js">(function(){var f=document.getElementById("tjsBullion");if(!f)return;function g(i){return document.getElementById(i).value.trim();}f.addEventListener("submit",function(){var d=f.querySelector("[name=deal]:checked").value,s=g("tjsBuS"),n=parseInt(g("tjsBuQ"),10),b=f.querySelector("[name=brand]:checked").value;f.elements.text.value="Hello, I would like to "+d+" "+b+" gold bullion. Size: "+s.toLowerCase()+". Quantity: "+(n>0?n:1)+". Could you send me a price?";var r=f.querySelectorAll("[name=deal],[name=brand]");r.forEach(function(x){x.disabled=true;});setTimeout(function(){r.forEach(function(x){x.disabled=false;});},0);});'
+				. 'var P=document.getElementById("tjsBuPic");if(!P)return;var M=JSON.parse(P.getAttribute("data-pics")),m=P.querySelector("img"),c=P.querySelector("b"),t=P.querySelector("span"),T=t.textContent,k=0;function pick(){var b=f.querySelector("[name=brand]:checked").value,s=g("tjsBuS"),own=M[b+"|"+s],u=own||M["|"+s],n=++k;c.textContent=b+", "+(s==="Another size"?"another size":s);t.textContent=own?"":T;m.alt=b+" gold bullion, "+s.toLowerCase()+(own?"":", illustration");if(!u||m.src===u)return;var i=new Image();i.onload=function(){if(n!==k)return;m.classList.add("sw");setTimeout(function(){if(n===k)m.src=u;m.classList.remove("sw");},140);};i.src=u;}'
+				. 'f.addEventListener("change",pick);f.addEventListener("focusin",function(){if(P.w)return;P.w=1;Object.keys(M).forEach(function(q){(new Image()).src=M[q];});});window.addEventListener("pageshow",pick);pick();})();</script>';
 		} elseif ( 'purity' === $k ) {
 			$cards = tjs_cx_purity_cards();
 			$body  = '<p class="cx-note">22K is 91.6% gold, against 75% for 18K: a deeper, warmer yellow and more gold in every gram. Every 22K piece is priced on request: open a piece to ask for a personal quotation with a live video. Higher-purity gold is softer, so we recommend it for pieces that are not worn every day against hard surfaces.</p>'
