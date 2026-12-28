@@ -463,9 +463,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 					}
 				}
 			}
+			/* Sizes sold for one brand only: the script below lists them only while that brand is picked. */
+			$bonly = array( '½ oz (15.6 g)' => 'Rizan', '2 tola (23.3 g)' => 'Rizan' );
 			$sizes = '';
 			foreach ( array( '1 g', '2.5 g', '5 g', '10 g', '½ oz (15.6 g)', '20 g', '2 tola (23.3 g)', '1 oz (31.1 g)', '50 g', '100 g', 'Another size' ) as $bs ) {
-				$sizes .= '<option' . ( '10 g' === $bs ? ' selected' : '' ) . '>' . esc_html( $bs ) . '</option>';
+				$sizes .= '<option' . ( '10 g' === $bs ? ' selected' : '' ) . ( isset( $bonly[ $bs ] ) ? ' data-only="' . esc_attr( $bonly[ $bs ] ) . '"' : '' ) . '>' . esc_html( $bs ) . '</option>';
 			}
 			$bnow = isset( $burl['PAMP|10 g'] ) ? $burl['PAMP|10 g'] : ( isset( $burl['|10 g'] ) ? $burl['|10 g'] : '' );
 			$fig  = $bnow ? '<figure class="pic" id="tjsBuPic" data-pics="' . esc_attr( wp_json_encode( $burl ) ) . '"><img src="' . esc_url( $bnow ) . '" width="1200" height="900" alt="PAMP gold bullion, 10 g, illustration" decoding="async"><figcaption><b aria-live="polite">PAMP, 10 g</b><span>An illustration of the size, not the brand\'s own design. Ask us for photos of the actual piece.</span></figcaption></figure>' : '';
@@ -482,6 +484,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 				. '<dt>Visiting us</dt><dd>By appointment only, at Gold Souq, Al Ras, Deira, Dubai. Please bring your Emirates ID or passport, as UAE rules for gold dealers can require it. <a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Contact us</a></dd>'
 				. '<dt>Licensed in Dubai</dt><dd style="margin-bottom:0">RAYD TRADING L.L.C, trade licence no. 659500, licensed for trading raw gold and precious metals.</dd></dl></div>'
 				. '<script id="tjs-bullion-js">(function(){var f=document.getElementById("tjsBullion");if(!f)return;function g(i){return document.getElementById(i).value.trim();}f.addEventListener("submit",function(){var d=f.querySelector("[name=deal]:checked").value,s=g("tjsBuS"),n=parseInt(g("tjsBuQ"),10),b=f.querySelector("[name=brand]:checked").value;f.elements.text.value="Hello, I would like to "+d+" "+b+" gold bullion. Size: "+s.toLowerCase()+". Quantity: "+(n>0?n:1)+". Could you send me a price?";var r=f.querySelectorAll("[name=deal],[name=brand]");r.forEach(function(x){x.disabled=true;});setTimeout(function(){r.forEach(function(x){x.disabled=false;});},0);});'
+				. 'var S=document.getElementById("tjsBuS"),A=[].slice.call(S.options);function fit(){var b=f.querySelector("[name=brand]:checked").value,v=S.value;S.textContent="";A.forEach(function(o){if((o.getAttribute("data-only")||b)===b)S.appendChild(o);});S.value=v;if(S.value!==v)S.value="10 g";}f.addEventListener("change",function(e){if(e.target.name==="brand")fit();});window.addEventListener("pageshow",fit);fit();'
 				. 'var P=document.getElementById("tjsBuPic");if(!P)return;var M=JSON.parse(P.getAttribute("data-pics")),m=P.querySelector("img"),c=P.querySelector("b"),t=P.querySelector("span"),T=t.textContent,k=0;function pick(){var b=f.querySelector("[name=brand]:checked").value,s=g("tjsBuS"),own=M[b+"|"+s],u=own||M["|"+s],n=++k;c.textContent=b+", "+(s==="Another size"?"another size":s);t.textContent=own?"":T;m.alt=b+" gold bullion, "+s.toLowerCase()+(own?"":", illustration");if(!u||m.src===u)return;var i=new Image();i.onload=function(){if(n!==k)return;m.classList.add("sw");setTimeout(function(){if(n===k)m.src=u;m.classList.remove("sw");},140);};i.src=u;}'
 				. 'f.addEventListener("change",pick);f.addEventListener("focusin",function(){if(P.w)return;P.w=1;Object.keys(M).forEach(function(q){(new Image()).src=M[q];});});window.addEventListener("pageshow",pick);pick();})();</script>';
 		} elseif ( 'purity' === $k ) {
