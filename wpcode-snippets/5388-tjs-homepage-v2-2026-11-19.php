@@ -459,7 +459,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 <div class="head"><div><h2 class="serif">Explore</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
 <div class="catg" style="--n:<?php echo count( $cats ); ?>">
 <?php foreach ( $cats as $c ) : $src = $c['img'] ? wp_get_attachment_image_url( $c['img'], 'woocommerce_single' ) : ''; ?>
-<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
+<a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><i class="sp" aria-hidden="true"></i><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
 <?php endforeach; ?>
 </div>
 </div></section>
@@ -535,6 +535,25 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 .tjsh2.tjsh2 .sec .head.head{margin-bottom:16px}
 .tjsh2.tjsh2 .catg.catg.catg{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:14px}
 html body .tjsh2.tjsh2 .cat.cat img{aspect-ratio:1/1}
+/* 29 Dec 2026 (owner: "Add it to Explore"): the hover of the round style pictures, on the Explore tiles. The tile lifts, the picture zooms, a gold line draws round the edge, light sweeps across, a sparkle pops and the name gets a gold line. */
+@property --txr{syntax:"<angle>";inherits:false;initial-value:0deg}
+html body .tjsh2.tjsh2 .cat.cat{transition:transform .45s cubic-bezier(.2,.8,.3,1.2),box-shadow .35s}
+html body .tjsh2.tjsh2 .cat.cat img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.tjsh2.tjsh2 .cat.cat::before{content:"";position:absolute;z-index:3;inset:0;padding:3px;border-radius:17px;background:conic-gradient(from -40deg,#8F6420,#F6DD98 calc(var(--txr) * .45),#C99A2E var(--txr),transparent var(--txr));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--txr .8s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.tjsh2.tjsh2 .cat.cat::after{content:"";position:absolute;z-index:1;top:0;left:0;width:100%;aspect-ratio:1/1;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.16) 46%,rgba(255,255,255,.7) 50%,rgba(255,255,255,.16) 54%,transparent 58%);transform:translateX(-100%);pointer-events:none}
+.tjsh2.tjsh2 .cat.cat .cl{position:relative;inset:auto;z-index:2}
+.tjsh2.tjsh2 .cat.cat .cl b{padding-bottom:4px;background:linear-gradient(90deg,#B8873C,#E2B64E,#B8873C) 50% 100%/0 2px no-repeat;transition:background-size .4s,color .3s}
+.tjsh2.tjsh2 .cat.cat .sp{position:absolute;z-index:2;top:12px;right:12px;width:26px;height:26px;background:linear-gradient(135deg,#FFF6D6,#E2B64E 55%,#B8873C);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:scale(0) rotate(-90deg);transition:transform .3s;pointer-events:none}
+@media (hover:hover){html body .tjsh2.tjsh2 .cat.cat:hover{transform:translateY(-6px);box-shadow:0 18px 30px -12px rgba(4,50,44,.45)}
+html body .tjsh2.tjsh2 .cat.cat:hover img{transform:scale(1.1) rotate(-1.5deg)}
+.tjsh2.tjsh2 .cat.cat:hover::before{--txr:360deg}
+.tjsh2.tjsh2 .cat.cat:hover::after{transform:translateX(100%);transition:transform .95s .1s ease-in-out}
+.tjsh2.tjsh2 .cat.cat:hover .sp{transform:scale(1) rotate(0deg);transition:transform .55s .42s cubic-bezier(.3,1.7,.5,1)}
+.tjsh2.tjsh2 .cat.cat:hover .cl b{color:#0B574C;background-size:100% 2px}}
+html body .tjsh2.tjsh2 .cat.cat:focus-visible img{transform:scale(1.1) rotate(-1.5deg)}.tjsh2.tjsh2 .cat.cat:focus-visible::before{--txr:360deg}.tjsh2.tjsh2 .cat.cat:focus-visible .sp{transform:scale(1) rotate(0deg)}.tjsh2.tjsh2 .cat.cat:focus-visible .cl b{background-size:100% 2px}
+html body .tjsh2.tjsh2 .cat.cat:active{transform:scale(.97);transition-duration:.12s}
+@media (max-width:767px){.tjsh2.tjsh2 .cat.cat .sp{top:8px;right:8px;width:18px;height:18px}}
+@media (prefers-reduced-motion:reduce){html body .tjsh2.tjsh2 .cat.cat,html body .tjsh2.tjsh2 .cat.cat img,.tjsh2.tjsh2 .cat.cat::before,.tjsh2.tjsh2 .cat.cat .sp{transform:none!important;transition:none!important}.tjsh2.tjsh2 .cat.cat::after,.tjsh2.tjsh2 .cat.cat .sp{display:none}}
 .tjsh2.tjsh2 .cat.cat .cl{position:static;background:#FFFDF8;border-radius:0;padding:10px 8px;justify-content:center;text-align:center}
 .tjsh2.tjsh2 .cat.cat .cl b{font-size:18px}
 .tjsh2.tjsh2 .card.card .b{padding:14px 16px 16px}
