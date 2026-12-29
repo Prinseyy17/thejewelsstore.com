@@ -341,10 +341,31 @@ html body .tjs-nf .nf-chips button.all{border-color:transparent;background:none;
 html body .tjs-ty a{display:flex;flex:none;flex-direction:column;align-items:center;gap:10px;width:118px;color:#173B38!important;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none!important}
 .tjs-ty i{display:flex;align-items:center;justify-content:center;width:92px;height:92px;overflow:hidden;border-radius:50%;background:#FFFDF8;box-shadow:0 0 0 1px rgba(217,177,84,.6);font-style:normal;transition:box-shadow .15s}
 html body .tjs-ty i img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border-radius:0!important}
-html body .tjs-ty a:hover i{box-shadow:0 0 0 2px #0B574C}html body .tjs-ty a[aria-current] i{box-shadow:0 0 0 3px #FFFDF8,0 0 0 6px #0B574C}
 html body .tjs-ty a[aria-current] span{color:#0B574C;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 html body .tjs-ty a:focus-visible{outline:3px solid #B8873C;outline-offset:4px;border-radius:12px}
 @media (max-width:767px){.tjs-ty{margin:20px 0 4px}.tjs-ty>div{flex-wrap:nowrap;justify-content:safe center;gap:8px;overflow-x:auto;scrollbar-width:none;padding:7px 15px 8px;scroll-padding:0 15px}.tjs-ty>div::-webkit-scrollbar{display:none}html body .tjs-ty a{width:88px;gap:8px;font-size:14px}.tjs-ty i{width:70px;height:70px}}
+/* 29 Dec 2026 (owner: "add some creative flare" on hover): the picture lifts and zooms, a gold ring draws itself round it, light sweeps across like a facet catching light, a sparkle pops and the name gets a gold line. Same on keyboard focus; a small press on phones; no movement for people who ask for less motion. */
+@property --tyr{syntax:"<angle>";inherits:false;initial-value:0deg}
+html body .tjs-ty a{--d:92px;position:relative}
+.tjs-ty i{position:relative;transition:transform .45s cubic-bezier(.2,.8,.3,1.2),box-shadow .35s}
+html body .tjs-ty i img{transition:transform .9s cubic-bezier(.2,.7,.2,1)!important}
+.tjs-ty i::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.18) 46%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.18) 54%,transparent 58%);transform:translateX(-75%);pointer-events:none}
+.tjs-ty a::before{content:"";position:absolute;top:-6px;left:50%;box-sizing:border-box;width:calc(var(--d) + 12px);height:calc(var(--d) + 12px);margin-left:calc(var(--d) / -2 - 6px);border-radius:50%;background:conic-gradient(from -40deg,#8F6420,#F6DD98 calc(var(--tyr) * .45),#C99A2E var(--tyr),transparent var(--tyr));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));transition:--tyr .7s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.2,.8,.3,1.2);pointer-events:none}
+.tjs-ty a::after{content:"";position:absolute;z-index:1;top:-7px;left:50%;width:24px;height:24px;margin-left:calc(var(--d) * .26);background:linear-gradient(135deg,#FFF6D6,#E2B64E 55%,#B8873C);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);transform:translateY(0) scale(0) rotate(-90deg);transition:transform .3s;pointer-events:none}
+.tjs-ty a span{padding-bottom:5px;background:linear-gradient(90deg,#B8873C,#E2B64E,#B8873C) 50% 100%/0 2px no-repeat;transition:background-size .4s,color .3s}
+@media (hover:hover){html body .tjs-ty a:hover i{box-shadow:0 0 0 1px rgba(217,177,84,.6),0 16px 26px -10px rgba(4,50,44,.55);transform:translateY(-6px)}
+html body .tjs-ty a:hover i img{transform:scale(1.17) rotate(-3deg)}
+html body .tjs-ty a:hover i::after{transform:translateX(75%);transition:transform .85s .12s ease-in-out}
+html body .tjs-ty a:hover::before{--tyr:360deg;transform:translateY(-6px)}
+html body .tjs-ty a:hover::after{transform:translateY(-6px) scale(1) rotate(0deg);transition:transform .55s .42s cubic-bezier(.3,1.7,.5,1)}
+html body .tjs-ty a:hover span{color:#0B574C;background-size:72% 2px}}
+html body .tjs-ty a:focus-visible i img{transform:scale(1.17) rotate(-3deg)}html body .tjs-ty a:focus-visible i::after{transform:translateX(75%);transition:transform .85s .12s ease-in-out}
+html body .tjs-ty a:focus-visible::before{--tyr:360deg}html body .tjs-ty a:focus-visible::after{transform:translateY(0) scale(1) rotate(0deg)}html body .tjs-ty a:focus-visible span{background-size:72% 2px}
+html body .tjs-ty a[aria-current]::before{display:none}html body .tjs-ty a[aria-current] i{box-shadow:0 0 0 3px #FFFDF8,0 0 0 6px #0B574C}html body .tjs-ty a[aria-current] span{background:none}
+html body .tjs-ty a.all i::after{display:none}
+html body .tjs-ty a:active i{transform:scale(.94);transition-duration:.12s}
+@media (max-width:767px){html body .tjs-ty a{--d:70px}}
+@media (prefers-reduced-motion:reduce){html body .tjs-ty a i,html body .tjs-ty a i img,html body .tjs-ty a::before,html body .tjs-ty a::after{transform:none!important;transition:none!important}html body .tjs-ty i::after,html body .tjs-ty a::after{display:none}}
 /* the bar stays at the top of the list, and its open choices sit above the pieces */
 html body .elementor-486 .elementor-element.elementor-element-df2ea54{position:relative!important;top:auto!important;z-index:40!important}
 /* loading: grey cards hold the place of the pieces on their way */
