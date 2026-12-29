@@ -99,7 +99,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			array( 'Gold', 'cat:gold', array(
 				array(
 					'Shop by purity'   => array( array( '22K gold', 'cat:22k-gold' ), array( '18K gold', 'cat:18k-gold' ), array( 'All gold jewellery', 'cat:gold' ) ),
-					'Gold bullion'     => array( array( 'Buy bullion', '/gold-bullion/' ), array( 'Sell bullion', '/gold-bullion/' ) ),
+					'Buy gold'         => array( array( 'PAMP, RG Refinery, Rizan', '/gold-bullion/' ), array( 'Sell your gold', '/gold-bullion/' ) ),
 				),
 				array(
 					'Shop by colour'   => array( array( 'Yellow gold', 'shop?metal-colour=yellow-gold', $y ), array( 'White gold', 'shop?metal-colour=white-gold', $w ), array( 'Rose gold', 'shop?metal-colour=rose-gold', $r ) ),
