@@ -255,16 +255,16 @@ if ( ! function_exists( 'tjs_nf_on' ) ) {
 		return '909fc80' === $w->get_id() && tjs_nf_on() && ! wp_doing_ajax() && ( is_shop() || is_product_taxonomy() || is_search() ) ? tjs_nf_bar() : $html;
 	}, 99, 2 );
 	/* Design types (owner, 24 Dec: "Yes, set them up"): a row of photo links under the heading of each main category and its types.
-	 * Group page => types (category address word => label, piece whose photo is shown). A type with no pieces on sale is left out. */
+	 * Group page => types (category address word => label, piece whose photo is shown, own picture if it has one: rings are all on teal satin, owner 29 Dec). A type with no pieces on sale is left out. */
 	function tjs_ty_groups() {
 		return array(
-			'rings'         => array( 'All rings', array( 'solitaire-rings' => array( 'Solitaire', 5210 ), 'halo-rings' => array( 'Halo', 5219 ), 'three-stone-rings' => array( 'Three-stone', 5891 ), 'bypass-wave-rings' => array( 'Bypass & wave', 6035 ), 'floral-rings' => array( 'Floral', 6472 ), 'pave-rings' => array( 'Pavé', 5009 ), 'statement-rings' => array( 'Statement', 5681 ), 'color-stone-rings' => array( 'Gemstone', 5130 ) ) ),
-			'wedding-bands' => array( 'All bands', array( 'eternity-bands' => array( 'Eternity', 6470 ), 'half-eternity-bands' => array( 'Half-eternity', 4963 ), 'diamond-bands' => array( 'Diamond bands', 6474 ) ) ),
-			'earrings'      => array( 'All earrings', array( 'studs-earrings' => array( 'Studs', 4996 ), 'halo-earrings' => array( 'Halo', 6468 ), 'drop-earrings' => array( 'Drops', 5229 ), 'hoops-earrings' => array( 'Hoops & huggies', 4990 ) ) ),
-			'pendants'      => array( 'All pendants', array( 'solitaire-pendants' => array( 'Solitaire', 5117 ), 'halo-pendants' => array( 'Halo', 6025 ), 'floral-pendants' => array( 'Floral', 5222 ), 'symbol-pendants' => array( 'Hearts & symbols', 5000 ) ) ),
-			'necklaces'     => array( 'All necklaces', array( 'tennis-necklaces' => array( 'Tennis', 4961 ), 'infinity-necklaces' => array( 'Infinity', 4923 ) ) ),
-			'bracelets'     => array( 'All bracelets', array( 'tennis-bracelets' => array( 'Tennis', 4925 ), 'cuff-bracelets' => array( 'Cuffs', 5132 ), 'multi-row-bracelets' => array( 'Multi-row', 4846 ) ) ),
-			'bangles'       => array( 'All bangles', array( '22k-gold-bangles' => array( '22K gold', 5923 ), 'cuff-bangles' => array( 'Cuffs', 4842 ) ) ),
+			'rings'         => array( 'All rings', array( 'solitaire-rings' => array( 'Solitaire', 5025, 7339 ), 'halo-rings' => array( 'Halo', 5219, 7340 ), 'three-stone-rings' => array( 'Three-stone', 5891 ), 'bypass-wave-rings' => array( 'Bypass & wave', 4939 ), 'floral-rings' => array( 'Floral', 6472 ), 'pave-rings' => array( 'Pavé', 5009, 7341 ), 'statement-rings' => array( 'Statement', 5681 ), 'color-stone-rings' => array( 'Gemstone', 5936 ) ) ),
+			'wedding-bands' => array( 'All bands', array( 'eternity-bands' => array( 'Eternity', 6470 ), 'half-eternity-bands' => array( 'Half-eternity', 4963, 7343 ), 'diamond-bands' => array( 'Diamond bands', 6474 ) ) ),
+			'earrings'      => array( 'All earrings', array( 'studs-earrings' => array( 'Studs', 4864, 7344 ), 'halo-earrings' => array( 'Halo', 6468 ), 'drop-earrings' => array( 'Drops', 5029, 7345 ), 'hoops-earrings' => array( 'Hoops & huggies', 4990, 7346 ) ) ),
+			'pendants'      => array( 'All pendants', array( 'solitaire-pendants' => array( 'Solitaire', 4953, 7347 ), 'halo-pendants' => array( 'Halo', 6025, 6720 ), 'floral-pendants' => array( 'Floral', 5222, 7348 ), 'symbol-pendants' => array( 'Hearts & symbols', 5003, 6602 ) ) ),
+			'necklaces'     => array( 'All necklaces', array( 'tennis-necklaces' => array( 'Tennis', 4961, 6719 ), 'infinity-necklaces' => array( 'Infinity', 4923, 7349 ) ) ),
+			'bracelets'     => array( 'All bracelets', array( 'tennis-bracelets' => array( 'Tennis', 5053, 7350 ), 'cuff-bracelets' => array( 'Cuffs', 5132, 6721 ), 'multi-row-bracelets' => array( 'Multi-row', 4846, 7351 ) ) ),
+			'bangles'       => array( 'All bangles', array( '22k-gold-bangles' => array( '22K gold', 5923 ), 'cuff-bangles' => array( 'Cuffs', 5132, 6721 ) ) ),
 		);
 	}
 	function tjs_ty_row( $now ) {
@@ -278,7 +278,7 @@ if ( ! function_exists( 'tjs_nf_on' ) ) {
 				if ( ! $term || $term->count < 1 ) {
 					continue;
 				}
-				$img = wp_get_attachment_image( (int) get_post_thumbnail_id( $t[1] ), 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '96px' ) );
+				$img = wp_get_attachment_image( (int) ( $t[2] ?? get_post_thumbnail_id( $t[1] ) ), 'woocommerce_thumbnail', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '130px' ) );
 				$h  .= '<a href="' . esc_url( get_term_link( $term ) ) . '"' . ( $slug === $now ? ' aria-current="page"' : '' ) . '><i>' . $img . '</i><span>' . esc_html( $t[0] ) . '</span></a>';
 			}
 			if ( ! $h ) {
