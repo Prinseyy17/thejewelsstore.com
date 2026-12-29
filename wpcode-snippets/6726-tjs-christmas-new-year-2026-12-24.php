@@ -131,11 +131,81 @@ html body .xm-bar .xm-sn:hover{background:rgba(242,200,75,.16);color:#FFF9EA}htm
 TJSCSS
 		. '</style>';
 	}, 100040 );
+	/* Countdown to New Year under the header, homepage only (owner, 29 Dec: "make it like a Countdown animation for this", with the logo). The gold ring round the
+	   emblem fills through each minute. In the last 10 seconds it fills the screen, then the emblem and fireworks. After midnight it says Happy New Year, and it goes
+	   with the rest on 3 January. Times are Dubai time. Test: ?tjs_cd=15 (seconds to go). To remove it, make this function return ''. */
+	function tjs_xm_countdown() {
+		$logo = tjs_xm_ny() && is_front_page() ? wp_get_attachment_url( 7460 ) : '';
+		if ( ! $logo ) {
+			return '';
+		}
+		return '<style id="tjs-xm-cd">' . <<<'TJSCSS'
+.xm-cd{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:36px;min-height:100px;padding:6px 24px;background:#FFF9EF;color:#0B574C;border-bottom:1px solid #EADFC6;overflow:hidden}
+.xm-cd[hidden]{display:none!important}
+.cd-e{position:relative;flex:none;width:86px;height:86px;border-radius:50%;background:#FFFDF8}
+html body .cd-e img{position:absolute;left:17%;top:17%;width:66%;height:66%;max-width:none;object-fit:contain}
+.cd-e svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+.cd-e circle{fill:none;stroke:#EADFC6;stroke-width:1.6}
+.cd-e .p{stroke:#D9A62E;stroke-width:3;stroke-linecap:round;stroke-dasharray:60 60;transition:stroke-dashoffset .5s cubic-bezier(.3,1.4,.5,1)}
+.cd-e .s{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.cd-e .s::before{content:"";position:absolute;left:50%;top:-5px;width:16px;height:16px;margin-left:-8px;background:#D9A62E;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:cdTw 1s ease-in-out infinite alternate}
+@keyframes cdTw{from{transform:scale(.8)}to{transform:scale(1.25)}}
+.xm-cd .cd-k{margin:0;font:700 14px/1.4 "DM Sans",system-ui,sans-serif;color:#5B6B66}
+.xm-cd .cd-k b{display:block;font:400 28px/1.15 Philosopher,Georgia,serif;color:#0B4A41}
+.xm-cd .cd-k em{font-style:normal}
+.cd-n{display:flex;gap:10px}
+.cd-n>span{display:flex;flex-direction:column;align-items:center;min-width:74px;padding:9px 8px 7px;border-radius:12px;background:#05302B;color:#D9E6E0;font:600 13px/1.2 "DM Sans",system-ui,sans-serif}
+.cd-n b{display:flex;justify-content:center;height:38px;overflow:hidden;font:400 36px/38px Philosopher,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:#F8DC8A}
+.cd-n i{position:relative;display:block;width:.62em;height:38px;font-style:normal;text-align:center}
+.cd-n i u{position:absolute;inset:0;text-decoration:none}
+.cd-n i .o{animation:cdO .42s cubic-bezier(.5,0,.3,1) forwards}.cd-n i .n{animation:cdN .42s cubic-bezier(.5,0,.3,1) both}
+@keyframes cdO{to{transform:translateY(-100%);opacity:0}}@keyframes cdN{from{transform:translateY(100%);opacity:0}}
+.xm-cd.done .cd-n{display:none}.xm-cd.done .cd-e .p{stroke-dashoffset:0!important;animation:cdR 1.8s ease-out both}@keyframes cdR{from{stroke-dashoffset:60}}
+@media (min-width:1280px){html body .xm-cd+#content .tjsh2 .hs-slide{min-height:clamp(440px,calc(100vh - 364px),720px);padding-top:30px;padding-bottom:104px}}
+@media (max-width:767px){.xm-cd{gap:12px;min-height:104px;padding:10px 12px;display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;row-gap:6px;justify-content:stretch}.cd-e{width:76px;height:76px;grid-row:1/3}.xm-cd .cd-k{align-self:end;font-size:12px}.xm-cd .cd-k b{display:inline;font-size:20px;margin-right:6px}.xm-cd .cd-k em{display:none}.cd-n{gap:5px;align-self:start}.cd-n>span{flex:1 1 0;min-width:0;padding:5px 2px 4px;border-radius:9px;font-size:12px}.cd-n b,.cd-n i{height:26px}.cd-n b{font-size:24px;line-height:26px}.xm-cd.done .cd-e{grid-row:1}.xm-cd.done .cd-k{align-self:center;font-size:14px}.xm-cd.done .cd-k b{display:block;font-size:24px}}
+dialog.cd-big{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:radial-gradient(circle at 50% 42%,#0E5A4F 0%,#05302B 62%,#031F1C 100%);color:#FFF9EA;overflow:hidden}
+dialog.cd-big[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:cdF .5s ease both}@keyframes cdF{from{opacity:0}}
+dialog.cd-big::backdrop{background:#05302B}
+.cd-big .cd-e{width:min(62vw,300px);height:min(62vw,300px);background:#FFF9EF;box-shadow:0 0 0 10px rgba(242,200,75,.12),0 24px 70px rgba(0,0,0,.4);z-index:1}
+.cd-big .cd-e .p{stroke:#F2C84B;stroke-width:3.4;stroke-dasharray:10 10;transition:none}.cd-big .cd-e.go .p{animation:cdD 1s linear both}@keyframes cdD{from{stroke-dashoffset:0}to{stroke-dashoffset:10}}
+.cd-big .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 min(34vw,164px)/1 Philosopher,Georgia,serif;font-variant-numeric:lining-nums;color:#0B574C;animation:cdP 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes cdP{0%{transform:scale(1.7);opacity:0}28%{transform:scale(1);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.86);opacity:0}}
+html body .cd-big img{opacity:0}html body .cd-big.end img{opacity:1;animation:cdI 1s cubic-bezier(.2,1.4,.4,1) both}@keyframes cdI{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.cd-big.end .cd-e .p{stroke-dashoffset:0;animation:cdE 1.6s ease-out both}@keyframes cdE{from{stroke-dashoffset:10}}
+html body .cd-big .msg{position:relative;z-index:1;min-height:84px;margin:0;padding:0 20px;text-align:center;font:400 clamp(34px,7vw,64px)/1.1 Philosopher,Georgia,serif;color:#F8DC8A}
+html body .cd-big .msg small{display:block;margin-top:10px;font:600 16px/1.5 "DM Sans",system-ui,sans-serif;color:#FFF9EA}
+html body .cd-big button{position:absolute;z-index:3;right:16px;top:16px;width:46px;height:46px;min-width:0;min-height:0;margin:0;padding:0;border:1px solid rgba(255,249,234,.55);border-radius:50%;background:rgba(3,31,28,.5);color:#FFF9EA;font:400 24px/1 system-ui,sans-serif;cursor:pointer}
+html body .cd-big button:focus-visible{outline:3px solid #F2C84B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.xm-cd *,.xm-cd *::before,.cd-big,.cd-big *{animation:none!important;transition:none!important}}
+@media print{.xm-cd{display:none}}
+TJSCSS
+		. '</style><section class="xm-cd" aria-label="New Year countdown"><div class="cd-e" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/><circle class="p" cx="50" cy="50" r="47" pathLength="60"/></svg><span class="s"></span><img src="' . esc_url( $logo ) . '" alt="" width="360" height="360"></div><p class="cd-k"><b>New Year 2027</b><span><em>Counting down, </em>Dubai time</span></p><div class="cd-n" role="timer"><span><b data-u="d"></b>days</span><span><b data-u="h"></b>hours</span><span><b data-u="m"></b>minutes</span><span><b data-u="s"></b>seconds</span></div></section><script>' . <<<'TJSJS'
+(function(){var B=document.querySelector('.xm-cd');if(!B)return;var Z=Date.UTC(2026,11,31,20),OFF=Date.UTC(2027,0,2,20),q=/[?&]tjs_cd=(\d{1,7})/.exec(location.search),add=q?Z-q[1]*1000-Date.now():0;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,E=B.querySelector('.cd-e'),R=E.querySelector('.p'),S=E.querySelector('.s'),N=B.querySelector('.cd-n'),big=null,last=-1,shown=0,turn=null,over=false;
+function now(){return Date.now()+add;}
+function put(u,v,min){var b=N.querySelector('[data-u='+u+']'),t=String(v);while(t.length<min)t='0'+t;if(b.getAttribute('data-v')===t)return;var p=b.getAttribute('data-v')||'';b.setAttribute('data-v',t);while(b.children.length>t.length)b.removeChild(b.lastChild);
+for(var i=0;i<t.length;i++){var c=b.children[i];if(!c){c=document.createElement('i');b.appendChild(c);}var o=p.length===t.length?p.charAt(i):'';if(o===t.charAt(i))continue;c.textContent='';if(o&&!still){var w=document.createElement('u');w.className='o';w.textContent=o;c.appendChild(w);}var n=document.createElement('u');if(o&&!still)n.className='n';n.textContent=t.charAt(i);c.appendChild(n);}}
+function done(){if(B.classList.contains('done'))return;B.classList.add('done');B.querySelector('.cd-k').innerHTML='<b>Happy New Year 2027</b><span>Wishing you a bright year from all of us</span>';S.style.transform='none';}
+function free(){var a=document.activeElement;return!document.hidden&&!document.querySelector('dialog[open]')&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));}
+function open(){shown=1;if(still||!window.HTMLDialogElement||!free())return;big=document.createElement('dialog');big.className='cd-big';big.setAttribute('aria-label','New Year countdown');var e=E.cloneNode(true),m=document.createElement('p'),x=document.createElement('button');e.querySelector('.s').remove();e.querySelector('.p').setAttribute('pathLength','10');e.querySelector('.p').removeAttribute('style');m.className='msg';m.setAttribute('role','status');x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';x.onclick=function(){big.close();};big.appendChild(e);big.appendChild(m);big.appendChild(x);big.addEventListener('close',function(){big.remove();big=null;});document.body.appendChild(big);big.showModal();}
+function beat(n){if(!big)return;var e=big.querySelector('.cd-e'),o=e.querySelector('.num');if(o)o.remove();o=document.createElement('span');o.className='num';o.textContent=n;e.appendChild(o);e.classList.remove('go');void e.offsetWidth;e.classList.add('go');}
+function party(){if(!big)return;var e=big.querySelector('.cd-e'),o=e.querySelector('.num'),d=big;if(o)o.remove();e.classList.remove('go');big.classList.add('end');big.querySelector('.msg').innerHTML='Happy New Year 2027<small>From all of us at The Jewels Store</small>';if(window.tjsFire)window.tjsFire(big,big.firstChild,function(){return true;},9,true)();setTimeout(function(){if(d.open)d.close();},12000);}
+function tick(){clearTimeout(turn);var t=now(),l=Math.ceil((Z-t)/1000);if(t>=OFF){B.hidden=true;return;}if(l<=0){if(!over){over=true;done();party();}turn=setTimeout(tick,60000);return;}
+if(l!==last){var s=l%60;put('d',Math.floor(l/86400),1);put('h',Math.floor(l/3600)%24,2);put('m',Math.floor(l/60)%60,2);put('s',s,2);
+/* the ring fills through each minute; the star rides its tip and never spins back */
+var f=(60-s)%60,k=Math.floor((Z/1000-l)/60);R.style.strokeDashoffset=60-f;S.style.transform='rotate('+(((k-(tick.k===undefined?(tick.k=k):tick.k))*360)+f*6)+'deg)';
+if(l<=10){if(!shown)open();beat(l);}last=l;}
+turn=setTimeout(tick,Math.max(30,(Z-now())-(l-1)*1000+8));}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});tick();})();
+TJSJS
+		. '</script>';
+	}
 	add_action( 'template_redirect', function () {
 		if ( ! tjs_xm_dress() || is_feed() || is_embed() ) {
 			return;
 		}
-		ob_start( function ( $html ) {
+		$count = tjs_xm_countdown();
+		ob_start( function ( $html ) use ( $count ) {
 			$mark = '<div id="content"';
 			$at   = strpos( $html, $mark );
 			if ( false === $at || false !== strpos( $html, 'class="xm-bar"' ) ) {
@@ -144,7 +214,7 @@ TJSCSS
 			$here = 0 === strpos( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/holiday-specials' );
 			$text = ( tjs_xm_ny() ? 'Happy New Year! ' : '' ) . 'Free gift wrapping and a handwritten note until 2 January';
 			$bar  = '<div class="xm-bar"><a href="' . esc_url( $here ? home_url( '/product-category/gift-items/' ) : tjs_xm_url() ) . '"><span>' . $text . '</span><b>' . ( $here ? 'Shop all gifts' : ( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts' ) ) . '</b></a><button type="button" class="xm-sn" hidden><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2.3L14.5 4M9.5 20l2.5-2.3 2.5 2.3"/></svg></button></div>';
-			return substr_replace( $html, $bar, $at, 0 );
+			return substr_replace( $html, $bar . $count, $at, 0 );
 		} );
 	}, 2 );
 
@@ -157,16 +227,17 @@ TJSCSS
 		echo '<script id="tjs-xm-fw">' . <<<'TJSJS'
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var K=[[242,200,75],[255,232,168],[255,253,246],[242,200,75],[127,224,196]];
 /* box: where the canvas goes; before: it is put in front of this element's layer; live(): show now?; secs: stop after this long (0 = as long as live) */
-function fire(box,before,live,secs){var c=document.createElement('canvas'),x=c.getContext('2d'),P=[],Q=[],on=false,seen=true,next=0,last=0,t0=0,side=0,W=0,H=0;c.className='xm-fw';c.setAttribute('aria-hidden','true');box.insertBefore(c,before);
+function fire(box,before,live,secs,wide){var c=document.createElement('canvas'),x=c.getContext('2d'),P=[],Q=[],on=false,seen=true,next=0,last=0,t0=0,side=0,W=0,H=0;c.className='xm-fw';c.setAttribute('aria-hidden','true');box.insertBefore(c,before);
 function size(){var d=Math.min(window.devicePixelRatio||1,1.5);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);x.lineCap='round';}
-function launch(){var m=W<768,u=[.44,.35,.5,.4,.47][side++%5],k=K[Math.floor(Math.random()*K.length)];Q.push({x:W*(m?.18+.64*Math.random():u+(Math.random()-.5)*.05),y:H*(m?.1+.2*Math.random():.17+.24*Math.random()),t:0,T:.55+Math.random()*.2,k:k});}
+function launch(){var m=W<768,u=[.44,.35,.5,.4,.47][side++%5],k=K[Math.floor(Math.random()*K.length)];Q.push({x:W*(m||wide?.12+.76*Math.random():u+(Math.random()-.5)*.05),y:H*(m?.1+.2*Math.random():.17+.24*Math.random()),t:0,T:.55+Math.random()*.2,k:k});}
 function burst(q){var m=W<768,n=m?66:108,s=(m?200:330)*(.78+Math.random()*.44),k2=K[Math.floor(Math.random()*K.length)],i,a,v;for(i=0;i<n;i++){a=6.2832*i/n+Math.random()*.09;v=s*[1,.8,.52][i%3]*(.92+Math.random()*.16);P.push({x:q.x,y:q.y,u:Math.cos(a)*v,v:Math.sin(a)*v,t:0,T:1.35+Math.random()*.75,o:[],k:i%3<2?q.k:k2,w:Math.random()*6});}}
-function frame(n){if(!on)return;var d=Math.min((n-last)/1000,.05),i,p,a,f,e;last=n;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';if(n>next&&(!secs||n-t0<secs*1000)){launch();next=n+620+Math.random()*420;}
+function frame(n){if(!on)return;var d=Math.min((n-last)/1000,.05),i,p,a,f,e;last=n;x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';if(n>next&&(!secs||n-t0<secs*1000)){launch();next=n+(wide?260:620)+Math.random()*420;}
 for(i=Q.length;i--;){p=Q[i];p.t+=d;f=Math.min(p.t/p.T,1);e=1-Math.pow(1-f,2.4);a=H-(H-p.y)*e;x.strokeStyle='rgba(255,232,168,'+(.55*(1-f)+.12)+')';x.lineWidth=1.6;x.beginPath();x.moveTo(p.x,Math.min(H,a+26*(1-f)+4));x.lineTo(p.x,a);x.stroke();if(f>=1){Q.splice(i,1);burst(p);}}
 f=Math.exp(-1.9*d);for(i=P.length;i--;){p=P[i];p.t+=d;if(p.t>=p.T){P.splice(i,1);continue;}p.u*=f;p.v=p.v*f+62*d;p.x+=p.u*d;p.y+=p.v*d;p.o.push(p.x,p.y);if(p.o.length>18)p.o.splice(0,2);a=1-Math.pow(p.t/p.T,2.2);if(p.t/p.T>.55)a*=.65+.35*Math.sin(p.t*24+p.w);x.strokeStyle='rgba('+p.k+','+(a*.42).toFixed(3)+')';x.lineWidth=1.5;x.beginPath();x.moveTo(p.o[0],p.o[1]);for(e=2;e<p.o.length;e+=2)x.lineTo(p.o[e],p.o[e+1]);x.stroke();x.fillStyle='rgba('+p.k+','+a.toFixed(3)+')';x.beginPath();x.arc(p.x,p.y,.7+1.1*a,0,6.2832);x.fill();}
 if(secs&&n-t0>secs*1000&&!P.length&&!Q.length){x.clearRect(0,0,W,H);secs=-1;on=false;return;}requestAnimationFrame(frame);}
 function look(){var w=seen&&!document.hidden&&secs>=0&&live();if(w===on)return;on=w;if(on){size();last=performance.now();if(!t0)t0=last;next=0;requestAnimationFrame(frame);}else{P=[];Q=[];x.clearRect(0,0,W,H);}}
 if(window.IntersectionObserver)new IntersectionObserver(function(e){seen=e[0].isIntersecting;look();}).observe(box);window.addEventListener('resize',function(){if(on)size();});document.addEventListener('visibilitychange',look);return look;}
+window.tjsFire=fire;
 function start(){var h=document.querySelector('[data-tjs-hs]'),s=h&&h.querySelector('.hs-slide'),g=document.querySelector('.tjscx .cx-hero'),l;if(s){l=fire(s,s.querySelector('.w'),function(){return s.classList.contains('on')&&!h.classList.contains('is-paused');},0);new MutationObserver(l).observe(h,{attributes:true,subtree:true,attributeFilter:['class']});l();}
 if(g)fire(g,null,function(){return true;},4)();}
 if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});})();
