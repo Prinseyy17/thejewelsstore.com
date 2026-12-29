@@ -69,6 +69,8 @@ html body .elementor-28 .elementor-element-5d35ca1,html body .elementor-28 .elem
 html body .elementor-28 .elementor-element-5d35ca1 .info-box svg,html body .elementor-28 .elementor-element-5d35ca1 .info-box i{color:#B98522!important;fill:#B98522!important}
 /* Footer */
 html body .site-footer .elementor-element.elementor-element-eddc989.e-con{border-top:3px solid #E3B84A!important;border-image:linear-gradient(90deg,#B98522,#F8E29A 50%,#B98522) 1!important;background:radial-gradient(50% 110% at 92% 0%,rgba(38,176,152,.34),transparent 70%),linear-gradient(130deg,#0C6C60 0%,#05302B 100%)!important}
+/* 28 Dec 2026: on phones the footer's Shop and Help lists sit side by side, so it is shorter. */
+@media (max-width:767px){html body .site-footer .elementor-element-60849d1>.e-con-inner{display:flex!important;flex-flow:row wrap!important;gap:22px 0!important}html body .site-footer .elementor-element-fce1796.elementor-element-fce1796,html body .site-footer .elementor-element-4e9ff78.elementor-element-4e9ff78{width:100%!important;flex:0 0 100%!important}html body .site-footer .elementor-element-1af8f20.elementor-element-1af8f20,html body .site-footer .elementor-element-6924963.elementor-element-6924963{width:50%!important;flex:0 0 50%!important;max-width:50%!important}}
 /* Homepage length (owner: "Don't make the home page too long") */
 .tjsh2 .sec.sec{padding:38px 0}
 .tjsh2 .hero.hero{padding:44px 0}

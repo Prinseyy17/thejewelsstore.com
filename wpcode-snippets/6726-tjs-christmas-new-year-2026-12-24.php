@@ -30,6 +30,7 @@ if ( ! function_exists( 'tjs_xm_on' ) ) {
 			'desc'    => 'Gold and diamond gifts with free gift wrapping, a handwritten note and free UAE delivery on orders until 2 January 2027.',
 		);
 	}
+	/* 28 Dec 2026 (owner: "For Holiday Specials, put these after the 'Gifts we'd choose'"): gifts first, then the three offer lines and the print card. */
 	function tjs_xm_body() {
 		$ny    = tjs_xm_ny();
 		$cards = '';
@@ -45,7 +46,7 @@ if ( ! function_exists( 'tjs_xm_on' ) ) {
 		}
 		$day = $ny ? 'Something to give on the night' : 'Something to give on the day';
 		$css = <<<'TJSCSS'
-.tjscx .xm-of{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:0 0 60px}
+.tjscx .xm-of{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:64px 0 44px}
 html body .tjscx .xm h2{margin:0 0 12px;font-family:Philosopher,Georgia,serif;font-size:clamp(28px,3.2vw,38px);font-weight:700;line-height:1.15;color:#173B38}
 html body .tjscx .xm h3{margin:0 0 6px;font-family:"DM Sans",system-ui,sans-serif;font-size:19px;font-weight:700;line-height:1.3;color:#173B38}
 html body .tjscx .xm p{margin:0;font-size:16px;line-height:1.6;color:#45605B}html body .tjscx .xm p.big{max-width:56ch;font-size:17px}
@@ -60,7 +61,7 @@ html body .tjscx .xm-b:hover{background:#05302B!important}html body .tjscx .xm a
 .tjscx .xm-l{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}html body .tjscx .xm-l a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid rgba(11,87,76,.35);border-radius:999px;background:#fff;color:#173B38!important;font-size:15px;font-weight:600;text-decoration:none!important}html body .tjscx .xm-l a:hover{border-color:#0B574C;background:#F3F8F5}
 .tjscx .xm-ny{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:64px 0 36px;padding:40px 44px;border-radius:26px;background:#05302B}html body .tjscx .xm-ny h2{color:#fff}html body .tjscx .xm-ny p{max-width:56ch;color:#E6F0EC}html body .tjscx .xm-ny .xm-b{flex:none;background:#F2C84B!important;color:#173B38!important}html body .tjscx .xm-ny .xm-b:hover{background:#FFDC6E!important}
 html body .tjscx .xm p.tm a{color:#0B574C!important;text-decoration:underline;text-underline-offset:3px}html body .tjscx .xm p.tm{max-width:80ch;font-size:15px;color:#5B6C68}
-@media (max-width:900px){.tjscx .xm-of{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:40px}.tjscx .xm-mk{grid-template-columns:minmax(0,1fr);gap:28px;padding:26px 18px;margin-bottom:46px}.tjscx .xm-ny{flex-direction:column;align-items:flex-start;gap:22px;margin-top:46px;padding:30px 22px}}
+@media (max-width:900px){.tjscx .xm-of{grid-template-columns:minmax(0,1fr);gap:22px;margin:44px 0 34px}.tjscx .xm-mk{grid-template-columns:minmax(0,1fr);gap:28px;padding:26px 18px;margin-bottom:46px}.tjscx .xm-ny{flex-direction:column;align-items:flex-start;gap:22px;margin-top:46px;padding:30px 22px}}
 @media (max-width:420px){.tjscx .xm-f{grid-template-columns:minmax(0,1fr)}.xm-card .m{margin:10px 0 12px;font-size:21px}.xm-card .s{margin-top:12px}}
 .xm-out{display:none!important}
 @media print{html:has(body.xm-p),body.xm-p{height:auto!important;min-height:0!important;padding:0!important;background:#fff!important}body.xm-p>*:not(.xm-out){display:none!important}body.xm-p>.xm-out{display:flex!important;width:178mm;max-width:100%;margin:12mm auto 0;box-shadow:inset 0 0 0 10px #0B574C,inset 0 0 0 11.5px #E2BE62}}
@@ -72,9 +73,9 @@ f.addEventListener('input',up);f.addEventListener('submit',function(e){e.prevent
 try{q('xmD').textContent=new Date(Date.now()+10*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dubai'});}catch(e){}up();})();
 TJSJS;
 		$ready = wp_date( 'l j F', time() + 10 * DAY_IN_SECONDS, new DateTimeZone( 'Asia/Dubai' ) );
-		return '<style id="tjs-xm-css">' . $css . '</style><div class="xm"><div class="xm-of"><div><h3>Free gift wrapping</h3><p>With every order until 2 January. There is no code to enter.</p></div><div><h3>A note in your own words</h3><p>Write your message in the order notes at checkout, and we’ll copy it out by hand.</p></div><div><h3>Free UAE delivery</h3><p>On every piece, to the address you choose.</p></div></div>'
+		return '<style id="tjs-xm-css">' . $css . '</style><div class="xm"><section><h2>Gifts we’d choose</h2><p class="big">Hearts, bows and small diamonds that are easy to wear every day.</p>' . ( $links ? '<nav class="xm-l" aria-label="Shop by budget">' . $links . '</nav>' : '' ) . '<div class="cx-grid">' . $cards . '</div></section>'
+			. '<div class="xm-of"><div><h3>Free gift wrapping</h3><p>With every order until 2 January. There is no code to enter.</p></div><div><h3>A note in your own words</h3><p>Write your message in the order notes at checkout, and we’ll copy it out by hand.</p></div><div><h3>Free UAE delivery</h3><p>On every piece, to the address you choose.</p></div></div>'
 			. '<section class="xm-mk"><div><h2>' . esc_html( $day ) . '</h2><p class="big">Every piece is made for you, so a gift ordered today is ready by <b id="xmD">' . esc_html( $ready ) . '</b>. Until it arrives, print this card and give them that.</p><form id="xmF"><div class="xm-f"><div><label for="xmTo">Who is it for?</label><input id="xmTo" type="text" maxlength="28" autocomplete="off" placeholder="Mum"></div><div><label for="xmBy">Who is it from?</label><input id="xmBy" type="text" maxlength="28" autocomplete="off" placeholder="Your name"></div></div><button class="xm-b" type="submit">Print the card</button></form></div><div class="xm-card" aria-live="polite"><span class="a" id="xmA">For you</span><span class="m">' . ( $ny ? 'Happy New Year' : 'Merry Christmas' ) . '</span><span class="z">Something special is being made for you.</span><span class="z" id="xmZ">With love</span><span class="s">The Jewels Store, Dubai</span></div></section>'
-			. '<section><h2>Gifts we’d choose</h2><p class="big">Hearts, bows and small diamonds that are easy to wear every day.</p>' . ( $links ? '<nav class="xm-l" aria-label="Shop by budget">' . $links . '</nav>' : '' ) . '<div class="cx-grid">' . $cards . '</div></section>'
 			. '<section class="xm-ny"><div><h2>New year, new life for old gold</h2><p>Have jewellery you no longer wear? Send us a photo and we’ll suggest how to repair it or turn it into something new.</p></div><a class="xm-b" href="' . esc_url( home_url( '/bespoke/' ) ) . '">Start with a photo</a></section>'
 			. '<p class="tm">Free gift wrapping and one handwritten note per order, on orders placed from 24 December 2026 to 2 January 2027, UAE time. Our usual <a href="' . esc_url( home_url( '/terms-conditions/' ) ) . '">Terms &amp; Conditions</a> apply.</p></div><script id="tjs-xm-js">' . $js . '</script>';
 	}
@@ -224,6 +225,53 @@ if(document.readyState==='complete')wait();else window.addEventListener('load',w
 TJSJS
 		. '</script>';
 	}, 46 );
+
+	/* 28 Dec 2026 (owner: "Can you make a pop-up for the New Year? after 2nd of Jan, we take the festivities off"): shown once to each visitor, five seconds after a
+	   page opens; not on the cart, checkout, account or New Year page. It ends after 2 January with everything else here (the script checks the date too, for pages
+	   kept in a cache). See it again: ?tjs_pop=1. */
+	add_action( 'wp_footer', function () {
+		if ( ! tjs_xm_dress() || ! tjs_xm_ny() || is_page( 'holiday-specials' ) || ( function_exists( 'is_account_page' ) && is_account_page() ) ) {
+			return;
+		}
+		echo '<style id="tjs-xm-pop-css">' . <<<'TJSCSS'
+html body dialog.xm-pop{box-sizing:border-box;width:min(820px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid rgba(242,200,75,.6);border-radius:26px;background:radial-gradient(70% 90% at 90% 0%,rgba(38,176,152,.3),transparent 70%),linear-gradient(140deg,#05302B,#0A5148);color:#FFF9EA;overflow:hidden auto;box-shadow:0 40px 100px rgba(2,18,16,.55)}
+html body dialog.xm-pop:not([open]){display:none}html body dialog.xm-pop[open]{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);animation:xmPop .45s cubic-bezier(.2,.8,.2,1)}
+dialog.xm-pop::backdrop{background:rgba(3,20,18,.66);animation:xmFade .3s}@keyframes xmPop{from{opacity:0;transform:translateY(26px) scale(.97)}}@keyframes xmFade{from{opacity:0}}
+.xm-pop:focus{outline:none}.xm-pop .im{position:relative;min-height:430px;overflow:hidden;background:#04211E}html body .xm-pop .im img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
+.xm-pop .tx{position:relative;display:flex;flex-direction:column;justify-content:center;padding:58px 40px 38px}.xm-pop .tx::before,.xm-pop .tx::after{content:"";position:absolute;left:0;right:0;top:0;height:34px;background:var(--l1) 50% 0/240px 34px repeat-x}.xm-pop .tx::after{background-image:var(--l2);animation:xmTw 2.6s ease-in-out infinite alternate}
+html body .xm-pop .k{margin:0 0 10px;font:700 13px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#F2C84B}
+html body .xm-pop h2{margin:0 0 14px;padding:0;font:700 clamp(34px,4.4vw,46px)/1.08 Philosopher,Georgia,serif;color:#FFF9EA}html body .xm-pop h2::after{display:none}
+html body .xm-pop p.t{margin:0 0 26px;font:500 17px/1.6 "DM Sans",system-ui,sans-serif;color:#E4EFEB}
+html body .xm-pop .go{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:999px;background:linear-gradient(100deg,#F8E29A,#EFC04A 55%,#F6DA83);color:#10312D!important;font:700 16px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none!important}html body .xm-pop .go:hover{background:#FFDC6E}
+html body .xm-pop button.no{min-height:48px;margin:8px 0 0;padding:0 20px;border:0;border-radius:999px;background:none!important;color:#FFF9EA!important;font:600 16px/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:4px;box-shadow:none;cursor:pointer}
+html body .xm-pop button.x{position:absolute;z-index:3;right:14px;top:14px;display:grid;place-items:center;width:44px;height:44px;min-width:0;min-height:0;margin:0;padding:0;border:1px solid rgba(255,249,234,.4);border-radius:50%;background:rgba(5,48,43,.82)!important;color:#FFF9EA!important;box-shadow:none;cursor:pointer}html body .xm-pop button.x:hover{background:#0B574C!important}html body .xm-pop button.x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+html body .xm-pop a:focus-visible,html body .xm-pop button:focus-visible{outline:3px solid #F2C84B;outline-offset:3px}
+.xm-pop .fw{position:absolute;width:150px;height:150px;pointer-events:none;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:15 70;stroke-dashoffset:15;opacity:0;animation:xmBu 3.4s ease-out infinite}.xm-pop .fw.a{left:4%;top:5%;stroke:#F8DC84}.xm-pop .fw.b{right:2%;top:24%;width:110px;height:110px;stroke:#8FE3CF;animation-delay:1.1s}.xm-pop .fw.c{left:26%;top:38%;width:92px;height:92px;stroke:#FFF3D0;animation-delay:2.1s}
+@keyframes xmBu{0%{stroke-dashoffset:15;opacity:0}6%{opacity:1}34%{stroke-dashoffset:-42;opacity:.9}52%,100%{stroke-dashoffset:-50;opacity:0}}
+@media (max-width:700px){html body dialog.xm-pop{width:min(400px,calc(100% - 32px));border-radius:22px}html body dialog.xm-pop[open]{grid-template-columns:minmax(0,1fr)}.xm-pop .im{min-height:0;height:clamp(140px,28vh,220px)}html body .xm-pop .im img{object-position:100% 50%}.xm-pop .tx{padding:46px 22px 16px;text-align:center}html body .xm-pop h2{font-size:33px;margin-bottom:10px}html body .xm-pop p.t{font-size:16px;margin-bottom:18px}.xm-pop .fw{width:110px;height:110px}.xm-pop .fw.b,.xm-pop .fw.c{width:80px;height:80px}}
+/* computers (owner, 28 Dec: "for PC's/Desktops, please put the pop-up somewhere else, but for mobile, keep it there"): a small card in the lower left corner, the page stays usable */
+html body dialog.xm-pop.cn{position:fixed;inset:auto auto 22px 22px;z-index:9510;margin:0;width:470px;border-radius:20px;box-shadow:0 18px 50px rgba(2,18,16,.38)}html body dialog.xm-pop.cn[open]{grid-template-columns:148px minmax(0,1fr)}
+.xm-pop.cn .im{min-height:0}.xm-pop.cn .tx{padding:46px 22px 14px}html body .xm-pop.cn .k{margin-bottom:5px}html body .xm-pop.cn h2{margin-bottom:8px;font-size:29px}html body .xm-pop.cn p.t{margin-bottom:14px;font-size:16px;line-height:1.5}html body .xm-pop.cn .go{min-height:46px}html body .xm-pop.cn button.no{min-height:44px;margin-top:2px}html body .xm-pop.cn button.x{right:9px;top:9px}
+.xm-pop.cn .fw{width:92px;height:92px}.xm-pop.cn .fw.b,.xm-pop.cn .fw.c{width:66px;height:66px}
+@media (prefers-reduced-motion:reduce){html body dialog.xm-pop[open],dialog.xm-pop::backdrop,.xm-pop .tx::after{animation:none}.xm-pop .fw{display:none}}
+@media print{dialog.xm-pop{display:none!important}}
+TJSCSS
+		. '</style><dialog class="xm-pop" role="dialog" aria-labelledby="xmPopH" aria-describedby="xmPopT" tabindex="-1" autofocus><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><div class="im"><img data-src="https://thejewelsstore.com/wp-content/uploads/2026/12/tjs-hero-ribbon-pendant-tall-still.jpg" data-m="https://thejewelsstore.com/wp-content/uploads/2026/12/tjs-hero-ribbon-pendant-still.jpg" alt="A diamond ribbon pendant on teal silk" decoding="async"><svg class="fw a" viewBox="0 0 100 100" aria-hidden="true"><path d="M58.0 50.0L98.0 50.0M57.2 53.5L93.2 70.8M55.0 56.3L79.9 87.5M51.8 57.8L60.7 96.8M48.2 57.8L39.3 96.8M45.0 56.3L20.1 87.5M42.8 53.5L6.8 70.8M42.0 50.0L2.0 50.0M42.8 46.5L6.8 29.2M45.0 43.7L20.1 12.5M48.2 42.2L39.3 3.2M51.8 42.2L60.7 3.2M55.0 43.7L79.9 12.5M57.2 46.5L93.2 29.2"/></svg><svg class="fw b" viewBox="0 0 100 100" aria-hidden="true"><path d="M58.0 50.0L98.0 50.0M57.2 53.5L93.2 70.8M55.0 56.3L79.9 87.5M51.8 57.8L60.7 96.8M48.2 57.8L39.3 96.8M45.0 56.3L20.1 87.5M42.8 53.5L6.8 70.8M42.0 50.0L2.0 50.0M42.8 46.5L6.8 29.2M45.0 43.7L20.1 12.5M48.2 42.2L39.3 3.2M51.8 42.2L60.7 3.2M55.0 43.7L79.9 12.5M57.2 46.5L93.2 29.2"/></svg><svg class="fw c" viewBox="0 0 100 100" aria-hidden="true"><path d="M58.0 50.0L98.0 50.0M57.2 53.5L93.2 70.8M55.0 56.3L79.9 87.5M51.8 57.8L60.7 96.8M48.2 57.8L39.3 96.8M45.0 56.3L20.1 87.5M42.8 53.5L6.8 70.8M42.0 50.0L2.0 50.0M42.8 46.5L6.8 29.2M45.0 43.7L20.1 12.5M48.2 42.2L39.3 3.2M51.8 42.2L60.7 3.2M55.0 43.7L79.9 12.5M57.2 46.5L93.2 29.2"/></svg></div><div class="tx"><p class="k">Until 2 January</p><h2 id="xmPopH">Happy New Year.</h2><p class="t" id="xmPopT">Every order comes with free gift wrapping and a note written by hand in your own words.</p><a class="go" href="https://thejewelsstore.com/holiday-specials/">See New Year gifts</a><button type="button" class="no">Keep browsing</button></div></dialog><script id="tjs-xm-pop">' . <<<'TJSJS'
+/* waits for the whole page: the speed plugin can run this before the pop-up exists */
+(function(){function init(){var D=document.querySelector('dialog.xm-pop'),K='tjsNY27',force=/[?&]tjs_pop=1/.test(location.search),t0=Date.now(),seen=false,cn=false;
+if(!D||!D.showModal||Date.now()>=Date.UTC(2027,0,2,20))return;
+try{seen=!!localStorage.getItem(K);}catch(e){}if(seen&&!force)return;
+function vis(e){return e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';}
+/* not while the cookie question is open (up to 20 s), while someone types, or over a menu, the search, the basket or a photo */
+function busy(){var a=document.activeElement,h=document.getElementById('cookiez-banner'),r=h&&h.shadowRoot,b=r&&[].some.call(r.querySelectorAll('*'),function(e){return e.offsetHeight>90&&vis(e);});
+return document.hidden||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||(b&&Date.now()-t0<20000)||[].some.call(document.querySelectorAll('dialog[open],[aria-modal=true],.pswp--open'),function(e){return e!==D&&vis(e);});}
+function open(){if(D.open)return;if(busy()&&!force){setTimeout(open,1500);return;}var i=D.querySelector('img');if(!i.src)i.src=i.getAttribute(window.innerWidth<=700?'data-m':'data-src');if(window.innerWidth>=1024){cn=true;D.classList.add('cn');D.setAttribute('open','');}else{D.showModal();D.focus();}try{localStorage.setItem(K,'1');}catch(e){}}
+D.addEventListener('click',function(e){if((e.target===D&&!cn)||e.target.closest('.x,.no'))D.close();});document.addEventListener('keydown',function(e){if(cn&&D.open&&e.key==='Escape')D.close();});
+function go(){setTimeout(open,force?300:5000);}if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();})();
+TJSJS
+		. '</script>';
+	}, 47 );
 
 	/* Product pages: one line under the ready-by date */
 	add_action( 'woocommerce_before_add_to_cart_form', function () {

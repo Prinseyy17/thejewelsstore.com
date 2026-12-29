@@ -185,6 +185,8 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 		$faq[0] = array( 'Can I buy online, or do I need a quote?', 'Pieces that show a price can be bought online. Pieces marked “Price on request” are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' );
 	}
 
+	$faq = array( $faq[0], $faq[2], $faq[4] ); /* 28 Dec 2026: three on the homepage, the rest are on /faqs/ */
+
 	/* 8 Dec: hero video files (desktop film, phone film, desktop still, phone still) */
 	$tjs_hv = array( 'd' => wp_get_attachment_url( 5653 ), 'm' => wp_get_attachment_url( 5657 ), 'pd' => wp_get_attachment_url( 5655 ), 'pm' => wp_get_attachment_url( 5656 ) );
 	ob_start();
@@ -455,7 +457,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 <?php if ( $cats ) : ?>
 <section class="sec" id="tjsh2-cats"><div class="w">
 <div class="head"><div><h2 class="serif">Explore</h2></div><a class="more" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">Shop all →</a></div>
-<div class="catg">
+<div class="catg" style="--n:<?php echo count( $cats ); ?>">
 <?php foreach ( $cats as $c ) : $src = $c['img'] ? wp_get_attachment_image_url( $c['img'], 'woocommerce_single' ) : ''; ?>
 <a class="cat" href="<?php echo esc_url( $c['url'] ); ?>"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="<?php echo esc_attr( $c['label'] ); ?>" loading="lazy" width="600" height="450"><?php endif; ?><span class="cl"><b><?php echo esc_html( $c['label'] ); ?></b></span></a>
 <?php endforeach; ?>
@@ -467,7 +469,7 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 
 <section class="sec" id="tjsh2-gold"><div class="w">
 <?php /* 2026-11-19: the three gold-quote step cards were removed at the owner's request ($steps is no longer printed). */ ?>
-<div class="head"><div><p class="eyebrow">Gold items</p><h2 class="serif">Featured gold</h2></div><a class="more" href="<?php echo esc_url( $gold_url ); ?>">View all gold →</a></div>
+<div class="head"><div><h2 class="serif">Featured gold</h2></div><a class="more" href="<?php echo esc_url( $gold_url ); ?>">View all gold →</a></div>
 <div class="grid4">
 <?php foreach ( $gold as $p ) :
 	$has_form = function_exists( 'tjs_quote_applies' ) && tjs_quote_applies( $p->get_id() );
@@ -479,7 +481,6 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 <a class="n" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>"><?php echo esc_html( $p->get_name() ); ?></a>
 <?php if ( $priced ) : ?>
 <span class="p"><?php echo wp_kses_post( $p->get_price_html() ); ?></span>
-<a class="go o" href="<?php echo esc_url( get_permalink( $p->get_id() ) ); ?>">View piece</a>
 <?php else : ?>
 <span class="q">Price on request</span>
 <a class="go y" href="<?php echo esc_url( get_permalink( $p->get_id() ) . ( $has_form ? '#tjsQuote' : '' ) ); ?>">Request a quote</a>
@@ -514,44 +515,67 @@ if(document.readyState==='complete')go();else window.addEventListener('load',go,
 </div></section>
 <?php endif; ?>
 
-<?php if ( $adds ) : ?>
-<section class="sec story" id="tjsh2-story"><div class="w storyg">
-<div><p class="eyebrow">Our story</p><h2 class="serif">Fine jewellery, made personal.</h2><p class="t">From our home in Dubai, we curate and create gold and sterling silver jewellery designed to be worn, celebrated and kept close. Every piece is chosen for its character, craftsmanship and ability to feel distinctly yours.</p><a class="more" href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">Read our story →</a></div>
-<ul class="vals">
-<li><b>Considered design</b><span>Proportion, finish and wearability guide every choice, so your jewellery feels effortless from the first wear.</span></li>
-<li><b>Personal guidance</b><span>Our team can help with styling, gifting, sizing and the details that make a piece feel right for you.</span></li>
-<li><b>Crafted quality</b><span>Fine gold, sterling silver, diamonds and gemstones selected for lasting beauty and everyday enjoyment.</span></li>
-</ul>
-</div></section>
-
+<?php /* 28 Dec 2026 (owner: "Make the homepage shorter, do it however we can"): the story, the three custom-request steps, "Not sure what suits you?" and the extra links are now one band. The full story is on About, the steps on Bespoke. */ ?>
 <section class="sec" id="tjsh2-bespoke"><div class="w">
-<div class="head"><div><p class="eyebrow">Custom requests</p><h2 class="serif">Designed around you</h2><p class="t2">Bring us a reference, a favourite stone or simply the feeling you want the piece to hold. We'll guide you through the design, material and budget choices.</p></div><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/bespoke/' ) ); ?>">Start a custom request</a></div>
-<div class="grid3">
-<div class="step"><span class="num">1</span><h3 class="serif">Share your inspiration</h3><p>Tell us the occasion, style or story behind the piece.</p></div>
-<div class="step"><span class="num">2</span><h3 class="serif">Refine the details</h3><p>Explore gold or silver, stones, proportions and a direction that suits your budget.</p></div>
-<div class="step"><span class="num">3</span><h3 class="serif">Make it yours</h3><p>Approve the design and let the piece take shape with careful craftsmanship.</p></div>
-</div>
+<div class="hb"><div><h2 class="serif">Designed around you</h2><p>Bring a reference, a favourite stone or just an idea, and we’ll guide you on design, material and budget. Not sure what suits you? Send us a photo of your look on WhatsApp.</p></div><div class="bt"><a class="btn btn-dark" href="<?php echo esc_url( home_url( '/bespoke/' ) ); ?>">Start a custom request</a><a class="btn btn-wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a></div></div>
+<nav class="xl" aria-label="More to explore"><?php foreach ( $tjs_slides as $xi => $x ) : if ( ! $xi || 'Custom design' === $x['tab'] ) { continue; } ?><a href="<?php echo esc_url( $x['b'][1] ); ?>"><?php echo esc_html( 'The season' === $x['tab'] ? 'Gifts for the season' : ( 'New Year' === $x['tab'] ? 'New Year gifts' : $x['tab'] ) ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?><?php if ( isset( $tjs_cxp['bullion'] ) && 'publish' === get_post_status( 6682 ) ) : ?><a href="<?php echo esc_url( $tjs_cxp['bullion']['url'] ); ?>">Gold bullion<span aria-hidden="true"> →</span></a><?php endif; ?><a href="<?php echo esc_url( home_url( '/about-us/' ) ); ?>">Our story<span aria-hidden="true"> →</span></a></nav>
 </div></section>
-<?php endif; ?>
 
 <section class="trust"><div class="w">
 <?php foreach ( $trust as $t ) : ?><div><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><?php endforeach; ?>
 </div></section>
 
-<?php /* 24 Dec 2026 (owner): these links moved here, out of Explore. The carousel must not be the only way to these pages. */ ?>
-<section class="sec xls" style="padding-bottom:0"><div class="w">
-<p class="eyebrow">More from the store</p>
-<nav class="xl" aria-label="More to explore"><?php foreach ( $tjs_slides as $xi => $x ) : if ( ! $xi ) { continue; } ?><a href="<?php echo esc_url( $x['b'][1] ); ?>"><?php echo esc_html( 'The season' === $x['tab'] ? 'Gifts for the season' : ( 'New Year' === $x['tab'] ? 'New Year gifts' : $x['tab'] ) ); ?><span aria-hidden="true"> →</span></a><?php endforeach; ?><?php if ( isset( $tjs_cxp['bullion'] ) && 'publish' === get_post_status( 6682 ) ) : ?><a href="<?php echo esc_url( $tjs_cxp['bullion']['url'] ); ?>">Gold bullion<span aria-hidden="true"> →</span></a><?php endif; ?></nav>
+<section class="sec last"><div class="w faq">
+<div class="head"><h2 class="serif">Questions, answered</h2><a class="more" href="<?php echo esc_url( home_url( '/faqs/' ) ); ?>">All questions →</a></div>
+<div class="fqs"><?php foreach ( $faq as $f ) : ?><details><summary><?php echo esc_html( $f[0] ); ?></summary><p><?php echo esc_html( $f[1] ); ?></p></details><?php endforeach; ?></div>
 </div></section>
-
-<section class="sec" style="padding-bottom:24px"><div class="w">
-<div class="style"><div style="flex:1 1 420px"><p class="eyebrow">Personal styling</p><h2 class="serif">Not sure what suits you?</h2><p class="t">Send us a photo of your look on WhatsApp and we'll suggest <?php echo $has_silver ? 'silver and gold pieces' : 'pieces'; ?> to match.</p></div><a class="btn btn-wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
-</div></section>
-
-<section class="sec" style="padding-top:40px"><div class="w faq">
-<h2 class="serif" style="text-align:center;margin-bottom:20px">Questions, answered</h2>
-<?php foreach ( $faq as $f ) : ?><details><summary><?php echo esc_html( $f[0] ); ?></summary><p><?php echo esc_html( $f[1] ); ?></p></details><?php endforeach; ?>
-</div></section>
+<style id="tjs-home-short-css">
+/* 28 Dec 2026 (owner: "Make the homepage shorter"): one compact layout for every section below the banner. */
+.tjsh2.tjsh2 .sec.sec.sec{padding:34px 0 0}
+.tjsh2.tjsh2 .sec .head.head{margin-bottom:16px}
+.tjsh2.tjsh2 .catg.catg.catg{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:14px}
+html body .tjsh2.tjsh2 .cat.cat img{aspect-ratio:1/1}
+.tjsh2.tjsh2 .cat.cat .cl{position:static;background:#FFFDF8;border-radius:0;padding:10px 8px;justify-content:center;text-align:center}
+.tjsh2.tjsh2 .cat.cat .cl b{font-size:18px}
+.tjsh2.tjsh2 .card.card .b{padding:14px 16px 16px}
+.tjsh2.tjsh2 .hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 36px;align-items:center;padding:26px 30px;background:#fff;border:1px solid #ECE3D2;border-radius:22px}
+.tjsh2.tjsh2 .hb h2{margin:0 0 8px;font-size:30px}
+.tjsh2.tjsh2 .hb p{margin:0;max-width:62ch;font-size:16px;line-height:1.6;color:#45605B}
+.tjsh2.tjsh2 .hb .bt{display:flex;flex-wrap:wrap;gap:10px}
+.tjsh2.tjsh2 .hb .btn.btn{margin:0;width:auto}
+.tjsh2.tjsh2 .hb+.xl{margin-top:14px;justify-content:center}
+.tjsh2.tjsh2 .trust.trust.trust{margin-top:34px;padding:26px 0}
+.tjsh2.tjsh2 .faq.faq{max-width:1240px}
+.tjsh2.tjsh2 .fqs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tjsh2.tjsh2 .fqs details{margin:0}
+.tjsh2.tjsh2 .sec.sec.sec.last{padding-bottom:36px}
+.tjsh2.tjsh2 .more.more{white-space:nowrap}
+@media (min-width:768px) and (max-width:1100px){.tjsh2.tjsh2 #tjsh2-gold .grid4.grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tjsh2.tjsh2 #tjsh2-gold .card.card .b{padding:12px}.tjsh2.tjsh2 .hb{grid-template-columns:1fr}.tjsh2.tjsh2 .cat.cat .cl b{font-size:16px}.tjsh2.tjsh2 .catg.catg.catg{gap:10px}}
+@media (max-width:767px){
+.tjsh2.tjsh2 .sec.sec.sec{padding:26px 0 0}
+.tjsh2.tjsh2 .sec .head.head{margin-bottom:12px;flex-wrap:nowrap;align-items:center}
+.tjsh2.tjsh2 .catg.catg.catg{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tjsh2.tjsh2 .cat.cat .cl{padding:8px 4px}
+.tjsh2.tjsh2 .cat.cat .cl b{font-size:15px}
+.tjsh2.tjsh2 #tjsh2-gold .grid4{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px;padding:2px 18px 12px;scrollbar-width:none}
+.tjsh2.tjsh2 #tjsh2-gold .grid4::-webkit-scrollbar{display:none}
+.tjsh2.tjsh2 #tjsh2-gold .card.card{flex:0 0 44%;min-width:158px;scroll-snap-align:center}
+.tjsh2.tjsh2 .card.card .b{padding:12px}
+.tjsh2.tjsh2 .hb{grid-template-columns:1fr;padding:20px 18px;gap:14px}
+.tjsh2.tjsh2 .hb h2{font-size:25px}
+.tjsh2.tjsh2 .hb p{font-size:15px}
+.tjsh2.tjsh2 .hb .btn.btn{flex:1 1 100%}
+html body .tjsh2.tjsh2 .hb+.xl a{flex:1 1 calc(50% - 8px);justify-content:center;padding:0 10px;font-size:14px}
+.tjsh2.tjsh2 .hb+.xl a span{display:none}
+.tjsh2.tjsh2 .trust.trust.trust{margin-top:26px;padding:22px 0}
+.tjsh2.tjsh2 .trust.trust .w{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.tjsh2.tjsh2 .trust.trust b{font-size:12px;letter-spacing:.08em;margin-bottom:4px}
+.tjsh2.tjsh2 .trust.trust span{font-size:14px;line-height:1.5}
+.tjsh2.tjsh2 .fqs{grid-template-columns:1fr;gap:8px}
+.tjsh2.tjsh2 .sec.sec.sec.last{padding-bottom:26px}
+.tjsh2.tjsh2 .sec .head.head h2{font-size:25px}
+}
+</style>
 <?php
 if ( is_front_page() ) {
 	$entities = array();
@@ -561,7 +585,6 @@ if ( is_front_page() ) {
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }
 ?>
-<div class="pad" aria-hidden="true"></div>
 <nav class="bar tjs-mobile-conversion" aria-label="Shop by path"><?php if ( $has_silver ) : ?><a class="btn-gold" href="<?php echo esc_url( $gold_url ); ?>">SHOP GOLD</a><a class="btn-dark" href="<?php echo esc_url( $silver_url ); ?>">SHOP SILVER</a><?php else : ?><a class="btn-dark" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">SHOP ALL</a><a class="btn-gold" href="#tjsh2-gold">GOLD QUOTE</a><?php endif; ?></nav>
 </div>
 	<?php

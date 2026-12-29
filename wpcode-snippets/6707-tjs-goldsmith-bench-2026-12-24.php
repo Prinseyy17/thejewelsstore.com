@@ -63,7 +63,8 @@ if ( ! function_exists( 'tjs_wb_clip' ) ) {
 		}
 		$h .= '</ol></div></section></div>';
 		$p = strpos( $c, '<div class="tjs-bespoke"' );
-		return substr( $c, 0, $p ) . $h . substr( $c, $p, $i - $p ) . '<h2 id="tjs-start">Tell us about your piece</h2><p class="ff-in">A few details are enough. We’ll reply to talk through the design and the price.</p>' . substr( $c, $j );
+		/* 28 Dec 2026 (owner: "Put this above the bespoke page"): the form comes first, then the banner, the three ways to start and the steps. */
+		return substr( $c, 0, $i ) . '<h2 id="tjs-start">Tell us about your piece</h2><p class="ff-in">A few details are enough. We’ll reply to talk through the design and the price.</p>' . substr( $c, $j ) . $h;
 	}, 5 );
 	add_action( 'wp_head', function () {
 		if ( ! is_page( array( 'about-us', 'bespoke' ) ) ) {
@@ -125,7 +126,7 @@ html body .wb-how h2{margin:0 0 24px;font-size:clamp(28px,2.8vw,40px);line-heigh
 html body #tjs-start{margin:0 0 14px;scroll-margin-top:120px;font-size:clamp(28px,2.8vw,40px)}
 @media (max-width:900px){.wb{padding:20px 15px 0}.wb-hero{grid-template-columns:minmax(0,1fr);border-radius:22px}.wb-hero .wb-v{order:-1;min-height:0;aspect-ratio:848/540}.wb-hero>div{padding:30px 22px 34px}.wb-ways{grid-template-columns:minmax(0,1fr);gap:12px}html body .wb-ways a{padding:20px 22px}.wb-how{grid-template-columns:minmax(0,1fr);margin:48px 0 8px}.wb-pics .wb-v{margin-bottom:0}}
 /* the form: one card, choices to tap instead of lists, contact details last */
-html body .tjs-bespoke{max-width:860px!important;margin:56px auto 72px!important;padding:52px clamp(22px,6vw,72px) 56px!important;border:1px solid rgba(217,177,84,.5);border-radius:28px;background:#FFFDF8;box-shadow:0 18px 50px rgba(5,47,42,.08)}
+html body .tjs-bespoke+.wb,html body .tjs-bespoke~.wb{padding-top:0;padding-bottom:64px}html body .tjs-bespoke{max-width:860px!important;margin:44px auto 44px!important;padding:52px clamp(22px,6vw,72px) 56px!important;border:1px solid rgba(217,177,84,.5);border-radius:28px;background:#FFFDF8;box-shadow:0 18px 50px rgba(5,47,42,.08)}
 html body .tjs-bespoke #tjs-start{margin:0 0 10px;text-align:center;color:#173B38}
 html body .tjs-bespoke>p.ff-in{max-width:none;margin:0 auto 34px!important;text-align:center;font-size:17px;line-height:1.55;color:#45605B!important}
 html body #forminator-module-5659.ff:not([style*="none"]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
@@ -145,11 +146,36 @@ html body #forminator-module-5659.ff .forminator-multi-upload p{margin:0!importa
 html body #forminator-module-5659.ff .forminator-button-submit{display:block!important;width:100%!important;min-height:56px;margin:4px 0 0!important;border-radius:999px!important;font-size:17px!important;font-weight:700!important}
 html body #forminator-module-5659.ff .forminator-error-message{margin-top:8px!important;padding:0!important;border:0!important;background:none!important;font-size:14px!important;color:#A3231B!important}
 @media (min-width:640px){html body #forminator-module-5659.ff>.ff-half{grid-column:span 1}}
-@media (max-width:639px){html body .tjs-bespoke{margin:32px 15px 48px!important;padding:32px 18px 34px!important;border-radius:22px}html body #forminator-module-5659.ff{gap:22px}.ff-chips{gap:8px}.ff-chips span{padding:0 16px}}
+@media (max-width:639px){html body .tjs-bespoke{margin:22px 15px 28px!important;padding:32px 18px 34px!important;border-radius:22px}html body #forminator-module-5659.ff{gap:22px}.ff-chips{gap:8px}.ff-chips span{padding:0 16px}}
 @media (prefers-reduced-motion:reduce){.wb a{transition:none!important}.ff-chips span{transition:none}}
 TJSCSS
 		. '</style>';
 	}, 100010 );
+	/* 28 Dec 2026 (owner: "Make the Bespoke Page Whatsapp mandatory when sending a request"): the form's own phone field is required (set once in Forminator, so
+	   the server refuses a request without it), and the answer must have 7 to 15 digits. */
+	add_action( 'admin_init', function () {
+		if ( '1' === get_option( 'tjs_bespoke_wa' ) || ! class_exists( 'Forminator_API' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$r = Forminator_API::update_form_field( 5659, 'phone-1', array(
+			'required'         => 'true',
+			'required_message' => 'Please enter your WhatsApp number so we can reply.',
+			'field_label'      => 'WhatsApp number',
+			'placeholder'      => '+971 50 123 4567',
+		) );
+		if ( ! is_wp_error( $r ) ) {
+			update_option( 'tjs_bespoke_wa', '1', false );
+		}
+	} );
+	add_filter( 'forminator_custom_form_submit_errors', function ( $e, $form_id ) {
+		if ( 5659 === (int) $form_id && ! empty( $_POST['phone-1'] ) ) {
+			$n = strlen( preg_replace( '/\D/', '', sanitize_text_field( wp_unslash( $_POST['phone-1'] ) ) ) );
+			if ( $n < 7 || $n > 15 ) {
+				$e[]['phone-1'] = 'Please enter a full WhatsApp number, for example +971 50 123 4567.';
+			}
+		}
+		return $e;
+	}, 10, 2 );
 	add_action( 'wp_footer', function () {
 		if ( ! is_page( array( 'about-us', 'bespoke' ) ) ) {
 			return;
@@ -164,6 +190,7 @@ function row(n){var e=F.querySelector('#'+n);return e?e.closest('.forminator-row
 ['select-1','select-2','textarea-1','upload-1'].forEach(function(n){var r=row(n);if(r)top.parentNode.insertBefore(r,top);});['name-1','email-1','phone-1','text-1'].forEach(function(n){var r=row(n);if(r)r.classList.add('ff-half');});
 ['text-1','textarea-1'].forEach(function(n){var r=row(n);if(r)r.classList.add('ff-quiet');});
 say('select-2','What kind of piece?');say('textarea-1','Tell us your idea');say('upload-1','Photos or sketches (optional)');say('text-1','Budget in AED (optional)');
+var h=F.querySelector('[name="phone-1"]');if(h){h.type='tel';h.setAttribute('autocomplete','tel');h.setAttribute('inputmode','tel');}
 var t=F.querySelector('[name="textarea-1"]');if(t)t.placeholder='For example: an oval diamond ring in yellow gold, needed by March';
 var d=F.querySelector('#upload-1 .forminator-description');if(d)d.textContent='Up to 5 files, 10 MB each.';
 var p=F.querySelector('#upload-1 .forminator-multi-upload p');if(p&&p.firstChild){p.firstChild.nodeValue='Drop files here, or ';var a=p.querySelector('a');if(a)a.textContent='choose them from your device';}

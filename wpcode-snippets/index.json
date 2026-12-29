@@ -140,7 +140,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:28:28",
   "file": "5231-tjs-site-consistency-search-repair.php",
-  "bytes": 75966
+  "bytes": 81875
  },
  {
   "id": 5232,
@@ -465,7 +465,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 47141
+  "bytes": 48621
  },
  {
   "id": 5391,
@@ -608,7 +608,7 @@
   "priority": "10",
   "modified": "2026-11-25 13:40:16",
   "file": "5460-tjs-gradient-look-2026-11-25.php",
-  "bytes": 14997
+  "bytes": 15674
  },
  {
   "id": 5461,
@@ -1098,7 +1098,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "6707-tjs-goldsmith-bench-2026-12-24.php",
-  "bytes": 27392
+  "bytes": 28935
  },
  {
   "id": 6723,
@@ -1120,6 +1120,6 @@
   "priority": "10",
   "modified": "2026-12-24 21:00:00",
   "file": "6726-tjs-christmas-new-year-2026-12-24.php",
-  "bytes": 37916
+  "bytes": 47894
  }
 ]
