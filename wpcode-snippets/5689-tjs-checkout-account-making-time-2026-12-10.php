@@ -41,8 +41,8 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	/* 24 Dec 2026: a ready-by date above the options. The date is worked out in the browser (Dubai time) because pages are cached. */
 	add_action( 'woocommerce_before_add_to_cart_form', function () {
 		if ( tjs_co2_on() ) {
-			echo '<p class="tjs-making tjs-ready" data-days="' . (int) TJS_MAKING_DAYS . '"><b>Order today, ready in ' . (int) TJS_MAKING_DAYS . ' days</b><span>Then free delivery across the UAE.</span></p>';
-			echo "<script>(function(){var p=document.querySelector('.tjs-ready[data-days]');if(!p)return;try{var d=new Date(Date.now()+p.getAttribute('data-days')*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dubai'}).replace(',','');p.querySelector('b').textContent='Order today, ready by '+d;}catch(e){}})();</script>";
+			echo '<p class="tjs-making tjs-ready" data-days="' . (int) TJS_MAKING_DAYS . '"><b>Order today, delivered in ' . (int) TJS_MAKING_DAYS . ' days</b><span>Making and free UAE delivery included.</span></p>';
+			echo "<script>(function(){var p=document.querySelector('.tjs-ready[data-days]');if(!p)return;try{var d=new Date(Date.now()+p.getAttribute('data-days')*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dubai'}).replace(',','');p.querySelector('b').textContent='Order today, delivered by '+d;}catch(e){}})();</script>";
 		}
 	}, 5 );
 	$tjs_making_row = function () {

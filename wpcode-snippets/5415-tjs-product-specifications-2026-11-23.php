@@ -62,6 +62,10 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		if ( $mw && preg_match( '/\d+(?:\.\d+)?/', $mw, $mn ) ) {
 			$rows['Metal weight'] = 'Approx. ' . $mn[0] . ' g';
 		}
+		/* 30 Dec 2026 (owner: pendants are sold without a chain) */
+		if ( function_exists( 'tjs_go_is_pendant' ) && tjs_go_is_pendant( $id ) ) {
+			$rows['Chain'] = function_exists( 'tjs_go_chain_incl' ) && tjs_go_chain_incl( $product ) ? 'Included, 16 or 18 inch' : 'Pendant only (16 or 18 inch chain can be added)';
+		}
 		$shape = $names( 'pa_diamond-shape' );
 		if ( $shape ) {
 			$rows['Diamond shape'] = implode( ', ', $shape );
@@ -75,19 +79,40 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 			$rows['Diamonds'] = $lab;
 		}
 		/* 30 Dec 2026 (owner: "Don't mention the diamond carats anymore"): the table says which stones are in the design and how many, never their weight. */
+		/* Later that day (owner: "put the approx diamond pieces in the specifications"): every stone line of the description, with its approximate number of pieces. */
+		$dn = array();
+		$sl = array();
+		if ( preg_match_all( '/^[\s\x{2022}\x{2013}\x{2014}\-*]*([^:\n]{3,40}?)\s*:\s*(.+?)\s*$/imu', $text, $sm, PREG_SET_ORDER ) ) {
+			foreach ( $sm as $m ) {
+				if ( ! preg_match( '/diamond|stone|pearl|onyx|ruby|rubies|sapphire|tanzanite|garnet|accent/i', $m[1] ) || preg_match( '/count|weight|^total|^(?:diamond|stone)s?\s+(?:shapes?|cuts?|origin|type|quality|colou?r|clarity)/i', $m[1] ) ) {
+					continue;
+				}
+				$v = trim( preg_replace( '/,?\s*\b\d+(?:\.\d+)?\s*-?(?:ct|carats?)\b(?:\s+total)?/i', '', $m[2] ), " ,.\t" );
+				$v = preg_replace( '/\bpcs\b/i', 'pieces', $v );
+				if ( '' === $v || mb_strlen( $v ) > 90 ) {
+					continue;
+				}
+				if ( preg_match( '/\b(\d+)\s+(?:round\s+)?(?:pieces?|stones?|diamonds?)\b/i', $v, $n ) ) {
+					$dn[] = (int) $n[1];
+					if ( (int) $n[1] > 6 ) { /* a handful of stones is an exact number */
+						$v = preg_replace( '/\b' . $n[1] . '\b/', 'approx. ' . $n[1], $v, 1 );
+					}
+				}
+				$sl[ preg_match( '/^diamonds?$/i', $m[1] ) ? 'Diamond details' : ucfirst( $m[1] ) ] = ucfirst( $v );
+			}
+		}
+		$rows += $sl;
 		$dc = $line( '(?:total\s+)?diamond\s+count' );
 		$dc = $dc ? $dc : $line( 'total\s+diamonds' );
-		if ( $dc ) {
-			$rows['Diamond count'] = $dc;
+		if ( $dc && preg_match( '/\d+/', $dc, $n ) && ! in_array( (int) $n[0], $dn, true ) ) {
+			$rows['Total diamonds'] = ( (int) $n[0] > 6 ? 'Approx. ' : '' ) . $n[0] . ( 1 === (int) $n[0] ? ' piece' : ' pieces' );
 		}
 		$sc = $dc ? '' : $line( 'total\s+stones' );
-		if ( $sc ) {
-			$rows['Stone count'] = $sc;
+		if ( $sc && preg_match( '/\d+/', $sc, $n ) && ! in_array( (int) $n[0], $dn, true ) ) {
+			$rows['Total stones'] = ( (int) $n[0] > 6 ? 'Approx. ' : '' ) . $n[0] . ( 1 === (int) $n[0] ? ' piece' : ' pieces' );
 		}
-		$cs = $line( '(?:centre|center|main)\s+stone' );
-		$cs = trim( preg_replace( '/,?\s*\b\d+(?:\.\d+)?\s*-?(?:ct|carats?)\b(?:\s+total)?\s*/i', ' ', $cs ), " ,\t" );
-		if ( $cs ) {
-			$rows['Centre stone'] = preg_replace( '/\s+,/', ',', $cs );
+		if ( false !== stripos( $text, 'picture is an illustration' ) ) {
+			$rows['Picture'] = 'Illustration of the design; small details may differ';
 		}
 		$cert = $line( '(?:certification|certificates?(?:\s+(?:nos?\.?|numbers?|references?))?)' );
 		if ( $cert && preg_match( '/\d{5,}/', $cert ) ) {
@@ -114,6 +139,18 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		return $h . '</dl></section>';
 	}
 }
+
+/* 30 Dec 2026 (owner: "Take this off now"): no Description section under the product; what customers need is in the Specifications. The text itself stays on the
+   product (staff, Google). When no other tab is left, its empty band is hidden too. */
+add_filter( 'woocommerce_product_tabs', function ( $tabs ) {
+	unset( $tabs['description'] );
+	return $tabs;
+}, 9999 );
+add_action( 'wp_head', function () {
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		echo '<style id="tjs-no-desc">body.single-product .elementor-element-74aa08d:not(:has(.woocommerce-tabs li)){display:none!important}</style>';
+	}
+}, 99 );
 
 add_filter( 'body_class', function ( $classes ) {
 	if ( function_exists( 'is_product' ) && is_product() && tjs_specs_enabled() ) {

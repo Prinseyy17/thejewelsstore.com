@@ -123,7 +123,9 @@ if ( ! function_exists( 'tjs_gp_opts' ) ) {
 			}
 			$o['rates']['dia'] = (float) $o['rates']['nat'];
 		}
-		return tjs_gp_price( $g, $d, (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o, tjs_gp_karat( $p ) / 18 );
+		/* 30 Dec 2026 (owner): a pendant that always comes with its chain carries the chain's price too (snippet 5635). */
+		$ch = 'yes' === $p->get_meta( '_tjs_chain_incl' ) && defined( 'TJS_CHAIN_PRICE' ) ? (float) TJS_CHAIN_PRICE : 0;
+		return tjs_gp_price( $g, $d, (float) $p->get_meta( '_tjs_col_ct' ), $rate, $o, tjs_gp_karat( $p ) / 18 ) + $ch;
 	}
 
 	/* Products that carry a gold weight. */

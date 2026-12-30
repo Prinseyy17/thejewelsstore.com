@@ -238,7 +238,7 @@ var head=document.querySelector('#tjsh2-silver .head');
 if(head&&!document.querySelector('.tjs-from-line')){var l=el('p','tjs-from-line tjs-from');l.appendChild(fromText('Sterling silver, priced online by weight'));head.parentNode.insertBefore(l,head.nextSibling);}
 }
 /* 8. Product: icon row */
-var IC={w:'<path d="M7 8h10l3 12H4z"/><circle cx="12" cy="5.5" r="2.5"/>',m:'<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 20 9 9m3 11 3-11"/>',d:'<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',v:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',l:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
+var IC={w:'<path d="M7 8h10l3 12H4z"/><circle cx="12" cy="5.5" r="2.5"/>',m:'<path d="M6.5 4h11L21 9l-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5M12 20 9 9m3 11 3-11"/>',d:'<path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',v:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',t:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',l:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 function productIcons(){
 var box=document.querySelector('body.single-product .tjs-product-assurance');if(!box||box.classList.contains('tjs-ai'))return;
 var wt='',mt='';var wc=document.querySelector('.woocommerce-product-attributes-item--weight td');if(wc)wt=wc.textContent.replace(/\s+/g,' ').trim();
@@ -247,6 +247,7 @@ var tiles=[];
 if(wt)tiles.push(['w',wt,'Weight']);
 if(mt)tiles.push(/silver/i.test(mt)&&!/gold/i.test(mt)?['m','Sterling silver','925 silver']:['m',mt.length>30?mt.slice(0,28)+'…':mt,'Metal']);
 tiles.push(['d','Free delivery','Across the UAE']);
+tiles.push(['t','10 days in total','Making and delivery']); /* 30 Dec 2026 (owner: the whole process to deliver takes 10 days) */
 tiles.push(['v','5% VAT','Included in the price']);
 if(tiles.length<4)tiles.push(['l','Secure checkout','Card, Tabby or bank transfer']);
 var g=el('div','tjs-ai-grid');tiles.forEach(function(t){var c=el('div');c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>';var d=el('div');d.appendChild(el('b','',t[1]));d.appendChild(el('span','',t[2]));c.appendChild(d);g.appendChild(c);});
