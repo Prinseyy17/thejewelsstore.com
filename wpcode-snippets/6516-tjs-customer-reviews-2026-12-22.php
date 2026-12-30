@@ -214,7 +214,7 @@ if ( ! function_exists( 'tjs_rv_google_url' ) ) {
 			. '<p>Thank you for your order ' . esc_html( $order->get_order_number() ) . '. We hope you love your jewellery.</p>'
 			. '<p>Could you spare a minute to tell other customers what you think? Your review helps them choose.</p>'
 			. '<table width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 18px">' . $rows . '</table>'
-			. '<p>If you have a moment, you can also <a href="' . esc_url( tjs_rv_google_url() ) . '" style="color:#087e7a">review our shop on Google</a>.</p>'
+			. '<p>If you have a moment, you can also <a href="' . esc_url( tjs_rv_google_url() ) . '" style="color:#087e7a">review our shop on Google</a> (listed as Rayd Trading LLC).</p>'
 			. '<p>If anything isn’t right with your piece, reply to this email or message us on WhatsApp and we’ll help.</p>'
 			. '<p>The Jewels Store team</p>';
 		return WC()->mailer()->wrap_message( 'How is your piece?', $body );

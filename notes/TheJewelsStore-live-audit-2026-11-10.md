@@ -2137,3 +2137,4 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - Terms page (2057, widget d3f0e13): "Making and delivery time: every piece is made to order. Every order takes 10 days in total, from the day you order to delivery in the UAE. Security checks or a missed delivery can add extra time." Page data and content updated, Elementor files cleared, template unchanged.
 - Leave a review page (6516): says The Jewels Store is run by RAYD TRADING L.L.C. and that Google shows the company name, Rayd Trading LLC. Added a map of that Google listing and an "Open in Google Maps" button.
 - Checked as a guest: homepage, FAQ, Terms, cart and checkout with a piece in the cart; the map on computer and phone sizes. The order email wording comes from the same line of code; no test email was sent.
+- Review email (6516): "(listed as Rayd Trading LLC)" added after the Google link (30 December 2026).
