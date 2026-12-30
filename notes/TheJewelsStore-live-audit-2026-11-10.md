@@ -2117,3 +2117,16 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - 30 Dec 2026, diamond sizes: always 1 to 8 ct after the piece own weight, on the 32 changeable designs (tjs_go_ct_options).
 - 30 Dec 2026, homepage (snippet 5388): new hero slide "We offer lab-grown certified diamonds & natural diamonds", film 7578, still 7579; worded "for sale", as no prices are reduced. "Old gold, made new" banner under "Designed around you"; it opens /bespoke/?way=remake with that answer chosen. It is off the New Year page (snippet 6726).
 - 30 Dec 2026, Bespoke page (snippet 6707): goldsmith banner first, then the form, then the three ways to start. "How your piece is made" is off. Checked as a guest: all 123 products, phone and computer.
+
+
+## 30 December 2026, afternoon: shapes, Bridal Rings, Eternity Bands, guides, menus
+- Same-design cards show the gold weight ("Approx. 1.3 g gold"): round studs (petite, classic, solitaire), round solitaire pendants (two) and plain oval solitaire rings (two). Tick box on the product page: "Same design, other size". Snippet 5635.
+- Diamond shape follows the main stone only (61 pieces checked against their photos). Side stones no longer put a piece in a second shape. Pieces led by a coloured stone are out of the diamond shape groups. Mixed-Cut keeps three pieces with no main stone (JOB-3991, 3440, 5345). Two main shapes stay on R1543 and ER-485.
+- 19 names now say the main shape, for example "18K Gold Floral Round Diamond Ring". Web addresses unchanged.
+- New category Bridal Rings (/product-category/rings/bridal-rings/, 43 pieces): the bridal set, engagement rings, women's wedding bands and the floral ring. Added to the menus, the ring type row and the Style filter.
+- Half-Eternity Bands and Diamond Bands merged into Eternity Bands (6 pieces); the old addresses redirect. The men's square diamond band stays in Wedding Bands.
+- "Shop by gold" removed from the Engagement Rings, Wedding Bands and Jewellery menus. The gold colour filter in the shop stays.
+- Menu photos: each tile shows a random piece from its own group on every page load (snippet 6695). The photo groups refresh every six hours or when a product is saved.
+- Fixed "Filtering error occurred" on search results: the plugin's "x" and "Clear all" looked for the filter that our own bar replaced. They now open the list without the search (snippet 6698).
+- All eight guides and the Jewellery Blog page have a new photo layout, with a ring size calculator (US and EU) on the ring size guide. The words still come from the posts. Snippet 6498.
+- Checked as a guest on computer and phone: no price changed, no page errors, cart prices match.

@@ -87,6 +87,14 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 	/* The shape a piece is listed with: two cuts in the name, "Mixed-Cut", or (when the name names no cut) two cuts in the description mean Mixed. */
 	function tjs_go_shape_of( $product, $name ) {
 		$list = implode( '|', array_diff( tjs_go_shapes(), array( 'Mixed' ) ) );
+		/* 30 Dec 2026 (owner: shapes "by their main stone"): the piece's Diamond shape says it when there is exactly one; only then the name is read. */
+		$own = wc_get_product_terms( $product->get_id(), 'pa_diamond-shape', array( 'fields' => 'names' ) );
+		if ( ! is_wp_error( $own ) && 1 === count( $own ) ) {
+			$own = str_replace( '-Cut', '', $own[0] );
+			if ( in_array( $own, tjs_go_shapes(), true ) ) {
+				return $own;
+			}
+		}
 		$find = function ( $t ) use ( $list ) {
 			preg_match_all( '/\b(' . $list . ')s?(?:-Cut)?\b/i', (string) $t, $m );
 			return array_values( array_unique( array_map( 'ucfirst', array_map( 'strtolower', $m[1] ) ) ) );
@@ -1330,6 +1338,7 @@ if ( ! function_exists( 'tjs_go_staff_fields' ) ) {
 		$n = $post ? (string) get_post_meta( $post->ID, '_tjs_stone_notes', true ) : '';
 		echo '<div class="options_group"><input type="hidden" name="tjs_go_staff" value="1">';
 		woocommerce_wp_checkbox( array( 'id' => '_tjs_changeable', 'label' => 'Changeable design', 'description' => 'Customers may choose another diamond shape and size (solitaires, plain studs).' ) );
+		woocommerce_wp_checkbox( array( 'id' => '_tjs_show_g', 'label' => 'Same design, other size', 'description' => 'Shows the gold weight on the shop card. Tick it on every piece that shares the design.' ) );
 		woocommerce_wp_checkbox( array( 'id' => '_tjs_chain_incl', 'label' => 'Chain included', 'description' => 'For a pendant fixed to its chain on both sides: adds the chain to the price, and customers choose 16 or 18 inch.' ) );
 		if ( '' !== $n ) {
 			echo '<p class="form-field"><label>Stone details (staff only)</label><span class="description" style="display:block;margin:0;white-space:pre-line">' . esc_html( $n ) . '</span></p>';
@@ -1340,6 +1349,7 @@ if ( ! function_exists( 'tjs_go_staff_fields' ) ) {
 	add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
 		if ( isset( $_POST['tjs_go_staff'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- WooCommerce verified the product form
 			$product->update_meta_data( '_tjs_changeable', isset( $_POST['_tjs_changeable'] ) ? 'yes' : 'no' ); // phpcs:ignore WordPress.Security.NonceVerification
+			$product->update_meta_data( '_tjs_show_g', isset( $_POST['_tjs_show_g'] ) ? 'yes' : 'no' ); // phpcs:ignore WordPress.Security.NonceVerification
 			$product->update_meta_data( '_tjs_chain_incl', isset( $_POST['_tjs_chain_incl'] ) ? 'yes' : 'no' ); // phpcs:ignore WordPress.Security.NonceVerification
 		}
 	} );
@@ -1492,6 +1502,11 @@ if ( ! function_exists( 'tjs_go_from' ) ) {
 		if ( ( is_admin() && ! tjs_go_is_more() ) || ! $product instanceof WC_Product || ! ( tjs_go_is_more() || is_front_page() || ( function_exists( 'tjs_is_listing' ) && tjs_is_listing() ) ) || false !== strpos( $html, 'request' ) ) {
 			return $html;
 		}
+		/* 30 Dec 2026 (owner: "add the gold weight difference when the design is the same"): pieces that share a design show their gold weight, so the sizes can be told apart (tick on the product page). */
+		$g = 'yes' === $product->get_meta( '_tjs_show_g' ) ? (float) $product->get_meta( '_tjs_gold_g' ) : 0;
+		if ( $g > 0 ) {
+			$html .= '<small class="tjs-lo tjs-lo-g">Approx. ' . esc_html( rtrim( rtrim( number_format( $g, 2, '.', '' ), '0' ), '.' ) ) . ' g gold</small>';
+		}
 		$l = tjs_go_from( $product );
 		return $l ? $html . '<small class="tjs-lo">From ' . esc_html( $l['price'] ) . ' ' . esc_html( $l['with'] ) . '</small>' : $html;
 	}, PHP_INT_MAX, 2 );
@@ -1510,6 +1525,6 @@ if ( ! function_exists( 'tjs_go_from' ) ) {
 		return $v > 0 ? $html . '<span class="tjs-in18">Also available in 18K: <b>' . esc_html( number_format( $v, 0 ) . ' ' . get_woocommerce_currency() ) . '</b></span>' : $html;
 	}, PHP_INT_MAX, 2 );
 	add_action( 'wp_head', function () {
-		echo '<style id="tjs-lo-css">html body .tjs-in18{display:block;margin:10px 0 0;font:500 16px/1.5 "DM Sans",system-ui,sans-serif;letter-spacing:0;color:#45605B}html body .tjs-in18 b{color:#034D49;font-weight:700}html body .tjs-lo{display:block;white-space:normal!important;flex:1 0 100%;max-width:100%;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
+		echo '<style id="tjs-lo-css">html body .tjs-in18{display:block;margin:10px 0 0;font:500 16px/1.5 "DM Sans",system-ui,sans-serif;letter-spacing:0;color:#45605B}html body .tjs-in18 b{color:#034D49;font-weight:700}html body .tjs-lo{display:block;white-space:normal!important;flex:1 0 100%;max-width:100%;margin:6px 0 0;font:500 14px/1.4 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#45605B}html body .tjs-lo-g{color:#034D49;font-weight:700}html body .tjs-lo-p{margin:0 0 16px;font-size:15px;line-height:1.5;color:#45605B}html body .tjs-lo-p b{color:#034D49;font-weight:700}html body .tjs-lo-p a{display:inline-block;padding:3px 0;color:#0B665A!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}</style>';
 	}, 60 );
 }

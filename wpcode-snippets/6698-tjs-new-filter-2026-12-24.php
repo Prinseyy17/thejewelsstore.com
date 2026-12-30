@@ -21,7 +21,7 @@ if ( ! function_exists( 'tjs_nf_on' ) ) {
 		$g = array(
 			'budget'  => array( 'Budget', function_exists( 'tjs_go_budgets' ) ? tjs_go_budgets() : array() ),
 			'type'    => array( 'Type', array( 'rings' => 'Rings', 'earrings' => 'Earrings', 'pendants' => 'Pendants', 'necklaces' => 'Necklaces', 'bracelets' => 'Bracelets', 'bangles' => 'Bangles', 'combos' => 'Sets' ) ),
-			'style'   => array( 'Style', array( 'engagement-rings' => 'Engagement', 'wedding-bands' => 'Wedding bands', 'solitaire-rings' => 'Solitaire', 'halo' => 'Halo', 'three-stone-rings' => 'Three-stone', 'bypass-wave-rings' => 'Bypass & wave', 'floral' => 'Floral', 'pave-rings' => 'Pavé', 'statement-rings' => 'Statement', 'eternity-bands' => 'Eternity', 'half-eternity-bands' => 'Half-eternity', 'diamond-bands' => 'Diamond bands', 'studs-earrings' => 'Studs', 'drop-earrings' => 'Drops', 'hoops-earrings' => 'Hoops & huggies', 'heart' => 'Hearts & symbols', 'tennis' => 'Tennis', 'infinity-necklaces' => 'Infinity', 'cuffs' => 'Cuffs', 'multi-row-bracelets' => 'Multi-row' ) ),
+			'style'   => array( 'Style', array( 'engagement-rings' => 'Engagement', 'bridal-rings' => 'Bridal', 'wedding-bands' => 'Wedding bands', 'solitaire-rings' => 'Solitaire', 'halo' => 'Halo', 'three-stone-rings' => 'Three-stone', 'bypass-wave-rings' => 'Bypass & wave', 'floral' => 'Floral', 'pave-rings' => 'Pavé', 'statement-rings' => 'Statement', 'eternity-bands' => 'Eternity bands', 'studs-earrings' => 'Studs', 'drop-earrings' => 'Drops', 'hoops-earrings' => 'Hoops & huggies', 'heart' => 'Hearts & symbols', 'tennis' => 'Tennis', 'infinity-necklaces' => 'Infinity', 'cuffs' => 'Cuffs', 'multi-row-bracelets' => 'Multi-row' ) ),
 			'gold'    => array( 'Gold colour', array( 'white-gold' => 'White gold', 'yellow-gold' => 'Yellow gold', 'rose-gold' => 'Rose gold' ) ),
 			'karat'   => array( 'Gold purity', array( '18k' => '18K gold', '22k' => '22K gold' ) ),
 			'shape'   => array( 'Diamond shape', array() ),
@@ -258,8 +258,8 @@ if ( ! function_exists( 'tjs_nf_on' ) ) {
 	 * Group page => types (category address word => label, piece whose photo is shown, own picture if it has one: rings are all on teal satin, owner 29 Dec). A type with no pieces on sale is left out. */
 	function tjs_ty_groups() {
 		return array(
-			'rings'         => array( 'All rings', array( 'solitaire-rings' => array( 'Solitaire', 5025, 7339 ), 'halo-rings' => array( 'Halo', 5219, 7340 ), 'three-stone-rings' => array( 'Three-stone', 5891 ), 'bypass-wave-rings' => array( 'Bypass & wave', 4939 ), 'floral-rings' => array( 'Floral', 6472 ), 'pave-rings' => array( 'Pavé', 5009, 7341 ), 'statement-rings' => array( 'Statement', 5681 ), 'color-stone-rings' => array( 'Gemstone', 5936 ) ) ),
-			'wedding-bands' => array( 'All bands', array( 'eternity-bands' => array( 'Eternity', 6470 ), 'half-eternity-bands' => array( 'Half-eternity', 4963, 7343 ), 'diamond-bands' => array( 'Diamond bands', 6474 ) ) ),
+			'rings'         => array( 'All rings', array( 'bridal-rings' => array( 'Bridal', 5204 ), 'solitaire-rings' => array( 'Solitaire', 5025, 7339 ), 'halo-rings' => array( 'Halo', 5219, 7340 ), 'three-stone-rings' => array( 'Three-stone', 5891 ), 'bypass-wave-rings' => array( 'Bypass & wave', 4939 ), 'floral-rings' => array( 'Floral', 6472 ), 'pave-rings' => array( 'Pavé', 5009, 7341 ), 'statement-rings' => array( 'Statement', 5681 ), 'color-stone-rings' => array( 'Gemstone', 5936 ) ) ),
+			'wedding-bands' => array( 'All bands', array( 'eternity-bands' => array( 'Eternity bands', 6470 ), 'bridal-rings' => array( 'Bridal rings', 5204 ) ) ),
 			'earrings'      => array( 'All earrings', array( 'studs-earrings' => array( 'Studs', 4864, 7344 ), 'halo-earrings' => array( 'Halo', 6468 ), 'drop-earrings' => array( 'Drops', 5029, 7345 ), 'hoops-earrings' => array( 'Hoops & huggies', 4990, 7346 ) ) ),
 			'pendants'      => array( 'All pendants', array( 'solitaire-pendants' => array( 'Solitaire', 4953, 7347 ), 'halo-pendants' => array( 'Halo', 6025, 6720 ), 'floral-pendants' => array( 'Floral', 5222, 7348 ), 'symbol-pendants' => array( 'Hearts & symbols', 5003, 6602 ) ) ),
 			'necklaces'     => array( 'All necklaces', array( 'tennis-necklaces' => array( 'Tennis', 4961, 6719 ), 'infinity-necklaces' => array( 'Infinity', 4923, 7349 ) ) ),
@@ -267,6 +267,16 @@ if ( ! function_exists( 'tjs_nf_on' ) ) {
 			'bangles'       => array( 'All bangles', array( '22k-gold-bangles' => array( '22K gold', 5923 ), 'cuff-bangles' => array( 'Cuffs', 5132, 6721 ) ) ),
 		);
 	}
+	/* 30 Dec 2026 (owner: "Keep this all as Eternity Bands instead"): the two old band types now open Eternity Bands. */
+	add_action( 'template_redirect', function () {
+		if ( function_exists( 'is_product_category' ) && is_product_category( array( 'half-eternity-bands', 'diamond-bands' ) ) ) {
+			$to = get_term_link( 'eternity-bands', 'product_cat' );
+			if ( ! is_wp_error( $to ) ) {
+				wp_safe_redirect( $to, 301 );
+				exit;
+			}
+		}
+	}, 1 );
 	function tjs_ty_row( $now ) {
 		foreach ( tjs_ty_groups() as $top => $g ) {
 			if ( $now !== $top && ! isset( $g[1][ $now ] ) ) {
@@ -337,8 +347,8 @@ html body .tjs-nf .nf-chips button{display:inline-flex;align-items:center;gap:8p
 html body .tjs-nf .nf-chips button:hover{background:#F3F8F5;color:var(--d)}
 html body .tjs-nf .nf-chips button.all{border-color:transparent;background:none;color:var(--g);text-decoration:underline;text-underline-offset:4px}
 .tjs-ty{margin:30px 44px 0;font-family:"DM Sans",system-ui,sans-serif}
-.tjs-ty>div{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 14px}
-html body .tjs-ty a{display:flex;flex:none;flex-direction:column;align-items:center;gap:10px;width:118px;color:#173B38!important;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none!important}
+.tjs-ty>div{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 8px}
+html body .tjs-ty a{display:flex;flex:none;flex-direction:column;align-items:center;gap:10px;width:116px;color:#173B38!important;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-decoration:none!important}
 .tjs-ty i{display:flex;align-items:center;justify-content:center;width:92px;height:92px;overflow:hidden;border-radius:50%;background:#FFFDF8;box-shadow:0 0 0 1px rgba(217,177,84,.6);font-style:normal;transition:box-shadow .15s}
 html body .tjs-ty i img{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;border-radius:0!important}
 html body .tjs-ty a[aria-current] span{color:#0B574C;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
@@ -500,6 +510,10 @@ jQuery.ajax({url:u.href,dataType:'html',timeout:20000}).done(function(h){if(me!=
 got.forEach(function(x,i){if(sk[i])row.replaceChild(x,sk[i]);else row.appendChild(x);});idle();fresh(got);var a=document.querySelector('.rtsb-archive-result-count'),tot=a&&(a.textContent.match(/of (\d+)/)||[])[1],c=row.querySelectorAll(':scope>.rtsb-product').length;if(tot)a.textContent='Showing 1–'+c+' of '+tot+' results';live.textContent='Showing '+c+' pieces';b.setAttribute('data-paged',n+1);if(n>=max)b.closest('.rtsb-load-more').style.display='none';prog();if(key){var l=got[0].querySelector('a[href]');if(l)l.focus({preventScroll:true});}}).fail(function(){if(me!==busy)return;idle();prog(1);});},true);
 /* sorting: one handler, or WooCommerce's and the plugin's own cancel each other out */
 document.addEventListener('change',function(e){var s=e.target;if(!s.matches||!s.matches('.woocommerce-ordering select.orderby'))return;e.stopImmediatePropagation();sorted=1;apply();},true);
+/* 30 Dec 2026: the plugin's own "×" and "Clear all" beside a search look for the plugin's filter, which this bar replaced, and showed "Filtering error". They now open the list without the search. */
+function drop(e){var x=e.target.closest&&e.target.closest('.rtsb-active-filters .remove-filter,.rtsb-active-filters .rtsb-clear-filters');if(!x)return;e.preventDefault();e.stopImmediatePropagation();var u=new URL(address());if(x.classList.contains('rtsb-clear-filters'))u=new URL(put(u,{}));u.searchParams.delete('s');u.searchParams.delete('post_type');if(u.pathname==='/')u.pathname='/shop/';location.assign(u.href);}
+document.addEventListener('click',drop,true);document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.remove-filter'))drop(e);},true);
+all('.rtsb-active-filters .remove-filter').forEach(function(x){x.tabIndex=0;x.setAttribute('role','button');x.setAttribute('aria-label',x.title);});
 window.addEventListener('popstate',function(){location.reload();});
 function same(){var u=new URL(location.href),s=chosen(box),ok=1;all('[data-k]',box).forEach(function(g){var k=g.getAttribute('data-k');if((u.searchParams.get('tjs_'+k)||'').split(',').sort().join()!==(s[k]||['']).slice().sort().join())ok=0;});return ok;}
 /* coming back from a piece keeps the list and the place in it */

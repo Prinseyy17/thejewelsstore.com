@@ -45,20 +45,18 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Shop all'         => array( array( 'All engagement rings', 'cat:engagement-rings' ), array( 'All rings', 'cat:rings' ) ),
 				),
 				array(
-					'Shop by style'    => array( array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Three-stone', 'cat:three-stone-rings' ), array( 'Bypass & wave', 'cat:bypass-wave-rings' ), array( 'Floral', 'cat:floral-rings' ), array( 'Pavé', 'cat:pave-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ), array( 'Diamond rings', 'cat:diamond-rings' ) ),
+					'Shop by style'    => array( array( 'Bridal rings', 'cat:bridal-rings' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Three-stone', 'cat:three-stone-rings' ), array( 'Bypass & wave', 'cat:bypass-wave-rings' ), array( 'Floral', 'cat:floral-rings' ), array( 'Pavé', 'cat:pave-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ), array( 'Diamond rings', 'cat:diamond-rings' ) ),
 				),
 				array(
 					'Shop by shape'    => $shape( 'cat:engagement-rings?diamond-shape=', $shapes ),
 				),
 				array(
-					'Shop by gold'     => array( array( 'White gold', 'cat:engagement-rings?metal-colour=white-gold', $w ), array( 'Yellow gold', 'cat:engagement-rings?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'cat:engagement-rings?metal-colour=rose-gold', $r ) ),
 					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
 				),
 			), array( array( 'Solitaire rings', 'cat:solitaire-rings', array( 5214, 5210 ) ), array( 'Halo rings', 'cat:halo-rings', array( 5204, 5891 ) ) ) ),
 			array( 'Wedding Bands', 'cat:wedding-bands', array(
 				array(
-					'Shop by style'    => array( array( 'All wedding bands', 'cat:wedding-bands' ), array( 'Eternity bands', 'cat:eternity-bands' ), array( 'Half-eternity bands', 'cat:half-eternity-bands' ), array( 'Diamond bands', 'cat:diamond-bands' ), array( 'Bridal sets', 's:bridal' ) ),
-					'Shop by gold'     => array( array( 'White gold', 'cat:wedding-bands?metal-colour=white-gold', $w ), array( 'Yellow gold', 'cat:wedding-bands?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'cat:wedding-bands?metal-colour=rose-gold', $r ) ),
+					'Shop by style'    => array( array( 'All wedding bands', 'cat:wedding-bands' ), array( 'Eternity bands', 'cat:eternity-bands' ), array( 'Bridal rings', 'cat:bridal-rings' ) ),
 				),
 				array(
 					'Made to order'    => array( array( "Women's bands", '/bespoke/?piece=ring&start=her-band' ), array( "Men's bands", '/bespoke/?piece=ring&start=his-band' ), array( 'Matching pairs', '/bespoke/?piece=ring&start=pair' ), array( 'Band to fit my ring', '/bespoke/?piece=ring&start=fit' ) ),
@@ -66,7 +64,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				array(
 					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( '18K, 14K or 9K gold', '/18k-14k-9k-gold-guide/' ), array( 'Yellow, white or rose', '/yellow-white-or-rose-gold/' ) ),
 				),
-			), array( array( 'Diamond bands', 'cat:diamond-bands', array( 6474, 4921 ) ), array( 'Eternity bands', 'cat:eternity-bands', array( 6470, 4963 ) ) ) ),
+			), array( array( 'Eternity bands', 'cat:eternity-bands', array( 6470, 4963 ) ), array( 'Bridal rings', 'cat:bridal-rings', array( 5204, 6472 ) ) ) ),
 			array( 'Diamonds', 'cat:diamonds', array(
 				array(
 					'Design your own ring'     => array( array( 'Start with a diamond', '/bespoke/?piece=ring&start=diamond' ), array( 'Start with a setting', 'cat:solitaire-rings' ) ),
@@ -84,7 +82,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			), array( array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown', array( 5053 ) ), array( 'Shop diamonds', 'cat:diamonds', array( 4996, 5910 ) ) ) ),
 			array( 'Jewellery', '/shop/', array(
 				array(
-					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Wedding bands', 'cat:wedding-bands' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
+					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Bridal rings', 'cat:bridal-rings' ), array( 'Wedding bands', 'cat:wedding-bands' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
 					'Earrings'         => array( array( 'All earrings', 'cat:earrings' ), array( 'Studs', 'cat:studs-earrings' ), array( 'Halo', 'cat:halo-earrings' ), array( 'Drops', 'cat:drop-earrings' ), array( 'Hoops & huggies', 'cat:hoops-earrings' ) ),
 				),
 				array(
@@ -92,8 +90,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Bracelets & bangles'  => array( array( 'All bracelets', 'cat:bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Cuffs', 'cat:cuff-bracelets' ), array( 'Bangles', 'cat:bangles' ), array( '22K gold bangles', 'cat:22k-gold-bangles' ) ),
 				),
 				array(
-					'Collections'      => array( array( 'Heart', 'cat:heart' ), array( 'Tennis', 'cat:tennis' ), array( 'Pearl', 'cat:pearl' ), array( 'Hip-Hop', 'cat:hip-hop' ), array( 'For Him', 'cat:mens-collection' ) ),
-					'Shop by gold'     => array( array( 'White gold', 'shop?metal-colour=white-gold', $w ), array( 'Yellow gold', 'shop?metal-colour=yellow-gold', $y ), array( 'Rose gold', 'shop?metal-colour=rose-gold', $r ), array( 'Shop all', '/shop/' ) ),
+					'Collections'      => array( array( 'Heart', 'cat:heart' ), array( 'Tennis', 'cat:tennis' ), array( 'Pearl', 'cat:pearl' ), array( 'Hip-Hop', 'cat:hip-hop' ), array( 'For Him', 'cat:mens-collection' ), array( 'Shop all', '/shop/' ) ),
 				),
 			), array( array( 'Drop earrings', 'cat:drop-earrings', array() ), array( 'Pendants', 'cat:pendants', array( 5117, 5000 ) ) ) ),
 			array( 'Gold', 'cat:gold', array(
@@ -218,6 +215,22 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 		$k = substr( $m, 2 );
 		return isset( $s[ $k ] ) ? '<svg class="tjs-mm-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $s[ $k ] . '</svg>' : '';
 	}
+	/* 30 Dec 2026 (owner: "Change images, make it randomized if you can"): the pieces a menu photo can show, up to eight, from the group it opens. The page picks one at random. */
+	function tjs_mm_pool( $code, $ids ) {
+		$q = array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 60, 'fields' => 'ids', 'orderby' => 'rand', 'no_found_rows' => true, 'suppress_filters' => true );
+		if ( 0 === strpos( $code, 'cat:' ) ) {
+			$q['tax_query'] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => strtok( substr( $code, 4 ), '?' ) ) );
+		} elseif ( preg_match( '/^shop\?([a-z-]+)=([a-z0-9-]+)$/', $code, $m ) ) {
+			$q['tax_query'] = array( array( 'taxonomy' => 'pa_' . $m[1], 'field' => 'slug', 'terms' => $m[2] ) );
+		} elseif ( 0 === strpos( $code, 'b:' ) ) {
+			$r               = array_map( 'intval', explode( '-', substr( $code, 2 ) ) );
+			$q['meta_query'] = array( array( 'key' => '_regular_price', 'value' => array( max( 1, $r[0] ), $r[1] ), 'type' => 'NUMERIC', 'compare' => 'BETWEEN' ) );
+		} else {
+			return $ids;
+		}
+		$more = array_diff( get_posts( $q ), array( 4923 ) ); /* the long infinity necklace is too small to see in a menu photo */
+		return array_slice( $more ? $more : $ids, 0, 8 );
+	}
 	function tjs_mm_html() {
 		$h = get_transient( tjs_mm_key() );
 		if ( is_string( $h ) && '' !== $h ) {
@@ -253,20 +266,21 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				}
 			}
 			$pics = '';
-			$used = array();
 			foreach ( isset( $top[3] ) ? $top[3] : array() as $f ) {
 				$u   = tjs_mm_url( $f[1] );
 				$ids = $f[2];
 				if ( ! $ids && 0 === strpos( $f[1], 'cat:' ) ) {
 					$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 4, 'fields' => 'ids', 'tax_query' => array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => substr( $f[1], 4 ) ) ) ) );
 				}
-				foreach ( $u ? $ids : array() as $id ) {
-					$img = 'publish' === get_post_status( $id ) && ! in_array( $id, $used, true ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $id ), array( 600, 750 ) ) : '';
+				$im = array();
+				foreach ( $u ? tjs_mm_pool( $f[1], $ids ) : array() as $id ) {
+					$img = 'publish' === get_post_status( $id ) ? wp_get_attachment_image_url( get_post_thumbnail_id( $id ), array( 600, 750 ) ) : '';
 					if ( $img ) {
-						$used[] = $id;
-						$pics  .= '<a class="tjs-mm-p" href="' . esc_url( $u ) . '"><img data-src="' . esc_url( $img ) . '" alt="" width="240" height="288" decoding="async"><span>' . esc_html( $f[0] ) . '</span></a>';
-						break;
+						$im[] = esc_url( $img );
 					}
+				}
+				if ( $im ) {
+					$pics .= '<a class="tjs-mm-p" href="' . esc_url( $u ) . '"><img data-src="' . $im[0] . '" data-pool="' . implode( ' ', $im ) . '" alt="" width="240" height="288" decoding="async"><span>' . esc_html( $f[0] ) . '</span></a>';
 				}
 			}
 			$has = '' !== $cols;
@@ -368,7 +382,7 @@ TJSCSS
 var m=document.getElementById('primary-menu');if(!m||window.__tjsMm)return;window.__tjsMm=true;
 var L=[].slice.call(m.querySelectorAll(':scope>li.tjs-mm-i')),cur=null,t=0,touch=false;
 function wide(){return window.innerWidth>=1024;}
-function show(li){clearTimeout(t);if(cur===li)return;hide();if(!li||!li.classList.contains('tjs-mm-has')||!wide())return;cur=li;li.classList.add('is-open');li.querySelector('.tjs-mm-b').setAttribute('aria-expanded','true');[].forEach.call(li.querySelectorAll('img[data-src]'),function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});}
+function show(li){clearTimeout(t);if(cur===li)return;hide();if(!li||!li.classList.contains('tjs-mm-has')||!wide())return;cur=li;li.classList.add('is-open');li.querySelector('.tjs-mm-b').setAttribute('aria-expanded','true');var had=[];[].forEach.call(li.querySelectorAll('img[data-src]'),function(i){var a=(i.getAttribute('data-pool')||i.getAttribute('data-src')).split(' '),b=a.filter(function(x){return had.indexOf(x)<0;}),u;b=b.length?b:a;u=b[Math.floor(Math.random()*b.length)];had.push(u);i.src=u;i.removeAttribute('data-src');});}
 function hide(){clearTimeout(t);if(!cur)return;cur.classList.remove('is-open');cur.querySelector('.tjs-mm-b').setAttribute('aria-expanded','false');cur=null;}
 L.forEach(function(li){var a=li.querySelector(':scope>a'),b=li.querySelector(':scope>.tjs-mm-b');
 li.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;clearTimeout(t);t=setTimeout(function(){show(li);},cur?70:130);});
