@@ -46,25 +46,17 @@ if ( ! function_exists( 'tjs_wb_clip' ) ) {
 			array( 'change', 'A change to one of our pieces', 'Another gold colour, stone, shape or size on a design you already like.' ),
 			array( 'remake', 'New life for your own jewellery', 'Reset the stones or remake the gold you no longer wear into something you will.' ),
 		);
-		$s = array(
-			array( 'You share the idea', 'Send photos or sketches, your budget and when you need it.' ),
-			array( 'We agree the design and price', 'We talk through the gold, the stones and the size. Nothing is made until you say yes.' ),
-			array( 'It is made at the bench', 'The gold is shaped and filed, and the stones are set by hand.' ),
-			array( 'You wear it', 'Your piece is finished, checked and handed over to you.' ),
-		);
-		$h = '<div class="wb"><section class="wb-hero"><div><p class="wb-k">Bespoke jewellery</p><h1>Made by hand, at the goldsmith’s bench.</h1><p>Have a piece in mind that you can’t find in the shop? Tell us about it. We work out the design, the gold and stones, and the price with you, then make it.</p><a class="wb-go" href="#tjs-start">Start your design</a></div>' . tjs_wb_clip( 'bench-pave', 'Small stones being set in a gold piece at the bench' ) . '</section>';
+		$h = '<div class="wb"><section class="wb-hero"><div><p class="wb-k">Bespoke jewellery</p><h1>Made by hand, at the goldsmith’s bench.</h1><p>Have a piece in mind that you can’t find in the shop? Tell us about it. We work out the design, the gold and stones, and the price with you, then make it.</p><a class="wb-go" href="#tjs-start">Start your design</a></div>' . tjs_wb_clip( 'bench-pave', 'Small stones being set in a gold piece at the bench' ) . '</section></div>';
+		$top = $h;
+		$h   = '<div class="wb">';
 		$h .= '<section class="wb-ways" aria-label="Ways to start">';
 		foreach ( $w as $x ) {
 			$h .= '<a href="#tjs-start" data-way="' . $x[0] . '"><strong>' . $x[1] . '</strong><span>' . $x[2] . '</span></a>';
 		}
-		$h .= '</section><section class="wb-how"><div class="wb-pics">' . tjs_wb_clip( 'bench-stones', 'A small diamond being placed in a gold setting' ) . tjs_wb_clip( 'bench-shape', 'A goldsmith filing a ring by hand' ) . '</div><div><h2>How your piece is made</h2><ol>';
-		foreach ( $s as $x ) {
-			$h .= '<li><strong>' . $x[0] . '</strong><span>' . $x[1] . '</span></li>';
-		}
-		$h .= '</ol></div></section></div>';
+		$h .= '</section></div>';
 		$p = strpos( $c, '<div class="tjs-bespoke"' );
-		/* 28 Dec 2026 (owner: "Put this above the bespoke page"): the form comes first, then the banner, the three ways to start and the steps. */
-		return substr( $c, 0, $i ) . '<h2 id="tjs-start">Tell us about your piece</h2><p class="ff-in">A few details are enough. We’ll reply to talk through the design and the price.</p>' . substr( $c, $j ) . $h;
+		/* 28 Dec 2026 (owner: "Put this above the bespoke page"): the form comes first. 30 Dec 2026 (owner: "Put this up the Bespoke Page"): the goldsmith banner now opens the page, then the form, and the ways to start. "How your piece is made" is off. */
+		return substr( $c, 0, $p ) . $top . substr( $c, $p, $i - $p ) . '<h2 id="tjs-start">Tell us about your piece</h2><p class="ff-in">A few details are enough. We’ll reply to talk through the design and the price.</p>' . substr( $c, $j ) . $h;
 	}, 5 );
 	add_action( 'wp_head', function () {
 		if ( ! is_page( array( 'about-us', 'bespoke' ) ) ) {
@@ -183,6 +175,8 @@ TJSCSS
 		echo '<script id="tjs-wb-js">' . <<<'TJSJS'
 (function(){var V=[].slice.call(document.querySelectorAll('.wb-v'));V.forEach(function(v){var m=v.getAttribute('data-m');if(!m)return;v.defaultPlaybackRate=v.playbackRate=.85;if(matchMedia('(max-width:767px)').matches){v.setAttribute('data-clip',m);v.poster=v.getAttribute('data-mp');}});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.IntersectionObserver){var o=new IntersectionObserver(function(E){E.forEach(function(e){var v=e.target;if(e.isIntersecting){if(v.stopped)return;if(!v.src)v.src=v.getAttribute('data-clip');/* not data-src: the host's lazy loader would load it again and stop it */var p=v.play();if(p&&p.catch)p.catch(function(){});}else if(v.src)v.pause();});},{rootMargin:'120px'});V.forEach(function(v){v.muted=true;o.observe(v);});
 [].forEach.call(document.querySelectorAll('.wb-pp'),function(b){var v=b.parentNode.querySelector('video');b.hidden=false;b.addEventListener('click',function(){v.stopped=!v.stopped;b.setAttribute('aria-pressed',v.stopped);if(v.stopped)v.pause();else{var p=v.play();if(p&&p.catch)p.catch(function(){});}});});}
+/* 30 Dec 2026: /bespoke/?way=remake opens the form with that answer chosen (homepage old gold banner) */
+window.addEventListener('load',function(){var w=(location.search.match(/[?&]way=(new|change|remake)\b/)||[])[1],s=w&&document.querySelector('#forminator-module-5659 [name="select-1"]');if(!s)return;s.value=w;if(window.jQuery)jQuery(s).trigger('change');else s.dispatchEvent(new Event('change',{bubbles:true}));});
 [].forEach.call(document.querySelectorAll('[data-way]'),function(a){a.addEventListener('click',function(){var s=document.querySelector('#forminator-module-5659 [name="select-1"]');if(!s)return;s.value=a.getAttribute('data-way');if(window.jQuery)jQuery(s).trigger('change');else s.dispatchEvent(new Event('change',{bubbles:true}));});});})();
 /* the form */
 (function(){var F=document.getElementById('forminator-module-5659'),N=F&&F.querySelector('#name-1');if(!N)return;var top=N.closest('.forminator-row');

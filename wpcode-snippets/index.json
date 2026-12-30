@@ -465,7 +465,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 51806
+  "bytes": 54276
  },
  {
   "id": 5391,
@@ -738,7 +738,7 @@
   "priority": "20",
   "modified": "2026-12-24 15:00:50",
   "file": "5635-tjs-gold-options-2026-12-08.php",
-  "bytes": 119710
+  "bytes": 122142
  },
  {
   "id": 5658,
@@ -1098,7 +1098,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "6707-tjs-goldsmith-bench-2026-12-24.php",
-  "bytes": 28935
+  "bytes": 28722
  },
  {
   "id": 6723,
@@ -1120,6 +1120,6 @@
   "priority": "10",
   "modified": "2026-12-24 21:00:00",
   "file": "6726-tjs-christmas-new-year-2026-12-24.php",
-  "bytes": 58536
+  "bytes": 57717
  }
 ]

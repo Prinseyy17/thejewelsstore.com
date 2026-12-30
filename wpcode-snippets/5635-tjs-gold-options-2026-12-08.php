@@ -201,22 +201,19 @@ if ( ! function_exists( 'tjs_go_applies' ) ) {
 		return $r['nat'] <= 0 || (float) $s['ct'] > $r['natmax'] + 1e-9;
 	}
 
-	/* Total diamond weights offered: the piece's own weight plus standard steps around it. */
+	/* Total diamond weights offered. 30 Dec 2026 (owner: "Fix the ranges to a fix from 1ct, till 8ct"): always 1 to 8 ct, after the piece's own weight as photographed and priced. */
 	function tjs_go_ct_options( $d ) {
 		if ( $d <= 0 ) {
 			return array();
 		}
 		$own  = round( $d, 2 );
-		$lo   = max( 0.25, $own / 2 );
-		$hi   = max( $own * 3, 1 );
-		$opts = array( $own );
-		foreach ( array( 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5 ) as $s ) {
-			if ( $s >= $lo - 1e-9 && $s <= $hi + 1e-9 && abs( $s - $own ) > 0.04 ) {
-				$opts[] = $s;
+		$opts = array( 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0 );
+		foreach ( $opts as $s ) {
+			if ( abs( $s - $own ) < 0.001 ) {
+				return $opts;
 			}
 		}
-		sort( $opts );
-		return array_values( array_unique( array_map( function ( $x ) { return round( $x, 2 ); }, $opts ) ) );
+		return array_merge( array( $own ), $opts );
 	}
 
 	function tjs_go_rates() {
@@ -776,8 +773,9 @@ html body .tjs-go__shape input:checked+span svg path:not(.t){fill:#e9f3f1}
 .tjs-go__cmp g{cursor:pointer}
 .tjs-go__cmp path{fill:#fff;stroke:#9fb6b0;stroke-width:1.3}
 .tjs-go__cmp g.on path{fill:#e9f3f1;stroke:#0b665a;stroke-width:2.2}
-.tjs-go__cmp text{font:12px "DM Sans",system-ui,sans-serif;fill:#5d6b67}
+.tjs-go__cmp text{font:15px "DM Sans",system-ui,sans-serif;fill:#5d6b67}
 .tjs-go__cmp text.on{fill:#0b3f39;font-weight:700}
+@media (max-width:767px){.tjs-go__cmp text{display:none}.tjs-go__cmp text.on{display:block;font-size:22px}}
 .tjs-go__cmpnote{margin:6px 0 0;font-size:12px;line-height:1.4;color:#5d6b67}
 .tjs-go__sum{display:grid;gap:10px;padding:12px 14px;border:1px solid rgba(11,102,90,.18);border-radius:10px;background:#fff}
 .tjs-go [hidden],.tjs-rs-help[hidden],.tjs-rs-use[hidden]{display:none!important}
@@ -1204,6 +1202,32 @@ if(val('tjs_go_metal',def.metal)!==def.metal||+val('tjs_go_karat',def.karat||18)
 </script>
 		<?php
 	}, 31 );
+
+	/* 30 Dec 2026 (owner: "change all of the pendant images to have a chain or not, depends on the piece and on request"): photos follow the chain choice.
+	   A photo belongs to "with a chain" when its alt text names a chain, unless it says "without a chain". */
+	add_action( 'wp_footer', function () {
+		if ( ! function_exists( 'is_product' ) || ! is_product() || ! tjs_go_is_pendant( get_queried_object_id() ) ) {
+			return;
+		}
+		?>
+<script id="tjs-chain-photos">
+(function(){
+var box=document.getElementById('tjsGo'),form=box&&box.closest('form'),sld=document.querySelector('.rtwpvg-slider');if(!form||!sld||!form.querySelector('input[name="tjs_go_chain"]'))return;
+var opt=!!form.querySelector('input[name="tjs_go_chain"][value="no"]');
+var S=[].map.call(sld.querySelectorAll('.rtwpvg-gallery-image'),function(s){var i=s.querySelector('img'),a=(i&&i.getAttribute('alt'))||'';return {s:s,c:/\bchain\b/i.test(a)&&!/without a chain/i.test(a),w:/\bworn\b/i.test(a)};});
+if(!S.some(function(x){return x.c;}))return;
+var st=document.createElement('style');st.textContent='.rtwpvg-gallery-image{position:relative}.tjs-chp{position:absolute;left:12px;bottom:12px;z-index:4;padding:5px 11px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid #e3d6bf;color:#38433f;font-size:12px;line-height:1.35;font-weight:600;pointer-events:none}@media (max-width:1279px){.tjs-chp{bottom:auto;top:12px}}';document.head.appendChild(st);
+S.forEach(function(x){if(!x.c)return;x.t=document.createElement('span');x.t.className='tjs-chp';x.s.appendChild(x.t);});
+function on(){var i=form.querySelector('input[name="tjs_go_chain"]:checked');return !!i&&i.value!=='no';}
+function tags(){var y=on();S.forEach(function(x){if(x.t)x.t.textContent=!opt?'Chain included':y?'With a chain':'Chain sold separately';});}
+function cur(){return S.filter(function(x){return x.s.classList.contains('swiper-slide-active');})[0]||S[0];}
+function to(keep){var y=on();if(keep&&cur().c===y)return;var L=S.filter(function(x){return x.c===y;}),t=L.filter(function(x){return !x.w;})[0]||L[0];if(!t)return;var n=[].indexOf.call(sld.querySelectorAll('.swiper-slide'),t.s);if(sld.swiper&&n>-1)sld.swiper.slideTo(n);}
+tags();form.addEventListener('change',function(e){if(e.target&&e.target.name==='tjs_go_chain'){tags();to(false);}});
+window.addEventListener('load',function(){setTimeout(function(){to(true);},900);});
+})();
+</script>
+		<?php
+	}, 32 );
 
 	/* 24 Dec: Price on request pieces photographed in more than one gold colour get colour buttons above the quote button; they show the real photo and fill in the quote form. */
 	add_action( 'wp_footer', function () {
