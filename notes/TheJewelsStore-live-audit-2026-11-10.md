@@ -2130,3 +2130,10 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - Fixed "Filtering error occurred" on search results: the plugin's "x" and "Clear all" looked for the filter that our own bar replaced. They now open the list without the search (snippet 6698).
 - All eight guides and the Jewellery Blog page have a new photo layout, with a ring size calculator (US and EU) on the ring size guide. The words still come from the posts. Snippet 6498.
 - Checked as a guest on computer and phone: no price changed, no page errors, cart prices match.
+
+
+## 30 December 2026: 10 days in total, and the map on the review page
+- "10 days" now covers making and UAE delivery together (owner approved the wording). Changed on the homepage questions (5388), and in 5689 for the FAQ, cart, checkout, order page and order emails.
+- Terms page (2057, widget d3f0e13): "Making and delivery time: every piece is made to order. Every order takes 10 days in total, from the day you order to delivery in the UAE. Security checks or a missed delivery can add extra time." Page data and content updated, Elementor files cleared, template unchanged.
+- Leave a review page (6516): says The Jewels Store is run by RAYD TRADING L.L.C. and that Google shows the company name, Rayd Trading LLC. Added a map of that Google listing and an "Open in Google Maps" button.
+- Checked as a guest: homepage, FAQ, Terms, cart and checkout with a piece in the cart; the map on computer and phone sizes. The order email wording comes from the same line of code; no test email was sent.

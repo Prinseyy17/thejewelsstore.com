@@ -19,7 +19,8 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		return TJS_CO2_LIVE || ( isset( $_COOKIE['tjs_co2'] ) && 'preview' === $_COOKIE['tjs_co2'] );
 	}
 	function tjs_making_text() {
-		return sprintf( 'Every order takes %d days to make, from order to finish.', TJS_MAKING_DAYS );
+		/* 30 Dec 2026 (owner approved): the 10 days cover making and UAE delivery together. */
+		return sprintf( 'Every order takes %d days in total, including making and free UAE delivery.', TJS_MAKING_DAYS );
 	}
 	/* Tabby wording follows the switch in WooCommerce > Settings > Payments > PayTabs - Tabby. */
 	function tjs_tabby_on() {
@@ -47,14 +48,14 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	}, 5 );
 	$tjs_making_row = function () {
 		if ( tjs_co2_on() ) {
-			echo '<tr class="tjs-making-row"><th>Making time</th><td data-title="Making time">' . (int) TJS_MAKING_DAYS . ' days</td></tr>';
+			echo '<tr class="tjs-making-row"><th>Making and delivery</th><td data-title="Making and delivery">' . (int) TJS_MAKING_DAYS . ' days</td></tr>';
 		}
 	};
 	add_action( 'woocommerce_review_order_after_order_total', $tjs_making_row );
 	add_action( 'woocommerce_cart_totals_after_order_total', $tjs_making_row );
 	add_action( 'woocommerce_order_details_before_order_table', function ( $order ) {
 		if ( tjs_co2_on() && $order && $order->has_status( array( 'pending', 'on-hold', 'processing' ) ) ) {
-			echo '<p class="tjs-making"><b>Made in ' . (int) TJS_MAKING_DAYS . ' days</b><span>' . esc_html( tjs_making_text() ) . '</span></p>';
+			echo '<p class="tjs-making"><b>Delivered in ' . (int) TJS_MAKING_DAYS . ' days</b><span>' . esc_html( tjs_making_text() ) . '</span></p>';
 		}
 	} );
 	add_action( 'woocommerce_email_before_order_table', function ( $order, $to_admin, $plain ) {
@@ -72,7 +73,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 			$new = preg_replace( '/ data-(interaction-)?id="[^"]*"/', '', $m[0] );
 			$new = preg_replace( '#(<h3\b[^>]*>).*?(</h3>)#s', '$1How long does my order take?$2', $new );
 			$new = preg_replace_callback( '#(<p\b[^>]*>).*?(</p>)#s', function ( $p ) {
-				return $p[1] . esc_html( tjs_making_text() ) . ' UAE delivery is free.' . $p[2];
+				return $p[1] . esc_html( tjs_making_text() ) . $p[2];
 			}, $new );
 			return $new . $m[0];
 		}, $html, 1 );
@@ -133,7 +134,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 			'return' => '<path d="M4 9h10a5.5 5.5 0 0 1 0 11H8"/><path d="M7.5 5.5 4 9l3.5 3.5"/>',
 		);
 		$l = array(
-			array( 'clock', 'Made in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
+			array( 'clock', 'Delivered in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
 			array( 'truck', 'Free UAE delivery', 'Tracked and carefully packed.' ),
 			array( 'lock', 'Secure payment', ( tjs_tabby_on() ? 'Card, Tabby or bank transfer.' : 'Card or bank transfer.' ) . ' Nothing is submitted until you press Place order.' ),
 		);

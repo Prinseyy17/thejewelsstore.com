@@ -19,6 +19,11 @@ if ( ! function_exists( 'tjs_rv_google_url' ) ) {
 		return 'https://search.google.com/local/writereview?placeid=ChIJawqSbMJDXz4ROk1pkZUyUIg';
 	}
 
+	/* The same listing on a map (its number comes from the place ID above). */
+	function tjs_rv_map_url( $embed = false ) {
+		return 'https://www.google.com/maps?cid=9822406405266165050&hl=en' . ( $embed ? '&z=16&output=embed' : '' );
+	}
+
 	function tjs_rv_page_url() {
 		$page = get_page_by_path( 'leave-a-review' );
 		return $page ? get_permalink( $page ) : home_url( '/leave-a-review/' );
@@ -154,7 +159,8 @@ if ( ! function_exists( 'tjs_rv_google_url' ) ) {
 			. '.tjs-rv-btn{display:inline-block;margin-top:10px;padding:12px 22px;border:0;border-radius:999px;background:#05645b;color:#fff!important;font-weight:700;text-decoration:none;cursor:pointer}'
 			. '.tjs-rv-thanks{color:#05645b;font-weight:600}.tjs-rv-err{color:#a1281e;font-weight:600}.tjs-rv-note{padding:12px 14px;border-radius:10px;background:#f5fbf9}'
 			. '.tjs-rv-google{padding:22px;border-radius:14px;background:#f5fbf9;border-left:4px solid #c89a2b}'
-			. '@media (max-width:480px){.tjs-rv-item{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.tjs-rv-item img{width:64px;height:64px}}</style>';
+			. '.tjs-rv-google .tjs-rv-btn+.tjs-rv-btn{margin-left:10px;background:#fff;color:#05645b!important;box-shadow:inset 0 0 0 1.5px #05645b}.tjs-rv-map{display:block;width:100%;height:340px;margin-top:20px;border:0;border-radius:12px;background:#e6efec}'
+			. '@media (max-width:480px){.tjs-rv-google .tjs-rv-btn{display:block;text-align:center}.tjs-rv-google .tjs-rv-btn+.tjs-rv-btn{margin-left:0}.tjs-rv-map{height:280px}.tjs-rv-item{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.tjs-rv-item img{width:64px;height:64px}}</style>';
 	}
 
 	add_shortcode( 'tjs_reviews', function () {
@@ -190,7 +196,10 @@ if ( ! function_exists( 'tjs_rv_google_url' ) ) {
 			$h .= '</section>';
 		}
 		$h .= '<section class="tjs-rv-google"><h2>Visited our shop in Al Ras?</h2><p>Tell others about your visit on Google. It takes a minute and helps other customers find us.</p>'
-			. '<a class="tjs-rv-btn" href="' . esc_url( tjs_rv_google_url() ) . '" target="_blank" rel="noopener">Review us on Google</a></section></div>';
+			/* 30 Dec 2026 (owner): customers who don't know the company name thought the Google link was wrong. */
+			. '<p class="tjs-rv-who"><strong>The Jewels Store is run by RAYD TRADING L.L.C.</strong> On Google you will see our company name, <strong>Rayd Trading LLC</strong>. It is the same shop.</p>'
+			. '<a class="tjs-rv-btn" href="' . esc_url( tjs_rv_google_url() ) . '" target="_blank" rel="noopener">Review us on Google</a><a class="tjs-rv-btn" href="' . esc_url( tjs_rv_map_url() ) . '" target="_blank" rel="noopener">Open in Google Maps</a>'
+			. '<iframe class="tjs-rv-map" src="' . esc_url( tjs_rv_map_url( true ) ) . '" title="Map: The Jewels Store (Rayd Trading LLC), Al Ras, Deira, Dubai" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></section></div>';
 		return $h;
 	} );
 
