@@ -49,8 +49,6 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				),
 				array(
 					'Shop by shape'    => $shape( 'cat:engagement-rings?diamond-shape=', $shapes ),
-				),
-				array(
 					'Guides'           => array( array( 'Find your ring size', '/find-your-ring-size-at-home/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
 				),
 			), array( array( 'Solitaire rings', 'cat:solitaire-rings', array( 5214, 5210 ) ), array( 'Halo rings', 'cat:halo-rings', array( 5204, 5891 ) ) ) ),
@@ -71,10 +69,13 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				),
 				array(
 					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Eternity bands', 'cat:eternity-bands' ) ),
-					'Diamond guides'   => array( array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Reading a grading report', '/diamond-grading-report-explained/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
+				),
+				array(
 					'Shop by type'     => array( array( 'Certified loose diamonds', '/certified-diamonds/' ), array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
+					'Diamond guides'   => array( array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Reading a grading report', '/diamond-grading-report-explained/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
 				),
 			), array( array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown', array( 5053 ) ), array( 'Shop diamonds', 'cat:diamonds', array( 4996, 5910 ) ) ) ),
+			/* 30 Dec 2026 (owner: "Fix the spacing for this please"): Diamonds has three columns again, and the Engagement Rings guides sit under the shapes, so no column is far off or touching. */
 			/* 30 Dec 2026 (owner: "Make new header for this"): these three groups were a column of the Diamonds menu. */
 			array( 'Design Your Own', '/bespoke/', array(
 				array(

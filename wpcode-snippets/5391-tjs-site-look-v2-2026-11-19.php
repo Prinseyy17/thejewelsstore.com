@@ -270,6 +270,26 @@ html body li.wcuCurrent,html body li[data-currency]{font-size:12px!important}
 html body.single-product .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper{background:transparent!important}
 @media (min-width:1025px){html body.single-product .elementor.elementor-434{margin-top:-74px!important}}
 html body .tjs-empty-start .tjs-empty-tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+/* 30 Dec 2026 (owner: "Fix any visual issue and spacing issues") */
+html body .rtsb-product-content .product-price .price-wrapper .price{justify-content:center!important}
+html body .rtsb-products-container .rtsb-grid-item>.rtsb-product-img{margin-bottom:4px!important}
+html body .rtsb-products-container .product-price .price>.tjs-lo:last-child{min-height:2.8em}
+html body .rtsb-products-container .rtsb-archive-pagination-wrap{flex-direction:column!important;align-items:center!important}
+html body .rtsb-products-container .rtsb-archive-pagination-wrap .nf-prog{width:280px;max-width:100%}
+html body .rtsb-products-container .rtsb-archive-pagination-wrap .rtsb-load-more{margin:18px 0 0!important}
+html body.single-product .tjs-go.is-fold .tjs-go__budget,html body.single-product .tjs-go.is-fold .tjs-go__note{margin-top:10px}
+@media (min-width:1025px) and (max-width:1599px){
+html body.single-product form.cart>.single_add_to_cart_button{width:calc(100% - 170px)!important;max-width:none!important}
+html body.single-product.tjs-go-page:not(.tjs-x):not(.tjs-y):not(.tjs-z) form.cart>button.button.alt.tjs-order-now{box-sizing:border-box!important;clear:both;width:100%!important;max-width:none!important;margin:10px 0 0!important}
+}
+@media (min-width:768px){html body.single-product:not(.tjs-x){padding-bottom:0!important}html body.single-product .elementor-3019>.elementor-element-eddc989{padding-bottom:96px!important}}
+@media (max-width:767px){
+html body:not(.tjs-x):has(.elementor-element-eddc989){padding-bottom:0!important}
+html body .rtsb-products-container .product-price .price>.tjs-lo:last-child{min-height:4.2em}
+html body .elementor-widget-rtsb-archive-result-count .rtsb-archive-result-count{margin:12px 0 10px}
+html body.page-id-2065 .elementor-element-310e32c{padding-left:0!important;padding-right:0!important}
+html body.page-id-2065 .elementor-element-310e32c .elementor-widget-button,html body.page-id-2065 .elementor-element-310e32c .elementor-button{width:100%!important}
+}
 </style>
 	<?php
 }, 1000 );
