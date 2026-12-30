@@ -74,26 +74,20 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		} elseif ( ! has_term( 73, 'product_cat', $id ) && preg_match( '/diamond/i', $product->get_name() . ' ' . $text ) ) {
 			$rows['Diamonds'] = $lab;
 		}
-		/* 16 Dec (owner: "Yes, fix them"): the label follows the description, so coloured stones are not shown as diamond weight. */
-		$tw = $line( 'total\s+diamond\s+weight' );
-		$sw = $tw ? '' : $line( 'total\s+stone\s+weight' );
-		if ( ! $tw && ! $sw ) {
-			$tw = $line( 'diamond\s+weight' );
-		}
-		if ( $tw ) {
-			$rows['Total diamond weight'] = $tw;
-		} elseif ( $sw ) {
-			$rows['Total stone weight'] = $sw;
-		} elseif ( preg_match( '/\b([0-9]+(?:\.[0-9]+)?)\s*ct\b/i', $product->get_name(), $nm ) && false !== stripos( $product->get_name(), 'diamond' ) ) {
-			$rows['Diamond weight'] = $nm[1] . ' ct';
-		}
+		/* 30 Dec 2026 (owner: "Don't mention the diamond carats anymore"): the table says which stones are in the design and how many, never their weight. */
 		$dc = $line( '(?:total\s+)?diamond\s+count' );
+		$dc = $dc ? $dc : $line( 'total\s+diamonds' );
 		if ( $dc ) {
 			$rows['Diamond count'] = $dc;
 		}
+		$sc = $dc ? '' : $line( 'total\s+stones' );
+		if ( $sc ) {
+			$rows['Stone count'] = $sc;
+		}
 		$cs = $line( '(?:centre|center|main)\s+stone' );
+		$cs = trim( preg_replace( '/,?\s*\b\d+(?:\.\d+)?\s*-?(?:ct|carats?)\b(?:\s+total)?\s*/i', ' ', $cs ), " ,\t" );
 		if ( $cs ) {
-			$rows['Centre stone'] = $cs;
+			$rows['Centre stone'] = preg_replace( '/\s+,/', ',', $cs );
 		}
 		$cert = $line( '(?:certification|certificates?(?:\s+(?:nos?\.?|numbers?|references?))?)' );
 		if ( $cert && preg_match( '/\d{5,}/', $cert ) ) {
