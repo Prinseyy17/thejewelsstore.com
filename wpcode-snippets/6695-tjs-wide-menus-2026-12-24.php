@@ -67,19 +67,29 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			), array( array( 'Eternity bands', 'cat:eternity-bands', array( 6470, 4963 ) ), array( 'Bridal rings', 'cat:bridal-rings', array( 5204, 6472 ) ) ) ),
 			array( 'Diamonds', 'cat:diamonds', array(
 				array(
-					'Design your own ring'     => array( array( 'Start with a diamond', '/bespoke/?piece=ring&start=diamond' ), array( 'Start with a setting', 'cat:solitaire-rings' ) ),
-					'Design your own earrings' => array( array( 'Start with a diamond', '/bespoke/?piece=earrings&start=diamond' ), array( 'Start with a setting', 'cat:studs-earrings' ) ),
-					'Design your own pendant'  => array( array( 'Start with a diamond', '/bespoke/?piece=necklace&start=diamond' ), array( 'Start with a setting', 'cat:pendants' ) ),
-				),
-				array(
 					'Shop diamonds by shape' => $shape( '', $shapes ),
-					'Shop by type'     => array( array( 'Certified loose diamonds', '/certified-diamonds/' ), array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
 				),
 				array(
 					'Diamond essentials' => array( array( 'Diamond rings', 'cat:diamond-rings' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Diamond earrings', 'cat:diamond-earrings' ), array( 'Diamond pendants', 'cat:diamond-pendants' ), array( 'Diamond necklaces', 'cat:diamond-necklace' ), array( 'Diamond bracelets', 'cat:diamond-bracelets' ), array( 'Tennis bracelets', 'cat:tennis-bracelets' ), array( 'Eternity bands', 'cat:eternity-bands' ) ),
 					'Diamond guides'   => array( array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Reading a grading report', '/diamond-grading-report-explained/' ), array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ) ),
+					'Shop by type'     => array( array( 'Certified loose diamonds', '/certified-diamonds/' ), array( 'Natural diamonds', 'shop?diamond-origin=natural' ), array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown' ) ),
 				),
 			), array( array( 'Lab-Grown diamonds', 'shop?diamond-origin=lab-grown', array( 5053 ) ), array( 'Shop diamonds', 'cat:diamonds', array( 4996, 5910 ) ) ) ),
+			/* 30 Dec 2026 (owner: "Make new header for this"): these three groups were a column of the Diamonds menu. */
+			array( 'Design Your Own', '/bespoke/', array(
+				array(
+					'Design your own ring'     => array( array( 'Start with a diamond', '/bespoke/?piece=ring&start=diamond' ), array( 'Start with a setting', 'cat:solitaire-rings' ) ),
+					'Design your own band'     => array( array( "Women's bands", '/bespoke/?piece=ring&start=her-band' ), array( "Men's bands", '/bespoke/?piece=ring&start=his-band' ), array( 'Matching pairs', '/bespoke/?piece=ring&start=pair' ) ),
+				),
+				array(
+					'Design your own earrings' => array( array( 'Start with a diamond', '/bespoke/?piece=earrings&start=diamond' ), array( 'Start with a setting', 'cat:studs-earrings' ) ),
+					'Anything else'            => array( array( 'Bracelet, bangle or chain', '/bespoke/' ), array( 'Repair or remake a piece', '/bespoke/' ) ),
+				),
+				array(
+					'Design your own pendant'  => array( array( 'Start with a diamond', '/bespoke/?piece=necklace&start=diamond' ), array( 'Start with a setting', 'cat:pendants' ) ),
+					'Guides'                   => array( array( 'Choose a diamond shape', '/choosing-a-diamond-shape/' ), array( 'The 4Cs explained', '/4cs-of-diamonds-explained/' ), array( 'Find your ring size', '/find-your-ring-size-at-home/' ) ),
+				),
+			), array( array( 'Ring settings', 'cat:solitaire-rings', array( 5214, 5210 ) ), array( 'Pendant settings', 'cat:pendants', array( 5117, 5000 ) ) ) ),
 			array( 'Jewellery', '/shop/', array(
 				array(
 					'Rings'            => array( array( 'All rings', 'cat:rings' ), array( 'Engagement', 'cat:engagement-rings' ), array( 'Bridal rings', 'cat:bridal-rings' ), array( 'Wedding bands', 'cat:wedding-bands' ), array( 'Solitaire', 'cat:solitaire-rings' ), array( 'Halo', 'cat:halo-rings' ), array( 'Colour stone', 'cat:color-stone-rings' ) ),
@@ -314,6 +324,35 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 			return trailingslashit( $m[2] ) === $path ? 'class="' . $m[1] . ' current-menu-item"><a aria-current="page" href="' . $m[2] . '"' : $m[0];
 		}, $h );
 	}, 999, 2 );
+	/* The same item in the phone and tablet menu, right before Gifts. */
+	add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
+		if ( tjs_mm_off() || ! is_object( $args ) || empty( $args->menu_id ) || 'rt-offcanvas-menu' !== $args->menu_id || false !== strpos( $items, 'tjs-dyo' ) ) {
+			return $items;
+		}
+		$arrow = preg_match( '#<b class="caret">.*?</b>#s', $items, $m ) ? $m[0] : '';
+		$sub   = '';
+		foreach ( tjs_mm_menu() as $top ) {
+			if ( 'Design Your Own' !== $top[0] ) {
+				continue;
+			}
+			foreach ( $top[2] as $col ) {
+				foreach ( $col as $title => $links ) {
+					if ( 0 !== strpos( $title, 'Design your own' ) ) {
+						continue;
+					}
+					$li = '';
+					foreach ( $links as $l ) {
+						$u   = tjs_mm_url( $l[1] );
+						$li .= $u ? '<li class="menu-item"><a href="' . esc_url( $u ) . '">' . esc_html( $l[0] ) . '</a></li>' : '';
+					}
+					$sub .= '<li class="menu-item menu-item-has-children dropdown dropdown-submenu"><a href="#" class="dropdown-toggle" data-toggle="dropdown">' . esc_html( strtoupper( substr( $title, 16 ) ) ) . ' ' . $arrow . '</a><ul class="dropdown-menu sub-menu depth_1">' . $li . '</ul></li>';
+				}
+			}
+		}
+		$new = '<li class="menu-item menu-item-has-children dropdown mega-menu mega-menu-col-4 tjs-dyo"><a href="' . esc_url( home_url( '/bespoke/' ) ) . '" class="dropdown-toggle" data-toggle="dropdown">DESIGN YOUR OWN ' . $arrow . '</a><ul class="dropdown-menu depth_0">' . $sub . '</ul></li>';
+		$out = preg_replace( '#<li[^>]*menu-item-4632\b#', str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $new ) . '$0', $items, 1, $n );
+		return $n ? $out : $items . $new;
+	}, 999, 2 );
 	add_action( 'wp_head', function () {
 		if ( tjs_mm_off() ) {
 			return;
@@ -368,6 +407,13 @@ html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-abo
 @media (min-width:1536px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(14px,1.05vw,26px)!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.03em!important}}
 @media (min-width:1536px) and (max-width:1719px){html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{font-size:12px!important}}
 html body header#masthead#masthead .header-top-content .menu-icon-wrapper .header-wishlist-icon,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .rt-cart-float-inner{top:0!important}
+/* 30 Dec 2026 (owner: "Make new header for this"): Design Your Own is the eleventh link, so the row sits closer together. */
+@media (min-width:1280px) and (max-width:1719px){html body header#masthead#masthead #primary-menu{gap:clamp(13px,1.35vw,24px)!important}html body header#masthead#masthead #primary-menu>li>a{letter-spacing:.06em!important}}
+@media (min-width:1280px) and (max-width:1535px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-new-in{display:none!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.04em!important}}
+@media (min-width:1536px) and (max-width:1719px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about{display:none!important}}
+@media (min-width:1720px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(13px,.9vw,20px)!important}}
+@media (min-width:1024px) and (max-width:1279px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:12px!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.03em!important}}
+@media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-design-your-own{display:none!important}}
 @media (prefers-reduced-motion:no-preference){#primary-menu>li.is-open>.tjs-mm>.tjs-mm-in{animation:tjsMmIn .22s ease}}
 @keyframes tjsMmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 TJSCSS

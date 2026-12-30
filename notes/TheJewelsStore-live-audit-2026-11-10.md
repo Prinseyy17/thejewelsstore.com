@@ -2138,3 +2138,10 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - Leave a review page (6516): says The Jewels Store is run by RAYD TRADING L.L.C. and that Google shows the company name, Rayd Trading LLC. Added a map of that Google listing and an "Open in Google Maps" button.
 - Checked as a guest: homepage, FAQ, Terms, cart and checkout with a piece in the cart; the map on computer and phone sizes. The order email wording comes from the same line of code; no test email was sent.
 - Review email (6516): "(listed as Rayd Trading LLC)" added after the Google link (30 December 2026).
+
+
+## 30 December 2026: Design Your Own menu and diamond videos on the shape pages
+- New header item "Design Your Own" (snippet 6695), after Diamonds: ring, earrings, pendant, band, anything else, guides. The first three groups moved out of the Diamonds menu. Also in the phone and tablet menu, before Gifts.
+- Eleven links now fit from 1280px with tighter spacing. In the scrolled header New In, Gemstones and About hide below 1536px, About below 1720px. Measured at eight widths: one line, nothing overlapping.
+- Each diamond shape page (10 shapes, and the Diamond Shapes page with a round one) has a turning diamond in its own cut in the heading (snippet 5359): two on computers, one above the title on phones and tablets. Pause button; nothing plays for visitors who ask for less motion or save data.
+- The films are our own 3D drawings: 5 second loops of about 0.5 MB, media 7628 to 7647, made with site-checks/lib/gems.html and gemvid.mjs.
