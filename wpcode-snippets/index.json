@@ -166,7 +166,7 @@
   "priority": "10",
   "modified": "2026-12-24",
   "file": "5237-tjs-two-track-retail-funnel-2026-11-02.php",
-  "bytes": 52445
+  "bytes": 52531
  },
  {
   "id": 5243,
@@ -504,7 +504,7 @@
   "priority": "10",
   "modified": "2026-12-24 14:39:48",
   "file": "5415-tjs-product-specifications-2026-11-23.php",
-  "bytes": 12257
+  "bytes": 12539
  },
  {
   "id": 5437,
@@ -855,7 +855,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 22434
+  "bytes": 23194
  },
  {
   "id": 5908,
@@ -1065,7 +1065,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "6695-tjs-wide-menus-2026-12-24.php",
-  "bytes": 38455
+  "bytes": 38506
  },
  {
   "id": 6696,
@@ -1120,6 +1120,6 @@
   "priority": "10",
   "modified": "2026-12-24 21:00:00",
   "file": "6726-tjs-christmas-new-year-2026-12-24.php",
-  "bytes": 58118
+  "bytes": 62229
  }
 ]

@@ -431,8 +431,8 @@ add_action( 'wp_footer', function () {
         ? get_woocommerce_currency() . ' ' . number_format_i18n( (float) $product->get_price(), wc_get_price_decimals() )
         : '';
     $message   = $is_ready
-        ? sprintf( 'Hello, I would like a live video of %1$s (%2$s). The website price is %3$s. Please confirm availability.', $product->get_name(), $sku, $price )
-        : sprintf( 'Hello, I would like the exact price and a live video for %1$s (%2$s). Please confirm availability and specifications.', $product->get_name(), $sku );
+        ? sprintf( 'Hello, I would like a live video of %1$s (%2$s). The website price is %3$s. Please confirm availability.', html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ), $sku, $price )
+        : sprintf( 'Hello, I would like the exact price and a live video for %1$s (%2$s). Please confirm availability and specifications.', html_entity_decode( $product->get_name(), ENT_QUOTES, 'UTF-8' ), $sku );
     $whatsapp  = 'https://wa.me/971585273600?text=' . rawurlencode( $message );
 
     /* Build one consistent, evidence-based facts row from the product's own data. */

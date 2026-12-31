@@ -136,7 +136,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Gifts by budget'  => array( array( 'Under 3,000 AED', 'b:0-3000' ), array( '3,000 to 5,000 AED', 'b:3000-5000' ), array( '5,000 to 10,000 AED', 'b:5000-10000' ) ),
 				),
 				array(
-					'Gift ideas'       => array( array( 'All gift items', 'cat:gift-items' ), array( 'Heart jewellery', 'cat:heart' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Pendants', 'cat:pendants' ), array( 'For Him', 'cat:mens-collection' ) ),
+					'Gift ideas'       => array( array( 'Gifts for Her', 'cat:gifts-for-her' ), array( 'Gifts for Him', 'cat:gifts-for-him' ), array( 'All gift items', 'cat:gift-items' ), array( 'Heart jewellery', 'cat:heart' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Pendants', 'cat:pendants' ) ),
 				),
 				array(
 					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ? tjs_xm_words()['title'] : 'Holiday specials', '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),

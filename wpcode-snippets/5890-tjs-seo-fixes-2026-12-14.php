@@ -83,6 +83,8 @@ if ( ! function_exists( 'tjs_seo14_term_map' ) ) {
 			39  => array( "Gold & Diamond Necklaces in Dubai, UAE | The Jewels Store", "Diamond necklaces in white and yellow gold, from a fine pendant necklace to a marquise tennis necklace." . $t ),
 			73  => array( "Sterling Silver Jewellery in Dubai, UAE | The Jewels Store", "Sterling silver rings and earrings set with coloured gemstones, priced online." . $t ),
 			74  => array( "Men's Gold Jewellery in the UAE | The Jewels Store", "Men's gold and diamond jewellery for everyday wear and gifts." . $t ),
+			344 => array( 'Gifts for Her in Gold & Diamonds | The Jewels Store', 'Hearts, flowers, studs and pendants in gold with lab-grown diamonds, chosen as gifts for her. Certified, made to order in Dubai.' . $t ),
+			345 => array( 'Gifts for Him in Gold | The Jewels Store', 'Signet rings, bands, bracelets and more in gold, chosen as gifts for him. Certified, made to order in Dubai.' . $t ),
 			139 => array( "Women's Gold & Diamond Jewellery | The Jewels Store", "Women's rings, earrings, pendants, bracelets and necklaces in gold, with diamonds and gemstones." . $t ),
 			81  => array( "New Jewellery Arrivals in the UAE | The Jewels Store", "The latest gold, diamond and silver pieces: new rings, earrings, pendants, bracelets and necklaces." . $t ),
 		);
@@ -160,6 +162,10 @@ add_filter( 'aioseo_description', function ( $description ) {
 	$seo = tjs_seo14_current();
 	if ( $seo ) {
 		return $seo[1];
+	}
+	/* 31 Dec 2026: very short product descriptions get the facts a buyer looks for in search results. */
+	if ( function_exists( 'is_product' ) && is_product() && function_exists( 'mb_strlen' ) && mb_strlen( (string) $description ) < 100 ) {
+		$description = rtrim( trim( (string) $description ), '.' ) . '. Certified, made to order in Dubai, with free UAE delivery.';
 	}
 	/* 16 Dec: the home and shop descriptions saved in AIOSEO still mention the old returns policy. */
 	return tjs_seo14_trim( str_replace( ', 14-day returns and Tabby', ' and Tabby', (string) $description ) );

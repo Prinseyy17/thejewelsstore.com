@@ -16,6 +16,39 @@ if ( ! function_exists( 'tjs_xm_on' ) ) {
 		/* ?tjs_ny=1 shows the New Year version early, for checking only */
 		return isset( $_GET['tjs_ny'] ) || ( new DateTime( 'now', new DateTimeZone( 'Asia/Dubai' ) ) )->format( 'Y-m-d' ) >= '2026-12-26';
 	}
+	/* 31 Dec 2026, owner: take the whole website off and put it live at 12:00 AM on 1 January 2027 (Dubai time). Until then visitors get a short page with
+	   a countdown and code 503, which tells search engines it is only for a while. Staff who are signed in see the normal site. The payment company's
+	   messages, the thank-you page after paying and robots.txt keep working. It opens again by itself; ?tjs_closed=1 shows the page for checking. */
+	function tjs_closed_left() {
+		return ( new DateTime( '2027-01-01 00:00:00', new DateTimeZone( 'Asia/Dubai' ) ) )->getTimestamp() - time();
+	}
+	add_action( 'template_redirect', function () {
+		$left = tjs_closed_left();
+		$look = isset( $_GET['tjs_closed'] );
+		if ( ! $look && ( $left <= 0 || current_user_can( 'edit_posts' ) || is_robots() || isset( $_GET['wc-api'] ) || isset( $_GET['wc-ajax'] ) || ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) ) ) ) {
+			return;
+		}
+		$left = max( 0, $left );
+		if ( ! $look ) {
+			status_header( 503 );
+			header( 'Retry-After: ' . max( 60, $left ) );
+		}
+		nocache_headers();
+		header( 'Content-Type: text/html; charset=UTF-8' );
+		$logo = content_url( '/uploads/2026/09/the-jewels-store-logo-primary.png' );
+		$icon = content_url( '/uploads/2026/09/cropped-the-jewels-store-logo-primary-192x192.png' );
+		$box  = '';
+		foreach ( array( array( 'h', 'hours', intdiv( $left, 3600 ) ), array( 'm', 'minutes', intdiv( $left % 3600, 60 ) ), array( 's', 'seconds', $left % 60 ) ) as $u ) {
+			$box .= '<div><b id="' . $u[0] . '">' . sprintf( '%02d', $u[2] ) . '</b><span>' . $u[1] . '</span></div>';
+		}
+		echo '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Back at midnight | The Jewels Store</title><link rel="icon" href="' . esc_url( $icon ) . '">'
+			. '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap"><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:#fff;color:#10353F;font:400 18px/1.55 Philosopher,Georgia,serif;text-align:center}main{width:100%;max-width:640px}img{display:block;width:min(300px,76vw);height:auto;margin:0 auto 36px}h1{margin:0 0 14px;font-size:clamp(38px,8vw,60px);line-height:1.08;font-weight:700;text-wrap:balance}p{margin:0 auto;max-width:30em;text-wrap:balance}.c{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 32px;padding:26px 8px;border-radius:20px;background:#6FCFC7}.c div+div{border-left:1px solid rgba(16,53,63,.28)}.c b{display:block;font-size:clamp(42px,12vw,72px);line-height:1;font-variant-numeric:tabular-nums lining-nums}.c span{display:block;margin-top:8px;font-size:16px}a.w{display:inline-flex;align-items:center;min-height:52px;margin-top:20px;padding:0 30px;border-radius:999px;background:#10353F;color:hsl(0 0% 100%);font-weight:700;text-decoration:none}a.w:hover{background:#1b4e5b}a.w:focus-visible{outline:3px solid #6FCFC7;outline-offset:3px}</style></head><body><main>'
+			. '<img src="' . esc_url( $logo ) . '" alt="The Jewels Store"><h1>Back at midnight</h1><p>Our website is closed for a few hours. It opens again at 12:00 AM on Friday 1 January 2027, Dubai time.</p>'
+			. '<div class="c" role="timer" aria-label="Time left until the website opens">' . $box . '</div>'
+			. '<p>Have a question or an order with us? We’re on WhatsApp.</p><a class="w" href="https://wa.me/971585273600">Message us on WhatsApp</a></main>'
+			. '<script>(function(){var end=Date.now()+' . (int) $left . '*1000,look=' . ( $look ? 1 : 0 ) . ',gone=0;function p(n){return(n<10?"0":"")+n}function t(){var s=Math.max(0,Math.ceil((end-Date.now())/1000));document.getElementById("h").textContent=p(Math.floor(s/3600));document.getElementById("m").textContent=p(Math.floor(s%3600/60));document.getElementById("s").textContent=p(s%60);if(!s&&!gone&&!look){gone=1;setTimeout(function(){location.reload()},1000+Math.random()*4000)}}t();setInterval(t,1000)})();</script></body></html>';
+		exit;
+	}, -1000 );
 	function tjs_xm_url() {
 		return home_url( '/holiday-specials/' );
 	}

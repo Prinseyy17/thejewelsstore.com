@@ -65,6 +65,9 @@ if ( ! function_exists( 'tjs_specs_enabled' ) ) {
 		/* 30 Dec 2026 (owner: pendants are sold without a chain) */
 		if ( function_exists( 'tjs_go_is_pendant' ) && tjs_go_is_pendant( $id ) ) {
 			$rows['Chain'] = function_exists( 'tjs_go_chain_incl' ) && tjs_go_chain_incl( $product ) ? 'Included, 16 or 18 inch' : 'Pendant only (16 or 18 inch chain can be added)';
+		} elseif ( has_term( 39, 'product_cat', $id ) && false !== stripos( get_the_title( $id ), 'pendant necklace' ) ) {
+			/* 31 Dec 2026: a pendant necklace is one finished piece, so no chain is chosen or added. */
+			$rows['Chain'] = 'Included, the necklace comes on its own chain';
 		}
 		$shape = $names( 'pa_diamond-shape' );
 		if ( $shape ) {
