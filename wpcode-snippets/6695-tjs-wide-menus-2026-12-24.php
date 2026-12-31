@@ -10,6 +10,9 @@
  */
 if ( ! function_exists( 'tjs_mm_menu' ) ) {
 	/* The stored menu is named after the links below, so a changed link shows at once. */
+	if ( ! defined( 'TJS_DYO_SHOW' ) ) {
+		define( 'TJS_DYO_SHOW', false );
+	}
 	function tjs_mm_key() {
 		return 'tjs_mm_' . substr( md5( wp_json_encode( tjs_mm_menu() ) ), 0, 12 );
 	}
@@ -37,7 +40,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 		$w = 'd:linear-gradient(135deg,#F7F8F8,#A9B3B2)';
 		$r = 'd:linear-gradient(135deg,#F6CDB9,#C9826B)';
 		/* label, link, columns (each column: group title => links), photos (label, link, product ids: the first one on sale is used) */
-		return array(
+		$menu = array(
 			array( 'New In', '/shop/?orderby=date' ),
 			array( 'Engagement Rings', 'cat:engagement-rings', array(
 				array(
@@ -157,6 +160,10 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 				),
 			), array( array( 'Custom design', '/bespoke/', array( 6029, 5214 ) ), array( 'New in', '/shop/?orderby=date', array( 6468, 5923 ) ) ) ),
 		);
+		/* 31 Dec 2026 (owner: "Hide it for now"): set TJS_DYO_SHOW to true to bring Design Your Own back. */
+		return TJS_DYO_SHOW ? $menu : array_values( array_filter( $menu, function ( $m ) {
+			return 'Design Your Own' !== $m[0];
+		} ) );
 	}
 	/* The real address behind a link code, or '' when no published piece is behind it. */
 	function tjs_mm_url( $c ) {
@@ -327,7 +334,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 	}, 999, 2 );
 	/* The same item in the phone and tablet menu, right before Gifts. */
 	add_filter( 'wp_nav_menu_items', function ( $items, $args ) {
-		if ( tjs_mm_off() || ! is_object( $args ) || empty( $args->menu_id ) || 'rt-offcanvas-menu' !== $args->menu_id || false !== strpos( $items, 'tjs-dyo' ) ) {
+		if ( ! TJS_DYO_SHOW || tjs_mm_off() || ! is_object( $args ) || empty( $args->menu_id ) || 'rt-offcanvas-menu' !== $args->menu_id || false !== strpos( $items, 'tjs-dyo' ) ) {
 			return $items;
 		}
 		$arrow = preg_match( '#<b class="caret">.*?</b>#s', $items, $m ) ? $m[0] : '';
@@ -410,8 +417,8 @@ html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-abo
 html body header#masthead#masthead .header-top-content .menu-icon-wrapper .header-wishlist-icon,html body header#masthead#masthead .header-top-content .menu-icon-wrapper .rt-cart-float-inner{top:0!important}
 /* 30 Dec 2026 (owner: "Make new header for this"): Design Your Own is the eleventh link, so the row sits closer together. */
 @media (min-width:1280px) and (max-width:1719px){html body header#masthead#masthead #primary-menu{gap:clamp(13px,1.35vw,24px)!important}html body header#masthead#masthead #primary-menu>li>a{letter-spacing:.06em!important}}
-@media (min-width:1280px) and (max-width:1535px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-new-in{display:none!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.04em!important}}
-@media (min-width:1536px) and (max-width:1719px){html body header#masthead#masthead.headroom--not-top #primary-menu>li.tjs-mm-about{display:none!important}}
+@media (min-width:1280px) and (max-width:1535px){html body header#masthead#masthead.headroom--not-top #primary-menu:has(>li.tjs-mm-design-your-own)>li.tjs-mm-new-in{display:none!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.04em!important}}
+@media (min-width:1536px) and (max-width:1719px){html body header#masthead#masthead.headroom--not-top #primary-menu:has(>li.tjs-mm-design-your-own)>li.tjs-mm-about{display:none!important}}
 @media (min-width:1720px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:clamp(13px,.9vw,20px)!important}}
 @media (min-width:1024px) and (max-width:1279px){html body header#masthead#masthead.headroom--not-top #primary-menu{gap:12px!important}html body header#masthead#masthead.headroom--not-top #primary-menu>li>a{letter-spacing:.03em!important}}
 @media (max-width:1023px){html body header#masthead#masthead #primary-menu>li.tjs-mm-design-your-own{display:none!important}}

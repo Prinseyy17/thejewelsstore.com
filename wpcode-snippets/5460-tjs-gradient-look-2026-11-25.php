@@ -98,18 +98,25 @@ html body .tjs-page-heading.tjs-archive-heading::after{width:230px;height:230px;
 	<?php
 }, 100001 );
 /*
- * TJS blue look, 31 Dec 2026 (owner: "update the fonts to Philosopher Font and replace the green to tiffany blue, apply gradients if need be").
- * One layer over the finished page, so the page snippets keep their own greens and this can be switched off in one place:
- * - green backgrounds become robin-egg blue (#0ABAB5 to #5ED1CA), and light text in the same rule turns dark teal so that it stays readable;
- * - green text becomes a deep teal of the same blue; borders become the blue; shadows and photos are left alone;
- * - "DM Sans" and "Manrope", the body fonts named all over the site, now load Philosopher.
- * Runs just inside "Inline CSS to Cached Files" (-100000), so the recoloured styles go into its cached files.
- * TJS_BLUE_LIVE false: only with ?tjs_blue=1. ?tjs_blue=0 shows the old look. Undo: set TJS_BLUE_LIVE to false.
+ * TJS house colours, 31 Dec 2026 (owner's colour plan, "70 / 20 / 7 / 3"): page ivory #F7F3EA; deep teal #0E3B39 for structure, headings and buttons;
+ * Tiffany-style blue #81D8D0 only as an accent (heading rules, hover, selected options, tags, seasonal strip, gift wrapping); muted gold #C6A15B
+ * for hairlines and labels (#7D5F25, the same gold deeper, where it is text on a light ground). One layer over the finished page, so the page
+ * snippets keep their own greens and golds and this can be switched off in one place. Metal colour swatches and photos are left alone.
+ * "DM Sans" and "Manrope", the body fonts named all over the site, load Philosopher (owner, same day).
+ * Runs just inside "Inline CSS to Cached Files" (-100000). TJS_TEAL_LIVE false: only with ?tjs_blue=3. ?tjs_blue=0 shows the old look.
  */
-if ( ! defined( 'TJS_BLUE_LIVE' ) ) define( 'TJS_BLUE_LIVE', true );
-if ( ! function_exists( 'tjs_blue_page' ) ) {
-	define( 'TJS_BLUE_RX', '/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])|rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i' );
-	function tjs_blue_parse( $m ) {
+if ( ! defined( 'TJS_TEAL_LIVE' ) ) define( 'TJS_TEAL_LIVE', true );
+/* Second plan, same day (owner): the blue leads (header, bands, packaging strip), pale tint pages, white product page, deep teal strip above the
+ * header. Live 31 Dec 2026 in #6FCFC7 (owner). The festive items and the dark homepage banner stay until the owner says otherwise. */
+if ( ! defined( 'TJS_LEAD_LIVE' ) ) define( 'TJS_LEAD_LIVE', true );
+/* Third plan, same day (owner): crisp white page and header, every green surface in the blue, text in dark blue ink #10353F.
+ * TJS_CRISP_LIVE false: only with ?tjs_blue=6. */
+if ( ! defined( 'TJS_CRISP_LIVE' ) ) define( 'TJS_CRISP_LIVE', true );
+/* A slightly greener blue, #6FCFC7: private with ?tjs_blue=5; true here makes it the shade everyone sees. */
+if ( ! defined( 'TJS_LEAD_DEEPER' ) ) define( 'TJS_LEAD_DEEPER', true );
+if ( ! function_exists( 'tjs_teal_page' ) ) {
+	define( 'TJS_TEAL_RX', '/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])|rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i' );
+	function tjs_teal_parse( $m ) {
 		if ( isset( $m[1] ) && '' !== $m[1] ) {
 			$h = $m[1];
 			if ( 3 === strlen( $h ) ) $h = $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
@@ -117,105 +124,289 @@ if ( ! function_exists( 'tjs_blue_page' ) ) {
 		}
 		return array( (int) $m[2], (int) $m[3], (int) $m[4], isset( $m[5] ) && '' !== $m[5] ? (float) $m[5] : 1 );
 	}
-	function tjs_blue_green( $c ) {
-		return max( $c[0], $c[1], $c[2] ) - min( $c[0], $c[1], $c[2] ) >= 12 && $c[1] >= $c[0] + 8 && $c[2] >= $c[0] + 4 && $c[1] >= $c[2] - 8 && $c[2] >= $c[1] * .55;
+	function tjs_teal_kind( $c ) {
+		$l = ( max( $c[0], $c[1], $c[2] ) + min( $c[0], $c[1], $c[2] ) ) / 510;
+		if ( $c[0] >= $c[1] - 2 && $c[1] >= $c[2] - 2 && $c[0] - $c[2] >= 3 ) {
+			if ( $l > .86 && $c[0] - $c[2] <= 60 ) return array( 'cream', $l );
+			if ( $c[0] - $c[2] >= 60 && $c[1] - $c[2] >= 25 && $c[1] > $c[0] * .58 ) return array( 'gold', $l );
+		}
+		$green = max( $c[0], $c[1], $c[2] ) - min( $c[0], $c[1], $c[2] ) >= 10 && $c[1] >= $c[0] + 8 && $c[2] >= $c[0] + 3 && $c[1] >= $c[2] - 8 && $c[2] >= $c[1] * .55;
+		return array( $green ? 'green' : '', $l );
 	}
-	function tjs_blue_l( $c ) {
-		return ( max( $c[0], $c[1], $c[2] ) + min( $c[0], $c[1], $c[2] ) ) / 510;
-	}
-	function tjs_blue_out( $rgb, $a ) {
-		return $a >= 1 ? 'rgb(' . $rgb . ')' : 'rgba(' . $rgb . ',' . $a . ')';
-	}
-	/* One value. $dark is set when a mostly solid green background was found. */
-	function tjs_blue_val( $prop, $v, &$dark = false ) {
-		$p = strtolower( $prop );
+	function tjs_teal_val( $p, $v, $hover, $dark ) {
 		if ( preg_match( '/shadow|filter/', $p ) ) return $v;
-		$text = (bool) preg_match( '/^(color|fill|stroke|-webkit-text-fill-color|caret-color|text-decoration.*|accent-color)$/', $p );
+		$text = 'color' === $p || '-webkit-text-fill-color' === $p;
 		$bg   = 0 === strpos( $p, 'background' ) || 'scrollbar-color' === $p;
-		return (string) preg_replace_callback( TJS_BLUE_RX, function ( $m ) use ( $text, $bg, &$dark ) {
-			$c = tjs_blue_parse( $m );
-			if ( ! tjs_blue_green( $c ) ) return $m[0];
-			$l = tjs_blue_l( $c );
+		return (string) preg_replace_callback( TJS_TEAL_RX, function ( $m ) use ( $text, $bg, $hover, $dark ) {
+			$c = tjs_teal_parse( $m );
+			list( $k, $l ) = tjs_teal_kind( $c );
+			if ( '' === $k ) return $m[0];
+			$to = '';
 			if ( $text ) {
-				if ( $l > .45 ) return $m[0];
-				return tjs_blue_out( $l < .17 ? '7,62,66' : ( $c[0] > 50 ? '62,95,98' : '10,104,110' ), $c[3] );
+				if ( 'green' === $k && $l < .45 ) $to = $c[0] > 50 ? '74,99,97' : '14,59,57';
+				if ( 'gold' === $k ) $to = $l > .7 ? '247,243,234' : ( $dark || $l > .58 ? '198,161,91' : '125,95,37' );
+			} elseif ( $bg ) {
+				if ( 'cream' === $k ) $to = '255,255,255';
+				elseif ( 'gold' === $k ) $to = $hover && $c[3] > .9 ? '129,216,208' : '198,161,91';
+				elseif ( $l > .85 ) $to = '238,248,246';
+				elseif ( $l > .45 ) $to = '129,216,208';
+				else $to = $hover && $c[3] > .9 ? '129,216,208' : '14,59,57';
+			} else {
+				if ( 'gold' === $k ) $to = '198,161,91';
+				elseif ( 'green' === $k && $l < .6 ) $to = '14,59,57';
 			}
-			if ( $bg ) {
-				if ( $l > .85 ) return tjs_blue_out( '227,247,245', $c[3] );
-				if ( $l > .45 ) return tjs_blue_out( '129,216,208', $c[3] );
-				if ( $c[3] > .5 ) $dark = true;
-				return tjs_blue_out( $l < .24 ? '10,186,181' : '63,201,194', $c[3] );
-			}
-			return $l > .6 ? $m[0] : tjs_blue_out( '10,186,181', $c[3] );
+			return '' === $to ? $m[0] : ( $c[3] >= 1 ? 'rgb(' . $to . ')' : 'rgba(' . $to . ',' . $c[3] . ')' );
 		}, $v );
 	}
-	function tjs_blue_css( $css, $vars ) {
-		if ( $vars ) {
-			$css = (string) preg_replace_callback( '/var\(\s*(--[\w-]+)\s*(?:,[^()]*)?\)/', function ( $m ) use ( $vars ) {
-				return isset( $vars[ $m[1] ] ) ? $vars[ $m[1] ] : $m[0];
-			}, $css );
-		}
-		return (string) preg_replace_callback( '/\{([^{}]*)\}/', function ( $m ) {
-			if ( ! preg_match( '/#[0-9a-f]{3}|rgba?\(/i', $m[1] ) ) return $m[0];
-			$dark = false;
-			$out  = array();
-			$rows = preg_split( '/;(?![^(]*\))/', $m[1] );
+	function tjs_teal_css( $css, $vars ) {
+		return (string) preg_replace_callback( '/([^{}]*)\{([^{}]*)\}/', function ( $m ) use ( $vars ) {
+			$body = $m[2];
+			if ( ! preg_match( '/#[0-9a-f]{3}|rgba?\(|var\(/i', $body ) || preg_match( '/sw--|swatch|__sw\b/', $m[1] ) ) return $m[0];
+			if ( $vars && false !== strpos( $body, 'var(' ) ) {
+				$body = (string) preg_replace_callback( '/var\(\s*(--[\w-]+)\s*(?:,[^()]*)?\)/', function ( $x ) use ( $vars ) {
+					return isset( $vars[ $x[1] ] ) ? $vars[ $x[1] ] : $x[0];
+				}, $body );
+			}
+			$rows = preg_split( '/;(?![^(]*\))/', $body );
 			if ( ! $rows ) return $m[0];
+			$hover = false !== strpos( $m[1], ':hover' );
+			$dark  = false;
+			$lit   = false;
+			foreach ( $rows as $d ) {
+				if ( ! preg_match( '/^\s*background(?:-color|-image)?\s*:(.*)$/is', $d, $i ) || ! preg_match_all( TJS_TEAL_RX, $i[1], $all, PREG_SET_ORDER ) ) continue;
+				foreach ( $all as $x ) {
+					$c = tjs_teal_parse( $x );
+					list( $k, $l ) = tjs_teal_kind( $c );
+					if ( 'green' === $k && $l < .45 && $c[3] > .5 ) $dark = true;
+					if ( $hover && $c[3] > .9 && ( 'gold' === $k || ( 'green' === $k && $l < .45 ) ) ) $lit = true;
+				}
+			}
+			$out = array();
 			foreach ( $rows as $d ) {
 				$k = strpos( $d, ':' );
-				$p = false === $k ? '' : trim( substr( $d, 0, $k ) );
+				$p = false === $k ? '' : strtolower( trim( substr( $d, 0, $k ) ) );
 				if ( '' === $p || 0 === strpos( $p, '--' ) ) {
 					$out[] = $d;
-					continue;
-				}
-				$v = tjs_blue_val( $p, substr( $d, $k + 1 ), $dark );
-				if ( 0 === strpos( $p, 'background' ) && preg_match( '/^\s*rgb\((?:10,186,181|63,201,194)\)\s*(!important)?\s*$/', $v, $i ) ) {
-					$out[] = ( 'background-color' === $p ? 'background' : $p ) . ':linear-gradient(135deg,rgb(10,186,181) 0%,rgb(94,209,202) 100%)' . ( empty( $i[1] ) ? '' : '!important' );
+				} elseif ( $lit && ( 'color' === $p || '-webkit-text-fill-color' === $p ) ) {
+					$out[] = $p . ':rgb(14,59,57)' . ( false !== strpos( $d, '!important' ) ? '!important' : '' );
 				} else {
-					$out[] = substr( $d, 0, $k + 1 ) . $v;
+					$out[] = substr( $d, 0, $k + 1 ) . tjs_teal_val( $p, substr( $d, $k + 1 ), $hover, $dark );
 				}
 			}
-			if ( $dark ) {
-				foreach ( $out as $n => $d ) {
-					if ( ! preg_match( '/^\s*(color|-webkit-text-fill-color|fill)\s*:(.*)$/is', $d, $i ) ) continue;
-					if ( preg_match( '/\bwhite\b/i', $i[2] ) || ( preg_match( TJS_BLUE_RX, $i[2], $c ) && tjs_blue_l( tjs_blue_parse( $c ) ) > .6 ) ) {
-						$out[ $n ] = $i[1] . ':rgb(7,62,66)' . ( false !== strpos( $i[2], '!important' ) ? '!important' : '' );
-					}
-				}
-			}
-			return '{' . implode( ';', $out ) . '}';
+			if ( $lit && ! preg_match( '/(?:^|;)\s*color\s*:/i', $body ) ) $out[] = 'color:rgb(14,59,57)!important';
+			return $m[1] . '{' . implode( ';', $out ) . '}';
 		}, $css );
 	}
-	function tjs_blue_page( $html ) {
+	function tjs_teal_page( $html ) {
 		if ( strlen( $html ) < 1000 || false === stripos( $html, '</head>' ) || false === stripos( $html, '</html>' ) ) return $html;
 		$vars = array();
+		$mixed = array();
 		if ( preg_match_all( '/(--[\w-]+)\s*:\s*([^;}]+)/', $html, $all, PREG_SET_ORDER ) ) {
 			foreach ( $all as $m ) {
-				if ( ! preg_match( '/^--(tjs|teal|green)|^--[a-z]{1,8}$/', $m[1] ) ) continue;
+				if ( ! preg_match( '/^--(tjs|teal|green|gold)|^--[a-z]{1,8}$/', $m[1] ) ) continue;
 				$v = trim( $m[2] );
-				if ( preg_match( TJS_BLUE_RX, $v, $c ) && $c[0] === $v && tjs_blue_green( tjs_blue_parse( $c ) ) ) $vars[ $m[1] ] = $v;
+				if ( ! preg_match( TJS_TEAL_RX, $v, $c ) || $c[0] !== $v ) continue;
+				if ( isset( $vars[ $m[1] ] ) && strtolower( $vars[ $m[1] ] ) !== strtolower( $v ) ) $mixed[ $m[1] ] = 1;
+				$vars[ $m[1] ] = $v;
 			}
+			$vars = array_diff_key( $vars, $mixed );
 		}
 		$new = preg_replace_callback( '#(<style\b[^>]*>)(.*?)(</style>)#is', function ( $m ) use ( $vars ) {
 			$css = (string) preg_replace( '/@font-face\s*\{\s*font-family:\s*[\'"]?(?:DM Sans|Manrope)[\'"]?[^}]*\}/i', '', $m[2] );
-			$out = tjs_blue_css( $css, $vars );
+			$out = tjs_teal_css( $css, $vars );
 			return $m[1] . ( '' === $out ? $m[2] : $out ) . $m[3];
 		}, $html );
 		if ( ! $new ) return $html;
 		$new2 = preg_replace_callback( '/<(?!script)([a-z][^>]*?) style="([^"]*)"/i', function ( $m ) use ( $vars ) {
-			$c = tjs_blue_css( '{' . $m[2] . '}', $vars );
+			$c = tjs_teal_css( '{' . $m[2] . '}', $vars );
 			return '<' . $m[1] . ' style="' . ( strlen( $c ) > 2 ? substr( $c, 1, -1 ) : $m[2] ) . '"';
 		}, $new );
-		$new = $new2 ? $new2 : $new;
+		$new  = $new2 ? $new2 : $new;
 		$new2 = preg_replace_callback( '/ (fill|stroke)="(#[0-9a-f]{3,8})"/i', function ( $m ) {
-			return ' ' . $m[1] . '="' . tjs_blue_val( 'fill', $m[2] ) . '"';
+			return ' ' . $m[1] . '="' . tjs_teal_val( 'fill', $m[2], false, false ) . '"';
 		}, $new );
-		$new = $new2 ? $new2 : $new;
-		$new = str_replace( 'https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2', 'https://fonts.gstatic.com/s/philosopher/v21/vEFV2_5QCwIS4_Dhez5jcWBuT00.woff2', $new );
-		$at  = stripos( $new, '</head>' );
-		return substr_replace( $new, '<style id="tjs-blue-look">' . tjs_blue_extra() . '</style>', $at, 0 );
+		$new  = $new2 ? $new2 : $new;
+		$new  = str_replace( 'https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2', 'https://fonts.gstatic.com/s/philosopher/v21/vEFV2_5QCwIS4_Dhez5jcWBuT00.woff2', $new );
+		/* Titles: "Lab-Grown" stays on one line. */
+		$new2 = preg_replace( '/(<(?:h[1-6]|a|p|span|b)\b[^>]*>[^<>]*?)\b(Lab-Grown)(?= Diamond[^<>]*<\/)/', '$1<span style="white-space:nowrap">$2</span>', $new );
+		$new  = $new2 ? $new2 : $new;
+		$new2 = preg_replace_callback( '/var cookiezBannerSettings = \{[^\n]*/', function ( $m ) {
+			return str_ireplace( '#173B38', '#0E3B39', $m[0] );
+		}, $new );
+		$new  = $new2 ? $new2 : $new;
+		$at   = stripos( $new, '</head>' );
+		$new  = substr_replace( $new, '<style id="tjs-house-colours">' . tjs_teal_extra() . '</style>', $at, 0 );
+		$q = isset( $_GET['tjs_blue'] ) ? (string) $_GET['tjs_blue'] : '';
+		if ( ! TJS_LEAD_LIVE && '4' !== $q && '5' !== $q && '6' !== $q ) return $new;
+		$new = tjs_lead_page( $new );
+		$new = '5' === $q || '6' === $q || ( TJS_LEAD_DEEPER && '4' !== $q ) ? str_ireplace( array( '#81D8D0', '129,216,208' ), array( '#6FCFC7', '111,207,199' ), $new ) : $new;
+		return '6' === $q || ( TJS_CRISP_LIVE && '4' !== $q && '5' !== $q ) ? tjs_crisp_page( $new ) : $new;
 	}
-	function tjs_blue_extra() {
+	function tjs_crisp_css( $css ) {
+		return (string) preg_replace_callback( '/([^{}]*)\{([^{}]*)\}/', function ( $m ) {
+			if ( ! preg_match( '/#[0-9a-f]{3}|rgba?\(/i', $m[2] ) || preg_match( '/sw--|swatch|__sw\b/', $m[1] ) ) return $m[0];
+			$rows  = preg_split( '/;(?![^(]*\))/', $m[2] );
+			$hover = false !== strpos( $m[1], ':hover' );
+			$flip  = false;
+			foreach ( $rows as $d ) {
+				if ( $hover && preg_match( '/^\s*background(?:-color)?\s*:\s*(?:#6FCFC7|rgb\(111,207,199\))/i', $d ) ) $flip = true;
+			}
+			$out = array();
+			foreach ( $rows as $d ) {
+				$k = strpos( $d, ':' );
+				$p = false === $k ? '' : strtolower( trim( substr( $d, 0, $k ) ) );
+				if ( '' === $p || preg_match( '/shadow|filter/', $p ) ) {
+					$out[] = $d;
+					continue;
+				}
+				$text  = 'color' === $p || '-webkit-text-fill-color' === $p;
+				$bg    = 0 === strpos( $p, 'background' );
+				$out[] = substr( $d, 0, $k + 1 ) . preg_replace_callback( TJS_TEAL_RX, function ( $x ) use ( $text, $bg, $flip ) {
+					$c = tjs_teal_parse( $x );
+					$n = $c[0] . ',' . $c[1] . ',' . $c[2];
+					$l = ( max( $c[0], $c[1], $c[2] ) + min( $c[0], $c[1], $c[2] ) ) / 510;
+					$to = '';
+					if ( $text ) {
+						if ( $flip ) $to = '255,255,255';
+						elseif ( $l > .5 || '14,59,57' === $n ) $to = '16,53,63';
+						if ( ! $flip && $c[3] < 1 && $c[3] > 0 ) $c[3] = max( .82, $c[3] );
+					} elseif ( $bg ) {
+						if ( '14,59,57' === $n ) $to = '111,207,199';
+						elseif ( '111,207,199' === $n && $flip ) $to = '16,53,63';
+						elseif ( '223,245,242' === $n || '247,243,234' === $n ) $to = '255,255,255';
+					} elseif ( '14,59,57' === $n ) {
+						$to = '16,53,63';
+					}
+					return '' === $to || 0 == $c[3] ? $x[0] : ( $c[3] >= 1 ? 'rgb(' . $to . ')' : 'rgba(' . $to . ',' . $c[3] . ')' );
+				}, substr( $d, $k + 1 ) );
+			}
+			return $m[1] . '{' . implode( ';', $out ) . '}';
+		}, $css );
+	}
+	function tjs_crisp_page( $html ) {
+		$new = preg_replace_callback( '#(<style\b[^>]*>)(.*?)(</style>)#is', function ( $m ) {
+			$out = tjs_crisp_css( $m[2] );
+			return $m[1] . ( '' === $out ? $m[2] : $out ) . $m[3];
+		}, $html );
+		if ( ! $new ) return $html;
+		$new2 = preg_replace_callback( '/<(?!script)([a-z][^>]*?) style="([^"]*)"/i', function ( $m ) {
+			$c = tjs_crisp_css( '{' . $m[2] . '}' );
+			return '<' . $m[1] . ' style="' . ( strlen( $c ) > 2 ? substr( $c, 1, -1 ) : $m[2] ) . '"';
+		}, $new );
+		$new  = $new2 ? $new2 : $new;
+		/* links that took a detour through a redirect */
+		$new  = str_replace( 'thejewelsstore.com/product-category/sets/', 'thejewelsstore.com/product-category/combos/', $new );
+		return substr_replace( $new, '<style id="tjs-crisp">' . tjs_crisp_extra() . '</style>', stripos( $new, '</head>' ), 0 );
+	}
+	function tjs_crisp_extra() {
+		return <<<'TJSCRISP'
+html,html body,html body #page,html body #content,html body .site-content,html body.single-product #page{background:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #masthead,html body:not(#t0):not(#t1):not(#t2):not(#t3) .main-header-section,html body:not(#t0):not(#t1):not(#t2):not(#t3) .main-header-section.tjs-scrolled{background:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #masthead .site-branding img{filter:none!important}
+@media (min-width:1280px){html body:not(#t0):not(#t1):not(#t2):not(#t3) .velvet-navigation{border-top-color:rgba(16,53,63,.12)!important}html body:not(#t0):not(#t1):not(#t2):not(#t3) #masthead .velvet-navigation .menu-primary-menu-container>ul>li>a::after{background-color:#6FCFC7!important;height:3px}}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .main-header-section{box-shadow:0 1px 0 rgba(16,53,63,.1)!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #tjsh2-cats,html body:not(#t0):not(#t1):not(#t2):not(#t3) .xm-cd{background:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #tjsh2-cats h2.serif::after{background:#6FCFC7!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-wrap{background:#EAF8F6!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hero :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .wb-old :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) footer.site-footer :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjscx .cx-hero :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .xm-of :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) dialog.xm-pop .tx :is(.btn-gold,.btn-ink,.go){background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .wb-old a{background:#10353F!important;border-color:#10353F!important;color:#fff!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hero .btn-dark{background:transparent!important;border-color:#10353F!important;color:#10353F!important;-webkit-text-fill-color:#10353F!important}
+@media (hover:hover){html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hero :is(.btn-gold,.btn-dark):hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .wb-old a:hover{background:#fff!important;border-color:#fff!important;color:#10353F!important;-webkit-text-fill-color:#10353F!important}}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hero.hs .hs-h,html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hero.hs :is(p,.eyebrow,.hs-links a){color:#10353F!important;-webkit-text-fill-color:#10353F!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) footer.site-footer :is(h1,h2,h3,h4,h5,h6,a,a span,p,li,span){color:#10353F!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) footer.site-footer .tjs-final-footer-mark{filter:brightness(0) opacity(.86)!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .e-heading-base,html body:not(#t0):not(#t1):not(#t2):not(#t3) .e-paragraph-base{color:#10353F!important;-webkit-text-fill-color:#10353F!important;background-image:none!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #masthead .rt-crose,html body:not(#t0):not(#t1):not(#t2):not(#t3) #masthead .rt-crose :is(svg,svg *,i){color:#10353F!important;stroke:#10353F!important}
+html body dialog.xm-pop::backdrop{background:rgba(16,53,63,.6)!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) button.tjs-order-now.tjs-order-now{border-radius:999px!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-tc{margin:8px 0 4px!important;font-size:12.5px!important;line-height:1.4!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-product-assurance.tjs-ai{padding:10px!important;gap:6px!important;background:#fff!important;border-color:rgba(16,53,63,.14)!important;border-radius:14px!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-ai-grid{gap:6px!important;margin:0!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-ai-grid>div{gap:7px!important;padding:7px 8px!important;border-radius:10px!important;border-color:rgba(16,53,63,.1)!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-ai-grid svg{flex:0 0 26px!important;width:26px!important;height:26px!important;padding:5px!important;background:#EAF8F6!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-ai-grid b{font-size:13px!important;line-height:1.2!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-ai-grid span{margin-top:1px!important;font-size:12px!important;line-height:1.25!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-product-assurance__links{margin:0!important;padding:6px 2px 0!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjs-product-assurance__links a{font-size:13px!important}
+@media (max-width:767px){html body .tjsh2 .pad{display:none!important}}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #tjsWhatsappFloat,html body:not(#t0):not(#t1):not(#t2):not(#t3) #tjsWhatsappFloat :is(svg,svg *){color:#10353F!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) #tjsWhatsappFloat svg [fill]:not([fill=none]){fill:#10353F!important}
+@media (max-width:767px){html body:not(#t0):not(#t1):not(#t2):not(#t3) .tjsh2 .hs-slide .hs-media::after{background:linear-gradient(0deg,rgb(111,207,199) 0%,rgba(111,207,199,.94) 44%,rgba(111,207,199,.72) 60%,rgba(111,207,199,0) 82%)!important}}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) .elementor-element-8af2637,html body:not(#t0):not(#t1):not(#t2):not(#t3) .elementor-element-5737269{background:#6FCFC7!important}
+html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-27d04a9"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-bad5db9"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-cd42cf2"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-a47acf9"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-708d3f8"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-811d573"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-a10f16b"],html body:not(#t0):not(#t1):not(#t2):not(#t3) a.wb-go,html body:not(#t0):not(#t1):not(#t2):not(#t3) .tr>a{background:#10353F!important;border-color:#10353F!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+@media (hover:hover){html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-27d04a9"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-bad5db9"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-cd42cf2"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-a47acf9"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-708d3f8"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-811d573"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a[class*="e-a10f16b"]:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) a.wb-go:hover,html body:not(#t0):not(#t1):not(#t2):not(#t3) .tr>a:hover{background:#fff!important;border-color:#10353F!important;color:#10353F!important;-webkit-text-fill-color:#10353F!important}}
+TJSCRISP;
+	}
+	function tjs_lead_page( $html ) {
+		$head = strpos( $html, '<header id="masthead"' );
+		if ( false === $head ) return $html;
+		$bar  = '<p>Free UAE delivery. 10 working days total, from making till delivery.</p>';
+		$gift = false;
+		$from = strpos( $html, '<div class="xm-bar">' );
+		if ( false !== $from ) {
+			$to = strpos( $html, '</button></div>', $from );
+			if ( false !== $to ) {
+				$to  += 15;
+				$bar  = substr( $html, $from, $to - $from );
+				$html = substr_replace( $html, '', $from, $to - $from );
+				$gift = true;
+			}
+		}
+		$js   = "<script>(function(){var s=document.querySelector('.tjs-top'),h=document.documentElement,f=function(){h.style.setProperty('--tt',Math.max(0,s.offsetHeight-window.pageYOffset)+'px')};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);addEventListener('load',f)})()</script>";
+		$head = strpos( $html, '<header id="masthead"' );
+		$html = substr_replace( $html, '<div class="tjs-top">' . $bar . '</div>' . $js, $head, 0 );
+		$foot = strpos( $html, '<footer class="site-footer' );
+		if ( false !== $foot && preg_match( '/<body\b[^>]*\bsingle-product\b/', $html ) ) {
+			$cells = $gift
+				? '<div><h3>Free gift wrapping</h3><p>With every order until 2 January. There is no code to enter.</p></div><div><h3>A note in your own words</h3><p>Write your message in the order notes at checkout, and we’ll copy it out by hand.</p></div>'
+				: '<div><h3>Made to order</h3><p>Every order takes 10 working days total, from making till delivery.</p></div>';
+			$html  = substr_replace( $html, '<section class="tjs-wrap" aria-label="Wrapping and delivery"><div>' . $cells . '<div><h3>Free UAE delivery</h3><p>On every piece, to the address you choose.</p></div></div></section>', $foot, 0 );
+		}
+		return substr_replace( $html, '<style id="tjs-lead">' . tjs_lead_extra() . '</style>', stripos( $html, '</head>' ), 0 );
+	}
+	function tjs_lead_extra() {
+		return <<<'TJSLEAD'
+html,html body,html body #page,html body #content,html body .site-content{background:#DFF5F2!important}
+html body.single-product,html body.single-product #page,html body.single-product #content{background:#fff!important}
+.tjs-top{position:relative;z-index:6;background:#0E3B39}#masthead.site-header.site-header{margin-top:var(--tt,0px)!important}
+.tjs-top>p{margin:0;padding:9px 18px;color:#F7F3EA;font:600 15px/1.35 Philosopher,Georgia,serif;text-align:center}
+html body:not(#t0):not(#t1):not(#t2) .tjs-top .xm-bar{margin-top:0!important;background:#0E3B39!important;box-shadow:none!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-top .xm-bar :is(a,span,b,button){color:#F7F3EA!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-top .xm-bar button{border-color:#F7F3EA!important;background:transparent!important}
+@media (min-width:1280px){html body .fixed-header-space+.xm-cd{margin-top:97px}html body .fixed-header-space+#content.site-content{margin-top:97px!important}}
+html body:not(#t0):not(#t1):not(#t2) #masthead,html body:not(#t0):not(#t1):not(#t2) .main-header-section,html body:not(#t0):not(#t1):not(#t2) .main-header-section.tjs-scrolled{background:#81D8D0!important;border-color:transparent!important}
+html body:not(#t0):not(#t1):not(#t2) #masthead .site-branding img{filter:brightness(.56) saturate(1.1)}
+@media (min-width:1280px){html body:not(#t0):not(#t1):not(#t2) #masthead .velvet-navigation .menu-primary-menu-container>ul>li>a{color:#0E3B39!important}html body:not(#t0):not(#t1):not(#t2) #masthead .velvet-navigation .menu-primary-menu-container>ul>li:hover>a,html body:not(#t0):not(#t1):not(#t2) #masthead .velvet-navigation .menu-primary-menu-container>ul>li:focus-within>a,html body:not(#t0):not(#t1):not(#t2) #masthead .velvet-navigation .menu-primary-menu-container>ul>li.is-open>a{color:#0E3B39!important}html body:not(#t0):not(#t1):not(#t2) #masthead .velvet-navigation .menu-primary-menu-container>ul>li>a::after{background-color:#0E3B39!important}html body:not(#t0):not(#t1):not(#t2) .velvet-navigation{border-top-color:rgba(14,59,57,.22)!important}}
+html body:not(#t0):not(#t1):not(#t2) #tjsh2-cats,html body:not(#t0):not(#t1):not(#t2) .tjs-page-heading{background:#81D8D0!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-page-heading{border-color:transparent!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-page-heading :is(h1,p,a,span){color:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) #tjsh2-cats .head :is(h2,a){color:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) #tjsh2-cats h2.serif::after{background:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) .tjsh2 .wb-old{background:#81D8D0!important;border-color:transparent!important}
+html body:not(#t0):not(#t1):not(#t2) .tjsh2 .sec .wb-old h2.serif.serif.serif:not(.hs-h),html body:not(#t0):not(#t1):not(#t2) .tjsh2 .wb-old p{color:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) .tjsh2 .wb-old a{background:#0E3B39!important;border-color:#0E3B39!important;color:#fff!important}
+@media (hover:hover){html body:not(#t0):not(#t1):not(#t2) .tjsh2 .wb-old a:hover,html body:not(#t0):not(#t1):not(#t2) .tjs-wrap a:hover{background:#fff!important;border-color:#fff!important;color:#0E3B39!important}}
+html body:not(#t0):not(#t1):not(#t2) .tjsh2 .trust{background:#fff!important}
+html body:not(#t0):not(#t1):not(#t2) .tjsh2 .trust *{color:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-page-heading::after{background:none!important}
+html body:not(#t0):not(#t1):not(#t2) #tjsh2-cats{padding-bottom:40px!important}
+@media (hover:hover){html body:not(#t0):not(#t1):not(#t2) .tjs-order-now.button.alt:hover,html body:not(#t0):not(#t1):not(#t2) .tjs-mobile-conversion a:hover{background:#81D8D0!important;border-color:#81D8D0!important;color:#0E3B39!important;-webkit-text-fill-color:#0E3B39!important}}
+@media (min-width:1025px){html body:not(#t0):not(#t1):not(#t2) .tjs-nf{background:#fff!important;border-color:rgba(198,161,91,.45)!important}}@media (max-width:1024px){html body:not(#t0):not(#t1):not(#t2) .tjs-nf{background:none!important}}
+html body:not(#t0):not(#t1):not(#t2) .tjs-nf .gp{background:#fff!important}
+.tjs-wrap{background:#81D8D0;color:#0E3B39;padding:44px 24px}.tjs-wrap>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;max-width:1240px;margin:0 auto}
+html body:not(#t0):not(#t1):not(#t2) .tjs-wrap h3{margin:0 0 6px!important;color:#0E3B39!important;font:700 23px/1.25 Philosopher,Georgia,serif!important}
+html body:not(#t0):not(#t1):not(#t2) .tjs-wrap p{margin:0!important;color:#0E3B39!important;font:400 16px/1.5 Philosopher,Georgia,serif!important}
+@media (max-width:900px){.tjs-wrap{padding:32px 20px}.tjs-wrap>div{grid-template-columns:minmax(0,1fr);gap:20px}}
+html body:not(#t0):not(#t1):not(#t2) footer.site-footer{background:#0E3B39!important}
+html body:not(#t0):not(#t1):not(#t2) footer.site-footer :is(h1,h2,h3,h4,h5,h6,a,a span){color:#81D8D0!important}
+TJSLEAD;
+	}
+	function tjs_teal_extra() {
 		$f = '';
 		foreach ( array( 'DM Sans', 'Manrope' ) as $n ) {
 			foreach ( array( array( '100 599', 'vEFV2_5QCwIS4_Dhez5jcWBuT00', 'vEFV2_5QCwIS4_Dhez5jcWBgT00k0w' ), array( '600 1000', 'vEFI2_5QCwIS4_Dhez5jcWjValgb8tc', 'vEFI2_5QCwIS4_Dhez5jcWjValgV8tenXg' ) ) as $w ) {
@@ -224,35 +415,44 @@ if ( ! function_exists( 'tjs_blue_page' ) ) {
 				}
 			}
 		}
-		return $f . <<<'TJSBLUE'
-:root{--rt-secondary-color:#0A686E!important;--tif-ink:#073E42}
-html body:not(#t0):not(#t1) .xm-bar a,html body:not(#t0):not(#t1) .xm-bar a span,html body:not(#t0):not(#t1) .xm-bar a b,html body:not(#t0):not(#t1) .xm-bar button{color:#073E42!important}html body:not(#t0):not(#t1) .xm-bar a b{text-decoration-color:#073E42!important}
-html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(90deg,#A6E4DE 0%,#5FD0C9 24%,#0ABAB5 46%)!important}
-html body:not(#t0):not(#t1) .tjsh2 .hs-slide .hs-media{background-color:#0ABAB5!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media{background-image:none}
-html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(90deg,#0ABAB5 0%,rgba(10,186,181,.4) 18%,rgba(10,186,181,0) 42%),linear-gradient(0deg,rgba(10,186,181,.82),rgba(10,186,181,0) 26%)!important}
-html body:not(#t0):not(#t1) .tjsh2 .hs-slide:not(.side) .hs-media::after{background:linear-gradient(90deg,rgba(129,216,208,.96) 0%,rgba(95,208,201,.86) 38%,rgba(10,186,181,.1) 72%),linear-gradient(0deg,rgba(10,186,181,.8),rgba(10,186,181,0) 30%)!important}
-html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-h,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-slide .serif{color:#073E42!important;-webkit-text-fill-color:#073E42!important;background:none!important}
-html body:not(#t0):not(#t1) .tjsh2 .hero.hs .eyebrow,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .lead,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-links a,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .btn-dark{color:#073E42!important}html body:not(#t0):not(#t1) .tjsh2 .hero.hs .btn-dark{border-color:#073E42!important;background:rgba(255,255,255,.35)!important}
-html body:not(#t0):not(#t1) .tjsh2 .hs-seg button,html body:not(#t0):not(#t1) .tjsh2 .hs-seg button[aria-selected=true]{color:#073E42!important}html body:not(#t0):not(#t1) .tjsh2 .hs-seg button::before{background:rgba(7,62,66,.28)}html body:not(#t0):not(#t1) .tjsh2 .hs-seg button i{background:#073E42}
-html body:not(#t0):not(#t1) .tjsh2 .wb-old h2,html body:not(#t0):not(#t1) .tjsh2 .wb-old p,html body:not(#t0):not(#t1) .tjsh2 .trust b,html body:not(#t0):not(#t1) .tjsh2 .trust span{color:#073E42!important}
-html body:not(#t0):not(#t1) .tjs-page-heading,html body:not(#t0):not(#t1) .tjs-page-heading p,html body:not(#t0):not(#t1) .tjs-page-heading h1,html body:not(#t0):not(#t1) .tjs-page-heading .tjs-archive-intro{color:#073E42!important;-webkit-text-fill-color:#073E42!important}
-html body:not(#t0):not(#t1) .elementor-3019 p,html body:not(#t0):not(#t1) .elementor-3019 h4,html body:not(#t0):not(#t1) .elementor-3019 a:not([class*=btn]),html body:not(#t0):not(#t1) .elementor-3019 li,html body:not(#t0):not(#t1) .elementor-3019 span,html body:not(#t0):not(#t1) .tjs-final-footer-wordmark{color:#073E42!important}
-html body:not(#t0):not(#t1) .rbsb-button{color:#073E42!important}
-@media (max-width:767px){html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(0deg,#A6E4DE 0%,#0ABAB5 42%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after,html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side.xp .hs-media::after{background:linear-gradient(0deg,#3FC9C2 0%,rgba(63,201,194,.86) 16%,rgba(63,201,194,.2) 36%,rgba(63,201,194,0) 50%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide:not(.side) .hs-media::after{background:linear-gradient(0deg,#A6E4DE 0%,rgba(129,216,208,.9) 48%,rgba(10,186,181,.12) 78%)!important}}
-html body:not(#t0):not(#t1) footer.site-footer :is(p,h4,a,li,span),html body:not(#t0):not(#t1) .offcanvas-address :is(h3,li,a,p,span),html body:not(#t0):not(#t1) .wb-hero :is(p,h1,a),html body:not(#t0):not(#t1) .tjscx .cx-hero :is(p,h1,h2,a,span),html body:not(#t0):not(#t1) .tjs-st>header :is(h1,p,a),html body:not(#t0):not(#t1) .tjg .hd :is(a,h1,p,span,div),html body:not(#t0):not(#t1) .tjg .tr :is(p,b,span,div),html body:not(#t0):not(#t1) .xm-card span,html body:not(#t0):not(#t1) a.rbsb-button,html body:not(#t0):not(#t1) .xm-cd .cd-n :is(b,span),html body:not(#t0):not(#t1) .elementor-element-05af35a :is(p,h1,a),html body:not(#t0):not(#t1) :is(.e-e7e47a6-8596621,.e-45879bf-bba2515,.e-cecbddd-c0b34c5,.e-cd42cf2-3ac3e88,.e-4933a3d-256f401,.e-e6b0e5b-8444b56,.e-c37543d-79665bd,.e-c183468-f9704ff,.e-8e656c6-f4b8289,.e-39bf46d-248d18a,.e-7ddb43d-8ae6adc,.e-708d3f8-711fcf0,.e-46c22be-ecaf7b2,.e-f6a98af-d09005c,.e-ab6d598-052f729,.e-2c1ff22-a43b40a,.e-b7dde8f-0ba2095,.e-8077277-4e72eca,.e-5150bae-b73e558,.e-65a4ed2-79c5b2c,.e-5368cbb-ac4498c,.e-7e82094-d68b50d,.e-568da0c-f164719){color:#073E42!important;-webkit-text-fill-color:#073E42!important}
-html body:not(#t0):not(#t1) :is(.e-cd42cf2-3ac3e88,.e-c183468-f9704ff,.e-708d3f8-711fcf0,.e-2c1ff22-a43b40a){border-color:#073E42!important}
-html body:not(#t0):not(#t1) .elementor-element-05af35a h1{background-image:none!important}
-@media (max-width:767px){html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(0deg,#4BCCC5 0%,rgba(75,204,197,.97) 24%,rgba(75,204,197,.8) 42%,rgba(75,204,197,0) 66%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side.xp .hs-media::after{background:linear-gradient(0deg,#4BCCC5 0%,rgba(75,204,197,.9) 14%,rgba(75,204,197,.35) 30%,rgba(75,204,197,0) 46%)!important}html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(0deg,#A6E4DE 0%,#4BCCC5 30%)!important}}
-html body:not(#t0):not(#t1) .elementor-element-44ec8b0 :is(p,h1){color:#073E42!important}html body:not(#t0):not(#t1) .elementor-element.elementor-element-05af35a{background:#0ABAB5!important}
-html body:not(#t0):not(#t1) :is(.elementor-element-7015347,.elementor-element-8af2637,.elementor-element-5737269){background:linear-gradient(135deg,#0ABAB5 0%,#5ED1CA 100%)!important}html body:not(#t0):not(#t1) :is(.elementor-element-7015347,.elementor-element-8af2637,.elementor-element-5737269) :is(p,h2){color:#073E42!important}
-html body:not(#t0):not(#t1) .xm-pop .tx :is(p,h2,.no){color:#073E42!important}html body:not(#t0):not(#t1) footer.site-footer{background-color:#0ABAB5!important}
-html body:not(#t0):not(#t1) dialog.cd-big{background:radial-gradient(circle at 50% 42%,#C4EFEB 0%,#5ED1CA 48%,#0ABAB5 100%)!important}html body:not(#t0):not(#t1) dialog.cd-big :is(.msg,.msg small,button){color:#073E42!important}html body:not(#t0):not(#t1) dialog.cd-big button{border-color:#073E42!important}
-TJSBLUE;
+		return $f . <<<'TJSTEAL'
+:root{--tl:#0E3B39;--tf:#81D8D0;--gd:#C6A15B;--iv:#F7F3EA;--rt-secondary-color:#0E3B39!important}
+html,html body,html body #page,html body #content,html body .site-content{background:#F7F3EA!important}html body::before{background:none!important}
+html body:not(#t0):not(#t1) #masthead,html body:not(#t0):not(#t1) .main-header-section{background:#F7F3EA!important;border-color:transparent!important}
+@media (min-width:1280px){html body:not(#t0):not(#t1) .main-header-section{background:linear-gradient(#F7F3EA 120px,#0E3B39 120px)!important}html body:not(#t0):not(#t1) .main-header-section.tjs-scrolled{background:#0E3B39!important}html body:not(#t0):not(#t1) .velvet-navigation{border-top-color:transparent!important}html body:not(#t0):not(#t1) #masthead .velvet-navigation .menu-primary-menu-container>ul>li>a{color:#F7F3EA!important}html body:not(#t0):not(#t1) #masthead .velvet-navigation .menu-primary-menu-container>ul>li:hover>a,html body:not(#t0):not(#t1) #masthead .velvet-navigation .menu-primary-menu-container>ul>li:focus-within>a,html body:not(#t0):not(#t1) #masthead .velvet-navigation .menu-primary-menu-container>ul>li.is-open>a{color:#81D8D0!important}html body:not(#t0):not(#t1) #masthead .velvet-navigation .menu-primary-menu-container>ul>li>a::after{background-color:#81D8D0!important}}
+html body:not(#t0):not(#t1) .tjsh2 .sec h2.serif,html body:not(#t0):not(#t1) .tjsh2 .sec h3.serif,html body:not(#t0):not(#t1) .product_title,html body:not(#t0):not(#t1) .error-title,html body:not(#t0):not(#t1) div.title{color:#0E3B39}
+html body:not(#t0):not(#t1) .product_title,html body:not(#t0):not(#t1) .tjsh2 .sec h2.serif:not(.hs-h){color:#0E3B39!important}
+html body:not(#t0):not(#t1) .tjsh2 .sec .wb-old h2.serif.serif.serif:not(.hs-h){color:#F7F3EA!important}
+html body:not(#t0):not(#t1) .tjsh2 .sec h2.serif::after,html body:not(#t0):not(#t1) .tjsh2 .sec>.w>.head h3.serif::after{background:#81D8D0!important}
+html body:not(#t0):not(#t1) .tjsh2 .faq h2.serif::after{margin-left:0!important}
+html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-h{color:#F7F3EA!important;-webkit-text-fill-color:#F7F3EA!important;background:none!important}
+html body:not(#t0):not(#t1) .xm-bar{background:#81D8D0!important;box-shadow:0 -8px 0 #81D8D0}
+html body:not(#t0):not(#t1) .tjscx,html body:not(#t0):not(#t1) .site-main,html body:not(#t0):not(#t1) main#main,html body:not(#t0):not(#t1) .content-area{background-color:transparent!important}
+html body:not(#t0):not(#t1) .xm-bar :is(a,span,b,button){color:#0E3B39!important}
+html body:not(#t0):not(#t1) .xm-bar button{border-color:#0E3B39!important}
+html body:not(#t0):not(#t1) .xm-of{background:#81D8D0!important;padding:34px 36px;border-radius:24px;box-shadow:inset 0 0 0 6px #81D8D0,inset 0 0 0 7px rgba(255,255,255,.8)}
+html body:not(#t0):not(#t1) .xm-of>div{border:0!important;background:none!important}
+html body:not(#t0):not(#t1) .xm-of :is(h3,p,a){color:#0E3B39!important}
+html body:not(#t0):not(#t1) dialog.xm-pop .tx{background:#81D8D0!important}
+html body:not(#t0):not(#t1) dialog.xm-pop .tx :is(p,h2,.no){color:#0E3B39!important}
+html body:not(#t0):not(#t1) dialog.xm-pop .tx .go{background:#0E3B39!important;color:#fff!important}
+html body:not(#t0):not(#t1) dialog.xm-pop .tx .go:hover{background:#F7F3EA!important;color:#0E3B39!important}
+html body:not(#t0):not(#t1) .xm-cd{background:#F7F3EA!important}
+html body:not(#t0):not(#t1) .tjs-go__pill input:checked+span,html body:not(#t0):not(#t1) .tjs-go__shape input:checked+span{background:#81D8D0!important;color:#0E3B39!important;border-color:#0E3B39!important;box-shadow:inset 0 0 0 1px #0E3B39!important}
+html body:not(#t0):not(#t1) .tjs-go__shape input:checked+span svg path:not(.t){fill:rgba(255,255,255,.55)}
+html body:not(#t0):not(#t1) .tjs-go__sw:has(input:checked),html body:not(#t0):not(#t1) .tjs-go__sw.is-on{border-color:#0E3B39!important;box-shadow:0 0 0 3px #81D8D0}
+html body:not(#t0):not(#t1) .tjsh2 .sec .btn-gold,html body:not(#t0):not(#t1) .tjs-order-now,html body:not(#t0):not(#t1) a.rbsb-button,html body:not(#t0):not(#t1) .tjs-mobile-conversion a,html body:not(#t0):not(#t1) .tjs-order-now.button.alt{background:#0E3B39!important;border-color:#0E3B39!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(#t0):not(#t1) .tjsh2 .hero .btn-gold{background:#C6A15B!important;border-color:#C6A15B!important;color:#0E3B39!important}
+@media (hover:hover){html body:not(#t0):not(#t1) .tjsh2 .btn-dark:hover,html body:not(#t0):not(#t1) .tjsh2 .btn-gold:hover,html body:not(#t0):not(#t1) .tjsh2 .hero .btn-gold:hover,html body:not(#t0):not(#t1) .tjsh2 .hero .btn-dark:hover,html body:not(#t0):not(#t1) .tjsh2 .btn-wa:hover,html body:not(#t0):not(#t1) .tjsh2 .wb-old a:hover,html body:not(#t0):not(#t1) .tjs-order-now:hover,html body:not(#t0):not(#t1) a.rbsb-button:hover,html body:not(#t0):not(#t1) .single_add_to_cart_button:hover,html body:not(#t0):not(#t1) .checkout-button:hover,html body:not(#t0):not(#t1) #place_order:hover,html body:not(#t0):not(#t1) .tjs-mobile-conversion a:hover,html body:not(#t0):not(#t1) .button.checkout:hover,html body:not(#t0):not(#t1) .xm-cta:hover{background:#81D8D0!important;border-color:#81D8D0!important;color:#0E3B39!important;-webkit-text-fill-color:#0E3B39!important}}
+html body:not(#t0):not(#t1) .badge,html body:not(#t0):not(#t1) .onsale,html body:not(#t0):not(#t1) .rtsb-badge,html body:not(#t0):not(#t1) .rtsb-tag-fill{background:#81D8D0!important;color:#0E3B39!important}
+html body:not(#t0):not(#t1) .menu-item>a{color:#0E3B39}
+html body:not(#t0):not(#t1) :is(.rtsb-empty-cart-text,.rtsb-apply-coupon-toggle,.ea11y-skip-to-content-link){color:#0E3B39!important}
+TJSTEAL;
 	}
 }
 add_action( 'template_redirect', function () {
 	$q = isset( $_GET['tjs_blue'] ) ? (string) $_GET['tjs_blue'] : '';
-	if ( '0' === $q || ( ! TJS_BLUE_LIVE && '1' !== $q ) ) return;
+	if ( '0' === $q || ( ! TJS_TEAL_LIVE && '3' !== $q ) ) return;
 	if ( is_admin() || is_feed() || is_embed() || is_customize_preview() || isset( $_GET['elementor-preview'] ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) return;
-	ob_start( 'tjs_blue_page' );
+	ob_start( 'tjs_teal_page' );
 }, -99999 );

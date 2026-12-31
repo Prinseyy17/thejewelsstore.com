@@ -13,11 +13,62 @@
  *   changed, so cached pages always point at the CSS they were built with.
  * - Plugin/theme blocks are never the reason a file is made, and anything inside <script> is left alone.
  * - If a file cannot be written, the blocks stay inline. At most 20 new files per request, 400 in total.
+ * - 2026-12-31: files no page has used for 3 days are removed daily, and when the limit is reached (see tjs_css_tidy).
  * - Not applied in wp-admin, the Customizer, the Elementor editor preview, feeds, REST, or with ?tjs_inline_css=1 (testing).
  * Files: wp-content/uploads/tjs-css/. Undo: deactivate this snippet (pages go back to inline CSS) and purge the cache.
  */
 if ( ! defined( 'TJS_CSS_FILE_PATHS' ) ) {
 	define( 'TJS_CSS_FILE_PATHS', serialize( null ) ); /* 2026-11-16 v2: all pages (tested first on /about-us/). */
+}
+
+/* 2026-12-31 (owner: "Fix the speed"): the folder had filled up to the 400-file limit, so every page carried its styles inline.
+   A file is marked as used (touched) at most once a day when a page needs it; files unused for 3 days are removed.
+   Stored pages live 12 hours at most, so none can point at a removed file, and a file that is needed again is simply remade.
+   Only names this snippet makes (16 hex characters) are looked at.
+   Admin check: admin-ajax.php?action=tjs_css_tidy with a REST nonce lists the files; a POST with do=1 removes the unused ones. */
+if ( ! function_exists( 'tjs_css_tidy' ) ) {
+	function tjs_css_tidy( $days = 3, $delete = true ) {
+		$up  = wp_get_upload_dir();
+		$out = array( 'files' => array(), 'old' => 0, 'old_kb' => 0, 'removed' => 0, 'failed' => 0 );
+		if ( ! empty( $up['error'] ) ) {
+			return $out;
+		}
+		$cut = time() - max( 2, (int) $days ) * DAY_IN_SECONDS;
+		foreach ( (array) glob( trailingslashit( $up['basedir'] ) . 'tjs-css/*.css' ) as $f ) {
+			$name = basename( $f );
+			if ( ! preg_match( '/^[0-9a-f]{16}\.css$/', $name ) || is_link( $f ) ) {
+				continue;
+			}
+			clearstatcache( true, $f );
+			$t = (int) @filemtime( $f );
+			$b = (int) @filesize( $f );
+			$out['files'][] = array( $name, $t, $b );
+			if ( ! $t || $t >= $cut ) {
+				continue;
+			}
+			$out['old']++;
+			$out['old_kb'] += (int) round( $b / 1024 );
+			if ( $delete ) {
+				$out[ @unlink( $f ) ? 'removed' : 'failed' ]++;
+			}
+		}
+		return $out;
+	}
+	add_action( 'tjs_css_tidy_daily', function () {
+		tjs_css_tidy( 3 );
+	} );
+	add_action( 'init', function () {
+		if ( ! wp_next_scheduled( 'tjs_css_tidy_daily' ) ) {
+			wp_schedule_event( time() + DAY_IN_SECONDS, 'daily', 'tjs_css_tidy_daily' );
+		}
+	} );
+	add_action( 'wp_ajax_tjs_css_tidy', function () {
+		if ( ! current_user_can( 'manage_options' ) || ! check_ajax_referer( 'wp_rest', '_wpnonce', false ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$do = 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['do'] ) && '1' === $_POST['do'];
+		wp_send_json_success( tjs_css_tidy( 3, $do ) );
+	} );
 }
 
 if ( ! function_exists( 'tjs_css_file_url' ) ) {
@@ -43,6 +94,12 @@ if ( ! function_exists( 'tjs_css_file_url' ) ) {
 			}
 			$existing = glob( $base[0] . '/*.css' );
 			if ( is_array( $existing ) && count( $existing ) >= 400 ) {
+				if ( ! get_transient( 'tjs_css_tidied' ) ) {
+					set_transient( 'tjs_css_tidied', 1, HOUR_IN_SECONDS );
+					if ( ! wp_next_scheduled( 'tjs_css_tidy_daily', array( 'full' ) ) ) {
+						wp_schedule_single_event( time(), 'tjs_css_tidy_daily', array( 'full' ) );
+					}
+				}
 				return false;
 			}
 			$tmp = $file . '.' . wp_generate_password( 8, false, false ) . '.tmp';
@@ -51,6 +108,8 @@ if ( ! function_exists( 'tjs_css_file_url' ) ) {
 				return false;
 			}
 			$made++;
+		} elseif ( (int) @filemtime( $file ) < time() - DAY_IN_SECONDS ) {
+			@touch( $file );
 		}
 		return $base[1] . '/' . $hash . '.css';
 	}

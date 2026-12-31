@@ -98,7 +98,7 @@ add_action( 'wp_footer', function () {
 	echo '<script id="tjs-mobile-menu-js">' . <<<'TJSJS'
 (function(){'use strict';
 if(window.__tjsMobileMenu)return;window.__tjsMobileMenu=true;
-var GOLD='/product-category/gold/',SILVER='/product-category/silver/',WA='https://wa.me/971506513677';
+var GOLD='/product-category/gold/',SILVER='/product-category/silver/',WA='https://wa.me/971585273600';
 function setup(){
 var d=document.querySelector('.velvet-offcanvas-drawer');if(!d||d.dataset.tjsMm)return;d.dataset.tjsMm='1';
 var L={'rt-search':'Search','tjs-account-link':'Account','header-wishlist-icon':'Wishlist','rt-cart-float-inner':'Cart'};

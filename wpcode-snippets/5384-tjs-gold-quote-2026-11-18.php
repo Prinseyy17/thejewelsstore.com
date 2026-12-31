@@ -314,7 +314,7 @@ $tjs_quote_handler = function () {
 	$mailer->send( $store_to, 'New quote request #' . $num . ' — ' . $product->get_name(), $mailer->wrap_message( 'New quote request #' . $num, $store_body ), "Content-Type: text/html\r\n" );
 	$cust_body = '<p>Hi ' . esc_html( $parts[0] ) . ',</p><p>Thank you for your quote request. We\'ll reply by ' . esc_html( $reply_txt ) . ' within 24 to 48 hours with today\'s price and a secure payment link.</p>'
 		. $summary . '<p>Your reference: <strong>#' . esc_html( $num ) . '</strong></p>'
-		. '<p>Questions? <a href="https://wa.me/971506513677">Message us on WhatsApp</a>.</p>';
+		. '<p>Questions? <a href="https://wa.me/971585273600">Message us on WhatsApp</a>.</p>';
 	$mailer->send( $email, 'We received your quote request #' . $num, $mailer->wrap_message( 'Your quote request', $cust_body ), "Content-Type: text/html\r\n" );
 
 	wp_send_json_success( array( 'message' => 'Thank you! Your quote request #' . $num . ' is with us. We\'ll reply by ' . $reply_txt . ' within 24 to 48 hours.' ) );

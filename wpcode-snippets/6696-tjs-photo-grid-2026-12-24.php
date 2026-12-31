@@ -58,8 +58,22 @@ html body.single-product .tjs-pg-live i{margin-top:8px;padding:12px 20px;border-
 html body.single-product .tjs-pg-live:hover i{background:#FFDC73}
 html body.single-product .tjs-pg-live:focus-visible{outline:3px solid #B8873C;outline-offset:3px}
 }
+@media (max-width:767px){
+/* 31 Dec 2026 (owner): phones get one photo to swipe, with dots; no thumbnails or arrows */
+html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-thumbnail-wrapper,html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-prev-arrow,html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-next-arrow{display:none!important}
+html body.single-product.tjs-pg .elementor-434 .rtwpvg-container.rtwpvg-container{display:block!important}
+html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper.rtwpvg-slider-wrapper{width:100%!important;max-width:100%!important;margin:0!important}
+html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper .swiper-slide.swiper-slide,html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper .swiper-slide .rtwpvg-single-image-container{aspect-ratio:4/5!important;height:auto!important}
+html body.single-product.tjs-pg .elementor-434 .rtwpvg-container .rtwpvg-slider-wrapper .rtwpvg-gallery-image .rtwpvg-single-image-container img.rtwpvg-post-image.rtwpvg-post-image{display:block;width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+.tjs-dots{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 0 10px}
+.tjs-dots i{width:8px;height:8px;border-radius:99px;background:#C9D8D8;transition:width .2s,background .2s}.tjs-dots i.on{width:24px;background:#6FCFC7}
+.tjs-dots b{margin-left:6px;font:600 13px/1 Philosopher,Georgia,serif;color:#10353F}
+}
+@media (min-width:768px){.tjs-dots{display:none}}
 TJSCSS
-		. '</style>';
+		. '</style><script>(function(){function draw(s,w){var n=s.slides.length,a=s.activeIndex,h="",i;for(i=0;i<n;i++)h+="<i"+(i===a?" class=on":"")+"></i>";w.innerHTML=h+"<b>"+(a+1)+" of "+n+"</b>";w.style.display=n<2?"none":"";}
+function go(){var e=document.querySelector(".single-product .rtwpvg-slider"),s=e&&e.swiper,c=e&&e.closest(".rtwpvg-container"),w;if(!s||!c||s.destroyed)return;w=c.querySelector(".tjs-dots");if(!w){w=document.createElement("div");w.className="tjs-dots";c.appendChild(w);}if(e._tjsD!==s){e._tjsD=s;["slideChange","slidesLengthChange","update"].forEach(function(k){s.on(k,function(){draw(s,w);});});}draw(s,w);}
+document.addEventListener("DOMContentLoaded",function(){var k=0,t=setInterval(function(){go();if(++k>24)clearInterval(t);},400);document.addEventListener("change",function(){[300,1200].forEach(function(x){setTimeout(go,x);});});});})();</script>';
 	}, 100020 );
 	add_action( 'wp_footer', function () {
 		$n = tjs_grid_n();

@@ -102,7 +102,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 	$silver_url = is_wp_error( $silver_url ) ? home_url( '/product-category/silver/' ) : $silver_url;
 	$gold_url   = get_term_link( 37, 'product_cat' );
 	$gold_url   = is_wp_error( $gold_url ) ? home_url( '/product-category/gold/' ) : $gold_url;
-	$wa         = 'https://wa.me/971506513677';
+	$wa         = 'https://wa.me/971585273600';
 	$img        = function ( $product, $size = 'woocommerce_single' ) {
 		$id = $product ? $product->get_image_id() : 0;
 		return $id ? wp_get_attachment_image_url( $id, $size ) : wc_placeholder_img_src( $size );
@@ -179,7 +179,7 @@ add_shortcode( 'tjs_home_v2', function ( $atts ) {
 		array( 'How quickly will I get a gold quote?', 'Within 24 to 48 hours. We reply by WhatsApp, email or phone with today’s price and a secure payment link.' ),
 		array( 'How do I find my ring size?', 'Use the size guide on any ring, or choose “Not sure – help me choose” and we’ll help you find it.' ),
 		array( 'Will I get an invoice?', 'Yes. A PDF invoice is attached to your order email and can be downloaded from your account. UAE VAT is charged at 5%.' ),
-		array( 'Do you deliver across the UAE?', 'Yes, delivery is free across the UAE, tracked and carefully packed. Every order takes 10 days in total, making and delivery included.' ),
+		array( 'Do you deliver across the UAE?', 'Yes, delivery is free across the UAE, tracked and carefully packed. Every order takes 10 working days total, from making till delivery.' ),
 	);
 	if ( empty( $silver ) ) {
 		$faq[0] = array( 'Can I buy online, or do I need a quote?', 'Pieces that show a price can be bought online. Pieces marked “Price on request” are priced personally: you request a quote with your size and preferences, and we reply with today’s price and a secure payment link.' );
@@ -630,7 +630,7 @@ if ( is_front_page() ) {
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $entities ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }
 ?>
-<nav class="bar tjs-mobile-conversion" aria-label="Shop by path"><?php if ( $has_silver ) : ?><a class="btn-gold" href="<?php echo esc_url( $gold_url ); ?>">SHOP GOLD</a><a class="btn-dark" href="<?php echo esc_url( $silver_url ); ?>">SHOP SILVER</a><?php else : ?><a class="btn-dark" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>">SHOP ALL</a><a class="btn-gold" href="#tjsh2-gold">GOLD QUOTE</a><?php endif; ?></nav>
+<?php /* 31 Dec 2026 (owner): no bottom buttons on phones; the bar only comes back with silver */ ?><nav class="bar<?php echo $has_silver ? ' tjs-mobile-conversion' : ''; ?>" aria-label="Shop by path"<?php echo $has_silver ? '' : ' hidden style="display:none"'; ?>><?php if ( $has_silver ) : ?><a class="btn-gold" href="<?php echo esc_url( $gold_url ); ?>">SHOP GOLD</a><a class="btn-dark" href="<?php echo esc_url( $silver_url ); ?>">SHOP SILVER</a><?php endif; ?></nav>
 </div>
 	<?php
 	return ob_get_clean();

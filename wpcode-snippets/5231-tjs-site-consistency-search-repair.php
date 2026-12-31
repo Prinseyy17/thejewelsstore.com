@@ -668,7 +668,7 @@ add_action( 'woocommerce_no_products_found', function () {
         esc_url( wc_get_page_permalink( 'shop' ) ),
         esc_url( get_term_link( 'rings', 'product_cat' ) ),
         esc_url( get_term_link( 'earrings', 'product_cat' ) ),
-        esc_url( 'https://wa.me/971506513677' )
+        esc_url( 'https://wa.me/971585273600' )
     );
 }, 20 );
 

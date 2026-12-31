@@ -1508,7 +1508,7 @@ body.home .elementor-element-0fcf290 .rtsb-faq-item,body.home .elementor-element
       actions.className = "tjs-contact-actions";
       actions.innerHTML =
         '<p>Tell us what you are looking for and our jewellery team will help you personally.</p>' +
-        '<div><a class="tjs-contact-primary" href="https://wa.me/971506513677" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
+        '<div><a class="tjs-contact-primary" href="https://wa.me/971585273600" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
         '<a class="tjs-contact-secondary" href="tel:+971506513677">Call +971 50 651 3677</a></div>';
       messagePanel.appendChild(actions);
     }
@@ -1668,7 +1668,7 @@ body.home .elementor-element-0fcf290 .rtsb-faq-item,body.home .elementor-element
       const message = encodeURIComponent('Hello, I would like to ask about ' + title + '.');
       price.dataset.tjsContactPrice = 'true';
       price.classList.add('tjs-contact-price');
-      price.innerHTML = '<a href="https://wa.me/971506513677?text=' + message + '" target="_blank" rel="noopener">Contact for design</a>';
+      price.innerHTML = '<a href="https://wa.me/971585273600?text=' + message + '" target="_blank" rel="noopener">Contact for design</a>';
       if (productLink) price.dataset.productUrl = productLink.href;
     });
   };

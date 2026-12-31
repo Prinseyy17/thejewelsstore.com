@@ -247,7 +247,7 @@ var tiles=[];
 if(wt)tiles.push(['w',wt,'Weight']);
 if(mt)tiles.push(/silver/i.test(mt)&&!/gold/i.test(mt)?['m','Sterling silver','925 silver']:['m',mt.length>30?mt.slice(0,28)+'…':mt,'Metal']);
 tiles.push(['d','Free delivery','Across the UAE']);
-tiles.push(['t','10 days in total','Making and delivery']); /* 30 Dec 2026 (owner: the whole process to deliver takes 10 days) */
+tiles.push(['t','10 Working Days Total','From making till delivery']); /* 31 Dec 2026 (owner) */
 tiles.push(['v','5% VAT','Included in the price']);
 if(tiles.length<4)tiles.push(['l','Secure checkout','Card, Tabby or bank transfer']);
 var g=el('div','tjs-ai-grid');tiles.forEach(function(t){var c=el('div');c.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[t[0]]+'</svg>';var d=el('div');d.appendChild(el('b','',t[1]));d.appendChild(el('span','',t[2]));c.appendChild(d);g.appendChild(c);});

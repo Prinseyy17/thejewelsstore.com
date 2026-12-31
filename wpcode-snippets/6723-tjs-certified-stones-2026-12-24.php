@@ -21,7 +21,7 @@ if ( ! function_exists( 'tjs_stones_list' ) ) {
 		);
 	}
 	function tjs_stones_wa( $text ) {
-		return 'https://wa.me/971506513677?text=' . rawurlencode( $text );
+		return 'https://wa.me/971585273600?text=' . rawurlencode( $text );
 	}
 	add_shortcode( 'tjs_stones', function () {
 		$paths = function_exists( 'tjs_go_shape_paths' ) ? tjs_go_shape_paths() : array();

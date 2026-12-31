@@ -52,7 +52,7 @@ if ( ! function_exists( 'tjs_strips_add_product_trust' ) ) {
 			return $html;
 		}
 		$msg  = 'Hello, I would like to ask about ' . $title . ( '' !== $sku ? ' (SKU ' . $sku . ')' : '' ) . '.';
-		$href = 'https://wa.me/971506513677?text=' . strtr( rawurlencode( $msg ), array( '%21' => '!', '%2A' => '*', '%27' => "'", '%28' => '(', '%29' => ')' ) );
+		$href = 'https://wa.me/971585273600?text=' . strtr( rawurlencode( $msg ), array( '%21' => '!', '%2A' => '*', '%27' => "'", '%28' => '(', '%29' => ')' ) );
 		$box  = '<div id="tjsProductTrust" class="tjs-product-trust"><div class="tjs-trust-grid"><div><b>FINE JEWELLERY</b><span>Materials listed transparently</span></div><div><b>VERIFIED DETAILS</b><span>Specifications listed in full</span></div><div><b>FREE UAE DELIVERY</b><span>Tracked and carefully packed</span></div><div><b>SHOP SECURELY</b><span>Protected payment checkout</span></div></div><div class="tjs-product-tools"><button type="button" class="tjs-tool-button" data-tjs-size>FIND YOUR SIZE</button><a class="tjs-tool-button tjs-whatsapp-button" target="_blank" rel="noopener" href="' . esc_attr( $href ) . '">ASK ABOUT THIS PIECE</a><button type="button" class="tjs-tool-button tjs-remind-button" data-tjs-remind>SAVE TO WISHLIST &amp; ENABLE REMINDER</button></div></div>';
 		return substr_replace( $html, $box, $end + 1, 0 );
 	}

@@ -387,7 +387,7 @@
   "priority": "10",
   "modified": "2026-11-17 09:58:08",
   "file": "5374-tjs-inline-css-to-cached-files-2026-11-13.php",
-  "bytes": 10043
+  "bytes": 16603
  },
  {
   "id": 5378,
@@ -400,7 +400,7 @@
   "priority": "10",
   "modified": "2026-12-07",
   "file": "5378-tjs-header-strips-server-rendered-2026-11-16.php",
-  "bytes": 10592
+  "bytes": 10591
  },
  {
   "id": 5379,
@@ -465,7 +465,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 57059
+  "bytes": 57107
  },
  {
   "id": 5391,
@@ -608,7 +608,7 @@
   "priority": "10",
   "modified": "2026-11-25 13:40:16",
   "file": "5460-tjs-gradient-look-2026-11-25.php",
-  "bytes": 29966
+  "bytes": 49012
  },
  {
   "id": 5461,
@@ -712,7 +712,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "5537-tjs-page-polish-2-faq-silver-strip-product-icons-contact-hours-old-men.php",
-  "bytes": 70706
+  "bytes": 70673
  },
  {
   "id": 5629,
@@ -777,7 +777,7 @@
   "priority": "10",
   "modified": "2026-12-09",
   "file": "5663-tjs-fixes-second-list-2026-12-09.html",
-  "bytes": 5443
+  "bytes": 5756
  },
  {
   "id": 5664,
@@ -842,7 +842,7 @@
   "priority": "10",
   "modified": "2026-12-24 22:30:00",
   "file": "5689-tjs-checkout-account-making-time-2026-12-10.php",
-  "bytes": 61059
+  "bytes": 61344
  },
  {
   "id": 5890,
@@ -1065,7 +1065,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "6695-tjs-wide-menus-2026-12-24.php",
-  "bytes": 38059
+  "bytes": 38455
  },
  {
   "id": 6696,
@@ -1076,7 +1076,7 @@
   "priority": "10",
   "modified": "2026-12-24 14:47:05",
   "file": "6696-tjs-photo-grid-2026-12-24.php",
-  "bytes": 6353
+  "bytes": 8895
  },
  {
   "id": 6698,
@@ -1120,6 +1120,6 @@
   "priority": "10",
   "modified": "2026-12-24 21:00:00",
   "file": "6726-tjs-christmas-new-year-2026-12-24.php",
-  "bytes": 57717
+  "bytes": 58118
  }
 ]

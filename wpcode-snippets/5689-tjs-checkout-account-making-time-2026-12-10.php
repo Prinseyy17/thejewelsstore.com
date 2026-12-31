@@ -19,8 +19,8 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 		return TJS_CO2_LIVE || ( isset( $_COOKIE['tjs_co2'] ) && 'preview' === $_COOKIE['tjs_co2'] );
 	}
 	function tjs_making_text() {
-		/* 30 Dec 2026 (owner approved): the 10 days cover making and UAE delivery together. */
-		return sprintf( 'Every order takes %d days in total, including making and free UAE delivery.', TJS_MAKING_DAYS );
+		/* 31 Dec 2026 (owner): "10 Working Days Total from Making till Delivery". Working days are Monday to Friday. */
+		return sprintf( 'Every order takes %d working days total, from making till delivery. UAE delivery is free.', TJS_MAKING_DAYS );
 	}
 	/* Tabby wording follows the switch in WooCommerce > Settings > Payments > PayTabs - Tabby. */
 	function tjs_tabby_on() {
@@ -42,20 +42,20 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 	/* 24 Dec 2026: a ready-by date above the options. The date is worked out in the browser (Dubai time) because pages are cached. */
 	add_action( 'woocommerce_before_add_to_cart_form', function () {
 		if ( tjs_co2_on() ) {
-			echo '<p class="tjs-making tjs-ready" data-days="' . (int) TJS_MAKING_DAYS . '"><b>Order today, delivered in ' . (int) TJS_MAKING_DAYS . ' days</b><span>Making and free UAE delivery included.</span></p>';
-			echo "<script>(function(){var p=document.querySelector('.tjs-ready[data-days]');if(!p)return;try{var d=new Date(Date.now()+p.getAttribute('data-days')*864e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Dubai'}).replace(',','');p.querySelector('b').textContent='Order today, delivered by '+d;}catch(e){}})();</script>";
+			echo '<p class="tjs-making tjs-ready" data-days="' . (int) TJS_MAKING_DAYS . '"><b>Order today, delivered in ' . (int) TJS_MAKING_DAYS . ' working days</b><span>' . (int) TJS_MAKING_DAYS . ' working days total, from making till delivery.</span></p>';
+			echo "<script>(function(){var p=document.querySelector('.tjs-ready[data-days]');if(!p)return;try{var d=(function(n){var d=new Date(Date.now()+144e5),k;while(n>0){d.setUTCDate(d.getUTCDate()+1);k=(d.getUTCMonth()+1)+'-'+d.getUTCDate();if(d.getUTCDay()%6&&k!=='1-1'&&k!=='12-2'&&k!=='12-3')n--;}return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).replace(',','');})(+p.getAttribute('data-days'));p.querySelector('b').textContent='Order today, delivered by '+d;}catch(e){}})();</script>";
 		}
 	}, 5 );
 	$tjs_making_row = function () {
 		if ( tjs_co2_on() ) {
-			echo '<tr class="tjs-making-row"><th>Making and delivery</th><td data-title="Making and delivery">' . (int) TJS_MAKING_DAYS . ' days</td></tr>';
+			echo '<tr class="tjs-making-row"><th>Making and delivery</th><td data-title="Making and delivery">' . (int) TJS_MAKING_DAYS . ' working days total</td></tr>';
 		}
 	};
 	add_action( 'woocommerce_review_order_after_order_total', $tjs_making_row );
 	add_action( 'woocommerce_cart_totals_after_order_total', $tjs_making_row );
 	add_action( 'woocommerce_order_details_before_order_table', function ( $order ) {
 		if ( tjs_co2_on() && $order && $order->has_status( array( 'pending', 'on-hold', 'processing' ) ) ) {
-			echo '<p class="tjs-making"><b>Delivered in ' . (int) TJS_MAKING_DAYS . ' days</b><span>' . esc_html( tjs_making_text() ) . '</span></p>';
+			echo '<p class="tjs-making"><b>Delivered in ' . (int) TJS_MAKING_DAYS . ' working days</b><span>' . esc_html( tjs_making_text() ) . '</span></p>';
 		}
 	} );
 	add_action( 'woocommerce_email_before_order_table', function ( $order, $to_admin, $plain ) {
@@ -134,7 +134,7 @@ if ( ! function_exists( 'tjs_co2_on' ) ) {
 			'return' => '<path d="M4 9h10a5.5 5.5 0 0 1 0 11H8"/><path d="M7.5 5.5 4 9l3.5 3.5"/>',
 		);
 		$l = array(
-			array( 'clock', 'Delivered in ' . TJS_MAKING_DAYS . ' days', tjs_making_text() ),
+			array( 'clock', 'Delivered in ' . TJS_MAKING_DAYS . ' working days', tjs_making_text() ),
 			array( 'truck', 'Free UAE delivery', 'Tracked and carefully packed.' ),
 			array( 'lock', 'Secure payment', ( tjs_tabby_on() ? 'Card, Tabby or bank transfer.' : 'Card or bank transfer.' ) . ' Nothing is submitted until you press Place order.' ),
 		);

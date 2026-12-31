@@ -440,7 +440,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 		$pages = tjs_cx_pages();
 		$k     = isset( $pages[ $atts['page'] ] ) ? $atts['page'] : 'purity';
 		$pg    = $pages[ $k ];
-		$wa    = 'https://wa.me/971506513677';
+		$wa    = 'https://wa.me/971585273600';
 		$body  = '';
 		if ( 'bullion' === $k ) {
 			/* 24 Dec 2026 (owner: "Add Gold Bullions", then "Take off gold bars and just do Gold Bullions, do PAMP", then RG Refinery and Rizan too): an enquiry
