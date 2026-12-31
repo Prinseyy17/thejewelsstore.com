@@ -97,3 +97,162 @@ html body .tjs-page-heading.tjs-archive-heading::after{width:230px;height:230px;
 </style>
 	<?php
 }, 100001 );
+/*
+ * TJS blue look, 31 Dec 2026 (owner: "update the fonts to Philosopher Font and replace the green to tiffany blue, apply gradients if need be").
+ * One layer over the finished page, so the page snippets keep their own greens and this can be switched off in one place:
+ * - green backgrounds become robin-egg blue (#0ABAB5 to #5ED1CA), and light text in the same rule turns dark teal so that it stays readable;
+ * - green text becomes a deep teal of the same blue; borders become the blue; shadows and photos are left alone;
+ * - "DM Sans" and "Manrope", the body fonts named all over the site, now load Philosopher.
+ * Runs just inside "Inline CSS to Cached Files" (-100000), so the recoloured styles go into its cached files.
+ * TJS_BLUE_LIVE false: only with ?tjs_blue=1. ?tjs_blue=0 shows the old look. Undo: set TJS_BLUE_LIVE to false.
+ */
+if ( ! defined( 'TJS_BLUE_LIVE' ) ) define( 'TJS_BLUE_LIVE', true );
+if ( ! function_exists( 'tjs_blue_page' ) ) {
+	define( 'TJS_BLUE_RX', '/#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-z_-])|rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)(?:\s*[,\/]\s*([\d.]+))?\s*\)/i' );
+	function tjs_blue_parse( $m ) {
+		if ( isset( $m[1] ) && '' !== $m[1] ) {
+			$h = $m[1];
+			if ( 3 === strlen( $h ) ) $h = $h[0] . $h[0] . $h[1] . $h[1] . $h[2] . $h[2];
+			return array( hexdec( substr( $h, 0, 2 ) ), hexdec( substr( $h, 2, 2 ) ), hexdec( substr( $h, 4, 2 ) ), 8 === strlen( $h ) ? round( hexdec( substr( $h, 6, 2 ) ) / 255, 3 ) : 1 );
+		}
+		return array( (int) $m[2], (int) $m[3], (int) $m[4], isset( $m[5] ) && '' !== $m[5] ? (float) $m[5] : 1 );
+	}
+	function tjs_blue_green( $c ) {
+		return max( $c[0], $c[1], $c[2] ) - min( $c[0], $c[1], $c[2] ) >= 12 && $c[1] >= $c[0] + 8 && $c[2] >= $c[0] + 4 && $c[1] >= $c[2] - 8 && $c[2] >= $c[1] * .55;
+	}
+	function tjs_blue_l( $c ) {
+		return ( max( $c[0], $c[1], $c[2] ) + min( $c[0], $c[1], $c[2] ) ) / 510;
+	}
+	function tjs_blue_out( $rgb, $a ) {
+		return $a >= 1 ? 'rgb(' . $rgb . ')' : 'rgba(' . $rgb . ',' . $a . ')';
+	}
+	/* One value. $dark is set when a mostly solid green background was found. */
+	function tjs_blue_val( $prop, $v, &$dark = false ) {
+		$p = strtolower( $prop );
+		if ( preg_match( '/shadow|filter/', $p ) ) return $v;
+		$text = (bool) preg_match( '/^(color|fill|stroke|-webkit-text-fill-color|caret-color|text-decoration.*|accent-color)$/', $p );
+		$bg   = 0 === strpos( $p, 'background' ) || 'scrollbar-color' === $p;
+		return (string) preg_replace_callback( TJS_BLUE_RX, function ( $m ) use ( $text, $bg, &$dark ) {
+			$c = tjs_blue_parse( $m );
+			if ( ! tjs_blue_green( $c ) ) return $m[0];
+			$l = tjs_blue_l( $c );
+			if ( $text ) {
+				if ( $l > .45 ) return $m[0];
+				return tjs_blue_out( $l < .17 ? '7,62,66' : ( $c[0] > 50 ? '62,95,98' : '10,104,110' ), $c[3] );
+			}
+			if ( $bg ) {
+				if ( $l > .85 ) return tjs_blue_out( '227,247,245', $c[3] );
+				if ( $l > .45 ) return tjs_blue_out( '129,216,208', $c[3] );
+				if ( $c[3] > .5 ) $dark = true;
+				return tjs_blue_out( $l < .24 ? '10,186,181' : '63,201,194', $c[3] );
+			}
+			return $l > .6 ? $m[0] : tjs_blue_out( '10,186,181', $c[3] );
+		}, $v );
+	}
+	function tjs_blue_css( $css, $vars ) {
+		if ( $vars ) {
+			$css = (string) preg_replace_callback( '/var\(\s*(--[\w-]+)\s*(?:,[^()]*)?\)/', function ( $m ) use ( $vars ) {
+				return isset( $vars[ $m[1] ] ) ? $vars[ $m[1] ] : $m[0];
+			}, $css );
+		}
+		return (string) preg_replace_callback( '/\{([^{}]*)\}/', function ( $m ) {
+			if ( ! preg_match( '/#[0-9a-f]{3}|rgba?\(/i', $m[1] ) ) return $m[0];
+			$dark = false;
+			$out  = array();
+			$rows = preg_split( '/;(?![^(]*\))/', $m[1] );
+			if ( ! $rows ) return $m[0];
+			foreach ( $rows as $d ) {
+				$k = strpos( $d, ':' );
+				$p = false === $k ? '' : trim( substr( $d, 0, $k ) );
+				if ( '' === $p || 0 === strpos( $p, '--' ) ) {
+					$out[] = $d;
+					continue;
+				}
+				$v = tjs_blue_val( $p, substr( $d, $k + 1 ), $dark );
+				if ( 0 === strpos( $p, 'background' ) && preg_match( '/^\s*rgb\((?:10,186,181|63,201,194)\)\s*(!important)?\s*$/', $v, $i ) ) {
+					$out[] = ( 'background-color' === $p ? 'background' : $p ) . ':linear-gradient(135deg,rgb(10,186,181) 0%,rgb(94,209,202) 100%)' . ( empty( $i[1] ) ? '' : '!important' );
+				} else {
+					$out[] = substr( $d, 0, $k + 1 ) . $v;
+				}
+			}
+			if ( $dark ) {
+				foreach ( $out as $n => $d ) {
+					if ( ! preg_match( '/^\s*(color|-webkit-text-fill-color|fill)\s*:(.*)$/is', $d, $i ) ) continue;
+					if ( preg_match( '/\bwhite\b/i', $i[2] ) || ( preg_match( TJS_BLUE_RX, $i[2], $c ) && tjs_blue_l( tjs_blue_parse( $c ) ) > .6 ) ) {
+						$out[ $n ] = $i[1] . ':rgb(7,62,66)' . ( false !== strpos( $i[2], '!important' ) ? '!important' : '' );
+					}
+				}
+			}
+			return '{' . implode( ';', $out ) . '}';
+		}, $css );
+	}
+	function tjs_blue_page( $html ) {
+		if ( strlen( $html ) < 1000 || false === stripos( $html, '</head>' ) || false === stripos( $html, '</html>' ) ) return $html;
+		$vars = array();
+		if ( preg_match_all( '/(--[\w-]+)\s*:\s*([^;}]+)/', $html, $all, PREG_SET_ORDER ) ) {
+			foreach ( $all as $m ) {
+				if ( ! preg_match( '/^--(tjs|teal|green)|^--[a-z]{1,8}$/', $m[1] ) ) continue;
+				$v = trim( $m[2] );
+				if ( preg_match( TJS_BLUE_RX, $v, $c ) && $c[0] === $v && tjs_blue_green( tjs_blue_parse( $c ) ) ) $vars[ $m[1] ] = $v;
+			}
+		}
+		$new = preg_replace_callback( '#(<style\b[^>]*>)(.*?)(</style>)#is', function ( $m ) use ( $vars ) {
+			$css = (string) preg_replace( '/@font-face\s*\{\s*font-family:\s*[\'"]?(?:DM Sans|Manrope)[\'"]?[^}]*\}/i', '', $m[2] );
+			$out = tjs_blue_css( $css, $vars );
+			return $m[1] . ( '' === $out ? $m[2] : $out ) . $m[3];
+		}, $html );
+		if ( ! $new ) return $html;
+		$new2 = preg_replace_callback( '/<(?!script)([a-z][^>]*?) style="([^"]*)"/i', function ( $m ) use ( $vars ) {
+			$c = tjs_blue_css( '{' . $m[2] . '}', $vars );
+			return '<' . $m[1] . ' style="' . ( strlen( $c ) > 2 ? substr( $c, 1, -1 ) : $m[2] ) . '"';
+		}, $new );
+		$new = $new2 ? $new2 : $new;
+		$new2 = preg_replace_callback( '/ (fill|stroke)="(#[0-9a-f]{3,8})"/i', function ( $m ) {
+			return ' ' . $m[1] . '="' . tjs_blue_val( 'fill', $m[2] ) . '"';
+		}, $new );
+		$new = $new2 ? $new2 : $new;
+		$new = str_replace( 'https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2', 'https://fonts.gstatic.com/s/philosopher/v21/vEFV2_5QCwIS4_Dhez5jcWBuT00.woff2', $new );
+		$at  = stripos( $new, '</head>' );
+		return substr_replace( $new, '<style id="tjs-blue-look">' . tjs_blue_extra() . '</style>', $at, 0 );
+	}
+	function tjs_blue_extra() {
+		$f = '';
+		foreach ( array( 'DM Sans', 'Manrope' ) as $n ) {
+			foreach ( array( array( '100 599', 'vEFV2_5QCwIS4_Dhez5jcWBuT00', 'vEFV2_5QCwIS4_Dhez5jcWBgT00k0w' ), array( '600 1000', 'vEFI2_5QCwIS4_Dhez5jcWjValgb8tc', 'vEFI2_5QCwIS4_Dhez5jcWjValgV8tenXg' ) ) as $w ) {
+				foreach ( array( array( $w[2], 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF' ), array( $w[1], 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' ) ) as $u ) {
+					$f .= "@font-face{font-family:'" . $n . "';font-style:normal;font-weight:" . $w[0] . ';font-display:swap;size-adjust:105%;src:url(https://fonts.gstatic.com/s/philosopher/v21/' . $u[0] . ".woff2) format('woff2');unicode-range:" . $u[1] . '}';
+				}
+			}
+		}
+		return $f . <<<'TJSBLUE'
+:root{--rt-secondary-color:#0A686E!important;--tif-ink:#073E42}
+html body:not(#t0):not(#t1) .xm-bar a,html body:not(#t0):not(#t1) .xm-bar a span,html body:not(#t0):not(#t1) .xm-bar a b,html body:not(#t0):not(#t1) .xm-bar button{color:#073E42!important}html body:not(#t0):not(#t1) .xm-bar a b{text-decoration-color:#073E42!important}
+html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(90deg,#A6E4DE 0%,#5FD0C9 24%,#0ABAB5 46%)!important}
+html body:not(#t0):not(#t1) .tjsh2 .hs-slide .hs-media{background-color:#0ABAB5!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media{background-image:none}
+html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(90deg,#0ABAB5 0%,rgba(10,186,181,.4) 18%,rgba(10,186,181,0) 42%),linear-gradient(0deg,rgba(10,186,181,.82),rgba(10,186,181,0) 26%)!important}
+html body:not(#t0):not(#t1) .tjsh2 .hs-slide:not(.side) .hs-media::after{background:linear-gradient(90deg,rgba(129,216,208,.96) 0%,rgba(95,208,201,.86) 38%,rgba(10,186,181,.1) 72%),linear-gradient(0deg,rgba(10,186,181,.8),rgba(10,186,181,0) 30%)!important}
+html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-h,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-slide .serif{color:#073E42!important;-webkit-text-fill-color:#073E42!important;background:none!important}
+html body:not(#t0):not(#t1) .tjsh2 .hero.hs .eyebrow,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .lead,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .hs-links a,html body:not(#t0):not(#t1) .tjsh2 .hero.hs .btn-dark{color:#073E42!important}html body:not(#t0):not(#t1) .tjsh2 .hero.hs .btn-dark{border-color:#073E42!important;background:rgba(255,255,255,.35)!important}
+html body:not(#t0):not(#t1) .tjsh2 .hs-seg button,html body:not(#t0):not(#t1) .tjsh2 .hs-seg button[aria-selected=true]{color:#073E42!important}html body:not(#t0):not(#t1) .tjsh2 .hs-seg button::before{background:rgba(7,62,66,.28)}html body:not(#t0):not(#t1) .tjsh2 .hs-seg button i{background:#073E42}
+html body:not(#t0):not(#t1) .tjsh2 .wb-old h2,html body:not(#t0):not(#t1) .tjsh2 .wb-old p,html body:not(#t0):not(#t1) .tjsh2 .trust b,html body:not(#t0):not(#t1) .tjsh2 .trust span{color:#073E42!important}
+html body:not(#t0):not(#t1) .tjs-page-heading,html body:not(#t0):not(#t1) .tjs-page-heading p,html body:not(#t0):not(#t1) .tjs-page-heading h1,html body:not(#t0):not(#t1) .tjs-page-heading .tjs-archive-intro{color:#073E42!important;-webkit-text-fill-color:#073E42!important}
+html body:not(#t0):not(#t1) .elementor-3019 p,html body:not(#t0):not(#t1) .elementor-3019 h4,html body:not(#t0):not(#t1) .elementor-3019 a:not([class*=btn]),html body:not(#t0):not(#t1) .elementor-3019 li,html body:not(#t0):not(#t1) .elementor-3019 span,html body:not(#t0):not(#t1) .tjs-final-footer-wordmark{color:#073E42!important}
+html body:not(#t0):not(#t1) .rbsb-button{color:#073E42!important}
+@media (max-width:767px){html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(0deg,#A6E4DE 0%,#0ABAB5 42%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after,html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side.xp .hs-media::after{background:linear-gradient(0deg,#3FC9C2 0%,rgba(63,201,194,.86) 16%,rgba(63,201,194,.2) 36%,rgba(63,201,194,0) 50%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide:not(.side) .hs-media::after{background:linear-gradient(0deg,#A6E4DE 0%,rgba(129,216,208,.9) 48%,rgba(10,186,181,.12) 78%)!important}}
+html body:not(#t0):not(#t1) footer.site-footer :is(p,h4,a,li,span),html body:not(#t0):not(#t1) .offcanvas-address :is(h3,li,a,p,span),html body:not(#t0):not(#t1) .wb-hero :is(p,h1,a),html body:not(#t0):not(#t1) .tjscx .cx-hero :is(p,h1,h2,a,span),html body:not(#t0):not(#t1) .tjs-st>header :is(h1,p,a),html body:not(#t0):not(#t1) .tjg .hd :is(a,h1,p,span,div),html body:not(#t0):not(#t1) .tjg .tr :is(p,b,span,div),html body:not(#t0):not(#t1) .xm-card span,html body:not(#t0):not(#t1) a.rbsb-button,html body:not(#t0):not(#t1) .xm-cd .cd-n :is(b,span),html body:not(#t0):not(#t1) .elementor-element-05af35a :is(p,h1,a),html body:not(#t0):not(#t1) :is(.e-e7e47a6-8596621,.e-45879bf-bba2515,.e-cecbddd-c0b34c5,.e-cd42cf2-3ac3e88,.e-4933a3d-256f401,.e-e6b0e5b-8444b56,.e-c37543d-79665bd,.e-c183468-f9704ff,.e-8e656c6-f4b8289,.e-39bf46d-248d18a,.e-7ddb43d-8ae6adc,.e-708d3f8-711fcf0,.e-46c22be-ecaf7b2,.e-f6a98af-d09005c,.e-ab6d598-052f729,.e-2c1ff22-a43b40a,.e-b7dde8f-0ba2095,.e-8077277-4e72eca,.e-5150bae-b73e558,.e-65a4ed2-79c5b2c,.e-5368cbb-ac4498c,.e-7e82094-d68b50d,.e-568da0c-f164719){color:#073E42!important;-webkit-text-fill-color:#073E42!important}
+html body:not(#t0):not(#t1) :is(.e-cd42cf2-3ac3e88,.e-c183468-f9704ff,.e-708d3f8-711fcf0,.e-2c1ff22-a43b40a){border-color:#073E42!important}
+html body:not(#t0):not(#t1) .elementor-element-05af35a h1{background-image:none!important}
+@media (max-width:767px){html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side .hs-media::after{background:linear-gradient(0deg,#4BCCC5 0%,rgba(75,204,197,.97) 24%,rgba(75,204,197,.8) 42%,rgba(75,204,197,0) 66%)!important}html body:not(#t0):not(#t1) .tjsh2 .hs-slide.side.xp .hs-media::after{background:linear-gradient(0deg,#4BCCC5 0%,rgba(75,204,197,.9) 14%,rgba(75,204,197,.35) 30%,rgba(75,204,197,0) 46%)!important}html body:not(#t0):not(#t1) .tjsh2 .hero.hero-v.hs{background:linear-gradient(0deg,#A6E4DE 0%,#4BCCC5 30%)!important}}
+html body:not(#t0):not(#t1) .elementor-element-44ec8b0 :is(p,h1){color:#073E42!important}html body:not(#t0):not(#t1) .elementor-element.elementor-element-05af35a{background:#0ABAB5!important}
+html body:not(#t0):not(#t1) :is(.elementor-element-7015347,.elementor-element-8af2637,.elementor-element-5737269){background:linear-gradient(135deg,#0ABAB5 0%,#5ED1CA 100%)!important}html body:not(#t0):not(#t1) :is(.elementor-element-7015347,.elementor-element-8af2637,.elementor-element-5737269) :is(p,h2){color:#073E42!important}
+html body:not(#t0):not(#t1) .xm-pop .tx :is(p,h2,.no){color:#073E42!important}html body:not(#t0):not(#t1) footer.site-footer{background-color:#0ABAB5!important}
+html body:not(#t0):not(#t1) dialog.cd-big{background:radial-gradient(circle at 50% 42%,#C4EFEB 0%,#5ED1CA 48%,#0ABAB5 100%)!important}html body:not(#t0):not(#t1) dialog.cd-big :is(.msg,.msg small,button){color:#073E42!important}html body:not(#t0):not(#t1) dialog.cd-big button{border-color:#073E42!important}
+TJSBLUE;
+	}
+}
+add_action( 'template_redirect', function () {
+	$q = isset( $_GET['tjs_blue'] ) ? (string) $_GET['tjs_blue'] : '';
+	if ( '0' === $q || ( ! TJS_BLUE_LIVE && '1' !== $q ) ) return;
+	if ( is_admin() || is_feed() || is_embed() || is_customize_preview() || isset( $_GET['elementor-preview'] ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) return;
+	ob_start( 'tjs_blue_page' );
+}, -99999 );
