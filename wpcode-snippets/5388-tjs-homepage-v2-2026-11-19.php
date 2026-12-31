@@ -344,9 +344,23 @@ $tjs_bespoke = home_url( '/bespoke/' );
 $tjs_slides  = array(
 	/* 30 Dec 2026 (owner): lab-grown certified diamonds and natural diamonds. "For sale", not "on sale": no prices are reduced. Film: diamond tennis bracelet 7578, still 7579. */
 	array( 'tab' => 'Certified diamonds', 'k' => 'Certified diamonds', 'h' => 'We offer lab‑grown certified diamonds & natural diamonds.', 'p' => 'Lab-grown diamonds are for sale online, and natural diamonds are available on request.', 'b' => array( 'Shop lab-grown diamonds', home_url( '/shop/?tjs_diamond=lab-grown' ) ), 'b2' => array( 'Ask for natural diamonds', $wa . '?text=' . rawurlencode( 'Hello, I would like a price for natural diamonds.' ) ), 'd' => wp_get_attachment_url( 7578 ), 'm' => wp_get_attachment_url( 7578 ), 'po' => wp_get_attachment_url( 7579 ), 'pm' => wp_get_attachment_url( 7579 ), 'cls' => 'side cert' ),
+	/* 31 Dec 2026 (owner: "New Hero Idea": Explore, with a hand showing a ring, necklace, pendant, earring, bracelet or bangle, randomized): one worn photo
+	   is picked at random, and a new one each time the slide comes back. 'pool' = media ID => how far down the photo is centred, in percent. */
+	array( 'tab' => 'Explore', 'k' => '', 'h' => 'Explore', 'p' => 'See the luxury that we offer.', 'b' => array( 'See Designs', home_url( '/shop/' ) ), 'cls' => 'side xp', 'pool' => array( 6573 => 66, 7596 => 79, 6634 => 59, 6637 => 28, 7352 => 20, 7356 => 23, 6626 => 26, 6616 => 7, 7600 => 72, 5435 => 69, 6632 => 86, 6603 => 52, 7367 => 60, 6669 => 53, 6611 => 62, 6577 => 82, 6578 => 78, 6672 => 24 ) ),
 	array( 'tab' => 'Custom design', 'k' => 'Custom design', 'h' => 'Jewellery designed around you.', 'p' => 'Bring a photo, a sketch or just an idea. We design it with you in gold, diamonds and gemstones, then make it.', 'b' => array( 'Start your design', $tjs_bespoke ), 'b2' => array( 'Shop jewellery', home_url( '/shop/' ) ), 'd' => $tjs_hv['d'], 'm' => $tjs_hv['m'], 'cls' => 'full', 'small' => true ),
 	array( 'tab' => 'Repair & repurposing', 'k' => 'Repair & repurposing', 'h' => 'Give old jewellery a new life.', 'p' => 'We repair the pieces you love, and remake the ones you no longer wear into something you will.', 'b' => array( 'Repair or remake a piece', $tjs_bespoke ), 'b2' => array( 'Ask on WhatsApp', $wa ), 'd' => wp_get_attachment_url( 6531 ), 'm' => wp_get_attachment_url( 6540 ), 'po' => wp_get_attachment_url( 6534 ), 'pm' => wp_get_attachment_url( 6543 ), 'cls' => 'side' ),
 );
+/* Pictures for the Explore slide: large file, phone file, centre, description. */
+$tjs_pool = function ( $ids ) {
+	$o = array();
+	foreach ( $ids as $id => $y ) {
+		$f = wp_get_attachment_image_url( $id, 'full' );
+		if ( $f ) {
+			$o[] = array( $f, wp_get_attachment_image_url( $id, 'large' ), (int) $y, (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		}
+	}
+	return $o;
+};
 $tjs_cxp = function_exists( 'tjs_cx_pages' ) ? tjs_cx_pages() : array();
 if ( isset( $tjs_cxp['purity'] ) ) {
 	$tjs_slides[] = array( 'tab' => '22K gold', 'k' => 'Higher purity gold', 'h' => 'Our 22K pieces.', 'p' => 'Richer colour and more gold in every gram. Each 22K piece is priced on request.', 'b' => array( 'See 22K gold', $tjs_cxp['purity']['url'] ), 'd' => wp_get_attachment_url( 6685 ), 'm' => wp_get_attachment_url( 6686 ), 'po' => wp_get_attachment_url( 6687 ), 'pm' => wp_get_attachment_url( 6688 ), 'cls' => 'side' );
@@ -414,6 +428,7 @@ html body .tjsh2 .hs-seg button[aria-selected=true]{color:#FFF9EA!important}
 .tjsh2 .hs-seg .w{gap:6px;padding-bottom:14px}
 html body .tjsh2 .hs-seg button{flex:1 1 auto;padding-right:0;padding-left:0;font-size:12px;letter-spacing:0;min-height:48px;padding-top:10px}
 }
+.tjsh2 .hs-media .xpi:not([src]){visibility:hidden}.tjsh2 .hs-slide.side.xp .hs-media .xpi{inset:0;height:100%}html body .tjsh2 .hero.hs .xp .hs-h{font-size:clamp(56px,7vw,104px)}.tjsh2 .hero.hs .xp .lead{font-size:clamp(19px,1.6vw,23px)}@media (max-width:767px){html body .tjsh2 .hero.hs .xp .hs-h{font-size:52px}.tjsh2 .hs-slide.side.xp .hs-media::after{background:linear-gradient(0deg,#05302B 0%,rgba(5,48,43,.72) 15%,rgba(5,48,43,.12) 34%,rgba(5,48,43,0) 48%)}html body .tjsh2 .hs-seg .w{gap:9px!important}html body .tjsh2 .hs-seg button{flex:1 1 auto!important;width:min-content;min-width:min-content!important}}@media (max-width:374px){html body .tjsh2 .hs-seg .w{gap:6px!important}html body .tjsh2 .hs-seg button{font-size:11px!important}}
 html body .tjsh2 .hero.hs .cert .hs-h{font-size:clamp(34px,3.5vw,52px);line-height:1.14}.tjsh2 .hs-slide.cert .hs-media video{object-position:50% 58%}
 @media (max-width:767px){html body .tjsh2 .hero.hs .cert .hs-h{font-size:30px}.tjsh2 .hs-slide.cert .hs-media video{transform:translateY(-21%)}}
 .tjsh2 .wb-old{display:flex;align-items:center;justify-content:space-between;gap:32px;margin:40px 0 0;padding:40px 44px;border-radius:26px;background:#05302B}html body .tjsh2 .wb-old h2{margin:0 0 12px;font-size:clamp(26px,2.8vw,40px);line-height:1.2;color:#fff}html body .tjsh2 .wb-old p{max-width:56ch;margin:0;font-size:17px;line-height:1.55;color:#E6F0EC}html body .tjsh2 .wb-old a{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:#F2C84B;color:#173B38!important;font:700 16px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none!important}html body .tjsh2 .wb-old a:hover{background:#FFDC6E}html body .tjsh2 .wb-old a:focus-visible{outline:3px solid #F2C84B;outline-offset:4px}
@@ -429,10 +444,10 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 <div class="hs-track">
 <?php foreach ( $tjs_slides as $i => $s ) : $tag = 0 === $i ? 'h1' : 'h2'; ?>
 <div class="hs-slide <?php echo esc_attr( $s['cls'] . ( 0 === $i ? ' on' : '' ) ); ?>" id="tjsHs<?php echo (int) $i; ?>" role="tabpanel"<?php echo empty( $s['ms'] ) ? '' : ' data-ms="' . (int) $s['ms'] . '"'; ?> aria-labelledby="tjsHsT<?php echo (int) $i; ?>"<?php echo $i ? ' inert' : ''; ?>>
-<div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"<?php if ( ! empty( $s['po'] ) ) : ?> data-p="<?php echo esc_url( $s['po'] ); ?>" data-pm="<?php echo esc_url( isset( $s['pm'] ) ? $s['pm'] : $s['po'] ); ?>"<?php endif; ?>></video><?php endif; ?></div>
+<div class="hs-media"<?php echo 0 === $i ? ' data-first' : ''; ?>><?php if ( ! empty( $s['pool'] ) ) : ?><img class="xpi" alt="" decoding="async" data-pool="<?php echo esc_attr( wp_json_encode( $tjs_pool( $s['pool'] ) ) ); ?>"><?php elseif ( ! empty( $s['img'] ) ) : ?><img src="<?php echo esc_url( $s['img'] ); ?>" alt="" loading="lazy" decoding="async"><?php elseif ( ! empty( $s['d'] ) ) : ?><video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-d="<?php echo esc_url( $s['d'] ); ?>" data-m="<?php echo esc_url( $s['m'] ); ?>"<?php if ( ! empty( $s['po'] ) ) : ?> data-p="<?php echo esc_url( $s['po'] ); ?>" data-pm="<?php echo esc_url( isset( $s['pm'] ) ? $s['pm'] : $s['po'] ); ?>"<?php endif; ?>></video><?php endif; ?></div>
 <div class="w"><div class="hv-copy">
-<p class="eyebrow"><?php echo esc_html( $s['k'] ); ?></p>
-<<?php echo $tag; // phpcs:ignore ?> class="serif hs-h"><?php echo esc_html( $s['h'] ); ?></<?php echo $tag; // phpcs:ignore ?>>
+<?php if ( $s['k'] ) : ?><p class="eyebrow"><?php echo esc_html( $s['k'] ); ?></p>
+<?php endif; ?><<?php echo $tag; // phpcs:ignore ?> class="serif hs-h"><?php echo esc_html( $s['h'] ); ?></<?php echo $tag; // phpcs:ignore ?>>
 <p class="lead"><?php echo esc_html( $s['p'] ); ?></p>
 <div class="btns"><a class="btn btn-gold" href="<?php echo esc_url( $s['b'][1] ); ?>"><?php echo esc_html( $s['b'][0] ); ?></a><?php if ( ! empty( $s['b2'] ) ) : ?><a class="btn btn-dark" href="<?php echo esc_url( $s['b2'][1] ); ?>"><?php echo esc_html( $s['b2'][0] ); ?></a><?php endif; ?></div>
 <?php if ( ! empty( $s['small'] ) ) : ?><p class="small hs-links"><a href="<?php echo esc_url( $gold_url ); ?>">Gold</a> · <?php if ( $has_silver ) : ?><a href="<?php echo esc_url( $silver_url ); ?>">Silver</a> · <?php endif; ?><a href="#tjsh2-gold">Request a gold quote</a></p><?php endif; ?>
@@ -448,16 +463,18 @@ html body .tjsh2 .xl a:hover{background:#0B574C;color:#fff!important}
 var P=[].slice.call(s.querySelectorAll('.hs-slide')),T=[].slice.call(s.querySelectorAll('[role=tab]')),b=s.querySelector('.hv-btn'),cur=0,timer=0,seen=true,ready=false,paused=false,auto=true;
 var c=navigator.connection,still=(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||(c&&c.saveData);if(still)auto=false;var kb=false,hold=false;/* 24 Dec 2026, owner: the slides must move by themselves, also on phones and under the mouse. The pause button stays. */
 function vid(i){return P[i].querySelector('video');}
+var X=s.querySelector('[data-pool]'),XS=X&&X.closest('.hs-slide'),XP=[],xi=-1;try{XP=X?JSON.parse(X.getAttribute('data-pool')):[];}catch(e){}
+function xnext(){if(!XP.length)return;var i;do{i=Math.floor(Math.random()*XP.length);}while(XP.length>1&&i===xi);xi=i;var e=XP[i],m=new Image();m.onload=function(){if(XS===P[cur]&&X.src)return;X.src=m.src;X.alt=e[3];X.style.objectPosition='50% '+e[2]+'%';};m.src=window.innerWidth<768&&e[1]?e[1]:e[0];}
 function media(){P.forEach(function(p,i){var v=vid(i);if(!v)return;if(i===cur&&ready&&!v.poster&&v.getAttribute('data-p'))v.poster=v.getAttribute(window.innerWidth<768?'data-pm':'data-p');if(i===cur&&ready&&seen&&!paused&&!still){if(!v.src)v.src=v.getAttribute(window.innerWidth<768?'data-m':'data-d');var q=v.play();if(q&&q.catch)q.catch(function(){});}else if(!v.paused)v.pause();});}
 function tick(){clearTimeout(timer);var go=auto&&ready&&seen&&!paused&&!kb;s.classList.remove('auto');if(go&&hold){timer=setTimeout(function(){hold=false;tick();},5000);}else if(go){var ms=+P[cur].getAttribute('data-ms')||4000;s.style.setProperty('--hs-t',ms+'ms');void s.offsetWidth;s.classList.add('auto');timer=setTimeout(function(){show((cur+1)%P.length);},ms);}}
-function show(i,focus){cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
+function show(i,focus){if(XS&&P[cur]===XS&&P[i]!==XS)setTimeout(xnext,900);cur=i;P.forEach(function(p,n){p.classList.toggle('on',n===i);p.inert=n!==i;});T.forEach(function(t,n){t.setAttribute('aria-selected',n===i?'true':'false');t.tabIndex=n===i?0:-1;});if(focus)T[i].focus();media();tick();}
 function user(i,focus){hold=true;show((i+P.length)%P.length,focus);}
 T.forEach(function(t,i){t.addEventListener('click',function(){user(i);});t.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')user(i+1,true);else if(k==='ArrowLeft')user(i-1,true);else return;e.preventDefault();});});
 s.addEventListener('focusin',function(e){var k=false;try{k=e.target!==b&&e.target.matches(':focus-visible');}catch(x){}if(k!==kb){kb=k;tick();}});s.addEventListener('focusout',function(e){if(kb&&!s.contains(e.relatedTarget)){kb=false;tick();}});
 var x0=null,y0=0;s.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY;},{passive:true});
 s.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(y)*1.4)user(cur+(d<0?1:-1));},{passive:true});
 b.addEventListener('click',function(){paused=!paused;s.classList.toggle('is-paused',paused);b.setAttribute('aria-pressed',paused?'true':'false');b.setAttribute('aria-label',paused?'Play slides and video':'Pause slides and video');media();tick();});
-function go(){ready=true;if(!still)b.hidden=false;media();tick();if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v===seen)return;seen=v;media();tick();},{threshold:.25}).observe(s);}
+function go(){ready=true;xnext();if(!still)b.hidden=false;media();tick();if('IntersectionObserver' in window)new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v===seen)return;seen=v;media();tick();},{threshold:.25}).observe(s);}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});})();</script>
 
 <?php if ( $cats ) : ?>
