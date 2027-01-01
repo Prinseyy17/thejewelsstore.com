@@ -2202,3 +2202,10 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 
 - **31 Dec 2026, new model photos (owner's four-frame photoshoot):** 21 new photos added behind the main photo of 10 products: JOB-3824 (3), JOB-3900 (3), JOB-3913 (1), JOB-3751 (3), JOB-3823 (2), JOB-5345 (2), JOB-5380 (2), JOB-5385 (2), JOB-5239 (1), R1538 (2). Media 8126 to 8146. Every frame was compared with the original; frames with a different stone, count or shape were left out. R1543 got none (owner: not the same as the original design).
 - **31 Dec 2026, whole website closed until midnight (owner: "Take this off of live. Put this live on 12:00AM Jan 1 2027", then "The whole website"):** snippet 6726, tjs_closed_left(). Visitors get "Back at midnight" with a countdown and code 503 until 1 Jan 2027 00:00 Dubai time; signed-in staff see the normal site. Payment messages, the thank-you page and robots.txt still work. It opens by itself: tested live with a short timer first (closed, then open within a second of the end). ?tjs_closed=1 shows the page. After 1 Jan the block can be removed.
+
+
+## 1 January 2027: site reopened, side buttons cleared
+
+- Checked as a guest at about 03:45 UAE: the closing page is gone, main pages return 200, 126 products, all main photos load, homepage shows Happy New Year 2027, cart and checkout open (no order placed).
+- Snippet 5663: on phones the homepage slides (text and buttons) stop 34 px earlier, so the WhatsApp tab no longer covers the end of the text while the cookie message is open. The accessibility tab stays hidden until it is in its final spot above WhatsApp (4 s at most), so the two no longer show on top of each other while the page loads.
+- Live check as a first-time visitor at 390 and 1366 px: no lasting overlap; text on all six slides ends at or before 335 px, the tabs start at 344 px.

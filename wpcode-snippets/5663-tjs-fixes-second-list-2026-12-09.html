@@ -4,7 +4,8 @@
  5. The calling number +971 4 370 8132 is added first, next to +971 50 651 3677 and +971 52 885 4793 (footer, Contact page, menu contact info).
  6. The theme's full-page loading veil fades out after a moment instead of waiting for every image and script to finish.
  7. The accessibility button is a slim tab on the right edge at every screen size, clear of titles (with the global Footer change to positionUtilityButtons); footer list lines may wrap.
- 8. The WhatsApp button is the same slim tab, below the accessibility tab. -->
+ 8. The WhatsApp button is the same slim tab, below the accessibility tab.
+ 9. 1 Jan 2027: on phones the homepage slides' text and buttons stop before the edge tabs; the accessibility tab stays hidden until it is in its final spot, so it never shows on top of WhatsApp while loading (4 s at most). -->
 <style id="tjs-fix-0912b">
 @media (max-width:767px){
 html body.single-product .rtwpvg-slider-wrapper .rtwpvg-gallery-image img.rtwpvg-post-image{max-height:min(300px,38vh)!important;width:100%!important;height:auto!important;object-fit:contain!important}
@@ -18,6 +19,8 @@ html:root body a#tjsWhatsappFloat#tjsWhatsappFloat{right:0!important;left:auto!i
 html:root body a#tjsWhatsappFloat#tjsWhatsappFloat svg{width:28px!important;height:28px!important}
 /* 8b. Phones: the home page's right-aligned section links ("Shop all →") stop 10 px short of the edge tabs. */
 @media (max-width:767px){body.home .sec .w>.head{padding-right:10px!important}}
+/* 9. Homepage slides on phones: clear of the edge tabs. */
+@media (max-width:767px){html body .tjsh2 .hs-slide.hs-slide .hv-copy{box-sizing:border-box!important;padding-right:34px!important}}
 </style>
 <script id="tjs-fix-0912b-js">
 (function(){
@@ -41,5 +44,20 @@ for(k in PH){if(b.style.getPropertyValue(k)!==PH[k]||b.style.getPropertyPriority
 if(!b.__tjsObs){b.__tjsObs=1;new MutationObserver(function(){ally();}).observe(b,{attributes:true,attributeFilter:['style']});}}
 var tries=0,iv=setInterval(function(){ally();if(++tries>30)clearInterval(iv);},500);
 var fl=document.createElement('style');fl.textContent='html body .tjs-footer-links li{white-space:normal!important;overflow-wrap:anywhere}';document.head.appendChild(fl);
+})();
+/* 9. Show the accessibility tab only once it is placed above the WhatsApp tab. */
+(function(){
+var t0=0,n=0,y=-1e4,iv=setInterval(function(){
+ var r=document.getElementById('ea11y-root'),s=r&&r.shadowRoot;
+ if(++n>500){clearInterval(iv);if(s&&s.getElementById('tjs-ally-wait'))s.getElementById('tjs-ally-wait').remove();return;}
+ if(!s)return;
+ var st=s.getElementById('tjs-ally-wait');
+ if(!st){st=document.createElement('style');st.id='tjs-ally-wait';st.textContent='.ea11y-widget-open-button,.ea11y-widget-button{opacity:0!important;pointer-events:none!important;transition:none!important}';s.appendChild(st);}
+ var b=s.querySelector('.ea11y-widget-open-button,.ea11y-widget-button');if(!b)return;
+ if(!t0)t0=Date.now();
+ var ok=false;
+ if(b.style.getPropertyValue('translate')&&b.style.getPropertyValue('width')==='46px'){var a=b.getBoundingClientRect(),w=document.getElementById('tjsWhatsappFloat'),q=w&&w.getBoundingClientRect();ok=!q||!q.width||(Math.abs(a.right-q.right)<4&&(a.bottom<=q.top||a.top>=q.bottom));ok=ok&&a.top>=0&&Math.abs(a.top-y)<1;y=a.top;}
+ if(ok||Date.now()-t0>4000){clearInterval(iv);st.remove();}
+},60);
 })();
 </script>
