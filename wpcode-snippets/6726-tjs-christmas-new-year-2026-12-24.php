@@ -9,8 +9,89 @@
  */
 if ( ! function_exists( 'tjs_xm_on' ) ) {
 	function tjs_xm_on() {
+		if ( isset( $_GET['tjs_val'] ) ) {
+			return false;
+		}
 		$d = ( new DateTime( 'now', new DateTimeZone( 'Asia/Dubai' ) ) )->format( 'Y-m-d' );
 		return $d >= '2026-12-24' && $d <= '2027-01-02';
+	}
+	/* Valentine's gifts 2027 (owner, 1 Jan 2027: "Build it"): fills the same page (/holiday-specials/, short address /valentines/) from 1 February (owner, 1 Jan 2027:
+	   "just ready it up for when February arrives") to 14 February, Dubai time, and takes the first homepage slide. Every piece takes 10 working days in total, so orders up to Friday 29 January arrive by
+	   Friday 12 February; after that the page says so. No price cuts and no gift wrapping offer. ?tjs_val=1 shows it for checking (add &tjs_late=1 for the
+	   wording after 29 January). tjs_vl_live() returning false keeps it off for customers altogether. */
+	function tjs_vl_live() {
+		return true;
+	}
+	function tjs_vl_on() {
+		if ( isset( $_GET['tjs_val'] ) ) {
+			return true;
+		}
+		$d = ( new DateTime( 'now', new DateTimeZone( 'Asia/Dubai' ) ) )->format( 'Y-m-d' );
+		return tjs_vl_live() && $d >= '2027-02-01' && $d <= '2027-02-14';
+	}
+	function tjs_vl_late() {
+		return isset( $_GET['tjs_late'] ) || ( new DateTime( 'now', new DateTimeZone( 'Asia/Dubai' ) ) )->format( 'Y-m-d' ) > '2027-01-29';
+	}
+	add_action( 'send_headers', function () {
+		if ( isset( $_GET['tjs_val'] ) ) {
+			header( 'X-Robots-Tag: noindex, nofollow', true );
+		}
+	} );
+	function tjs_vl_words() {
+		$late = tjs_vl_late();
+		return array(
+			'eyebrow' => '14 February',
+			'title'   => 'Valentine’s gifts',
+			'tile'    => 'For Valentine’s Day',
+			'lead'    => 'Hearts, rubies and flowers, each made to order in gold. ' . ( $late ? 'New orders arrive after 14 February, so we made a card to give on the day.' : 'Order by Friday 29 January and it arrives in time.' ),
+			'seo'     => 'Valentine’s Day Jewellery Gifts in Dubai | The Jewels Store',
+			'desc'    => 'Heart pendants, ruby rings and floral diamond jewellery, made to order in gold with free UAE delivery.' . ( $late ? '' : ' Order by 29 January 2027 for Valentine’s Day.' ),
+			'slide_k' => $late ? '14 February' : 'Order by 29 January',
+			'slide_p' => 'Hearts, rubies and flowers, made to order in gold and delivered free across the UAE.',
+		);
+	}
+	/* Phones: the homepage slide keeps the ring clear of the blue fade behind the words */
+	add_action( 'wp_head', function () {
+		if ( tjs_vl_on() && is_front_page() ) {
+			echo '<style id="tjs-vl-hero">@media (max-width:767px){html body:not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .tjsh2 .hs-slide.side.vl .hs-media::after{background:linear-gradient(0deg,#6FCFC7 0%,#6FCFC7 42%,rgba(111,207,199,.6) 50%,rgba(111,207,199,0) 60%)!important}html body .tjsh2 .hs-slide.vl .hs-media video{transform:translateY(-13%)}}</style>';
+		}
+	}, 100050 );
+	function tjs_vl_cards( $list ) {
+		$out = '';
+		foreach ( $list as $id => $tag ) {
+			$p = wc_get_product( $id );
+			if ( $p && 'publish' === $p->get_status() ) {
+				$out .= tjs_cx_card( $p, $tag, $p->get_price_html(), get_permalink( $id ), 'View piece' );
+			}
+		}
+		return '<div class="cx-grid">' . $out . '</div>';
+	}
+	function tjs_vl_html( $links, $ready ) {
+		$late = tjs_vl_late();
+		$html = '<style id="tjs-vl-css">' . <<<'TJSCSS'
+.tjscx .vl-g{margin:0 0 60px}html body .tjscx .vl-g>p{margin:0 0 22px;max-width:56ch;font-size:17px}
+.tjscx .vl-w{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px 56px;align-items:center;margin:0 0 60px;padding:44px;border-radius:26px;background:#6FCFC7}
+html body .tjscx .vl-w h2,html body .tjscx .vl-w p,html body .tjscx .vl-w a{color:#10353F!important}html body .tjscx .vl-w p{max-width:54ch;font-size:17px}
+.tjscx .vl-w ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(16,53,63,.3)}.tjscx .vl-w li{margin:0;padding:0;border-bottom:1px solid rgba(16,53,63,.3)}
+html body .tjscx .vl-w li a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:54px;font-size:16px;font-weight:700;text-decoration:none!important}html body .tjscx .vl-w li a::after{content:"→";flex:none;transition:transform .2s}html body .tjscx .vl-w li a:hover::after{transform:translateX(4px)}html body .tjscx .vl-w a:focus-visible{outline:3px solid #10353F;outline-offset:3px}
+html body .xm-card.xm-card.xm-card{box-shadow:inset 0 0 0 10px #10353F,inset 0 0 0 11.5px #E2BE62!important}
+@media (max-width:767px){html body .tjscx[data-cx=holiday] .cx-hero.cx-hero{min-height:0}html body .tjscx[data-cx=holiday] .cx-hero .w{display:flex!important;flex-direction:column-reverse;gap:24px;padding:0 0 32px!important}html body .tjscx[data-cx=holiday] .cx-hero .copy{width:100%;box-sizing:border-box;padding:0 18px}html body .tjscx[data-cx=holiday] .cx-hero .frame{position:relative!important;inset:auto!important;width:100%;aspect-ratio:5/4!important}html body:not(#t0):not(#t1):not(#t2):not(#t3):not(#t4) .tjscx[data-cx=holiday] .cx-hero .frame::after{display:none!important}html body .tjscx[data-cx=holiday] .cx-hero video{object-position:50% 46%}.tjscx .vl .xm-l{display:grid;grid-template-columns:1fr 1fr}html body .tjscx .vl .xm-l a{justify-content:center;padding:0 8px;text-align:center}}
+@media (max-width:900px){.tjscx .vl-g{margin-bottom:44px}.tjscx .vl-w{grid-template-columns:minmax(0,1fr);padding:30px 20px;margin-bottom:44px}}
+@media (prefers-reduced-motion:reduce){html body .tjscx .vl-w li a::after{transition:none}}
+TJSCSS
+		. '</style><div class="xm vl">' . ( $links ? '<nav class="xm-l" aria-label="Shop by budget" style="margin-top:0">' . $links . '</nav>' : '' );
+		foreach ( array(
+			array( 'Hearts', 'Heart-shaped stones, and heart outlines set with diamonds.', array( 5000 => 'Pendant', 4935 => 'Ring', 4971 => 'Earrings', 5015 => 'Ring' ) ),
+			array( 'In red', 'Ruby and berry-red stones, each inside a halo of small diamonds.', array( 5011 => 'Ring', 5017 => 'Ring', 6025 => 'Pendant', 5130 => 'Ring' ) ),
+			array( 'Flowers that last', 'Petals and clovers in diamonds, pink stones and sculpted gold.', array( 6472 => 'Ring', 4992 => 'Pendant', 5222 => 'Pendant', 5550 => 'Ring' ) ),
+		) as $g ) {
+			$html .= '<section class="vl-g"><h2>' . esc_html( $g[0] ) . '</h2><p>' . esc_html( $g[1] ) . '</p>' . tjs_vl_cards( $g[2] ) . '</section>';
+		}
+		return $html
+			. '<section class="vl-w"><div>' . ( $late ? '<h2>Ordering after 29 January?</h2><p>Every piece is made to order and takes 10 working days in total, from making till delivery, so it will arrive after Valentine’s Day. Print the card below and give it on the day.</p>' : '<h2>Order by Friday 29 January</h2><p>Every piece is made to order and takes 10 working days in total, from making till delivery. Order by then and it arrives before Valentine’s Day, with free UAE delivery.</p>' ) . '</div>'
+			. '<ul><li><a href="' . esc_url( home_url( '/find-your-ring-size-at-home/' ) ) . '">Find a ring size</a></li><li><a href="' . esc_url( home_url( '/bespoke/' ) ) . '">Design your own piece</a></li><li><a href="' . esc_url( home_url( '/product-category/gift-items/' ) ) . '">See all gifts</a></li></ul></section>'
+			. '<section class="xm-mk"><div><h2>Something to give on the day</h2><p class="big">A gift ordered today is delivered by <b id="xmD">' . esc_html( $ready ) . '</b>. If you want to tell them before it arrives, print this card.</p><form id="xmF"><div class="xm-f"><div><label for="xmTo">Who is it for?</label><input id="xmTo" type="text" maxlength="28" autocomplete="off" placeholder="Their name"></div><div><label for="xmBy">Who is it from?</label><input id="xmBy" type="text" maxlength="28" autocomplete="off" placeholder="Your name"></div></div><button class="xm-b" type="submit">Print the card</button></form></div><div class="xm-card" aria-live="polite"><span class="a" id="xmA">For you</span><span class="m">Happy Valentine’s Day</span><span class="z">Something special is being made for you.</span><span class="z" id="xmZ">With love</span><span class="s">The Jewels Store, Dubai</span></div></section>'
+			. '<p class="tm">Working days are Monday to Friday, without public holidays. Our usual <a href="' . esc_url( home_url( '/terms-conditions/' ) ) . '">Terms &amp; Conditions</a> apply.</p></div>';
 	}
 	function tjs_xm_ny() {
 		/* ?tjs_ny=1 shows the New Year version early, for checking only */
@@ -112,6 +193,9 @@ TJSJS;
 			}
 		}
 		$ready = $due->format( 'l j F' );
+		if ( tjs_vl_on() && ! tjs_xm_on() ) {
+			return '<style id="tjs-xm-css">' . $css . '</style>' . tjs_vl_html( $links, $ready ) . '<script id="tjs-xm-js">' . $js . '</script>';
+		}
 		return '<style id="tjs-xm-css">' . $css . '</style><div class="xm"><section><h2>Gifts we’d choose</h2><p class="big">Hearts, bows and small diamonds that are easy to wear every day.</p>' . ( $links ? '<nav class="xm-l" aria-label="Shop by budget">' . $links . '</nav>' : '' ) . '<div class="cx-grid">' . $cards . '</div></section>'
 			. '<div class="xm-of"><div><h3>Free gift wrapping</h3><p>With every order until 2 January. There is no code to enter.</p></div><div><h3>A note in your own words</h3><p>Write your message in the order notes at checkout, and we’ll copy it out by hand.</p></div><div><h3>Free UAE delivery</h3><p>On every piece, to the address you choose.</p></div></div>'
 			. '<section class="xm-mk"><div><h2>' . esc_html( $day ) . '</h2><p class="big">Every piece is made for you, so a gift ordered today is delivered by <b id="xmD">' . esc_html( $ready ) . '</b>. Until it arrives, print this card and give them that.</p><form id="xmF"><div class="xm-f"><div><label for="xmTo">Who is it for?</label><input id="xmTo" type="text" maxlength="28" autocomplete="off" placeholder="Mum"></div><div><label for="xmBy">Who is it from?</label><input id="xmBy" type="text" maxlength="28" autocomplete="off" placeholder="Your name"></div></div><button class="xm-b" type="submit">Print the card</button></form></div><div class="xm-card" aria-live="polite"><span class="a" id="xmA">For you</span><span class="m">' . ( $ny ? 'Happy New Year' : 'Merry Christmas' ) . '</span><span class="z">Something special is being made for you.</span><span class="z" id="xmZ">With love</span><span class="s">The Jewels Store, Dubai</span></div></section>'
@@ -121,6 +205,10 @@ TJSJS;
 	/* Short addresses for messages and posts */
 	add_action( 'template_redirect', function () {
 		$p = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
+		if ( is_404() && tjs_vl_on() && in_array( $p, array( 'valentines', 'valentines-day', 'valentine' ), true ) ) {
+			wp_safe_redirect( tjs_xm_url(), 302 );
+			exit;
+		}
 		if ( is_404() && in_array( $p, array( 'christmas', 'new-year' ), true ) ) {
 			wp_safe_redirect( tjs_xm_url(), 302 );
 			exit;

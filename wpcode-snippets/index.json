@@ -465,7 +465,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5388-tjs-homepage-v2-2026-11-19.php",
-  "bytes": 57107
+  "bytes": 57736
  },
  {
   "id": 5391,
@@ -803,7 +803,7 @@
   "priority": "10",
   "modified": "2026-12-24 23:58:00",
   "file": "5668-tjs-collections-offers-holiday-specials-2026-12-09.php",
-  "bytes": 39090
+  "bytes": 39475
  },
  {
   "id": 5676,
@@ -855,7 +855,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:16:07",
   "file": "5890-tjs-seo-fixes-2026-12-14.php",
-  "bytes": 23194
+  "bytes": 23303
  },
  {
   "id": 5908,
@@ -1065,7 +1065,7 @@
   "priority": "10",
   "modified": "2026-12-24 15:00:50",
   "file": "6695-tjs-wide-menus-2026-12-24.php",
-  "bytes": 38506
+  "bytes": 38584
  },
  {
   "id": 6696,
@@ -1120,6 +1120,6 @@
   "priority": "10",
   "modified": "2026-12-24 21:00:00",
   "file": "6726-tjs-christmas-new-year-2026-12-24.php",
-  "bytes": 62229
+  "bytes": 70632
  }
 ]

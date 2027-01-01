@@ -139,7 +139,7 @@ if ( ! function_exists( 'tjs_mm_menu' ) ) {
 					'Gift ideas'       => array( array( 'Gifts for Her', 'cat:gifts-for-her' ), array( 'Gifts for Him', 'cat:gifts-for-him' ), array( 'All gift items', 'cat:gift-items' ), array( 'Heart jewellery', 'cat:heart' ), array( 'Stud earrings', 'cat:studs-earrings' ), array( 'Pendants', 'cat:pendants' ) ),
 				),
 				array(
-					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ? tjs_xm_words()['title'] : 'Holiday specials', '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),
+					'Gift help'        => array( array( 'Gifting guide', '/guide-to-gifting-fine-jewellery/' ), array( function_exists( 'tjs_xm_on' ) && tjs_xm_on() ? tjs_xm_words()['title'] : ( function_exists( 'tjs_vl_on' ) && tjs_vl_on() ? tjs_vl_words()['title'] : 'Holiday specials' ), '/holiday-specials/' ), array( 'Find a ring size', '/find-your-ring-size-at-home/' ) ),
 				),
 			), array( array( 'Heart jewellery', 'cat:heart', array( 5000, 4971 ) ), array( 'Gift items', 'cat:gift-items', array( 5003 ) ) ) ),
 			/* 25 Dec 2026 (owner): Shop by budget, moved here from the homepage */

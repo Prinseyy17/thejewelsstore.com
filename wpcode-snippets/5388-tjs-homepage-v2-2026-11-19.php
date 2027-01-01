@@ -388,6 +388,11 @@ if ( isset( $tjs_cxp['holiday'] ) ) {
 		}
 		$tjs_s['b'] = array( tjs_xm_ny() ? 'See New Year gifts' : 'See Christmas gifts', tjs_xm_url() );
 		array_unshift( $tjs_slides, $tjs_s );
+	} elseif ( function_exists( 'tjs_vl_on' ) && tjs_vl_on() ) {
+		/* 1 Jan 2027: Valentine's slide first, 3 January to 14 February; its film is made from the heart ring and heart earring photos */
+		array_pop( $tjs_slides );
+		$tjs_v = tjs_vl_words();
+		array_unshift( $tjs_slides, array( 'tab' => 'Valentine’s', 'k' => $tjs_v['slide_k'], 'h' => $tjs_v['tile'] . '.', 'p' => $tjs_v['slide_p'], 'b' => array( 'See Valentine’s gifts', tjs_xm_url() ), 'd' => wp_get_attachment_url( 8172 ), 'm' => wp_get_attachment_url( 8173 ), 'po' => wp_get_attachment_url( 8174 ), 'pm' => wp_get_attachment_url( 8175 ), 'cls' => 'side vl' ) );
 	}
 }
 ?>

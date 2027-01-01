@@ -2209,3 +2209,14 @@ A full visual sweep (19 page types × phone 390 px, tablet 768 px, desktop 1440 
 - Checked as a guest at about 03:45 UAE: the closing page is gone, main pages return 200, 126 products, all main photos load, homepage shows Happy New Year 2027, cart and checkout open (no order placed).
 - Snippet 5663: on phones the homepage slides (text and buttons) stop 34 px earlier, so the WhatsApp tab no longer covers the end of the text while the cookie message is open. The accessibility tab stays hidden until it is in its final spot above WhatsApp (4 s at most), so the two no longer show on top of each other while the page loads.
 - Live check as a first-time visitor at 390 and 1366 px: no lasting overlap; text on all six slides ends at or before 335 px, the tabs start at 344 px.
+
+
+## 1 January 2027: Valentine's gifts page built, not live yet (owner: "Build it")
+
+- Snippet 6726 (tjs_vl_*), with hooks in 5668, 5388, 5890 and 6695. It fills /holiday-specials/ (short address /valentines/) and the first homepage slide from 3 January to 14 February 2027. Off for customers until tjs_vl_live() returns true; ?tjs_val=1 shows it for checking (noindex), &tjs_late=1 shows the wording after 29 January.
+- Twelve pieces in three groups (Hearts, In red, Flowers that last), order by Friday 29 January (10 working days end on 12 February), card to print. No price cuts and no gift wrapping offer.
+- Film made from the store's own photos of JOB-3888 and JOB-3823 (media 8172 to 8175).
+- Also seen: the footer still says 2026. The silver wording left in 5890 is only in the code; the live descriptions no longer mention silver.
+
+- Later on 1 January (owner: "Nono, just ready it up for when February arrives"): the Valentine page and slide now start by themselves on 1 February and end after 14 February (Dubai time). From 1 February new orders arrive after Valentine's Day (10 working days from Monday 1 February end on Monday 15 February), so the page shows its "arrive after 14 February" wording the whole time, and the Google description no longer gives the 29 January date then.
+- 1 January, about 16:15: the 45 photos added today on 12 rings (JOB-5380, 5378, 5156, 3654, 3886, 3867, 3887, 3888, R1531, R1521, R1547, R1434) now have a description and the AI source tag. Each was replaced in the same position by a JPG copy (tjs-<sku>-champagne/ivory/silk-n.jpg) at the same pixel size; the PNG originals stay in the media library. JOB-3654 also got its hand photo back (media 8255, a tagged copy of 7615). Checked as a guest: 12 pages whole, all photos showing, prices and names unchanged.
